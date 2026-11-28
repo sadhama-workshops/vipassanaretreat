@@ -221,26 +221,26 @@ def build_home(arts):
 <section class="band mist"><div class="wrap split"><div>
 <h2>Rest for a mind that never switches off</h2>
 <p class="lede">Vipassanā means seeing clearly. For one week the bell keeps time, your phone rests in a drawer, and you learn to meet thoughts, feelings and sensations without being swept along by them. Nothing in your life has to change first. You simply learn a kinder, clearer way of holding what is already there.</p>
-<ul class="ticks"><li>Sitting and walking meditation in the Mahasi Sayadaw noting tradition</li><li>Gentle yoga each morning, so the body can sit with ease</li><li>Evening Dhamma talks and personal interviews with the teacher</li><li>Five full days of noble silence, in a marquee beneath an old oak</li></ul>
+<ul class="ticks"><li>Sitting and walking meditation with gentle mental noting, as monks practise it in Burma and Thailand</li><li>Gentle yoga each morning, so the body can sit with ease</li><li>Dhamma talks twice a day, loving-kindness in the evening, and personal interviews with the teacher</li><li>Five full days of noble silence, in a marquee beneath an old oak</li></ul>
 <p style="margin-top:20px"><a href="/articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat? →</a></p></div>
 {img(SMILE, ALT[SMILE], sizes="(max-width:820px) 100vw, 600px")}</div></section>
 
 <section class="band"><div class="wrap split">{img("fb-sauna-autumn", ALT["fb-sauna-autumn"], sizes="(max-width:820px) 100vw, 560px").replace("<img ", "<img style=\"aspect-ratio:4/5;object-fit:cover\" ")}<div>
 <h2>Serious practice, gently held</h2>
-<p class="lede">A silent retreat asks a lot of you, so we make sure everything else is taken care of. This softness is what guests remember most about a Sadhama vipassana.</p>
-<ul class="ticks"><li><b>Nourishing food.</b> Karen's Ayurvedic plant-based cooking, much of it grown organically on the estate. Guests call it “another level”.</li><li><b>A wood-fired sauna by the river.</b> Warm your bones after a long day of sitting, then cool off with a dip in the Thames.</li><li><b>Caring hands on site.</b> Lomi lomi massage, Thai yoga massage, reiki and pravilo with our trusted therapists, for backs and hips that have been sitting all week.</li><li><b>The land itself.</b> Dawn mist on the river, swallows over the meadow, the ancient oaks of Hardwick. Nature does much of the work.</li></ul>
+<p class="lede">What makes a Sadhama vipassana different is the combination: an authentic practice and the original retreat schedule, as it is kept in the monasteries, held with real softness. You work hard on the cushion, and everything else is taken care of.</p>
+<ul class="ticks"><li><b>Nourishing food.</b> Karen's Ayurvedic plant-based cooking, much of it grown organically on the estate. Guests call it “another level”.</li><li><b>A wood-fired sauna by the river.</b> Warm your bones after a long day of sitting, then cool off with a dip in the Thames.</li><li><b>Caring hands on site.</b> Lomi lomi massage, Thai yoga massage, kinesiology and pravilo with our trusted therapists, for backs and hips that have been sitting all week.</li><li><b>The land itself.</b> Dawn mist on the river, swallows over the meadow, the ancient oaks of Hardwick. Nature does much of the work.</li></ul>
 <p style="margin-top:18px"><a href="/retreats/#care">The wellbeing side of the retreat →</a></p></div></div></section>
 
 <section class="band mist"><div class="wrap split"><div>
 <h2>Never meditated? That can be an advantage</h2>
 <p class="lede">Every group has first-timers, and they often do very well. With a clean slate there is nothing to unlearn and no other techniques to mix in. You simply follow what you are shown.</p>
 <blockquote class="pull"><p>“Sometimes even the beginners’ clean slate has its benefits. When you don’t know other techniques, you just do what you’re told, and it’s easier to go.”</p><cite>Dmitry, from a retreat talk</cite></blockquote>
-<ul class="ticks"><li>You learn the authentic Mahasi Sayadaw method from the very beginning, one step each day</li><li>An experienced teacher guides every sitting and gives a Dhamma talk each evening</li><li>Personal interviews with the teacher, to ask questions and clear up anything unclear</li><li>This is how vipassana has always been passed on in the monasteries of Burma and Thailand</li></ul>
+<ul class="ticks"><li>You learn an authentic, time-tested method from the very beginning, one step each day</li><li>Meditation instructions and Dhamma talks twice a day, at 9am and 3pm, and loving-kindness meditation in the evening</li><li>Personal interviews with the teacher, to ask questions and clear up anything unclear</li><li>This is how vipassana has always been passed on in the monasteries of Burma and Thailand</li></ul>
 <p style="margin-top:18px"><a href="/articles/vipassana-for-beginners.html">Vipassana for beginners →</a></p></div>
 {img("fb-interview", ALT["fb-interview"], sizes="(max-width:820px) 100vw, 600px")}</div></section>
 
 <section class="band"><div class="wrap"><h2>What's included</h2><p class="lede" style="margin-bottom:22px">One simple price for food and camping. The teaching itself is offered for dāna, a donation you give at the end, as vipassana has been offered for 2,500 years.</p>
-<div class="inc"><div><h3>Included in £149</h3><ul class="ticks"><li>Six nights on the riverside campsite</li><li>All meditation sessions, instructions and Dhamma talks</li><li>Personal interviews with the teacher</li><li>Morning yoga and breathwork</li><li>Ayurvedic plant-based breakfast and lunch, a warming evening drink, herbal teas</li><li>The riverside sauna and wild swimming in the Thames</li><li>Hot showers, toilets and parking</li></ul></div>
+<div class="inc"><div><h3>Included in £149</h3><ul class="ticks"><li>Six nights by the river: pitch your own tent, or add a rental tent or bell tent at checkout</li><li>All meditation sessions, instructions and Dhamma talks</li><li>Personal interviews with the teacher</li><li>Morning yoga and breathwork</li><li>Ayurvedic plant-based breakfast and lunch, a warming evening drink, herbal teas</li><li>The riverside sauna and wild swimming in the Thames</li><li>Hot showers, toilets and parking</li></ul></div>
 <div><h3>Optional extras</h3><ul class="ticks"><li>A pre-erected tent or a canvas bell tent, from essential comfort to deluxe glamping with a proper bed</li><li>Massage and bodywork with our on-site therapists, booked on arrival</li><li>Dāna for the teaching: whatever you feel moved to give</li></ul><p style="margin-top:18px">{book_btn("See dates and book")}</p></div></div></div></section>
 
 <section class="band oak"><div class="wrap"><h2>From people who have sat with us</h2>
@@ -257,6 +257,14 @@ def build_home(arts):
 <p class="lede">Eight collections from the Pāḷi Canon, in Bhikkhu Sujato's public-domain translation. Read online, download as an ebook, or press Listen and have them read aloud.</p>
 <p><a class="btn ghost" href="/library/">Open the library</a></p></div>
 {img("fb-river-dawn", ALT["fb-river-dawn"], sizes="(max-width:820px) 100vw, 600px")}</div></section>
+
+<section class="band"><div class="wrap split">{img("fb-river-shawl", ALT["fb-river-shawl"], sizes="(max-width:820px) 100vw, 600px")}<div>
+<h2>Sit at home with the Hardwick gong</h2>
+<p class="lede">Our free meditation timer brings a little of the retreat home. One deep Burmese gong to begin, quiet in between, three gongs to close.</p>
+<ul class="ticks"><li>Choose any length, add soft interval gongs, and a moment to settle in first</li><li>Sit with Dmitry's guided loving-kindness from the retreat, with or without his talk first</li><li>Keeps going with your phone locked, with pause and end on the lock screen</li><li>Quietly counts your sits and your streak, on your device only</li></ul>
+<p style="margin-top:18px"><a class="btn ghost" href="/timer.html">Open the timer</a> <a href="/loving-kindness.html" style="margin-left:12px">Or take the free loving-kindness course →</a></p></div></div></section>
+
+{dana_html()}
 
 <section class="band"><div class="wrap"><h2>Guides for your practice</h2><div class="grid">{"".join(card(a) for a in arts[:6])}</div>
 <p style="margin-top:22px"><a href="/articles/">All articles →</a></p></div></section>
@@ -308,31 +316,36 @@ def build_retreats():
     radio = ''.join(f'<label class="pick"><input type="radio" name="d" {"checked" if i == 0 else ""}><span><b>{lbl}</b> 2027</span></label>' for i, (s, e, lbl) in enumerate(DATES))
     body = f'''<section class="page-hero">{img("marquee-dawn", ALT["marquee-dawn"], eager=True)}<div class="wrap"><h1>7-Day Insight Vipassana Silent Retreat in Nature, UK</h1>
 <p>Hardwick Estate on the River Thames, Oxfordshire · 40 minutes from London · Five full days of noble silence · Teaching offered for dāna</p>{RATINGS}</div></section>
-<nav class="secnav scroll" aria-label="On this page"><div class="wrap"><a href="#overview">Overview</a><a href="#included">What's included</a><a href="#program">Program</a><a href="#food">Food</a><a href="#care">Sauna & therapies</a><a href="#stay">Accommodation</a><a href="#teachers">Teachers</a><a href="#reviews">Reviews</a><a href="#location">Location</a><a href="#faq">FAQ</a></div></nav>
+<nav class="secnav scroll" aria-label="On this page"><div class="wrap"><a href="#overview">Overview</a><a href="#included">What's included</a><a href="#program">Program</a><a href="#tradition">Tradition</a><a href="#food">Food</a><a href="#care">Sauna & therapies</a><a href="#stay">Accommodation</a><a href="#teachers">Teachers</a><a href="#reviews">Reviews</a><a href="#location">Location</a><a href="#faq">FAQ</a></div></nav>
 <div class="wrap listing"><div class="main">
 
 <section id="overview" class="sec"><h2>A week to rest, see clearly and find real peace of mind</h2>
 <p class="lede">An ancient method, simple in principle and profound in practice. For one week you live in silence by the Thames, your phone switched off, your meals cooked for you, your tired body cared for. All that is left to do is the one thing we rarely make time for: to sit, to walk, and to see the mind clearly.</p>
-<div class="hl"><div><b>Five days of silence</b><span>The rare peace of total quiet, with personal teacher interviews.</span></div><div><b>Authentic method</b><span>Mahasi Sayadaw noting, as practised in the monasteries of Burma and Thailand.</span></div><div><b>Yoga every morning</b><span>Prepares the body so you can sit with less pain.</span></div><div><b>Wild nature</b><span>Meadow, ancient oaks, river swimming and a riverside sauna.</span></div><div><b>Ayurvedic food</b><span>Organic, plant-based, much of it grown on the estate.</span></div><div><b>Offered for dāna</b><span>£149 covers food and camping; give what you wish for the teaching.</span></div></div>
+<div class="hl"><div><b>Five days of silence</b><span>The rare peace of total quiet, with personal teacher interviews.</span></div><div><b>Authentic method</b><span>The noting practice that monks follow in the monasteries of Burma and Thailand.</span></div><div><b>Yoga every morning</b><span>Prepares the body so you can sit with less pain.</span></div><div><b>Wild nature</b><span>Meadow, ancient oaks, river swimming and a riverside sauna.</span></div><div><b>Ayurvedic food</b><span>Organic, plant-based, much of it grown on the estate.</span></div><div><b>Offered for dāna</b><span>£149 covers food and camping; give what you wish for the teaching.</span></div></div>
 <h3>Who this retreat is for</h3><ul class="ticks"><li><b>If your mind never switches off:</b> burnout, stress, worry, or a full head you can't put down.</li><li><b>If you're at a turning point:</b> a big birthday, a loss, a decision, a new chapter.</li><li><b>If you need a break from screens:</b> five days with your phone handed in.</li><li><b>Complete beginners:</b> a clean slate is an advantage. You learn the authentic method step by step, with daily guidance and personal interviews. Experienced meditators are welcome too.</li><li>People who've done a Goenka 10-day course and want to try the noting method, with a live teacher.</li><li>Adults 18+. If you have a mental health condition, please tell us when you book.</li></ul>
 <h3>What you may take home</h3><ul class="ticks"><li>A calmer, clearer mind and better concentration</li><li>Less reactivity to stress, worry and difficult emotions</li><li>The skill of stepping back from thoughts instead of drowning in them</li><li>A daily practice you can keep at home</li><li>A deep rest for the nervous system, and a full digital detox</li></ul></section>
 <section class="sec"><h2>The land</h2><p>Hardwick is a quiet estate of hay meadows, ancient oaks and woodland on a bend of the Thames. Swallows skim the meadow at dusk, mist lifts off the river at dawn, and on a clear night the moon lays a path across the water. You will hear more birdsong than traffic.</p>
 <div class="mosaic">{img("fb-hardwick-meadow", ALT["fb-hardwick-meadow"], sizes="(max-width:820px) 50vw, 360px")}{img("fb-autumn-reflections", ALT["fb-autumn-reflections"], sizes="(max-width:820px) 50vw, 360px")}{img("fb-buttercup-oak", ALT["fb-buttercup-oak"], sizes="(max-width:820px) 50vw, 360px")}{img("fb-moon-river", ALT["fb-moon-river"], sizes="(max-width:820px) 50vw, 360px")}{img("fb-marquee-sunset", ALT["fb-marquee-sunset"], sizes="(max-width:820px) 50vw, 360px")}{img("fb-river-twilight", ALT["fb-river-twilight"], sizes="(max-width:820px) 50vw, 360px")}</div></section>
 
 <section id="included" class="sec"><h2>What's included</h2><div class="grid two" style="align-items:start"><ul class="ticks">
-<li>6 nights on the riverside campsite (ground for your own tent)</li><li>All sitting and walking meditations</li><li>Daily morning yoga</li><li>Dhamma talks and personal teacher interviews</li><li>Ayurvedic plant-based meals and teas</li><li>Riverside sauna on day one and day seven</li><li>Wild swimming in the Thames</li><li>Hot showers, toilets and parking</li><li>Support before and after the retreat</li></ul>
+<li>6 nights on the riverside campsite: pitch your own tent, or add a rental tent or bell tent at checkout</li><li>All sitting and walking meditations</li><li>Daily morning yoga</li><li>Dhamma talks and personal teacher interviews</li><li>Ayurvedic plant-based meals and teas</li><li>Riverside sauna on day one and day seven</li><li>Wild swimming in the Thames</li><li>Hot showers, toilets and parking</li><li>Support before and after the retreat</li></ul>
 <div><h3 style="margin-top:0">Not included</h3><ul class="ticks muted"><li>Travel to Hardwick</li><li>Tent hire (add at checkout), bedding</li><li>Cutlery and crockery: bring your own</li><li>Yoga mat and sitting blanket (a few to borrow)</li><li>Massage and bodywork with our on-site therapists (bring cash)</li></ul><p class="small"><a href="/articles/what-to-bring-silent-retreat.html">Full packing list →</a></p></div></div></section>
 
 <section id="program" class="sec"><h2>Program</h2>
 <ol class="days"><li><b>Day 1</b> Arrive from the afternoon, settle into your tent, orientation and first talk. Noble silence begins in the evening.</li><li><b>Days 2–6</b> Five days of silent practice: sitting and walking meditation, yoga, Dhamma talks, interviews. One new meditation object each day.</li><li><b>Day 7</b> Closing talk on taking the practice home, silence ends, sharing circle, sauna and departure.</li></ol>
 <h3>A day on retreat</h3><p class="muted">A bell instead of a clock. The schedule replicates monastery life and is designed for continuity of practice.</p>{timetable_html()}</section>
 
+<section id="tradition" class="sec"><h2>Why the Mahasi tradition?</h2>
+<p>The method we teach comes from Mahasi Sayadaw (1904–1982), the Burmese master who opened insight meditation to monks and lay people alike, and who helped edit the scriptures at the Sixth Buddhist Council. Today it is the most widely practised vipassana tradition in Burma and Thailand: the practice monks do themselves, and the one they study at the main Buddhist universities. It rests directly on the Buddha's own teaching on mindfulness, the Satipaṭṭhāna Sutta, and it comes with a clear map of how insight unfolds.</p>
+<blockquote class="pull"><p>“If you want to learn the traditional meditation that unfailingly delivers, this is the one. It has been delivering for thousands of years.”</p><cite>Dmitry</cite></blockquote>
+<p>In the UK most people know vipassana through the Goenka courses. Dmitry has practised the Mahasi method for years, with 21-day and month-long retreats in Thailand, and wanted to bring this potent insight tradition home to England, taught live by a teacher you can sit down and talk with. <a href="/articles/goenka-10-day-vs-7-day-insight-retreat.html">How it compares with a Goenka course →</a></p></section>
+
 <section id="food" class="sec split">{img("fb-meal-laughter", ALT["fb-meal-laughter"], sizes="(max-width:820px) 100vw, 480px")}<div><h2>Food</h2><p>Fresh, organic, plant-based meals, cooked by Karen and her kitchen crew on the Ayurvedic principle of food as medicine. Much of the fruit and vegetables come from Tolhurst Organic, the stock-free farm on the estate, often picked the same morning. Expect warming dals and seasonal stews, bright salads, golden porridge at dawn and herbal teas through the day: sattvic food that supports your meditation and leaves you nourished, light and steady.</p><p>Following the tradition, breakfast and lunch are the main meals, and the evening brings a warming drink rather than a full supper, which keeps the mind clear for the evening sit.</p><p class="muted">Tell us about allergies and intolerances when you book.</p></div></section>
 
 <section id="care" class="sec split">{img("fb-sauna-sign", ALT["fb-sauna-sign"], sizes="(max-width:820px) 100vw, 480px").replace("<img ", "<img style=\"aspect-ratio:4/5;object-fit:cover;object-position:62% 50%\" ")}<div><h2>Sauna, river and caring hands</h2>
 <p>Long days of sitting ask a lot of the body, so we built in softness. Our hand-built wood-fired sauna stands close to the river: warm your bones, then step down for a cool dip in the Thames, or simply sit outside wrapped in a towel and listen to the water.</p>
 <p>Our trusted therapists stay on site through the retreat, and treatments are held in silence:</p>
-<ul class="ticks"><li><b>Lomi lomi and deep tissue massage</b> with Greta, long flowing strokes that ease the back and shoulders</li><li><b>Thai yoga massage</b> with Bara, gentle stretching and pressure along the energy lines</li><li><b>Reiki</b> with Lara, for calming and centring when the practice feels intense</li><li><b>Pravilo</b> with Tibi, suspension stretching that decompresses a stiff spine</li></ul>
+<ul class="ticks"><li><b>Lomi lomi and deep tissue massage</b> with Greta, long flowing strokes that ease the back and shoulders</li><li><b>Thai yoga massage</b> with Bara, gentle stretching and pressure along the energy lines</li><li><b>Kinesiology</b> with Lara, gentle muscle testing to find where the body is holding on, and help it let go</li><li><b>Pravilo</b> with Tibi, suspension stretching that decompresses a stiff spine</li></ul>
 <p class="muted small">About £35 for 30 minutes or £70 for an hour, booked when you arrive and paid to the therapist. Bring cash, as your phone will be switched off.</p></div></section>
 <div class="mosaic three">{img("fb-after-sauna", ALT["fb-after-sauna"], sizes="(max-width:820px) 100vw, 320px")}{img("fb-sauna-window", ALT["fb-sauna-window"], sizes="(max-width:820px) 100vw, 320px")}{img("fb-river-dip", ALT["fb-river-dip"], sizes="(max-width:820px) 100vw, 320px")}</div>
 
@@ -454,6 +467,7 @@ def build_ananda():
 .typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--soft);margin-right:4px;animation:b 1s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}@keyframes b{50%{opacity:.25}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){.msg .bubble{font-size:17px}}</style>'''
+    body += dana_html()
     page('ask-ananda.html', 'Ask Ananda: Vipassana & Dhamma Questions Answered | Vipassana Retreat UK', 'Ask Ananda, a Dhamma assistant answering meditation questions from vipassana teacher Dmitry Glazkov\'s retreat talks: sleepiness, pain, noting, emotions, retreats.', body, 'ask-ananda.html', 'riverside-talk', scripts='<script src="assets/ananda.js"></script>', extra_head=head)
 
 # ---------- library ----------
@@ -470,6 +484,7 @@ def build_library():
 <p class="muted small" style="margin-top:24px">Translations by Bhikkhu Sujato, from <a href="https://suttacentral.net" rel="noopener">SuttaCentral</a>, CC0 public domain. "Listen" reads aloud in natural voices that run in your browser and keep going with your phone locked. Your place is remembered. Want to sit, not read? Try the <a href="timer.html">meditation timer</a>.</p></div></section>'''
     head = '<style>.book-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.book-actions .btn{min-height:44px;padding:0 16px;font-size:15px}</style>'
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Dhamma library", "hasPart": [{"@type": "Book", "name": f"{c['title']} ({c['en']})", "translator": {"@type": "Person", "name": "Bhikkhu Sujato"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "url": f"{DOMAIN}/read.html#{c['slug']}"} for c in cat]}]
+    body += dana_html()
     page('library.html', 'Free Dhamma Library: Read & Listen to the Suttas | Vipassana Retreat UK', 'Read, download or listen to eight collections of the Buddha\'s discourses: Dhammapada, Saṁyutta and Aṅguttara Nikāya, Sutta Nipāta, Udāna, Itivuttaka, Thera- and Therīgāthā.', body, 'library.html', 'lily-pond-mist', ld, extra_head=head)
     reader_head = '''<style>.reader{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
 .toc{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -501,6 +516,27 @@ def build_library():
 <div class="mini" id="mini" hidden role="region" aria-label="Now playing"><div class="mini-info"><strong id="mini-title">Dhamma library</strong><span id="mini-status"></span></div>
 <div class="mini-btns"><button id="mini-prev" type="button" aria-label="Previous text">⏮</button><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-next" type="button" aria-label="Next text">⏭</button><button id="mini-stop" type="button" aria-label="Stop">■</button></div></div>'''
     page('read.html', 'Read the Suttas Online | Vipassana Retreat UK', 'Read and listen to the Buddha\'s discourses online in Bhikkhu Sujato\'s public-domain translation.', rbody, 'library.html', 'lily-pond-mist', scripts='<script src="assets/reader.js"></script>', extra_head=reader_head)
+
+# ---------- shared blocks: dāna, feedback, course offer ----------
+DANA_URL = 'https://www.paypal.com/ncp/payment/8DJ7EV2FSQ4JC'
+def dana_html(lead='Everything here is free: the meditation timer, the loving-kindness course, the library and Ask Ananda. On retreat, the teaching is offered for dāna, as vipassana has been offered for 2,500 years. If it has helped you, you can give a little back, so others can find it too.'):
+    return (f'<section class="band dana" id="dana"><div class="wrap dana-in"><div><h2>Keep the Dhamma flowing</h2><p>{lead}</p>'
+            '<blockquote class="pull"><p>“The highest gift is the Dhamma. Your dāna is for others to also access it, to come and experience what you experienced, and maybe better. You can’t put a price tag on Dhamma, so give what is meaningful to you.”</p><cite>Dmitry, closing talk of the May 2026 retreat</cite></blockquote></div>'
+            f'<div class="dana-cta"><a class="btn book" href="{DANA_URL}" target="_blank" rel="noopener">Give dāna</a><span class="small muted">Any amount, securely through PayPal</span></div></div></section>')
+
+def feedback_html(topic, questions):
+    qs = ''.join(f'<label class="fb-q"><span>{html.escape(q)}</span><textarea rows="2" name="q{i}" data-q="{html.escape(q)}"></textarea></label>' for i, q in enumerate(questions))
+    return (f'<form class="fb" data-fb="{html.escape(topic)}" novalidate><h2>How was it for you?</h2><p class="muted">Your feedback helps us shape what we share next. Answer as much or as little as you like.</p>'
+            '<div class="fb-stars" role="radiogroup" aria-label="Your rating">' + ''.join(f'<button type="button" data-v="{n}" aria-label="{n} out of 5">★</button>' for n in range(1, 6)) + '</div>'
+            f'{qs}<label class="fb-q"><span>Your name or email (optional, if you would like a reply)</span><input type="text" name="who" autocomplete="email"></label>'
+            '<button class="btn" type="submit">Send feedback</button><p class="small muted fb-msg" role="status"></p></form>')
+
+GUIDE_URL = 'https://sadhama.gurucan.com/plans/666231a693bb9d00124dad4c'
+def guide_offer_html():
+    return ('<section class="lk-l guide"><p class="lk-meta">Ready to go deeper?</p><h2>The Complete Guide to Vipassana Meditation</h2>'
+            '<p>Dmitry\'s full online course, recorded straight after a 21-day intensive retreat: learn insight meditation step by step at home, at your own pace, with yoga to make sitting easy.</p>'
+            '<ul class="ticks"><li>The roots and meaning of insight meditation, and how to set up your practice</li><li>Clear meditation instructions, and the attitude that makes them work</li><li>Four guided meditations, adding one object at a time, up to the fifth object for the adventurous</li><li>Three Vipassana Yoga sets for pain-free sitting, each recorded after a month-long retreat</li><li>The hindrances: why the obstacles of meditation are the obstacles of life</li><li>A closing lesson on the karma of prosperity, with a loving-kindness meditation</li></ul>'
+            f'<p><a class="btn book" href="{GUIDE_URL}" target="_blank" rel="noopener">See the Complete Guide · £77</a></p></section>')
 
 # ---------- meditation timer ----------
 GUIDED = [
@@ -574,8 +610,8 @@ f'<div class="mt-row"><span class="mt-lbl">Settle in first</span><div class="mt-
 '<p>Begin with fifteen or twenty minutes. Sitting every day does more than one heroic hour once a week. When the closing gongs sound, stay a moment longer. Notice how you feel before you get up.</p>'
 '<p>New to the method? Read <a href="articles/noting-meditation-rising-falling.html">noting meditation: rising and falling</a>, or try <a href="articles/walking-meditation-how-to.html">walking meditation</a> between sits. And when you are ready to go deeper, come and <a href="retreats.html">sit with us for seven days by the Thames</a>.</p>'
 '<p>Would you like to go deeper into loving-kindness? Our free <a href="loving-kindness.html">short course in loving-kindness</a> gathers all three evening talks and meditations with a few short teachings from the retreat.</p>'
-'<p class="small muted">Your sits are counted on this device only; nothing is sent anywhere. The gong is a deep, slow Burmese-style gong, like those that call meditators to the hall in Myanmar.</p>'
-'</div></div></section>'
+'<p class="small muted">Your sits are counted on this device only; nothing is sent anywhere. The gong is a deep, slow Burmese-style gong, like those that call meditators to the hall in Myanmar, and on our Sadhama silent retreats at Hardwick and in Thailand.</p>'
+'</div>' + feedback_html('Meditation timer', ['What do you enjoy about the timer?', 'What would make it better for you?']) + '</div></section>' + dana_html() +
 '<div class="mini" id="mini" hidden role="region" aria-label="Meditation in progress"><div class="mini-info"><strong id="mini-title">Meditation</strong><span id="mini-status"></span></div>'
 '<div class="mini-btns"><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-stop" type="button" aria-label="End">■</button></div></div>')
     ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Meditation timer with Burmese gong", "url": DOMAIN + "/timer.html",
@@ -594,7 +630,7 @@ COURSE = [
      "text": "How mettā differs from vipassana (here we work with an image; there we see things as they are), why it is the direct antidote to ill will, and the Buddha's simile of the families (<a href=\"read.html#samyutta-nikaya-sn20\">SN 20.3</a>). Then the meditation: imagine the biggest sun in the sky, place it in your heart, and let it shine in all ten directions, to yourself first and then out to everyone.",
      "audio": [("metta-1-talk", "The talk", 534.648), ("metta-1-guided", "The guided meditation", 1829.568)], "timer": "metta-1"},
     {"n": 3, "title": "Evening two: better than a hundred pots of food", "kind": "Talk and guided meditation", "from": "the evening session, day 4",
-     "text": "Every action begins with an intention, so half an hour of sincerely wishing others well is a strong brew of good karma. The Buddha says that loving-kindness developed even for the time it takes to pull a cow's udder is more fruitful than giving away three hundred pots of food (<a href=\"read.html#samyutta-nikaya-sn20\">SN 20.4</a>). And yet we don't do it to gain anything. We do it to make the mind beautiful. In the meditation you soften the body, forgive yourself, and in the last round include the troublesome one.",
+     "text": "Every action begins with an intention, so half an hour of sincerely wishing others well is a strong brew of good karma. The Buddha says that loving-kindness developed even for the time it takes to pull a cow's udder is more fruitful than giving away three hundred pots of food (<a href=\"read.html#samyutta-nikaya-sn20\">SN 20.4</a>). And yet we don't do it to gain anything. We do it to make the mind beautiful. In the meditation you soften the body and forgive yourself. In one of the rounds you may also include the troublesome one, if and when you feel ready, when it is not too sore.",
      "audio": [("metta-2-talk", "The talk", 537.048), ("metta-2-guided", "The guided meditation", 1907.568)], "timer": "metta-2"},
     {"n": 4, "title": "Don't hold the hot ember", "kind": "Short teaching", "from": "a morning talk, day 4",
      "text": "Why bring the troublesome person to mind at all? You don't need to go into the story. Just forgive, let go and move on: you are bigger than that. Holding the ember only burns your own hand. And try it next time someone cuts you up in traffic.",
@@ -624,10 +660,12 @@ def build_course():
             '<p class="lede">Every evening on retreat, as the sun goes down over the meadow, we put the noting aside for half an hour and practise mettā, loving-kindness. These are the real recordings from our May 2026 retreat: three evening talks, three guided meditations, and three short teachings from the day talks.</p>'
             '<p>Take one session a day, or come back to whichever one you need. Sit comfortably, somewhere you won\'t be disturbed. The recordings were made live in the marquee, so you will hear the birds, the wind and, now and then, a passing shower. Your place in each recording is remembered on this device.</p>'
             f'{lessons}'
+            + feedback_html('Loving-kindness course', ['Which session spoke to you most?', 'What did you find most helpful?', 'Was anything unclear, too long or missing?', 'What would you like us to share next?']) +
+            guide_offer_html() +
             '<div class="lk-l" style="background:var(--mist);border:0"><h2>Carry it with you</h2><p>Loving-kindness grows with use. Try it in the queue, in traffic, with the person who annoys you most. May all beings be happy. May all beings be free.</p>'
             f'<p><a class="btn ghost" href="timer.html">Open the meditation timer</a> {book_btn("Sit with us in 2027")}</p></div>'
             '<p class="small muted">Talks and guided meditations by Dmitry Glazkov, Sadhama, recorded in May 2026. Please listen and share freely; do not re-upload elsewhere. Sutta references: Bhikkhu Sujato\'s translation on SuttaCentral.</p>'
-            '</div></section>')
+            '</div></section>' + dana_html())
     js = '''<script>{const K='lk-pos',get=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}},put=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
 const st=get();document.querySelectorAll('audio[data-track]').forEach(a=>{const id=a.dataset.track,art=a.closest('.lk-l');
 if(st[id]&&st[id].done)art.classList.add('lk-done');

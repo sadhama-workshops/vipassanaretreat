@@ -50,6 +50,20 @@ In the Satipaṭṭhāna the Buddha says that someone who develops the four foun
 
 It is also a kind first step if ten days feels like too much, or you can't take that long away from work and family.
 
+## Why we brought the Mahasi tradition to the UK
+
+In Burma and Thailand, the Mahasi method is the most widely practised form of vipassana. It is what monks practise themselves, and what they study at the main Buddhist universities. Here in the UK, almost everyone knows vipassana through Goenka. That gap is one of the reasons I started teaching.
+
+I have sat this practice for years, including 21-day and month-long retreats in Thailand, and what keeps striking me is how reliably it works. As I put it in a short film before our very first UK retreat:
+
+> “If you want to learn the traditional meditation that unfailingly delivers, this is the one… It's the practice monks in Burma and Thailand do, and the practice they study at university.”
+
+The tradition also comes with a map. Mahasi Sayadaw described the stages of insight in detail, in *The Progress of Insight* and *Manual of Insight*, so a teacher can recognise where you are and guide you through it. And it is designed for continuity. When you rub two sticks together without stopping, the fire starts; rub for a bit, stop, start again, and it never catches. Noting carries your mindfulness through sitting, walking, eating and washing, so the fire has a chance.
+
+Anthony Markwell spent eleven years as a monk in Burma and Thailand and now teaches at Indriya Retreat on Koh Phangan, where I have sat my long retreats. When we sat down to talk about the stages of insight, he said something that surprises people: the ones who break through on a first retreat are most often complete beginners. Not because they know anything, but because they listen, and do exactly what is asked, with faith and without expectation. You can watch our whole conversation, [7 Powerful Vipassana Insights](https://www.youtube.com/watch?v=3J2f5V8H-tM), and the short film [What is a traditional vipassana retreat?](https://www.youtube.com/watch?v=yeX5DEPqujw) on our YouTube channel.
+
+None of this makes the Goenka tradition any less. It simply means that, here at Hardwick, you can meet the method the monks themselves use, with a live teacher, in the countryside, for seven days.
+
 ## Which might suit you?
 
 **A Goenka course** may suit you if you want a fully donation-based course, a longer container, a purpose-built indoor centre, and a standardised format you can repeat anywhere in the world.

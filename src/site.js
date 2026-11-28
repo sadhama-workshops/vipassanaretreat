@@ -42,3 +42,20 @@
     }
   }
 }
+
+// feedback forms: open an email to the team with the answers (no tracking, nothing stored)
+document.querySelectorAll('form[data-fb]').forEach(f => {
+  let stars = 0;
+  const sb = [...f.querySelectorAll('.fb-stars button')];
+  sb.forEach(b => b.addEventListener('click', () => { stars = +b.dataset.v; sb.forEach(x => x.classList.toggle('on', +x.dataset.v <= stars)); }));
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const lines = [`Feedback: ${f.dataset.fb}`, stars ? `Rating: ${'★'.repeat(stars)}${'☆'.repeat(5 - stars)} (${stars}/5)` : ''];
+    f.querySelectorAll('textarea').forEach(t => { if (t.value.trim()) lines.push('', t.dataset.q, t.value.trim()); });
+    const who = f.querySelector('[name=who]').value.trim(); if (who) lines.push('', 'From: ' + who);
+    const body = lines.filter((l, i) => l || i > 1).join('\n');
+    if (!stars && lines.length <= 3) { f.querySelector('.fb-msg').textContent = 'Add a rating or a few words first.'; return; }
+    location.href = 'mailto:info@sadhama.com?subject=' + encodeURIComponent(`Feedback: ${f.dataset.fb}`) + '&body=' + encodeURIComponent(body);
+    f.querySelector('.fb-msg').textContent = 'Your email app should open with your feedback ready to send. Thank you!';
+  });
+});
