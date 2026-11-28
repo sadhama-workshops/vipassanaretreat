@@ -216,3 +216,7 @@ blockquote.pull p{margin:0 0 6px}blockquote.pull cite{font-family:"Instrument Sa
 body.has-mini footer{padding-bottom:110px}
 body.has-mini .nl-pop{display:none}body.has-mini .float-book{display:none}
 [hidden]{display:none!important}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.mosaic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.mosaic.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:620px){.mosaic{grid-template-columns:repeat(2,1fr)}.mosaic.three img:nth-child(3){display:none}}
