@@ -72,7 +72,7 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 <footer><div class="wrap"><div class="cols">
 <div><img src="{up}assets/sadhama-logo-white-lg.png" width="160" height="99" alt="Sadhama" style="margin-bottom:14px"><p>Silent Insight Vipassana retreats in nature, on the River Thames at Hardwick Estate, Oxfordshire. Run by <a href="https://sadhama.com" rel="noopener">Sadhama</a>.</p></div>
 <div><h4>Retreats</h4><ul><li><a href="{up}retreats.html">2027 dates &amp; booking</a></li><li><a href="{up}articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat?</a></li><li><a href="{up}articles/silent-retreat-near-london.html">Silent retreat near London</a></li></ul></div>
-<div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}articles.html">All articles</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}articles.html">All articles</a></li></ul></div>
 <div><h4>Contact</h4><ul><li>info@sadhama.com</li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="https://www.instagram.com/sadhamayoga/" rel="noopener">Instagram</a></li></ul></div>
 </div><p class="small" style="margin-top:28px;opacity:.75">Sutta translations by Bhikkhu Sujato, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
 {book_btn('Book a retreat', 'btn book float-book')}
@@ -503,7 +503,17 @@ def build_library():
     page('read.html', 'Read the Suttas Online | Vipassana Retreat UK', 'Read and listen to the Buddha\'s discourses online in Bhikkhu Sujato\'s public-domain translation.', rbody, 'library.html', 'lily-pond-mist', scripts='<script src="assets/reader.js"></script>', extra_head=reader_head)
 
 # ---------- meditation timer ----------
-GUIDED = []   # e.g. [{"id": "metta-hardwick", "title": "Loving-kindness with Dmitry", "file": "assets/guided/metta-hardwick.mp3", "dur": 1534.272}]
+GUIDED = [
+    {"id": "metta-1", "title": "Loving-kindness I · The sun in your heart", "file": "assets/guided/metta-1-guided.mp3", "dur": 1829.568,
+     "blurb": "Place the warm sun in your heart and shine it out: to yourself, to someone who has helped you, to everyone sitting with you, to the neighbours, the country and the whole world.",
+     "intro": {"file": "assets/guided/metta-1-talk.mp3", "dur": 534.648, "title": "why loving-kindness sits beside vipassana, and the sutta of the Families"}},
+    {"id": "metta-2", "title": "Loving-kindness II · Soften and shine", "file": "assets/guided/metta-2-guided.mp3", "dur": 1907.568,
+     "blurb": "Relax the whole body, appreciate yourself and forgive yourself, then shine to those you love, to strangers, and even to the troublesome one.",
+     "intro": {"file": "assets/guided/metta-2-talk.mp3", "dur": 537.048, "title": "good intentions as the root of karma, and the sutta of the Cauldrons"}},
+    {"id": "metta-3", "title": "Loving-kindness III · Forgive and let go", "file": "assets/guided/metta-3-guided.mp3", "dur": 1901.568,
+     "blurb": "Climb into the island of well-being in your heart. Forgive yourself, forgive someone you have held a grudge against, and let the warmth spread to all beings.",
+     "intro": {"file": "assets/guided/metta-3-talk.mp3", "dur": 511.56, "title": "the four divine abidings, and the sutta of the Spear"}},
+]
 TIMER_HEAD = '''<style>
 .mt{max-width:760px;margin:0 auto}.mt-card{scroll-margin-top:90px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 10px 30px rgba(20,40,30,.06)}
 .mt-row{margin:0 0 22px}.mt-row>label,.mt-row>.mt-lbl{display:block;font:600 14px var(--sans);letter-spacing:.02em;margin:0 0 10px;color:var(--soft)}
@@ -541,8 +551,9 @@ f'<div class="mt-row"><span class="mt-lbl">Soft gong along the way</span><div cl
 f'<div class="mt-row"><span class="mt-lbl">To begin</span><div class="mt-chips">{chips("start", [1,3], lambda v: "One gong" if v == 1 else "Three gongs")}</div></div>'
 '</div>'
 '<div class="mt-guided" hidden>'
-'<div class="mt-row"><p style="margin:0 0 12px">The evening mettā we sit together on retreat, recorded at Hardwick as the sun goes down. Dmitry guides you to place the warmth of the sun in your heart and shine it out: to yourself, to the people you love, and to all beings.</p>'
-f'{guided_pick}</div>'
+'<div class="mt-row"><p style="margin:0 0 12px">The evening mettā we sit together on retreat, recorded at Hardwick in May 2026 as the sun goes down. Three different evenings, each with its own short talk from Dmitry first, if you would like it.</p>'
+f'{guided_pick}<p class="small muted" id="mt-gblurb" style="margin:10px 0 0"></p></div>'
+f'<div class="mt-row"><span class="mt-lbl">Begin with Dmitry’s talk?</span><div class="mt-chips">{chips("intro", [1,0], lambda v: "Yes, talk first" if v else "No, straight into the meditation")}</div><p class="small muted" id="mt-iblurb" style="margin:8px 0 0"></p></div>'
 f'<div class="mt-row"><span class="mt-lbl">Then stay in silence</span><div class="mt-chips">{chips("after", [0,5,10,15], lambda v: "No" if not v else f"{v} min")}</div></div>'
 '</div>'
 f'<div class="mt-row"><span class="mt-lbl">Settle in first</span><div class="mt-chips">{chips("prep", [0,10,30,60], lambda v: "Start now" if not v else (f"{v} s" if v < 60 else "1 min"))}</div></div>'
@@ -562,6 +573,7 @@ f'<div class="mt-row"><span class="mt-lbl">Settle in first</span><div class="mt-
 '<p>Then rest your attention on the rising and falling of the belly. When the mind wanders, and it will, simply note it: “thinking, thinking”. Then come back. No fighting, no judging. That coming back is the practice.</p>'
 '<p>Begin with fifteen or twenty minutes. Sitting every day does more than one heroic hour once a week. When the closing gongs sound, stay a moment longer. Notice how you feel before you get up.</p>'
 '<p>New to the method? Read <a href="articles/noting-meditation-rising-falling.html">noting meditation: rising and falling</a>, or try <a href="articles/walking-meditation-how-to.html">walking meditation</a> between sits. And when you are ready to go deeper, come and <a href="retreats.html">sit with us for seven days by the Thames</a>.</p>'
+'<p>Would you like to go deeper into loving-kindness? Our free <a href="loving-kindness.html">short course in loving-kindness</a> gathers all three evening talks and meditations with a few short teachings from the retreat.</p>'
 '<p class="small muted">Your sits are counted on this device only; nothing is sent anywhere. The gong is a deep, slow Burmese-style gong, like those that call meditators to the hall in Myanmar.</p>'
 '</div></div></section>'
 '<div class="mini" id="mini" hidden role="region" aria-label="Meditation in progress"><div class="mini-info"><strong id="mini-title">Meditation</strong><span id="mini-status"></span></div>'
@@ -573,8 +585,67 @@ f'<div class="mt-row"><span class="mt-lbl">Settle in first</span><div class="mt-
          'A free online meditation timer with a deep Burmese gong: choose your time, add soft interval gongs, or sit with a guided loving-kindness meditation. Works with your phone locked.',
          body, 'timer.html', 'fb-golden-sunrise', ld, scripts=f'<script>window.MT_GUIDED={json.dumps(GUIDED)};</script><script src="assets/timer.js"></script>', extra_head=TIMER_HEAD)
 
+# ---------- loving-kindness course ----------
+COURSE = [
+    {"n": 1, "title": "Healing ill will with its opposite", "kind": "Short teaching", "from": "a morning talk on the hindrances, day 2",
+     "text": "Anger is fire: it flares up fast, and it burns the one who holds it. Ayurveda heals with opposites, and so does the Buddha. The medicine for ill will is loving-kindness. Dmitry shares how, on one retreat, he couldn't let go of something unjust, and what finally helped.",
+     "audio": [("metta-extra-anger", "Listen", 113.568)]},
+    {"n": 2, "title": "Evening one: the sun in your heart", "kind": "Talk and guided meditation", "from": "the evening session, day 3",
+     "text": "How mettā differs from vipassana (here we work with an image; there we see things as they are), why it is the direct antidote to ill will, and the Buddha's simile of the families (<a href=\"read.html#samyutta-nikaya-sn20\">SN 20.3</a>). Then the meditation: imagine the biggest sun in the sky, place it in your heart, and let it shine in all ten directions, to yourself first and then out to everyone.",
+     "audio": [("metta-1-talk", "The talk", 534.648), ("metta-1-guided", "The guided meditation", 1829.568)], "timer": "metta-1"},
+    {"n": 3, "title": "Evening two: better than a hundred pots of food", "kind": "Talk and guided meditation", "from": "the evening session, day 4",
+     "text": "Every action begins with an intention, so half an hour of sincerely wishing others well is a strong brew of good karma. The Buddha says that loving-kindness developed even for the time it takes to pull a cow's udder is more fruitful than giving away three hundred pots of food (<a href=\"read.html#samyutta-nikaya-sn20\">SN 20.4</a>). And yet we don't do it to gain anything. We do it to make the mind beautiful. In the meditation you soften the body, forgive yourself, and in the last round include the troublesome one.",
+     "audio": [("metta-2-talk", "The talk", 537.048), ("metta-2-guided", "The guided meditation", 1907.568)], "timer": "metta-2"},
+    {"n": 4, "title": "Don't hold the hot ember", "kind": "Short teaching", "from": "a morning talk, day 4",
+     "text": "Why bring the troublesome person to mind at all? You don't need to go into the story. Just forgive, let go and move on: you are bigger than that. Holding the ember only burns your own hand. And try it next time someone cuts you up in traffic.",
+     "audio": [("metta-extra-forgiveness", "Listen", 155.568)]},
+    {"n": 5, "title": "Evening three: the spear that cannot be bent", "kind": "Talk and guided meditation", "from": "the evening session, day 5",
+     "text": "Loving-kindness, compassion, sympathetic joy and equanimity: the four divine abidings, and why there is nothing to fear in letting go of the old sense of self. A mind well developed in loving-kindness is like a sharp spear: no one can bend it back with a bare hand (<a href=\"read.html#samyutta-nikaya-sn20\">SN 20.5</a>). In the meditation you rest in the island of well-being in your heart, forgive, and release the grudge you have been carrying.",
+     "audio": [("metta-3-talk", "The talk", 511.56), ("metta-3-guided", "The guided meditation", 1901.568)], "timer": "metta-3"},
+    {"n": 6, "title": "Where the self goes", "kind": "Short teaching", "from": "a day talk, day 3",
+     "text": "When the sense of duality falls away, what fills the space? Loving-kindness, compassion, sympathetic joy and equanimity. Generosity becomes natural, because giving to others is giving to yourself.",
+     "audio": [("metta-extra-divine-abodes", "Listen", 59.568)]},
+]
+COURSE_HEAD = '''<style>.lk{max-width:820px;margin:0 auto}.lk-l{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);margin:0 0 18px}
+.lk-l h2{margin:.1em 0 .2em;font-size:clamp(22px,3vw,28px)}.lk-meta{font:13px var(--sans);color:var(--soft);letter-spacing:.02em}.lk-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mist);font:600 14px var(--sans);margin-right:8px}
+.lk-a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 0;font:14px var(--sans)}.lk-a span{min-width:170px}.lk-a audio{flex:1;min-width:240px;height:40px}
+.lk-done .lk-n{background:var(--sun);color:#fff}.lk-tools{margin:14px 0 0;font:14px var(--sans)}</style>'''
+
+def build_course():
+    fm = lambda d: f"{round(d / 60)} min" if d >= 90 else f"{round(d)} sec"
+    lessons = ''
+    for L in COURSE:
+        aud = ''.join(f'<div class="lk-a"><span><b>{lbl}</b> · {fm(d)}</span><audio controls preload="none" src="assets/guided/{f}.mp3" data-track="{f}" data-title="{html.escape(L["title"])}"></audio></div>' for f, lbl, d in L['audio'])
+        tool = f'<p class="lk-tools"><a href="timer.html?guided={L["timer"]}&amp;intro=0">Sit with this meditation in the timer →</a></p>' if L.get('timer') else ''
+        lessons += (f'<article class="lk-l" id="s{L["n"]}" data-lesson="{L["n"]}"><p class="lk-meta"><span class="lk-n">{L["n"]}</span>{L["kind"]} · from {L["from"]}</p>'
+                    f'<h2>{L["title"]}</h2><p>{L["text"]}</p>{aud}{tool}</article>')
+    body = (f'<section class="page-hero">{img("fb-marquee-sunset", ALT["fb-marquee-sunset"], eager=True)}<div class="wrap"><h1>A short course in loving-kindness</h1><p>Six sessions with Dmitry, recorded live on retreat at Hardwick.</p></div></section>'
+            '<section class="band"><div class="wrap lk">'
+            '<p class="lede">Every evening on retreat, as the sun goes down over the meadow, we put the noting aside for half an hour and practise mettā, loving-kindness. These are the real recordings from our May 2026 retreat: three evening talks, three guided meditations, and three short teachings from the day talks.</p>'
+            '<p>Take one session a day, or come back to whichever one you need. Sit comfortably, somewhere you won\'t be disturbed. The recordings were made live in the marquee, so you will hear the birds, the wind and, now and then, a passing shower. Your place in each recording is remembered on this device.</p>'
+            f'{lessons}'
+            '<div class="lk-l" style="background:var(--mist);border:0"><h2>Carry it with you</h2><p>Loving-kindness grows with use. Try it in the queue, in traffic, with the person who annoys you most. May all beings be happy. May all beings be free.</p>'
+            f'<p><a class="btn ghost" href="timer.html">Open the meditation timer</a> {book_btn("Sit with us in 2027")}</p></div>'
+            '<p class="small muted">Talks and guided meditations by Dmitry Glazkov, Sadhama, recorded in May 2026. Please listen and share freely; do not re-upload elsewhere. Sutta references: Bhikkhu Sujato\'s translation on SuttaCentral.</p>'
+            '</div></section>')
+    js = '''<script>{const K='lk-pos',get=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}},put=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const st=get();document.querySelectorAll('audio[data-track]').forEach(a=>{const id=a.dataset.track,art=a.closest('.lk-l');
+if(st[id]&&st[id].done)art.classList.add('lk-done');
+a.addEventListener('play',()=>{document.querySelectorAll('audio[data-track]').forEach(o=>{if(o!==a)o.pause()});
+ const s=get()[id];if(s&&s.t>5&&!s.done&&a.currentTime<1){try{a.currentTime=s.t}catch(e){}}
+ if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:a.dataset.title,artist:'Dmitry Glazkov · Vipassana Retreat UK',album:'A short course in loving-kindness',artwork:[{src:'assets/cover-timer.jpg',sizes:'512x512',type:'image/jpeg'}]})}catch(e){}}});
+let last=0;a.addEventListener('timeupdate',()=>{if(Date.now()-last<4000)return;last=Date.now();const o=get();o[id]=Object.assign(o[id]||{},{t:a.currentTime});put(o)});
+a.addEventListener('ended',()=>{const o=get();o[id]={t:0,done:true};put(o);art.classList.add('lk-done');
+ const all=[...document.querySelectorAll('audio[data-track]')],n=all[all.indexOf(a)+1];if(n&&n.closest('.lk-l')===art){n.play().catch(()=>{})}});});}</script>'''
+    ld = [{"@context": "https://schema.org", "@type": "Course", "name": "A short course in loving-kindness (mettā) meditation", "description": "Six free audio sessions with vipassana teacher Dmitry Glazkov, recorded live on a silent retreat at Hardwick Estate: three evening talks, three guided mettā meditations and three short teachings.",
+           "provider": ORG, "inLanguage": "en", "isAccessibleForFree": True, "url": DOMAIN + "/loving-kindness.html",
+           "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT3H"}}]
+    page('loving-kindness.html', 'Free Loving-Kindness (Mettā) Meditation Course | Vipassana Retreat UK',
+         'Six free audio sessions on loving-kindness with vipassana teacher Dmitry Glazkov, recorded live on retreat: evening talks, guided mettā meditations and short teachings.',
+         body, '', 'fb-marquee-sunset', ld, scripts=js, extra_head=COURSE_HEAD)
+
 def build_seo(arts):
-    urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html'] + [f'articles/{a["slug"]}.html' for a in arts]
+    urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html'] + [f'articles/{a["slug"]}.html' for a in arts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>2026-11-27</lastmod></url>\n' for u in urls) + '</urlset>\n'
     (OUT / 'sitemap.xml').write_text(sm)
     (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
@@ -584,7 +655,7 @@ if __name__ == '__main__':
     for f in ('site.css', 'site.js', 'ananda.js', 'reader.js', 'tts-worker.js', 'timer.js'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
     arts = load_articles()
-    build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_seo(arts)
+    build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_seo(arts)
     # Cloudflare Pages serves /page for /page.html (308): use the clean form in absolute URLs (canonical, og, JSON-LD, sitemap)
     clean = re.compile(r'(https://vipassanaretreat\.com/[^"\'<>\s]*?)\.html')
     for f in list(OUT.rglob('*.html')) + [OUT / 'sitemap.xml']:

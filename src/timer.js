@@ -11,7 +11,10 @@
   const GUIDED = window.MT_GUIDED || [];   // [{id, title, file, dur, blurb}] filled in when recordings are added
 
   const audio = $('mt-audio'), form = $('mt-form'), live = $('mt-live'), clock = $('mt-clock'), phase = $('mt-phase'), ring = $('mt-ring');
-  const cfg = Object.assign({ mode: 'silent', min: 20, interval: 0, start: 1, prep: 10, guided: GUIDED[0]?.id || '', after: 0 }, jget('mt-cfg', {}));
+  const cfg = Object.assign({ mode: 'silent', min: 20, interval: 0, start: 1, prep: 10, guided: GUIDED[0]?.id || '', after: 0, intro: 1 }, jget('mt-cfg', {}));
+  { const q = new URLSearchParams(location.search);
+    if (q.get('guided') && GUIDED.some(g => g.id === q.get('guided'))) { cfg.mode = 'guided'; cfg.guided = q.get('guided'); }
+    if (q.has('intro')) cfg.intro = +q.get('intro') ? 1 : 0; }
   let track = null, plan = null, bufs = {}, running = false, finished = false, url = null;
 
   // ---------- settings UI ----------
@@ -19,7 +22,7 @@
   const bind = (name, key, num = true) => document.querySelectorAll(`[data-${name}]`).forEach(b => b.addEventListener('click', () => {
     cfg[key] = num ? +b.dataset[name] : b.dataset[name]; pick(name, cfg[key]); save(); refresh(); }));
   const save = () => store.set('mt-cfg', JSON.stringify(cfg));
-  bind('min', 'min'); bind('interval', 'interval'); bind('start', 'start'); bind('prep', 'prep'); bind('mode', 'mode', false); bind('after', 'after');
+  bind('min', 'min'); bind('interval', 'interval'); bind('start', 'start'); bind('prep', 'prep'); bind('mode', 'mode', false); bind('after', 'after'); bind('intro', 'intro');
   const custom = $('mt-custom');
   custom.addEventListener('input', () => { const v = Math.round(+custom.value); if (v >= 1 && v <= 240) { cfg.min = v; pick('min', -1); save(); refresh(); } });
   const gsel = $('mt-guided');
@@ -27,15 +30,19 @@
     gsel.onchange = () => { cfg.guided = gsel.value; save(); refresh(); }; }
 
   function refresh() {
-    pick('min', cfg.min); pick('interval', cfg.interval); pick('start', cfg.start); pick('prep', cfg.prep); pick('mode', cfg.mode); pick('after', cfg.after);
+    pick('min', cfg.min); pick('interval', cfg.interval); pick('start', cfg.start); pick('prep', cfg.prep); pick('mode', cfg.mode); pick('after', cfg.after); pick('intro', cfg.intro);
+    if (gsel && cfg.guided) gsel.value = cfg.guided;
     if (![5, 10, 15, 20, 30, 45, 60].includes(cfg.min)) custom.value = cfg.min;
     const g = cfg.mode === 'guided';
     document.querySelectorAll('.mt-silent').forEach(el => el.hidden = g);
     document.querySelectorAll('.mt-guided').forEach(el => el.hidden = !g);
     const gg = GUIDED.find(x => x.id === cfg.guided) || GUIDED[0];
     $('mt-go').disabled = g && !gg;
-    const total = g ? (gg ? Math.round((gg.dur + cfg.after * 60) / 60) : 0) : cfg.min;
-    $('mt-summary').textContent = g ? (gg ? `${gg.title} · about ${total} minutes, with a gong at the start and the end` : 'The guided recording is on its way.')
+    const withIntro = g && gg && gg.intro && cfg.intro;
+    const total = g ? (gg ? Math.round((gg.dur + cfg.after * 60 + (withIntro ? gg.intro.dur : 0)) / 60) : 0) : cfg.min;
+    const gb = $('mt-gblurb'); if (gb && gg) gb.textContent = gg.blurb || '';
+    const ib = $('mt-iblurb'); if (ib && gg && gg.intro) ib.textContent = `Dmitry's talk first (${Math.round(gg.intro.dur / 60)} min): ${gg.intro.title}`;
+    $('mt-summary').textContent = g ? (gg ? `${withIntro ? 'Talk, then ' : ''}${gg.title} · about ${total} minutes, gong at the start and the end` : 'The guided recording is on its way.')
       : `${cfg.min} minutes of silence${cfg.interval ? `, a soft gong every ${cfg.interval} minutes` : ''}, three gongs to close`;
   }
   refresh();
@@ -54,11 +61,13 @@
     const begin = t;
     if (cfg.mode === 'guided') {
       const g = GUIDED.find(x => x.id === cfg.guided) || GUIDED[0];
+      if (g.intro && cfg.intro) { seq.push('i:' + g.id); t += g.intro.dur; marks.push({at: t, label: 'intro-end'}); t += fill(seq, 3); }
+      const sitStart = t;
       seq.push('gong1'); t += SEG.gong1;
       seq.push('g:' + g.id); t += g.dur;
       if (cfg.after) { marks.push({at: t, label: 'Sitting in silence'}); t += fill(seq, cfg.after * 60); }
       const end = t; seq.push('gong3'); t += SEG.gong3;
-      return {seq, begin, end, total: t, title: g.title, sitLen: end - begin, marks};
+      return {seq, begin: sitStart, talkFrom: begin, end, total: t, title: g.title, sitLen: end - sitStart, marks: marks.filter(m => m.label !== 'intro-end')};
     }
     const T = cfg.min * 60, startG = cfg.start === 3 ? 'gong3' : 'gong1';
     seq.push(startG); t += SEG[startG];
@@ -72,7 +81,7 @@
   }
   async function load(name) {
     if (bufs[name]) return bufs[name];
-    const file = name.startsWith('g:') ? (GUIDED.find(x => 'g:' + x.id === name) || {}).file : 'assets/gong/' + FILE[name];
+    const file = name.startsWith('g:') ? (GUIDED.find(x => 'g:' + x.id === name) || {}).file : name.startsWith('i:') ? ((GUIDED.find(x => 'i:' + x.id === name) || {}).intro || {}).file : 'assets/gong/' + FILE[name];
     const r = await fetch(file); if (!r.ok) throw new Error('load ' + file);
     return (bufs[name] = await r.arrayBuffer());
   }
@@ -100,7 +109,8 @@
     if (!running) return;
     const t = audio.currentTime || 0;
     let left, label;
-    if (t < plan.begin) { left = plan.begin - t; label = 'Settling in'; }
+    if (plan.talkFrom != null && t >= plan.talkFrom && t < plan.begin) { left = plan.begin - t; label = 'Dmitry’s talk'; }
+    else if (t < plan.begin) { left = plan.begin - t; label = 'Settling in'; }
     else if (t < plan.end) { left = plan.end - t; label = cfg.mode === 'guided' ? (plan.marks.length && t >= plan.marks[0].at ? 'Sitting in silence' : 'Loving-kindness') : 'Sitting'; }
     else { left = 0; label = 'Closing gongs'; }
     clock.textContent = fmt(left); phase.textContent = label;
