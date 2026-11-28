@@ -71,7 +71,7 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 {NEWSLETTER}
 <footer><div class="wrap"><div class="cols">
 <div><img src="{up}assets/sadhama-logo-white-lg.png" width="160" height="99" alt="Sadhama" style="margin-bottom:14px"><p>Silent Insight Vipassana retreats in nature, on the River Thames at Hardwick Estate, Oxfordshire. Run by <a href="https://sadhama.com" rel="noopener">Sadhama</a>.</p></div>
-<div><h4>Retreats</h4><ul><li><a href="{up}retreats.html">2027 dates &amp; booking</a></li><li><a href="{up}articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat?</a></li><li><a href="{up}articles/silent-retreat-near-london.html">Silent retreat near London</a></li></ul></div>
+<div><h4>Retreats</h4><ul><li><a href="{up}retreats.html">2027 dates &amp; booking</a></li><li><a href="{up}articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat?</a></li><li><a href="{up}articles/silent-retreat-near-london.html">Silent retreat near London</a></li><li><a href="https://sadhama.com" rel="noopener">Yoga, sweat lodge &amp; other retreats ↗</a></li><li><a href="https://sadhama.com/online-programmes-2/" rel="noopener">Sadhama online courses ↗</a></li></ul></div>
 <div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}articles.html">All articles</a></li></ul></div>
 <div><h4>Contact</h4><ul><li>info@sadhama.com</li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="https://www.instagram.com/sadhamayoga/" rel="noopener">Instagram</a></li></ul></div>
 </div><p class="small" style="margin-top:28px;opacity:.75">Sutta translations by Bhikkhu Sujato, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
@@ -98,7 +98,8 @@ ALT = {'oak-marquee-dawn': 'Meditators in a white marquee beneath an old oak at 
        'group-hills': 'Retreat participants arm in arm in front of rolling green hills',
        'group-panorama': 'A large retreat group in a half circle beside the marquee on the last morning',
        'riverside-talk': 'Teacher and guests sitting in a circle on the bank of the River Thames',
-       'sauna-dmitry': 'Dmitry relaxing in the riverside wooden sauna'}
+       'sauna-dmitry': 'Dmitry relaxing in the riverside wooden sauna',
+       'karen-chef': 'Karen Buckland, Sadhama co-founder and chef, finishing plates of food at Hardwick House'}
 ALT.update(json.loads((CONTENT / 'fb_alts.json').read_text()))
 
 # ---------- articles ----------
@@ -216,7 +217,7 @@ def build_home(arts):
 <p>Seven days to rest a busy mind, put the phone away and discover the peace of a quiet, clear mind. Noble silence, insight meditation and gentle care in a meadow on the River Thames, with the teaching offered for donation.</p>
 <div class="ctas">{book_btn()}<a class="btn light" href="/retreats/">See 2027 dates</a></div></div></section>
 
-<section class="band"><div class="wrap"><h2>2027 retreat dates</h2><p class="lede" style="margin-bottom:24px">Three 7-day Insight Vipassana retreats at Hardwick Estate, South Oxfordshire, in early summer, high summer and the turning of the season. Each has five full days of silence, and every group welcomes first-timers.</p>{dates_html()}</div></section>
+<section class="band"><div class="wrap"><h2>2027 retreat dates</h2><p class="lede" style="margin-bottom:24px">Three 7-day Insight Vipassana retreats at Hardwick Estate, South Oxfordshire, in early summer, high summer and the turning of the season. Each has five full days of silence, and every group welcomes first-timers.</p>{dates_html()}<p class="small muted" style="margin-top:18px">Not ready for seven days? Sadhama also offers gentler, shorter retreats, yoga, sweat lodge and international retreats, and online courses, at <a href="https://sadhama.com" rel="noopener">sadhama.com</a>.</p></div></section>
 
 <section class="band mist"><div class="wrap split"><div>
 <h2>Rest for a mind that never switches off</h2>
@@ -356,7 +357,7 @@ def build_retreats():
 
 <section id="teachers" class="sec"><h2>Your teachers</h2><div class="team">
 <div>{img("dmitry-teaching", ALT["dmitry-teaching"], sizes="200px")}<b>Dmitry Glazkov</b><span>Vipassana teacher in the Mahasi tradition, yoga and Ayurveda. Sits a month-long retreat every year and teaches at Indriya in Thailand. <a href="/teacher/">More</a></span></div>
-<div>{img("group-hills", ALT["group-hills"], sizes="200px")}<b>Karen Buckland</b><span>Co-founder of Sadhama and plant-based chef with 15+ years of experience, cooking Ayurvedically.</span></div>
+<div>{img("karen-chef", ALT["karen-chef"], sizes="200px").replace("<img ", "<img style=\"object-position:62% 20%\" ")}<b>Karen Buckland</b><span>Co-founder of Sadhama and plant-based chef with 15+ years of experience, cooking Ayurvedically.</span></div>
 <div>{img("morning-stretch", ALT["morning-stretch"], sizes="200px")}<b>Bara Cechova</b><span>Leads the morning yoga, breathwork and bodywork.</span></div></div></section>
 
 <section id="reviews" class="sec"><h2>What guests say</h2><div class="rv-top"><div class="big"><b>4.85</b><span>{stars(5)}</span><span class="muted small">85 reviews on BookRetreats</span></div>{scores_html()}</div>
@@ -376,7 +377,7 @@ def build_retreats():
 <section class="band mist"><div class="wrap"><h2>More silent retreats with Dmitry</h2><div class="grid two" style="align-items:start">
 <div class="date-card"><span class="yr">Thailand · 7 days</span><span class="when">25–31 January 2027</span><p style="margin:0"><b>Insight Vipassana Silent Retreat, Koh Phangan.</b> The same Mahasi noting practice, at the Indriya Retreat Centre by the sea on Koh Phangan, Thailand. From $350 (deposit $100).</p>{book_btn("Book Thailand", uuid=WT["thai"])}</div>
 <div class="date-card"><span class="yr">Hardwick · 4 days of gentle silence</span><span class="when">27–30 August 2027</span><p style="margin:0"><b>Practice of Peace.</b> Gentle meditation, yoga, forest bathing, sauna and plenty of time for yourself over the August bank holiday. A soft first step towards a 7 or 10-day vipassana.</p>{book_btn("Book Practice of Peace", uuid=WT["peace"])}</div>
-</div></div></section>'''
+</div>{SADHAMA_MORE}</div></section>'''
     thai = event_ld('2027-01-25', '2027-01-31', 'Thailand January')
     thai.update(name='7-Day Insight Vipassana Silent Meditation Retreat, Koh Phangan, Thailand (January 2027)', location={"@type": "Place", "name": "Indriya Retreat Centre", "address": {"@type": "PostalAddress", "streetAddress": "66/9 Moo 5", "addressLocality": "Koh Phangan", "addressRegion": "Surat Thani", "postalCode": "84280", "addressCountry": "TH"}},
                 offers={"@type": "Offer", "price": "350", "priceCurrency": "USD", "url": "https://www.wetravel.com/trips/thailand-vipassana-silent-meditation-retreat-in-koh-phangan-sadhama-rewild-retreats-7915926147", "availability": "https://schema.org/InStock"})
@@ -436,7 +437,7 @@ def build_teacher():
 <p>Guests describe his teaching as humour and wisdom together: clear, grounded, compassionate, and lived. He loves the original suttas. As he says, “If you don't study the diamond itself, how are you going to know what diamond is?”</p>
 <p>In the Dhamma, he says, he is more of a friend than a guru: someone a few steps ahead, helping you with yours.</p></div>
 {img("sauna-dmitry", ALT["sauna-dmitry"], sizes="(max-width:820px) 100vw, 560px").replace("<img ", "<img style=\"aspect-ratio:3/4\" ")}</div></section>
-<section class="band mist"><div class="wrap split">{img("riverside-talk", ALT["riverside-talk"], sizes="(max-width:820px) 100vw, 600px")}<div><h2>Karen Buckland</h2>
+<section class="band mist"><div class="wrap split">{img("karen-chef", ALT["karen-chef"], sizes="(max-width:820px) 100vw, 600px")}<div><h2>Karen Buckland</h2>
 <p class="lede">Co-founder of Sadhama and the heart of the kitchen.</p><p>Karen is a plant-based chef with more than fifteen years of experience in vegan fine dining and festival catering. She cooks according to Ayurvedic principles, food as medicine, using organic produce grown on the estate. Guests regularly call the food "another level".</p></div></div></section>
 <section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Sit with Dmitry by the Thames in 2027.</p>{book_btn()}</div></section>'''
     ld = [{"@context": "https://schema.org", "@type": "Person", "name": "Dmitry Glazkov", "jobTitle": "Vipassana meditation teacher", "worksFor": ORG, "url": DOMAIN + "/teacher.html", "image": DOMAIN + "/img/sauna-dmitry.jpg"}]
@@ -517,6 +518,15 @@ def build_library():
 <div class="mini-btns"><button id="mini-prev" type="button" aria-label="Previous text">⏮</button><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-next" type="button" aria-label="Next text">⏭</button><button id="mini-stop" type="button" aria-label="Stop">■</button></div></div>'''
     page('read.html', 'Read the Suttas Online | Vipassana Retreat UK', 'Read and listen to the Buddha\'s discourses online in Bhikkhu Sujato\'s public-domain translation.', rbody, 'library.html', 'lily-pond-mist', scripts='<script src="assets/reader.js"></script>', extra_head=reader_head)
 
+SADHAMA_MORE = ('<div class="more-sadhama"><h3>More from Sadhama</h3><p>Looking for something shorter or gentler, or a different way in? Sadhama also runs '
+  '<a href="https://sadhama.com/practiceofpeace/" rel="noopener">Practice of Peace</a>, four days of gentle silence and self-care; '
+  '<a href="https://sadhama.com/naturalflow/" rel="noopener">Natural Flow</a> and <a href="https://sadhama.com/reset-and-restore-monthly-wellbeing-club/" rel="noopener">Reset &amp; Restore</a> gatherings in nature; '
+  'the <a href="https://sadhama.com/sweatandserenity/" rel="noopener">Sweat &amp; Serenity</a> sweat lodge retreat; '
+  '<a href="https://sadhama.com/ayurveda-retreat-rejuvenate-your-yoga-practice/" rel="noopener">yoga and Ayurveda retreats</a>; '
+  'retreats abroad, from Thailand to an <a href="https://sadhama.com/ultimate-ayurvedic-detox-a-journey-of-healing-and-renewal-in-kerala/" rel="noopener">Ayurvedic cleanse in Kerala</a>; '
+  'and a range of <a href="https://sadhama.com/online-programmes-2/" rel="noopener">online courses</a>. '
+  '<a href="https://sadhama.com" rel="noopener">Visit sadhama.com →</a></p></div>')
+
 # ---------- shared blocks: dāna, feedback, course offer ----------
 DANA_URL = 'https://www.paypal.com/ncp/payment/8DJ7EV2FSQ4JC'
 def dana_html(lead='Everything here is free: the meditation timer, the loving-kindness course, the library and Ask Ananda. On retreat, the teaching is offered for dāna, as vipassana has been offered for 2,500 years. If it has helped you, you can give a little back, so others can find it too.'):
@@ -536,7 +546,7 @@ def guide_offer_html():
     return ('<section class="lk-l guide"><p class="lk-meta">Ready to go deeper?</p><h2>The Complete Guide to Vipassana Meditation</h2>'
             '<p>Dmitry\'s full online course, recorded straight after a 21-day intensive retreat: learn insight meditation step by step at home, at your own pace, with yoga to make sitting easy.</p>'
             '<ul class="ticks"><li>The roots and meaning of insight meditation, and how to set up your practice</li><li>Clear meditation instructions, and the attitude that makes them work</li><li>Four guided meditations, adding one object at a time, up to the fifth object for the adventurous</li><li>Three Vipassana Yoga sets for pain-free sitting, each recorded after a month-long retreat</li><li>The hindrances: why the obstacles of meditation are the obstacles of life</li><li>A closing lesson on the karma of prosperity, with a loving-kindness meditation</li></ul>'
-            f'<p><a class="btn book" href="{GUIDE_URL}" target="_blank" rel="noopener">See the Complete Guide · £77</a></p></section>')
+            f'<p><a class="btn book" href="{GUIDE_URL}" target="_blank" rel="noopener">See the Complete Guide · £77</a> <a href="https://sadhama.com/online-programmes-2/" rel="noopener" style="margin-left:12px">All Sadhama online courses →</a></p></section>')
 
 # ---------- meditation timer ----------
 GUIDED = [
