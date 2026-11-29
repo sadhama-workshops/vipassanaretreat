@@ -594,6 +594,7 @@ GUIDE_FAQ = [
     ('I have a stiff back, knees or hips. Can I do the yoga?', 'The yoga is gentle and made for meditators. A whole lesson covers contraindications and how to adapt each practice. If you have a medical condition, check with your doctor first.'),
     ('How do I access the course?', 'After you sign up you get your own login on Sadhama\'s course platform, and can watch and listen in your browser or on your phone, at your own pace.'),
     ('Is it the same as coming on retreat?', 'Nothing quite replaces a week of silence by the river. But the course teaches the same method we use on retreat, so it is perfect preparation, and the best way to keep your practice alive afterwards.'),
+    ('What if it isn\'t for me?', 'Try it for a week. If the course isn\'t right for you, write to <a href="mailto:info@sadhama.com">info@sadhama.com</a> within 7 days of joining and we will refund you in full.'),
     ('I have a question before I join.', 'Write to us at <a href="mailto:info@sadhama.com">info@sadhama.com</a>. Dmitry or Karen will answer personally.'),
 ]
 GUIDE_HEAD = '''<style>
@@ -642,6 +643,7 @@ GUIDE_HEAD = '''<style>
 .cg-price .amt{font:600 clamp(48px,7vw,64px)/1 var(--serif);color:var(--oak);margin:.2em 0 .1em}
 .cg-price .ticks{text-align:left;margin:22px 0}
 .cg-price .btn{width:100%;justify-content:center;font-size:18px}
+.cg-guar{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--mist);font:15px/1.5 var(--sans)}
 .cg-free{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .cg-free a.cg-card{text-decoration:none;color:inherit;display:block}
 .cg-free a.cg-card:hover{border-color:var(--oak)}
@@ -667,7 +669,7 @@ f'<section class="cg-hero">{img("dmitry-teaching", ALT["dmitry-teaching"], eager
 '<h1>The Complete Guide to Vipassana Meditation</h1>'
 '<p class="lede">Learn insight meditation at home, step by step, the way we teach it on retreat. Recorded straight after a 21-day silent retreat.</p>'
 f'<div class="cg-cta">{buy()}<a class="link" href="#watch">▶ Watch the introduction</a></div>'
-'<ul class="cg-facts"><li>14 lessons</li><li>4 guided meditations</li><li>3 yoga sets for meditators</li><li>At your own pace</li></ul>'
+'<ul class="cg-facts"><li>14 lessons</li><li>4 guided meditations</li><li>3 yoga sets for meditators</li><li>At your own pace</li><li>7-day refund</li></ul>'
 '</div></section>'
 
 '<section class="band" style="padding-block:clamp(28px,4vw,44px)"><div class="wrap cg-trust">'
@@ -728,7 +730,7 @@ f'<section class="band mist"><div class="wrap"><h2>What students say about learn
 '<p class="amt">£77</p><p class="small muted" style="margin:0">One payment · learn at your own pace</p>'
 '<ul class="ticks"><li>14 video and audio lessons with Dmitry</li><li>4 guided meditations, building one object at a time</li><li>3 Vipassana Yoga sets for pain-free sitting</li>'
 '<li>The hindrances, and how to work with them in daily life</li><li>A closing teaching on generosity, with a loving-kindness meditation</li><li>Watch in your browser or on your phone</li></ul>'
-f'{buy("Start the course")}<p class="small muted" style="margin:14px 0 0">Questions first? <a href="mailto:info@sadhama.com">info@sadhama.com</a>. We answer personally.</p>'
+f'{buy("Start the course")}<p class="cg-guar"><b>Try it for a week.</b> If the course isn\'t right for you, write to us within 7 days of joining and we will refund you in full.</p><p class="small muted" style="margin:14px 0 0">Questions first? <a href="mailto:info@sadhama.com">info@sadhama.com</a>. We answer personally.</p>'
 '</div></div></section>'
 
 '<section class="band mist"><div class="wrap"><h2>Not quite ready? Start for free</h2><p class="lede" style="max-width:60ch">There is no hurry. Try a little of Dmitry\'s teaching first, and come back whenever it feels right.</p><div class="cg-free">'
