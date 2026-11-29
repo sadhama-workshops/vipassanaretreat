@@ -542,12 +542,12 @@ def feedback_html(topic, questions):
             f'{qs}<label class="fb-q"><span>Your name or email (optional, if you would like a reply)</span><input type="text" name="who" autocomplete="email"></label>'
             '<button class="btn" type="submit">Send feedback</button><p class="small muted fb-msg" role="status"></p></form>')
 
-GUIDE_URL = 'https://sadhama.gurucan.com/plans/666231a693bb9d00124dad4c'
+GUIDE_URL = 'https://sadhama.gurucan.com/app/plans/666231a693bb9d00124dad4c'
 def guide_offer_html():
     return ('<section class="lk-l guide"><p class="lk-meta">Ready to go deeper?</p><h2>The Complete Guide to Vipassana Meditation</h2>'
             '<p>Dmitry\'s full online course, recorded straight after a 21-day intensive retreat: learn insight meditation step by step at home, at your own pace, with yoga to make sitting easy.</p>'
             '<ul class="ticks"><li>The roots and meaning of insight meditation, and how to set up your practice</li><li>Clear meditation instructions, and the attitude that makes them work</li><li>Four guided meditations, adding one object at a time, up to the fifth object for the adventurous</li><li>Three Vipassana Yoga sets for pain-free sitting, each recorded after a month-long retreat</li><li>The hindrances: why the obstacles of meditation are the obstacles of life</li><li>A closing lesson on the karma of prosperity, with a loving-kindness meditation</li></ul>'
-            f'<p><a class="btn book" href="complete-guide.html">Discover the Complete Guide · £77</a> <a href="https://sadhama.com/online-programmes-2/" rel="noopener" style="margin-left:12px">All Sadhama online courses →</a></p></section>')
+            f'<p><a class="btn book" href="complete-guide.html">Discover the Complete Guide · £88</a> <a href="https://sadhama.com/online-programmes-2/" rel="noopener" style="margin-left:12px">All Sadhama online courses →</a></p></section>')
 
 # ---------- Complete Guide to Vipassana Meditation (online course sales page) ----------
 GUIDE_PAGE = 'complete-guide.html'
@@ -662,7 +662,7 @@ def build_guide():
         stages += (f'<details class="cg-stage"{" open" if i == 0 else ""}><summary><span class="cg-num">{lbl}</span><h3>{name}</h3><p>{sub} · {len(lessons)} lessons</p></summary><ol>{lis}</ol></details>')
     quotes = ''.join(f'<blockquote><p>“{html.escape(q)}”</p><cite>{n} · Insight Vipassana retreat</cite></blockquote>' for n, q in GUIDE_QUOTES)
     faq = ''.join(f'<details class="faq-item"><summary>{q}</summary><p>{a}</p></details>' for q, a in GUIDE_FAQ)
-    buy = lambda label='Start the course · £77', cls='btn book': f'<a class="{cls}" href="{GUIDE_URL}" target="_blank" rel="noopener">{label}</a>'
+    buy = lambda label='Start the course · £88', cls='btn book': f'<a class="{cls}" href="{GUIDE_URL}" target="_blank" rel="noopener">{label}</a>'
     body = (
 f'<section class="cg-hero">{img("dmitry-teaching", ALT["dmitry-teaching"], eager=True)}<div class="wrap">'
 '<p class="cg-kicker">Online course with Dmitry Glazkov</p>'
@@ -727,7 +727,7 @@ f'<section class="band mist"><div class="wrap"><h2>What students say about learn
 
 '<section class="band" id="join"><div class="wrap"><div class="cg-price">'
 '<p class="cg-kicker" style="color:var(--sun-deep)">The Complete Guide to Vipassana Meditation</p>'
-'<p class="amt">£77</p><p class="small muted" style="margin:0">One payment · learn at your own pace</p>'
+'<p class="amt">£88</p><p class="small muted" style="margin:0">One payment · learn at your own pace</p>'
 '<ul class="ticks"><li>14 video and audio lessons with Dmitry</li><li>4 guided meditations, building one object at a time</li><li>3 Vipassana Yoga sets for pain-free sitting</li>'
 '<li>The hindrances, and how to work with them in daily life</li><li>A closing teaching on generosity, with a loving-kindness meditation</li><li>Watch in your browser or on your phone</li></ul>'
 f'{buy("Start the course")}<p class="cg-guar"><b>Try it for a week.</b> If the course isn\'t right for you, write to us within 7 days of joining and we will refund you in full.</p><p class="small muted" style="margin:14px 0 0">Questions first? <a href="mailto:info@sadhama.com">info@sadhama.com</a>. We answer personally.</p>'
@@ -745,7 +745,7 @@ f'<section class="band"><div class="wrap" style="max-width:820px"><h2>Questions<
 '<p>“If you don\'t study the diamond itself, how are you going to know what diamond is?” Begin your practice today.</p>'
 f'<p>{buy()}</p><p class="small" style="margin:12px 0 0">Or come and sit with us in person: <a href="retreats.html">silent retreats at Hardwick and in Thailand</a>.</p></div></section>'
 
-+ f'<div class="cg-sticky" id="cg-sticky" aria-hidden="true"><p><b>Complete Guide to Vipassana</b> · £77</p>{buy("Start the course")}</div>')
++ f'<div class="cg-sticky" id="cg-sticky" aria-hidden="true"><p><b>Complete Guide to Vipassana</b> · £88</p>{buy("Start the course")}</div>')
     js = f'''<script>{{const v=document.querySelector('.cg-video');if(v)v.querySelector('button').addEventListener('click',()=>{{v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/{GUIDE_VIDEO}?autoplay=1&rel=0" title="Introduction to the Complete Guide to Vipassana Meditation" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}});
 const s=document.getElementById('cg-sticky'),h=document.querySelector('.cg-hero'),j=document.getElementById('join');
 if(s&&'IntersectionObserver' in window){{let hv=true,jv=false;const up=()=>{{const on=!hv&&!jv;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true')}};
@@ -753,11 +753,11 @@ new IntersectionObserver(e=>{{hv=e[0].isIntersecting;up()}}).observe(h);new Inte
     ld = [{"@context": "https://schema.org", "@type": "Course", "name": "The Complete Guide to Vipassana Meditation",
            "description": "An online course in insight (vipassana) meditation with Dmitry Glazkov: 14 lessons, 4 guided meditations and 3 yoga sets for meditators, recorded after a 21-day silent retreat.",
            "provider": ORG, "instructor": AUTHOR, "inLanguage": "en", "url": DOMAIN + "/" + GUIDE_PAGE, "image": DOMAIN + "/img/dmitry-teaching.jpg",
-           "offers": {"@type": "Offer", "price": "77", "priceCurrency": "GBP", "category": "Paid", "url": GUIDE_URL, "availability": "https://schema.org/InStock"},
+           "offers": {"@type": "Offer", "price": "88", "priceCurrency": "GBP", "category": "Paid", "url": GUIDE_URL, "availability": "https://schema.org/InStock"},
            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "P7D"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in GUIDE_FAQ]}]
     page(GUIDE_PAGE, 'The Complete Guide to Vipassana Meditation: Online Course | Vipassana Retreat UK',
-         'Learn insight (vipassana) meditation at home with teacher Dmitry Glazkov: 14 lessons, 4 guided meditations and 3 yoga sets for pain-free sitting. £77, at your own pace.',
+         'Learn insight (vipassana) meditation at home with teacher Dmitry Glazkov: 14 lessons, 4 guided meditations and 3 yoga sets for pain-free sitting. £88, at your own pace.',
          body, GUIDE_PAGE, 'dmitry-teaching', ld, scripts=js, extra_head=GUIDE_HEAD)
 
 # ---------- meditation timer ----------
