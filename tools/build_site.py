@@ -99,6 +99,7 @@ ALT = {'oak-marquee-dawn': 'Meditators in a white marquee beneath an old oak at 
        'group-panorama': 'A large retreat group in a half circle beside the marquee on the last morning',
        'riverside-talk': 'Teacher and guests sitting in a circle on the bank of the River Thames',
        'sauna-dmitry': 'Dmitry relaxing in the riverside wooden sauna',
+       'forest-meditator': 'A man meditating alone at the foot of a tall beech tree in the woods',
        'karen-chef': 'Karen Buckland, Sadhama co-founder and chef, finishing plates of food at Hardwick House'}
 ALT.update(json.loads((CONTENT / 'fb_alts.json').read_text()))
 
@@ -241,7 +242,7 @@ def build_home(arts):
 {img("fb-interview", ALT["fb-interview"], sizes="(max-width:820px) 100vw, 600px")}</div></section>
 
 <section class="band"><div class="wrap"><h2>What's included</h2><p class="lede" style="margin-bottom:22px">One simple price for food and camping. The teaching itself is offered for dāna, a donation you give at the end, as vipassana has been offered for 2,500 years.</p>
-<div class="inc"><div><h3>Included in £149</h3><ul class="ticks"><li>Six nights by the river: pitch your own tent, or add a rental tent or bell tent at checkout</li><li>All meditation sessions, instructions and Dhamma talks</li><li>Personal interviews with the teacher</li><li>Morning yoga and breathwork</li><li>Ayurvedic plant-based breakfast and lunch, a warming evening drink, herbal teas</li><li>The riverside sauna and wild swimming in the Thames</li><li>Hot showers, toilets and parking</li></ul></div>
+<div class="inc"><div><h3>Included in £149</h3><ul class="ticks"><li>Six nights by the river: pitch your own tent, or add a rental tent or bell tent at checkout</li><li>All meditation sessions, instructions and Dhamma talks</li><li>Personal interviews with the teacher</li><li>Morning meditative yoga</li><li>Ayurvedic plant-based breakfast and lunch, a warming evening drink, herbal teas</li><li>The riverside sauna and wild swimming in the Thames</li><li>Hot showers, toilets and parking</li></ul></div>
 <div><h3>Optional extras</h3><ul class="ticks"><li>A pre-erected tent or a canvas bell tent, from essential comfort to deluxe glamping with a proper bed</li><li>Massage and bodywork with our on-site therapists, booked on arrival</li><li>Dāna for the teaching: whatever you feel moved to give</li></ul><p style="margin-top:18px">{book_btn("See dates and book")}</p></div></div></div></section>
 
 <section class="band oak"><div class="wrap"><h2>From people who have sat with us</h2>
@@ -259,7 +260,7 @@ def build_home(arts):
 <p><a class="btn ghost" href="/library/">Open the library</a></p></div>
 {img("fb-river-dawn", ALT["fb-river-dawn"], sizes="(max-width:820px) 100vw, 600px")}</div></section>
 
-<section class="band"><div class="wrap split">{img("fb-river-shawl", ALT["fb-river-shawl"], sizes="(max-width:820px) 100vw, 600px")}<div>
+<section class="band"><div class="wrap split">{img("forest-meditator", ALT["forest-meditator"], sizes="(max-width:820px) 100vw, 600px").replace("<img ", "<img style=\"aspect-ratio:4/5;object-fit:cover;object-position:50% 70%\" ")}<div>
 <h2>Sit at home with the Hardwick gong</h2>
 <p class="lede">Our free meditation timer brings a little of the retreat home. One deep Burmese gong to begin, quiet in between, three gongs to close.</p>
 <ul class="ticks"><li>Choose any length, add soft interval gongs, and a moment to settle in first</li><li>Sit with Dmitry's guided loving-kindness from the retreat, with or without his talk first</li><li>Keeps going with your phone locked, with pause and end on the lock screen</li><li>Quietly counts your sits and your streak, on your device only</li></ul>
@@ -358,7 +359,7 @@ def build_retreats():
 <section id="teachers" class="sec"><h2>Your teachers</h2><div class="team">
 <div>{img("dmitry-teaching", ALT["dmitry-teaching"], sizes="200px")}<b>Dmitry Glazkov</b><span>Vipassana teacher in the Mahasi tradition, yoga and Ayurveda. Sits a month-long retreat every year and teaches at Indriya in Thailand. <a href="/teacher/">More</a></span></div>
 <div>{img("karen-chef", ALT["karen-chef"], sizes="200px").replace("<img ", "<img style=\"object-position:62% 20%\" ")}<b>Karen Buckland</b><span>Co-founder of Sadhama and plant-based chef with 15+ years of experience, cooking Ayurvedically.</span></div>
-<div>{img("morning-stretch", ALT["morning-stretch"], sizes="200px")}<b>Bara Cechova</b><span>Leads the morning yoga, breathwork and bodywork.</span></div></div></section>
+<div>{img("morning-stretch", ALT["morning-stretch"], sizes="200px")}<b>Bara Cechova</b><span>Leads the morning meditative yoga and bodywork.</span></div></div></section>
 
 <section id="reviews" class="sec"><h2>What guests say</h2><div class="rv-top"><div class="big"><b>4.85</b><span>{stars(5)}</span><span class="muted small">85 reviews on BookRetreats</span></div>{scores_html()}</div>
 <div class="rv-grid">{"".join(review_card(r) for r in top)}</div><p><a class="btn ghost" href="/testimonials/">Read all {len(REVIEWS)} reviews</a></p></section>
