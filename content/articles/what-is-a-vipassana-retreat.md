@@ -8,7 +8,7 @@ date: 2026-11-27
 
 Search for "meditation" and you'll see someone sitting on a mountain top in full lotus, perfectly serene. For the first couple of days of a retreat, that won't be you. And that's fine.
 
-So let me tell you honestly what a vipassana retreat is, as someone who sits one every year and teaches them at Hardwick, on the banks of the Thames.
+So let me tell you honestly what a vipassana retreat is, as someone who has sat many of them, including month-long ones, and teaches them at Hardwick, on the banks of the Thames.
 
 ## Vipassana is the result, not the technique
 
@@ -50,9 +50,9 @@ The schedule follows the rhythm of a monastery. A bell tells you where to be, so
 - 4:30 wake up
 - 5:00 sitting meditation, then meditative yoga, then sitting again
 - Breakfast and rest
-- Instructions, then walking and sitting through the morning
+- Meditation instructions, then walking and sitting through the morning
 - Lunch and rest
-- Walking and sitting through the afternoon, with teacher interviews
+- Walking and sitting through the afternoon, with another Dhamma talk and optional teacher interviews
 - Evening Dhamma talk or loving-kindness (*mettā*) meditation
 - 21:30 sleep
 
