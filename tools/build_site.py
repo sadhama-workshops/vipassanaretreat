@@ -216,7 +216,7 @@ def build_home(arts):
 <h1>Silent vipassana retreats in nature, an hour from London</h1>
 <p>Seven days to rest a busy mind, put the phone away and discover the peace of a quiet, clear mind. Noble silence, insight meditation and gentle care in a meadow on the River Thames, with the teaching offered for donation.</p>
 <div class="ctas">{book_btn()}<a class="btn light" href="/retreats/">See 2027 dates</a></div></div></section>
-<div class="frieze" aria-hidden="true" style="margin-top:26px"></div>
+<div class="frieze diag" aria-hidden="true" style="margin-top:26px"></div>
 
 <section class="band"><div class="wrap"><h2>2027 retreat dates</h2><p class="lede" style="margin-bottom:24px">Three 7-day Insight Vipassana retreats at Hardwick Estate, South Oxfordshire, in early summer, high summer and the turning of the season. Each has five full days of silence, and every group welcomes first-timers.</p>{dates_html()}<p class="small muted" style="margin-top:18px">Not ready for seven days? Sadhama also offers gentler, shorter retreats, yoga, sweat lodge and international retreats, and online courses, at <a href="https://sadhama.com" rel="noopener">sadhama.com</a>.</p></div></section>
 

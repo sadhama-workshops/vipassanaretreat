@@ -346,3 +346,9 @@ h1,h2,h3{margin-bottom:var(--s3)}p{margin-bottom:var(--s4)}
 .split:has(>img:first-child),.split:has(>picture:first-child){grid-template-columns:minmax(0,1fr) minmax(0,1.618fr)}
 @media(max-width:820px){.split:has(>img:first-child),.split:has(>picture:first-child){grid-template-columns:minmax(0,1fr)}}
 .date-card .when{font-size:clamp(24px,2.2vw,var(--t2));white-space:normal;text-wrap:balance}
+/* sayagata variants: A upright (sections), B diagonal like the Dhamek Stupa (home), C large & faint (footer) */
+.frieze.diag{position:relative;overflow:hidden;height:96px;padding:0}
+.frieze.diag::before{position:absolute;left:50%;top:50%;width:3200px;height:3200px;margin:-1600px 0 0 -1600px;transform:rotate(45deg);-webkit-mask:url(orn/sayagata.svg) repeat 0 0/84px 84px;mask:url(orn/sayagata.svg) repeat 0 0/84px 84px}
+footer::before{height:89px;opacity:.22;-webkit-mask:url(orn/sayagata.svg) repeat-x 0 -30px/150px 150px;mask:url(orn/sayagata.svg) repeat-x 0 -30px/150px 150px}
+footer{padding-top:144px}
+@media(max-width:600px){.frieze.diag{height:64px}.frieze.diag::before{-webkit-mask-size:56px 56px;mask-size:56px 56px}footer::before{height:60px;-webkit-mask-size:100px 100px;mask-size:100px 100px;-webkit-mask-position:0 -20px;mask-position:0 -20px}footer{padding-top:112px}}
