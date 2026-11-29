@@ -63,13 +63,13 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 <link rel="icon" type="image/png" href="{up}assets/favicon.png"><link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{up}assets/site.css">{extra_head}{ld}
 </head><body>
-<header class="top"><div class="wrap"><a class="brand" href="{up}index.html"><img src="{up}assets/sadhama-logo-white.png" width="91" height="56" alt="Sadhama"><span>Vipassana Retreat</span></a>
+<header class="top"><div class="wrap"><a class="brand" href="{up}index.html"><img src="{up}assets/sadhama-logo-colour.png" width="91" height="56" alt="Sadhama"><span>Vipassana Retreat</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Main">{nav}</nav></div></header>
 <main id="main">{fix_links(body, depth)}</main>
 {NEWSLETTER}
 <footer><div class="wrap"><div class="cols">
-<div><img src="{up}assets/sadhama-logo-white-lg.png" width="160" height="99" alt="Sadhama" style="margin-bottom:14px"><p>Silent Insight Vipassana retreats in nature, on the River Thames at Hardwick Estate, Oxfordshire. Run by <a href="https://sadhama.com" rel="noopener">Sadhama</a>.</p></div>
+<div><img src="{up}assets/sadhama-logo-colour-lg.png" width="160" height="99" alt="Sadhama" style="margin-bottom:14px"><p>Silent Insight Vipassana retreats in nature, on the River Thames at Hardwick Estate, Oxfordshire. Run by <a href="https://sadhama.com" rel="noopener">Sadhama</a>.</p></div>
 <div><h4>Retreats</h4><ul><li><a href="{up}retreats.html">2027 dates &amp; booking</a></li><li><a href="{up}articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat?</a></li><li><a href="{up}articles/silent-retreat-near-london.html">Silent retreat near London</a></li><li><a href="https://sadhama.com" rel="noopener">Yoga, sweat lodge &amp; other retreats ↗</a></li><li><a href="https://sadhama.com/online-programmes-2/" rel="noopener">Sadhama online courses ↗</a></li></ul></div>
 <div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}complete-guide.html">Complete Guide to Vipassana (online course)</a></li><li><a href="{up}articles.html">All articles</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:info@sadhama.com">info@sadhama.com</a></li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="mailto:info@sadhama.com">Write to us</a></li></ul>{social_html('social foot-social')}</div>
@@ -122,7 +122,7 @@ def card(a, depth=0):
             f'<div class="body"><h3>{html.escape(a["title"])}</h3><p>{html.escape(a["description"])}</p><span class="more">Read · {a["mins"]} min</span></div></a></article>')
 
 AUTHOR = {"@type": "Person", "name": "Dmitry Glazkov", "url": DOMAIN + "/teacher.html"}
-ORG = {"@type": "Organization", "name": "Sadhama Rewild Retreats", "url": "https://sadhama.com", "email": "info@sadhama.com", "logo": DOMAIN + "/assets/sadhama-logo-white-lg.png"}
+ORG = {"@type": "Organization", "name": "Sadhama Rewild Retreats", "url": "https://sadhama.com", "email": "info@sadhama.com", "logo": DOMAIN + "/assets/sadhama-logo-colour-lg.png"}
 
 def build_articles(arts):
     for i, a in enumerate(arts):

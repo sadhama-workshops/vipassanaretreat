@@ -352,3 +352,56 @@ h1,h2,h3{margin-bottom:var(--s3)}p{margin-bottom:var(--s4)}
 footer::before{height:89px;opacity:.22;-webkit-mask:url(orn/sayagata.svg) repeat-x 0 -30px/150px 150px;mask:url(orn/sayagata.svg) repeat-x 0 -30px/150px 150px}
 footer{padding-top:144px}
 @media(max-width:600px){.frieze.diag{height:64px}.frieze.diag::before{-webkit-mask-size:56px 56px;mask-size:56px 56px}footer::before{height:60px;-webkit-mask-size:100px 100px;mask-size:100px 100px;-webkit-mask-position:0 -20px;mask-position:0 -20px}footer{padding-top:112px}}
+
+/* ===== Light & bright: Sadhama orange + the colours of monks' robes =====
+   Robes from bright to deep: saffron #F7A21B · marigold #F58A1F · Theravada orange #EF6B1A · forest ochre #C9822E · Burmese rust #A9541E · maroon #7D3326
+   Brand orange (logo guide): gradient #F79610 → #F7310F */
+:root{color-scheme:light;
+ --robe1:#f7a21b;--robe2:#f58a1f;--robe3:#ef6b1a;--robe4:#c9822e;--robe5:#a9541e;--robe6:#7d3326;
+ --bg:#fffcf7;--paper:#ffffff;--mist:#fbf1e3;--sky:#fdf5ea;--line:#f0e2cf;--ink:#2a2420;--soft:#6b5f55;
+ --oak:#2f5a45;--stone:var(--robe4);--sun:var(--robe3);--sun-deep:#b4520f;
+ --brand:linear-gradient(100deg,#f7a21b 0%,#f58a1f 45%,#ef6b1a 100%);
+ --btn:linear-gradient(100deg,#f79610 0%,#f37a14 55%,#ee6418 100%);
+ --shadow:0 1px 2px rgba(120,70,20,.05),0 10px 30px rgba(120,70,20,.08)}
+body{background:var(--bg);color:var(--ink)}
+h1,h2,h3{color:#2a2420}
+a{color:#9a4a12}
+.btn.book{color:#fff;text-shadow:0 1px 1px rgba(150,60,0,.35);box-shadow:0 6px 18px rgba(243,122,20,.28)}
+.btn.book:hover{box-shadow:0 10px 24px rgba(243,122,20,.36)}
+.btn.ghost{color:#9a4a12}
+/* header: light, with the colour logo */
+.top{background:rgba(255,252,247,.94);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);color:var(--ink);border-bottom:1px solid var(--line)}
+.brand,.brand:hover{color:var(--ink)}.brand span{border-left-color:var(--line)}
+.nav a{color:#4a3f37}.nav a:hover,.nav a[aria-current=page]{background:var(--mist);color:#9a4a12}
+.menu-btn{border-color:var(--line)!important;color:var(--ink)!important}
+/* heroes: lighter veil, just enough for the white text */
+.hero::after{background:linear-gradient(180deg,rgba(40,25,10,0) 35%,rgba(40,25,10,.5) 100%)}
+.page-hero::after{background:linear-gradient(180deg,rgba(40,25,10,.02),rgba(40,25,10,.5))}
+.hero h1,.page-hero h1,.hero .lede,.page-hero p{text-shadow:0 1px 18px rgba(30,15,0,.35)}
+/* the review band: warm saffron light instead of deep green */
+.band.oak{background:linear-gradient(180deg,#fdf0de,#fbe6cc);color:var(--ink)}
+.band.oak h2,.band.oak h3,.band.oak a{color:var(--ink)}
+.band.oak h2::after{background:var(--brand)}
+.oak .th{background:rgba(255,255,255,.6);border-color:var(--line)}
+.band.oak .muted,.oak .small.muted{color:var(--soft);opacity:1}
+.band.oak::before,.band.oak::after{background:var(--robe4);opacity:.35}
+.stats b{color:var(--robe5)}
+/* footer: light sand with the colour logo, sayagata in robe ochre */
+footer{background:#f8eddd;color:#4a3f37}
+footer a,footer h4{color:#2a2420}
+footer::before{background:var(--robe4);opacity:.3}
+footer .social a{border-color:#e6d3b8}footer .social a:hover{background:#fff}
+/* stupa bands in robe colours */
+.frieze{color:var(--robe4);opacity:.7}
+.frieze.diag{color:var(--robe2);opacity:.55}
+.kicker,.cg-kicker{color:var(--robe5)}
+.lk-meta,.cg-num{color:var(--robe5)}
+.quote::before{color:var(--robe1);opacity:.5}
+.nl-band{background:#fdf3e6}
+.cg-hero::after{background:linear-gradient(90deg,rgba(40,25,10,.6) 0%,rgba(40,25,10,.2) 70%),linear-gradient(180deg,rgba(40,25,10,0) 45%,rgba(40,25,10,.45) 100%)}
+.cg-price{border-color:var(--robe2)}.cg-price .amt{color:var(--robe5)}.cg-trust b{color:var(--robe5)}
+.lk-l.guide{border-color:var(--robe2)}
+:root[data-theme]{color-scheme:light}
+.card .more,.timetable time{color:var(--robe5)}
+.bar i{background:var(--brand)}
+@media(max-width:820px){.hero{min-height:88svh}.hero::after{background:linear-gradient(180deg,rgba(40,25,10,.15) 0%,rgba(40,25,10,.62) 60%,rgba(40,25,10,.7) 100%)}.page-hero{min-height:380px}}
