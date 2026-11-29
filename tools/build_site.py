@@ -567,24 +567,26 @@ def social_html(cls='social'):
     return f'<p class="{cls}">' + ''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="Sadhama on {n}">{svg}<span>{n}</span></a>' for n, u, svg in SOCIAL) + '</p>'
 
 GUIDE_STAGES = [
-    ('Stage 1', 'Foundations', 'Understand what insight meditation is, and set up a practice that lasts.', [
-        ('Introduction to the practice of insight meditation', 'Where vipassana comes from, what it is for, and why it needs no belief, only honest looking.'),
-        ('Yoga strategy: the method of the seven priorities', 'How to use yoga so that sitting becomes easier, not another thing to be good at.'),
-        ('Setting up the workflow of your meditation', 'Where, when and how long: building a daily rhythm that survives real life.'),
-        ('Yoga guidelines, health contraindications and restrictions', 'Practise safely, whatever your body is like today.')]),
-    ('Stage 2', 'Learning to sit', 'The method itself, step by step, with your first guided sits.', [
-        ('Yoga for meditation: first practice', 'A set recorded after a month-long retreat, to open the hips and settle the back.'),
-        ('Meditation practice instructions', 'Noting, rising and falling, and the attitude that makes the instructions work.'),
-        ('Guided meditation 1', 'Your first sit with Dmitry: one simple object, and coming back again and again.')]),
-    ('Stage 3', 'Meeting the mind', 'When it gets interesting: obstacles, and adding new objects one at a time.', [
-        ('Yoga for meditation: second practice', 'A deeper set for longer sits.'),
-        ('The obstacles of meditation are the hindrances of life', 'Desire, ill will, sleepiness, restlessness and doubt, and how to meet each one, on the cushion and off it.'),
-        ('Guided meditation 2', 'A second object of attention is added.'),
-        ('Yoga for meditation: third practice', 'A short daily sequence to keep for good.')]),
-    ('Stage 4', 'Going deeper', 'Taking the practice further, and into the rest of your life.', [
-        ('Guided meditation: introducing the fourth object', 'Widening awareness while keeping it precise.'),
-        ('Advancing your meditation: the fifth object', 'For the adventurous: the next step in the retreat method.'),
-        ('The karma of prosperity, and a loving-kindness meditation', 'Generosity, intention, and a closing mettā to seal the course.')]),
+    ('Free', 'The 4 free lessons', 'Create a free account and begin straight away. No card needed.', [
+        ('Introduction to Vipassana', 'Where insight meditation comes from, what it is for, and why it needs no belief, only honest looking.'),
+        ('The karma of prosperity', 'A Dhamma talk on generosity and intention, ending with a loving-kindness meditation.'),
+        ('Guided mettā meditation', 'Recorded live on retreat, in video and audio. Lovely as an evening practice.'),
+        ('The Yoga Strategy: the method of the six priorities', 'Which muscles to strengthen, which to stretch, and how to build a stable, healthy posture.')]),
+    ('Video', 'The video course', 'Daily instructions recorded by Dmitry straight after his own 21-day intensive retreat.', [
+        ('Satipaṭṭhāna vipassana sitting meditation', 'Noting, rising and falling, and the attitude that makes the instructions work.'),
+        ('Walking meditation', 'Carrying mindfulness into movement, just as on retreat.'),
+        ('Loving-kindness (mettā) meditation', 'Softening the heart alongside the precision of insight.'),
+        ('Meditation in daily life, and the hindrances', 'Desire, ill will, sleepiness, restlessness and doubt, and how to meet each one, on the cushion and off it.')]),
+    ('Audio', 'The retreat audio library', 'Full recordings from a 7-day Insight Vipassana retreat, just as they were shared in the meditation hall.', [
+        ('12 progressive Dhamma talks', 'More than 12 hours of teaching, following the arc of a real retreat.'),
+        ('Q&A sessions', 'The questions retreat participants actually asked, and Dmitry\'s answers.'),
+        ('4 guided mettā meditations', 'Recorded live on retreat, to sit with at home.'),
+        ('Sutta readings', 'The original words of the Buddha that the practice rests on.')]),
+    ('Yoga', 'Yoga for meditators', 'Four progressive Hatha yoga sets, each recorded after one of Dmitry\'s own long retreats.', [
+        ('Prepare the body for longer sits', 'Open the hips and settle the back.'),
+        ('Support hips, knees and lower back', 'Practise safely, with guidelines and contraindications.'),
+        ('Release physical and emotional tension', 'A body that feels like a friend rather than an obstacle.'),
+        ('A daily sequence to keep', 'A short practice to support your sitting for good.')]),
 ]
 GUIDE_QUOTES = [
     ('John M.', 'Dmitry is an excellent teacher and it is clear that he lives what he teaches. The authenticity is obvious.'),
@@ -595,9 +597,10 @@ GUIDE_QUOTES = [
 GUIDE_FAQ = [
     ('I have never meditated. Is this for me?', 'Yes. The course starts from the very beginning and adds one step at a time. Experienced meditators also use it to refresh the method and go deeper with the fourth and fifth objects.'),
     ('Do I need to be a Buddhist, or believe anything?', 'No. Vipassana is a practical training of attention: you simply look at what is happening, as it is. People of every faith, and of none, practise it.'),
-    ('How much time does it take?', 'The course is designed so you can learn the method in about a week, then keep coming back to it. The guided meditations and yoga sets become a daily practice: twenty to forty minutes a day is a lovely start.'),
+    ('How much time does it take?', 'The core lessons are a 7-day journey, then you keep coming back: the talks, guided meditations and yoga become a daily practice. Twenty to forty minutes a day is a lovely start. You have a full year from the day you start.'),
+    ('Do I need to pay to try it?', 'No. The first 4 lessons are free. Just create an account. You only pay if you choose to continue.'),
     ('I have a stiff back, knees or hips. Can I do the yoga?', 'The yoga is gentle and made for meditators. A whole lesson covers contraindications and how to adapt each practice. If you have a medical condition, check with your doctor first.'),
-    ('How do I access the course?', 'After you sign up you get your own login on Sadhama\'s course platform, and can watch and listen in your browser or on your phone, at your own pace.'),
+    ('How do I access the course?', 'Sign up for a free login on Sadhama\'s course platform (Gurucan), then watch and listen in your browser or in the free Gurucan app on your phone. If a video or audio won\'t play, try the app or another browser, or write to us and we will sort it out.'),
     ('Is it the same as coming on retreat?', 'Nothing quite replaces a week of silence by the river. But the course teaches the same method we use on retreat, so it is perfect preparation, and the best way to keep your practice alive afterwards.'),
     ('What if it isn\'t for me?', 'Try it for a week. If the course isn\'t right for you, write to <a href="mailto:info@sadhama.com">info@sadhama.com</a> within 7 days of joining and we will refund you in full.'),
     ('I have a question before I join.', 'Write to us at <a href="mailto:info@sadhama.com">info@sadhama.com</a>. Dmitry or Karen will answer personally.'),
@@ -640,6 +643,7 @@ GUIDE_HEAD = '''<style>
 .cg-stage li{padding:12px 0;border-top:1px solid var(--line)}
 .cg-stage li b{display:block;font-weight:600}
 .cg-stage li span{color:var(--soft);font-size:16px}
+.cg-table{width:100%;border-collapse:collapse;font:16px/1.5 var(--sans)}.cg-table th,.cg-table td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}.cg-table th{font-weight:600;color:var(--oak)}.cg-table td:nth-child(2){font-weight:600;color:var(--sun-deep);white-space:nowrap}.cg-table tr:last-child td{border-bottom:0}
 .cg-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .cg-quotes blockquote{margin:0;background:var(--paper);border-radius:18px;padding:22px;border:1px solid var(--line)}
 .cg-quotes blockquote p{font:italic 18px/1.5 var(--serif);margin:0 0 10px}
@@ -664,7 +668,7 @@ def build_guide():
     stages = ''
     for i, (lbl, name, sub, lessons) in enumerate(GUIDE_STAGES):
         lis = ''.join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in lessons)
-        stages += (f'<details class="cg-stage"{" open" if i == 0 else ""}><summary><span class="cg-num">{lbl}</span><h3>{name}</h3><p>{sub} · {len(lessons)} lessons</p></summary><ol>{lis}</ol></details>')
+        stages += (f'<details class="cg-stage"{" open" if i == 0 else ""}><summary><span class="cg-num">{lbl}</span><h3>{name}</h3><p>{sub} · {len(lessons)} parts</p></summary><ol>{lis}</ol></details>')
     quotes = ''.join(f'<blockquote><p>“{html.escape(q)}”</p><cite>{n} · Insight Vipassana retreat</cite></blockquote>' for n, q in GUIDE_QUOTES)
     faq = ''.join(f'<details class="faq-item"><summary>{q}</summary><p>{a}</p></details>' for q, a in GUIDE_FAQ)
     buy = lambda label='Start the course · £88', cls='btn book': f'<a class="{cls}" href="{GUIDE_URL}" target="_blank" rel="noopener">{label}</a>'
@@ -672,14 +676,14 @@ def build_guide():
 f'<section class="cg-hero">{img("dmitry-teaching", ALT["dmitry-teaching"], eager=True)}<div class="wrap">'
 '<p class="cg-kicker">Online course with Dmitry Glazkov</p>'
 '<h1>The Complete Guide to Vipassana Meditation</h1>'
-'<p class="lede">Learn insight meditation at home, step by step, the way we teach it on retreat. Recorded straight after a 21-day silent retreat.</p>'
-f'<div class="cg-cta">{buy()}<a class="link" href="#watch">▶ Watch the introduction</a></div>'
-'<ul class="cg-facts"><li>14 lessons</li><li>4 guided meditations</li><li>3 yoga sets for meditators</li><li>At your own pace</li><li>7-day refund</li></ul>'
+'<p class="lede">Keep the retreat alive in your daily life. Learn insight meditation at home, step by step, with more than 12 hours of Dhamma talks recorded live on retreat. The first 4 lessons are free.</p>'
+f'<div class="cg-cta">{buy("Start the 4 free lessons")}<a class="link" href="#join">Full course · £88</a><a class="link" href="#watch">▶ Watch the introduction</a></div>'
+'<ul class="cg-facts"><li>4 lessons free</li><li>12+ hours of retreat Dhamma talks</li><li>4 guided mettā meditations</li><li>4 yoga sets for meditators</li><li>7-day refund</li></ul>'
 '</div></section>'
 
 '<section class="band" style="padding-block:clamp(28px,4vw,44px)"><div class="wrap cg-trust">'
 '<div><b>16+ years</b><span>Dmitry\'s own practice</span></div><div><b>35+</b><span>retreats led</span></div>'
-'<div><b>1,700+</b><span>people taught</span></div><div><b>★ 4.9</b><span>from 250+ retreat reviews</span></div></div></section>'
+'<div><b>1,700+</b><span>people taught</span></div><div><b>★ 4.9</b><span>from 280+ retreat reviews</span></div></div></section>'
 
 '<section class="band mist" id="watch"><div class="wrap">'
 '<h2 style="text-align:center">A quiet way in</h2><p class="lede" style="text-align:center;max-width:60ch;margin:0 auto 28px">Many of us know we would feel better if we meditated. Few of us were ever shown how, clearly, by someone who practises deeply themselves. This course is that teaching, made to sit with at home.</p>'
@@ -712,11 +716,11 @@ f'<div class="cg-video" data-yt="{GUIDE_VIDEO}"><img src="https://i.ytimg.com/vi
 
 '<section class="band"><div class="wrap"><h2>Why this course works</h2><div class="cg-pillars">'
 '<div class="cg-card"><p class="cg-num">One</p><h3>An authentic method</h3><p>Dmitry teaches the insight tradition that is the most widely practised in Burma and Thailand: the one monks themselves practise and study at the great Buddhist universities. Nothing watered down, nothing invented.</p></div>'
-'<div class="cg-card"><p class="cg-num">Two</p><h3>One step at a time</h3><p>Just as on retreat, each guided meditation adds a single new object of attention. You never have to take in more than you are ready for.</p></div>'
-'<div class="cg-card"><p class="cg-num">Three</p><h3>Yoga made for meditators</h3><p>Three yoga sets, each recorded after a month-long retreat, and the seven-priorities method to protect hips, knees and lower back, so you can sit with ease.</p></div>'
+'<div class="cg-card"><p class="cg-num">Two</p><h3>The retreat, in your ears</h3><p>Alongside the step-by-step video lessons you get the full talks, Q&amp;As and mettā meditations from a 7-day retreat, so you hear the teaching just as it was given in the meditation hall.</p></div>'
+'<div class="cg-card"><p class="cg-num">Three</p><h3>Yoga made for meditators</h3><p>Four yoga sets, each recorded after one of Dmitry\'s own long retreats, and the six-priorities method to protect hips, knees and lower back, so you can sit with ease.</p></div>'
 '</div></div></section>'
 
-f'<section class="band mist" id="curriculum"><div class="wrap" style="max-width:860px"><h2>What you will learn</h2><p class="lede">Fourteen lessons in four stages. Open each stage to see inside.</p>{stages}'
+f'<section class="band mist" id="curriculum"><div class="wrap" style="max-width:860px"><h2>What\'s inside</h2><p class="lede">Begin with 4 free lessons, then the video course, the retreat audio library and the yoga. Open each part to see inside.</p>{stages}'
 f'<p style="text-align:center;margin-top:26px">{buy()}</p></div></section>'
 
 '<section class="band"><div class="wrap split">'
@@ -727,18 +731,28 @@ f'{img("circle-dmitry", ALT["circle-dmitry"], sizes="(max-width:820px) 100vw, 56
 '<p>“I don\'t offer my personal experience,” he says. “I give tools, so that your own unique personality can see its own inner wisdom.”</p>'
 '<p><a href="teacher.html">More about Dmitry →</a></p></div></div></section>'
 
-f'<section class="band mist"><div class="wrap"><h2>What students say about learning with Dmitry</h2><p class="small muted" style="margin:-6px 0 22px">From guests on our silent retreats, where Dmitry teaches the same method.</p><div class="cg-quotes">{quotes}</div>'
-'<p style="margin-top:22px"><a href="testimonials.html">Read all 250+ reviews →</a></p></div></section>'
+f'<section class="band mist"><div class="wrap"><h2>What 280+ retreat guests say about Dmitry\'s teaching</h2><p class="small muted" style="margin:-6px 0 22px">★ 5.0 on Google · 4.9 on WeTravel (167 reviews) · 4.85 on BookRetreats (85 reviews), teachers rated 4.91 / 5. From guests on our silent retreats, where Dmitry teaches the same method.</p>'
+'<div class="cg-card" style="padding:0;overflow-x:auto;margin-bottom:26px"><table class="cg-table"><thead><tr><th>What guests notice most</th><th>Reviews</th><th>In their words</th></tr></thead><tbody>'
+'<tr><td>Deep knowledge and experience</td><td>25</td><td>“His sense of humour and wisdom really shines through.” Will D.</td></tr>'
+'<tr><td>Patient, supportive guidance</td><td>25</td><td>“Even as a beginner… I felt grounded and never lost.” Estela S.</td></tr>'
+'<tr><td>Clear, inspiring explanations</td><td>20</td><td>“The teaching was very clear and carefully given.” Claire L.</td></tr>'
+'<tr><td>Kind, warm and caring</td><td>16</td><td>“Kind, humorous and humble guidance.” Rachel B.</td></tr>'
+'<tr><td>Humble, lives what he teaches</td><td>10</td><td>“It is clear that he lives what he teaches.” John M.</td></tr>'
+'<tr><td>Humour and a light touch</td><td>8</td><td>“The teachings are full of humour.” Isabella H.</td></tr>'
+'</tbody></table></div><div class="cg-quotes">{quotes}</div>'
+'<p style="margin-top:22px"><a href="testimonials.html">Read all 280+ reviews →</a></p></div></section>'
 
 '<section class="band" id="join"><div class="wrap"><div class="cg-price">'
 '<p class="cg-kicker" style="color:var(--sun-deep)">The Complete Guide to Vipassana Meditation</p>'
-'<p class="amt">£88</p><p class="small muted" style="margin:0">One payment · learn at your own pace</p>'
-'<ul class="ticks"><li>14 video and audio lessons with Dmitry</li><li>4 guided meditations, building one object at a time</li><li>3 Vipassana Yoga sets for pain-free sitting</li>'
-'<li>The hindrances, and how to work with them in daily life</li><li>A closing teaching on generosity, with a loving-kindness meditation</li><li>Watch in your browser or on your phone</li></ul>'
+'<p class="amt">£88</p><p class="small muted" style="margin:0">One payment · no subscription · a full year to learn at your own pace</p>'
+'<ul class="ticks"><li>Daily video instructions and guided meditations with Dmitry</li><li>12 live Dhamma talks (12+ hours), Q&amp;As and sutta readings</li><li>4 guided mettā meditations from a live retreat</li><li>4 progressive yoga sets and the Yoga Strategy</li>'
+'<li>The hindrances, and how to work with them in daily life</li><li>A full year of access from the day you start, in your browser or on your phone</li></ul>'
 f'{buy("Start the course")}<p class="cg-guar"><b>Try it for a week.</b> If the course isn\'t right for you, write to us within 7 days of joining and we will refund you in full.</p><p class="small muted" style="margin:14px 0 0">Questions first? <a href="mailto:info@sadhama.com">info@sadhama.com</a>. We answer personally.</p>'
 '</div></div></section>'
 
 '<section class="band mist"><div class="wrap"><h2>Not quite ready? Start for free</h2><p class="lede" style="max-width:60ch">There is no hurry. Try a little of Dmitry\'s teaching first, and come back whenever it feels right.</p><div class="cg-free">'
+ f'<a class="cg-card" href="{GUIDE_URL}" target="_blank" rel="noopener"><h3>The course\'s 4 free lessons</h3><p>An introduction to vipassana, the karma of prosperity talk, a guided mettā and the Yoga Strategy.</p><p class="small" style="margin:0;color:var(--sun-deep)">Start free →</p></a>'
+ ''
 '<a class="cg-card" href="loving-kindness.html"><h3>Loving-kindness course</h3><p>Six free sessions recorded live on retreat: talks and guided mettā.</p><p class="small" style="margin:0;color:var(--sun-deep)">Begin →</p></a>'
 '<a class="cg-card" href="timer.html"><h3>Meditation timer</h3><p>Sit at home with the Burmese gong we use at Hardwick.</p><p class="small" style="margin:0;color:var(--sun-deep)">Open the timer →</p></a>'
 '<a class="cg-card" href="articles/noting-meditation-rising-falling.html"><h3>Noting meditation</h3><p>A simple written guide to the rising and falling of the belly.</p><p class="small" style="margin:0;color:var(--sun-deep)">Read →</p></a>'
@@ -756,13 +770,13 @@ const s=document.getElementById('cg-sticky'),h=document.querySelector('.cg-hero'
 if(s&&'IntersectionObserver' in window){{let hv=true,jv=false;const up=()=>{{const on=!hv&&!jv;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true')}};
 new IntersectionObserver(e=>{{hv=e[0].isIntersecting;up()}}).observe(h);new IntersectionObserver(e=>{{jv=e[0].isIntersecting;up()}}).observe(j)}}}}</script>'''
     ld = [{"@context": "https://schema.org", "@type": "Course", "name": "The Complete Guide to Vipassana Meditation",
-           "description": "An online course in insight (vipassana) meditation with Dmitry Glazkov: 14 lessons, 4 guided meditations and 3 yoga sets for meditators, recorded after a 21-day silent retreat.",
+           "description": "An online course in insight (vipassana) meditation with Dmitry Glazkov: daily video instructions, 12+ hours of retreat Dhamma talks, 4 guided mettā meditations and 4 yoga sets for meditators. The first 4 lessons are free.",
            "provider": ORG, "instructor": AUTHOR, "inLanguage": "en", "url": DOMAIN + "/" + GUIDE_PAGE, "image": DOMAIN + "/img/dmitry-teaching.jpg",
            "offers": {"@type": "Offer", "price": "88", "priceCurrency": "GBP", "category": "Paid", "url": GUIDE_URL, "availability": "https://schema.org/InStock"},
            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "P7D"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in GUIDE_FAQ]}]
     page(GUIDE_PAGE, 'The Complete Guide to Vipassana Meditation: Online Course | Vipassana Retreat UK',
-         'Learn insight (vipassana) meditation at home with teacher Dmitry Glazkov: 14 lessons, 4 guided meditations and 3 yoga sets for pain-free sitting. £88, at your own pace.',
+         'Learn insight (vipassana) meditation at home with Dmitry Glazkov: 12+ hours of retreat Dhamma talks, guided meditations and 4 yoga sets. First 4 lessons free, then £88.',
          body, GUIDE_PAGE, 'dmitry-teaching', ld, scripts=js, extra_head=GUIDE_HEAD)
 
 # ---------- meditation timer ----------
