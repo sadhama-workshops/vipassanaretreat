@@ -416,11 +416,10 @@ def build_gallery():
     pics = list(dict.fromkeys([n for n in names if n.startswith('fb-')] + [n for n in ALT if n in names]))
     pics = [n for n in pics if n not in skip]
     tl = [f'<a class="tile" href="img/{n}.jpg">{img(n, ALT.get(n, "Insight Vipassana retreat at Hardwick Estate"), sizes="(max-width:600px) 50vw, 300px")}</a>' for n in pics]
-    # therapy photos, served from sadhama.com
-    THERAPY = [('https://sadhama.com/wp-content/uploads/2026/06/massage.webp', 'A calm, unhurried massage with one of our therapists'),
-               ('https://sadhama.com/wp-content/uploads/2026/06/bolusmassage.webp', 'Ayurvedic warm herbal bolus massage, a Sadhama therapy')]
-    for k, (u, alt) in enumerate(THERAPY):
-        tl.insert(3 + k * 5, f'<a class="tile" href="{u}"><img src="{u}" alt="{alt}" width="600" height="400" loading="lazy" decoding="async"></a>')
+    THERAPY = [('therapy-shoulders', 'A therapist gently releasing a guest\'s shoulders on a blanket in the meadow at Hardwick, a Buddha statue beside them'),
+               ('therapy-head', 'A calm head massage in the treatment tent at Hardwick, the guest resting with eyes closed')]
+    for k, (n, alt) in enumerate(THERAPY):
+        tl.insert(3 + k * 5, f'<a class="tile" href="img/{n}.jpg">{img(n, alt, sizes="(max-width:600px) 50vw, 300px")}</a>')
     tiles = ''.join(t.replace('<a class="tile" ', f'<a class="tile" data-i="{i}" ', 1) for i, t in enumerate(tl))
     body = f'''<section class="page-hero">{img("oak-marquee-dawn", ALT["oak-marquee-dawn"], eager=True)}<div class="wrap"><h1>Gallery</h1><p>Dawn mist, the old oaks, the river and the sauna, the marquee in the meadow, and the people who sat with us.</p></div></section>
 <section class="band"><div class="wrap"><div class="gal" id="gal">{tiles}</div></div></section>
