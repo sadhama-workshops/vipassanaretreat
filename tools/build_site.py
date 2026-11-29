@@ -644,6 +644,25 @@ GUIDE_HEAD = '''<style>
 .cg-stage li b{display:block;font-weight:600}
 .cg-stage li span{color:var(--soft);font-size:16px}
 .cg-table{width:100%;border-collapse:collapse;font:16px/1.5 var(--sans)}.cg-table th,.cg-table td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}.cg-table th{font-weight:600;color:var(--oak)}.cg-table td:nth-child(2){font-weight:600;color:var(--sun-deep);white-space:nowrap}.cg-table tr:last-child td{border-bottom:0}
+.cg-help-btn{position:fixed;right:16px;bottom:84px;z-index:46;display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink,#222);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:600 14px var(--sans);box-shadow:0 8px 26px rgba(20,40,30,.16);cursor:pointer}
+.cg-help-btn:hover{border-color:var(--sun-deep)}
+.cg-help{position:fixed;right:16px;bottom:136px;z-index:47;width:min(380px,calc(100vw - 32px));max-height:min(70vh,560px);display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(20,40,30,.22);overflow:hidden}
+.cg-help[hidden]{display:none}
+.cg-help header{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.cg-help header b{font:600 17px var(--serif)}
+.cg-help header button{background:none;border:0;font-size:22px;cursor:pointer;line-height:1;color:var(--soft)}
+.cg-help .body{padding:16px;overflow:auto;font:15px/1.55 var(--sans)}
+.cg-help .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.cg-help .chips button{border:1px solid var(--line);background:var(--mist);border-radius:999px;padding:6px 12px;font:13px var(--sans);cursor:pointer}
+.cg-help .chips button:hover{border-color:var(--sun-deep)}
+.cg-help form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.cg-help input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:15px var(--sans)}
+.cg-help form button{border:0;border-radius:12px;padding:10px 14px;background:var(--sun);color:#fff;font:600 14px var(--sans);cursor:pointer}
+.cg-help .ans{background:var(--mist);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.cg-help .ans p{margin:0 0 8px}.cg-help .ans p:last-child{margin:0}
+.cg-help .q{font-weight:600;margin:0 0 6px}
+.cg-help .foot{font-size:13px;color:var(--soft);margin:4px 0 0}
+@media(max-width:560px){.cg-help-btn span{display:none}.cg-help-btn{padding:12px}}
 .cg-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .cg-quotes blockquote{margin:0;background:var(--paper);border-radius:18px;padding:22px;border:1px solid var(--line)}
 .cg-quotes blockquote p{font:italic 18px/1.5 var(--serif);margin:0 0 10px}
@@ -764,11 +783,33 @@ f'<section class="band"><div class="wrap" style="max-width:820px"><h2>Questions<
 '<p>“If you don\'t study the diamond itself, how are you going to know what diamond is?” Begin your practice today.</p>'
 f'<p>{buy()}</p><p class="small" style="margin:12px 0 0">Or come and sit with us in person: <a href="retreats.html">silent retreats at Hardwick and in Thailand</a>.</p></div></section>'
 
++ '<button class="cg-help-btn" id="cg-help-btn" type="button" aria-expanded="false" aria-controls="cg-help">💬 <span>Questions about the course?</span></button>'
+'<div class="cg-help" id="cg-help" role="dialog" aria-label="Questions about the course" hidden><header><b>Ask about the course</b><button type="button" id="cg-help-x" aria-label="Close">×</button></header>'
+'<div class="body" id="cg-help-body"><p style="margin:0 0 12px">Ask anything about the Complete Guide. Instant answers from Ananda, our course guide, or write to us and Dmitry or Karen will reply personally.</p>'
+'<div class="chips"><button type="button">Can I try it for free?</button><button type="button">How long do I have access?</button><button type="button">How do I log in?</button><button type="button">Is it OK for beginners?</button><button type="button">Can I get a refund?</button></div><div id="cg-help-out" aria-live="polite"></div>'
+'<p class="foot">Prefer a person? <a href="mailto:info@sadhama.com?subject=Question%20about%20the%20Complete%20Guide%20to%20Vipassana">Email Dmitry &amp; Karen</a> · <a href="ask-ananda.html">Ask about meditation</a></p></div>'
+'<form id="cg-help-form"><input id="cg-help-q" type="text" placeholder="Type your question…" aria-label="Your question" autocomplete="off"><button type="submit">Ask</button></form></div>'
 + f'<div class="cg-sticky" id="cg-sticky" aria-hidden="true"><p><b>Complete Guide to Vipassana</b> · £88</p>{buy("Start the course")}</div>')
     js = f'''<script>{{const v=document.querySelector('.cg-video');if(v)v.querySelector('button').addEventListener('click',()=>{{v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/{GUIDE_VIDEO}?autoplay=1&rel=0" title="Introduction to the Complete Guide to Vipassana Meditation" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}});
 const s=document.getElementById('cg-sticky'),h=document.querySelector('.cg-hero'),j=document.getElementById('join');
 if(s&&'IntersectionObserver' in window){{let hv=true,jv=false;const up=()=>{{const on=!hv&&!jv;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true')}};
 new IntersectionObserver(e=>{{hv=e[0].isIntersecting;up()}}).observe(h);new IntersectionObserver(e=>{{jv=e[0].isIntersecting;up()}}).observe(j)}}}}</script>'''
+    js += '''<script>(()=>{const b=document.getElementById('cg-help-btn'),p=document.getElementById('cg-help'),x=document.getElementById('cg-help-x'),f=document.getElementById('cg-help-form'),q=document.getElementById('cg-help-q'),out=document.getElementById('cg-help-out');if(!b)return;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STOP=new Set('a an the and or but if of to in on at for with is are was be am i im me my you your it its this that do does did can could should would how what why when where who which there we our us so as about from by not no just very have has had will into out up get'.split(' '));
+const tok=s=>(s.toLowerCase().match(/[a-z0-9£]+/g)||[]).filter(w=>!STOP.has(w)).map(w=>w.length>4?w.replace(/(ing|ed|es|s)$/,''):w);
+let D=null;const load=()=>D?Promise.resolve(D):fetch('assets/ananda-data.json').then(r=>r.json()).then(d=>D=d).catch(()=>D=[]);
+const score=(t,d)=>{const qs=new Set(tok(d.q+' '+d.k)),as=new Set(tok(d.a));let s=0;t.forEach(w=>{if(qs.has(w))s+=3;else if(as.has(w))s+=1});return s+(d.id.startsWith('course-')?1.5:0)};
+const ask=text=>{if(!text.trim())return;load().then(d=>{const t=tok(text);let best=null,bs=0;d.forEach(e=>{const sc=score(t,e);if(sc>bs){bs=sc;best=e}});
+let h='<div class="ans"><p class="q">'+esc(text)+'</p>';
+if(best&&bs>=3){h+=best.a.split('\\n\\n').map(x=>'<p>'+esc(x)+'</p>').join('');if(best.refs&&best.refs.length)h+='<p>'+best.refs.map(r=>'<a href="'+esc(r[1])+'"'+(r[1].startsWith('http')?' target="_blank" rel="noopener"':'')+'>'+esc(r[0])+' →</a>').join(' · ')+'</p>'}
+else h+='<p>I don\\'t have a ready answer for that one. Please <a href="mailto:info@sadhama.com?subject=Question%20about%20the%20Complete%20Guide&body='+encodeURIComponent(text)+'">email Dmitry &amp; Karen</a>, and they will reply personally.</p>';
+out.insertAdjacentHTML('afterbegin',h+'</div>')})};
+const open=o=>{p.hidden=!o;b.setAttribute('aria-expanded',o);if(o){load();q.focus()}};
+b.addEventListener('click',()=>open(p.hidden));x.addEventListener('click',()=>open(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)open(false)});
+p.querySelectorAll('.chips button').forEach(c=>c.addEventListener('click',()=>ask(c.textContent)));
+f.addEventListener('submit',e=>{e.preventDefault();ask(q.value);q.value=''});})();</script>'''
     ld = [{"@context": "https://schema.org", "@type": "Course", "name": "The Complete Guide to Vipassana Meditation",
            "description": "An online course in insight (vipassana) meditation with Dmitry Glazkov: daily video instructions, 12+ hours of retreat Dhamma talks, 4 guided mettā meditations and 4 yoga sets for meditators. The first 4 lessons are free.",
            "provider": ORG, "instructor": AUTHOR, "inLanguage": "en", "url": DOMAIN + "/" + GUIDE_PAGE, "image": DOMAIN + "/img/dmitry-teaching.jpg",

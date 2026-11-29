@@ -361,4 +361,47 @@ a='''Entrainment. We fall into the rhythm of where we are. Two pendulums, out of
 
 The Buddha practised in forests and groves. What we breathe out, the tree breathes in.''',
 refs=[['A silent retreat near London','/articles/silent-retreat-near-london.html']]),
+
+# ---- Online course: Complete Guide to Vipassana Meditation (facts from the Gurucan offer page, Nov 2026) ----
+dict(id='course-what', q='What is in the Complete Guide to Vipassana course?', k='course online complete guide inside contents included what do i get lessons talks audio video yoga',
+a='''Three parts. A video course with daily instructions I recorded straight after my own 21-day retreat: sitting meditation, walking meditation, loving-kindness, and meditation in daily life.
+
+The retreat audio library: twelve Dhamma talks from a 7-day Insight Vipassana retreat, more than twelve hours, with the Q&As, four guided mettā meditations and sutta readings.
+
+And four yoga sets for meditators, with the Yoga Strategy, the method of six priorities, so sitting becomes comfortable.''',
+refs=[['See the course','/complete-guide.html']]),
+
+dict(id='course-free', q='Can I try the course for free?', k='course free trial try sample lessons first four 4 without paying taster',
+a='''Yes. The first four lessons are free: an introduction to vipassana, the karma of prosperity talk with loving-kindness, a guided mettā meditation, and the Yoga Strategy.
+
+Just create a free account. You only pay if you want to continue.''',
+refs=[['Start the free lessons','https://sadhama.gurucan.com/plans/666231a693bb9d00124dad4c']]),
+
+dict(id='course-price', q='How much is the online course, and how long do I have access?', k='course price cost how much pay £88 88 pounds access how long year expire lifetime subscription',
+a='''£88, one payment, no subscription. You have a full year of access from the day you start, so you can go at your own pace and come back to the talks and practices as often as you like.''',
+refs=[['See the course','/complete-guide.html#join']]),
+
+dict(id='course-refund', q='Can I get a refund on the course?', k='course refund money back guarantee not for me cancel',
+a='''Yes. If the course isn't right for you, write to info@sadhama.com within 7 days of joining and we will refund you in full.''',
+refs=[['Email us','mailto:info@sadhama.com']]),
+
+dict(id='course-access', q='How do I log in and watch the course?', k='course login sign up account access watch app phone gurucan browser how video audio not playing bug problem error',
+a='''The course lives on Sadhama's course platform, Gurucan. Press "Start the free lessons", sign up with your name and email, and you can watch and listen in your browser or in the free Gurucan app on your phone.
+
+If a video or audio won't play, try the app or another browser first. Still stuck? Write to info@sadhama.com and we will sort it out.''',
+refs=[['Go to the course','https://sadhama.gurucan.com/plans/666231a693bb9d00124dad4c'],['Email us','mailto:info@sadhama.com']]),
+
+dict(id='course-time', q='How much time does the course take each day?', k='course time how long minutes day daily week seven days pace',
+a='''The core lessons are a seven-day journey. Then the talks, guided meditations and yoga become your daily practice. Twenty to forty minutes a day is a lovely start. You have a year, so there is no rush.''',
+refs=[['See what is inside','/complete-guide.html#curriculum']]),
+
+dict(id='course-vs-retreat', q='Is the online course as good as a retreat?', k='course online versus retreat same different instead learn online really',
+a='''Nothing quite replaces a week of silence by the river. But the course teaches the same method we use on retreat, and the audio library is the retreat itself: the talks just as they were given in the hall.
+
+Many people take the course to prepare for a retreat, or to keep their practice alive afterwards. That's what it was made for.''',
+refs=[['Silent retreats at Hardwick','/retreats.html']]),
+
+dict(id='course-beginner', q='Is the course suitable for complete beginners?', k='course beginner never meditated new first time experience religious buddhist belief',
+a='''Yes. It starts from the very beginning, one step at a time, and no belief is needed. Experienced meditators use it too, to refresh the method and go deeper.''',
+refs=[['Start the free lessons','https://sadhama.gurucan.com/plans/666231a693bb9d00124dad4c']]),
 ]
