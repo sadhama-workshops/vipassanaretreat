@@ -468,7 +468,7 @@ def build_ananda():
 .typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--soft);margin-right:4px;animation:b 1s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}@keyframes b{50%{opacity:.25}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){.msg .bubble{font-size:17px}}</style>'''
-    body += dana_html()
+    body += '<section class="band"><div class="wrap" style="max-width:820px">' + feedback_html('Ask Ananda', ['Did Ananda answer your question?', 'What would you like Ananda to know about?']) + '</div></section>' + dana_html()
     page('ask-ananda.html', 'Ask Ananda: Vipassana & Dhamma Questions Answered | Vipassana Retreat UK', 'Ask Ananda, a Dhamma assistant answering meditation questions from vipassana teacher Dmitry Glazkov\'s retreat talks: sleepiness, pain, noting, emotions, retreats.', body, 'ask-ananda.html', 'riverside-talk', scripts='<script src="assets/ananda.js"></script>', extra_head=head)
 
 # ---------- library ----------
@@ -485,7 +485,7 @@ def build_library():
 <p class="muted small" style="margin-top:24px">Translations by Bhikkhu Sujato, from <a href="https://suttacentral.net" rel="noopener">SuttaCentral</a>, CC0 public domain. "Listen" reads aloud in natural voices that run in your browser and keep going with your phone locked. Your place is remembered. Want to sit, not read? Try the <a href="timer.html">meditation timer</a>.</p></div></section>'''
     head = '<style>.book-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.book-actions .btn{min-height:44px;padding:0 16px;font-size:15px}</style>'
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Dhamma library", "hasPart": [{"@type": "Book", "name": f"{c['title']} ({c['en']})", "translator": {"@type": "Person", "name": "Bhikkhu Sujato"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "url": f"{DOMAIN}/read.html#{c['slug']}"} for c in cat]}]
-    body += dana_html()
+    body += '<section class="band"><div class="wrap" style="max-width:820px">' + feedback_html('Dhamma library', ['How are you using the library (reading, listening, downloading)?', 'What would make it better, or which voice did you like best?']) + '</div></section>' + dana_html()
     page('library.html', 'Free Dhamma Library: Read & Listen to the Suttas | Vipassana Retreat UK', 'Read, download or listen to eight collections of the Buddha\'s discourses: Dhammapada, Saṁyutta and Aṅguttara Nikāya, Sutta Nipāta, Udāna, Itivuttaka, Thera- and Therīgāthā.', body, 'library.html', 'lily-pond-mist', ld, extra_head=head)
     reader_head = '''<style>.reader{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
 .toc{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}

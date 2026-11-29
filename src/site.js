@@ -43,19 +43,26 @@
   }
 }
 
-// feedback forms: open an email to the team with the answers (no tracking, nothing stored)
+// feedback forms: answers go straight to Sadhama's private feedback sheet (Google Forms), nothing else is collected
+const FB_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSecX8TV3kWxwfo-U9TARwpDssPWiIiWkHCDZJjEJnc8PGhybQ/formResponse';
+const FB = {topic: 'entry.360835631', rating: 'entry.322985553', answers: 'entry.713991253', who: 'entry.1050298097', page: 'entry.1593519344'};
 document.querySelectorAll('form[data-fb]').forEach(f => {
   let stars = 0;
-  const sb = [...f.querySelectorAll('.fb-stars button')];
+  const sb = [...f.querySelectorAll('.fb-stars button')], msg = f.querySelector('.fb-msg'), btn = f.querySelector('button[type=submit]');
   sb.forEach(b => b.addEventListener('click', () => { stars = +b.dataset.v; sb.forEach(x => x.classList.toggle('on', +x.dataset.v <= stars)); }));
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault();
-    const lines = [`Feedback: ${f.dataset.fb}`, stars ? `Rating: ${'★'.repeat(stars)}${'☆'.repeat(5 - stars)} (${stars}/5)` : ''];
-    f.querySelectorAll('textarea').forEach(t => { if (t.value.trim()) lines.push('', t.dataset.q, t.value.trim()); });
-    const who = f.querySelector('[name=who]').value.trim(); if (who) lines.push('', 'From: ' + who);
-    const body = lines.filter((l, i) => l || i > 1).join('\n');
-    if (!stars && lines.length <= 3) { f.querySelector('.fb-msg').textContent = 'Add a rating or a few words first.'; return; }
-    location.href = 'mailto:info@sadhama.com?subject=' + encodeURIComponent(`Feedback: ${f.dataset.fb}`) + '&body=' + encodeURIComponent(body);
-    f.querySelector('.fb-msg').textContent = 'Your email app should open with your feedback ready to send. Thank you!';
+    const parts = [];
+    f.querySelectorAll('textarea').forEach(t => { if (t.value.trim()) parts.push(t.dataset.q + '\n' + t.value.trim()); });
+    if (!stars && !parts.length) { msg.textContent = 'Add a rating or a few words first.'; return; }
+    const d = new FormData();
+    d.append(FB.topic, f.dataset.fb); d.append(FB.rating, stars ? String(stars) : '');
+    d.append(FB.answers, parts.join('\n\n')); d.append(FB.who, f.querySelector('[name=who]').value.trim());
+    d.append(FB.page, location.pathname);
+    btn.disabled = true; msg.textContent = 'Sending…';
+    try {
+      await fetch(FB_URL, {method: 'POST', mode: 'no-cors', body: d});
+      f.innerHTML = '<h2>Thank you</h2><p>Your feedback has reached us. We read every word, and it helps shape what we share next.</p>';
+    } catch (err) { btn.disabled = false; msg.textContent = 'Sorry, that did not send. Please try again, or email info@sadhama.com.'; }
   });
 });
