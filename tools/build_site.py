@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate vipassanaretreat.com as a static site into out/."""
+import datetime
 import json, re, html, sys, shutil
 from pathlib import Path
 import markdown
@@ -965,9 +966,9 @@ a.addEventListener('ended',()=>{const o=get();o[id]={t:0,done:true};put(o);art.c
 
 def build_seo(arts):
     urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html', 'complete-guide.html'] + [f'articles/{a["slug"]}.html' for a in arts]
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>2026-11-27</lastmod></url>\n' for u in urls) + '</urlset>\n'
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     (OUT / 'sitemap.xml').write_text(sm)
-    (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
+    (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\nSitemap: {DOMAIN}/sitemap.xml\n')
 
 if __name__ == '__main__':
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
@@ -977,7 +978,22 @@ if __name__ == '__main__':
     build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_guide(); build_seo(arts)
     # Cloudflare Pages serves /page for /page.html (308): use the clean form in absolute URLs (canonical, og, JSON-LD, sitemap)
     clean = re.compile(r'(https://vipassanaretreat\.com/[^"\'<>\s]*?)\.html')
+    # relative internal links too, so Google never meets a redirect inside the site
+    rel = re.compile(r'((?:href|data-href)=")(?!https?:|mailto:|tel:|#|//)([^"#?]*?)(index)?\.html([#?][^"]*)?"')
+    def _rel(m):
+        path = m.group(2) or ''
+        if m.group(3) and (path == '' or path.endswith('/')):
+            path = path or './'
+        else:
+            path = path + (m.group(3) or '')
+        return f'{m.group(1)}{path}{m.group(4) or ""}"'
+    jrel = re.compile(r'"((?:\.\./)*(?:articles/|library/)?[a-z0-9-]+)\.html(#[^"]*)?"')
     for f in list(OUT.rglob('*.html')) + [OUT / 'sitemap.xml']:
         t = f.read_text(encoding='utf-8'); n = clean.sub(r'\1', t)
+        if f.suffix == '.html':
+            n = rel.sub(_rel, n).replace('href="/retreats/"', 'href="/retreats"').replace('href="/retreats/#', 'href="/retreats#').replace('retreats/#', 'retreats#')
+        if n != t: f.write_text(n, encoding='utf-8')
+    for f in [OUT / 'assets' / 'ananda-data.json']:
+        t = f.read_text(encoding='utf-8'); n = jrel.sub(lambda m: f'"{m.group(1)}{m.group(2) or ""}"', t)
         if n != t: f.write_text(n, encoding='utf-8')
     print('built', len(arts), 'articles')
