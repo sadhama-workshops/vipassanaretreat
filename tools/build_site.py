@@ -15,7 +15,7 @@ PROFILE = 'https://www.wetravel.com/users/sadhama'
 # Brevo subscription form link (Brevo > Contacts > Forms > your form > Share > link). Empty = sign-up hidden.
 BREVO_FORM_URL = 'https://3cda042e.sibforms.com/serve/MUIFAFoC-7B41FIhIknUzWi_EUL8s3z2sYQtNM_B_DoOpqzE-NmmmIELIeGLVuX0svfNNv3IqSGmLw_usAlpmUi1TFNDGW-NdusISRrS0lIUueimXwtAMefntX5Ws7QGxRKr2xcBnGlteih456aRNd4Vgfo1QSX6BYnDFNl0jzzkavaqBGnZ071pFqX61oRiUc4U4OYOFQdzvQm3'
 DATES = [('2027-05-31', '2027-06-06', '31 May – 6 June'), ('2027-07-26', '2027-08-01', '26 July – 1 August'), ('2027-08-30', '2027-09-05', '30 August – 5 September')]
-NAV = [('retreats.html', 'Retreats & booking'), ('testimonials.html', 'Reviews'), ('gallery.html', 'Gallery'), ('articles.html', 'Articles'), ('ask-ananda.html', 'Ask Ananda'), ('library.html', 'Dhamma library'), ('timer.html', 'Meditation timer'), ('teacher.html', 'Teacher')]
+NAV = [('retreats.html', 'Retreats & booking'), ('testimonials.html', 'Reviews'), ('gallery.html', 'Gallery'), ('articles.html', 'Articles'), ('ask-ananda.html', 'Ask Ananda'), ('library.html', 'Dhamma library'), ('timer.html', 'Meditation timer'), ('complete-guide.html', 'Online course'), ('teacher.html', 'Teacher')]
 
 def book_btn(label='Book your place', cls='btn book', extra='', uuid=None):
     u = uuid or WT['vip']
@@ -72,8 +72,8 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 <footer><div class="wrap"><div class="cols">
 <div><img src="{up}assets/sadhama-logo-white-lg.png" width="160" height="99" alt="Sadhama" style="margin-bottom:14px"><p>Silent Insight Vipassana retreats in nature, on the River Thames at Hardwick Estate, Oxfordshire. Run by <a href="https://sadhama.com" rel="noopener">Sadhama</a>.</p></div>
 <div><h4>Retreats</h4><ul><li><a href="{up}retreats.html">2027 dates &amp; booking</a></li><li><a href="{up}articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat?</a></li><li><a href="{up}articles/silent-retreat-near-london.html">Silent retreat near London</a></li><li><a href="https://sadhama.com" rel="noopener">Yoga, sweat lodge &amp; other retreats ↗</a></li><li><a href="https://sadhama.com/online-programmes-2/" rel="noopener">Sadhama online courses ↗</a></li></ul></div>
-<div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}articles.html">All articles</a></li></ul></div>
-<div><h4>Contact</h4><ul><li>info@sadhama.com</li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="https://www.instagram.com/sadhamayoga/" rel="noopener">Instagram</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}complete-guide.html">Complete Guide to Vipassana (online course)</a></li><li><a href="{up}articles.html">All articles</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:info@sadhama.com">info@sadhama.com</a></li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="mailto:info@sadhama.com">Write to us</a></li></ul>{social_html('social foot-social')}</div>
 </div><p class="small" style="margin-top:28px;opacity:.75">Sutta translations by Bhikkhu Sujato, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
 {book_btn('Book a retreat', 'btn book float-book')}
 <script>window.NL_ACTION={json.dumps(BREVO_FORM_URL)};</script><script src="{up}assets/site.js"></script>{scripts}
@@ -547,7 +547,216 @@ def guide_offer_html():
     return ('<section class="lk-l guide"><p class="lk-meta">Ready to go deeper?</p><h2>The Complete Guide to Vipassana Meditation</h2>'
             '<p>Dmitry\'s full online course, recorded straight after a 21-day intensive retreat: learn insight meditation step by step at home, at your own pace, with yoga to make sitting easy.</p>'
             '<ul class="ticks"><li>The roots and meaning of insight meditation, and how to set up your practice</li><li>Clear meditation instructions, and the attitude that makes them work</li><li>Four guided meditations, adding one object at a time, up to the fifth object for the adventurous</li><li>Three Vipassana Yoga sets for pain-free sitting, each recorded after a month-long retreat</li><li>The hindrances: why the obstacles of meditation are the obstacles of life</li><li>A closing lesson on the karma of prosperity, with a loving-kindness meditation</li></ul>'
-            f'<p><a class="btn book" href="{GUIDE_URL}" target="_blank" rel="noopener">See the Complete Guide · £77</a> <a href="https://sadhama.com/online-programmes-2/" rel="noopener" style="margin-left:12px">All Sadhama online courses →</a></p></section>')
+            f'<p><a class="btn book" href="complete-guide.html">Discover the Complete Guide · £77</a> <a href="https://sadhama.com/online-programmes-2/" rel="noopener" style="margin-left:12px">All Sadhama online courses →</a></p></section>')
+
+# ---------- Complete Guide to Vipassana Meditation (online course sales page) ----------
+GUIDE_PAGE = 'complete-guide.html'
+GUIDE_VIDEO = 'ye0U6QKSZhs'
+SOCIAL = [('Instagram', 'https://www.instagram.com/sadhamayoga/',
+           '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>'),
+          ('Facebook', 'https://www.facebook.com/sadhamayoga/',
+           '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.6V21z"/></svg>'),
+          ('YouTube', 'https://www.youtube.com/channel/UCWyHUGYlJ9egYGGUe-HIUsQ',
+           '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>')]
+def social_html(cls='social'):
+    return f'<p class="{cls}">' + ''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="Sadhama on {n}">{svg}<span>{n}</span></a>' for n, u, svg in SOCIAL) + '</p>'
+
+GUIDE_STAGES = [
+    ('Stage 1', 'Foundations', 'Understand what insight meditation is, and set up a practice that lasts.', [
+        ('Introduction to the practice of insight meditation', 'Where vipassana comes from, what it is for, and why it needs no belief, only honest looking.'),
+        ('Yoga strategy: the method of the seven priorities', 'How to use yoga so that sitting becomes easier, not another thing to be good at.'),
+        ('Setting up the workflow of your meditation', 'Where, when and how long: building a daily rhythm that survives real life.'),
+        ('Yoga guidelines, health contraindications and restrictions', 'Practise safely, whatever your body is like today.')]),
+    ('Stage 2', 'Learning to sit', 'The method itself, step by step, with your first guided sits.', [
+        ('Yoga for meditation: first practice', 'A set recorded after a month-long retreat, to open the hips and settle the back.'),
+        ('Meditation practice instructions', 'Noting, rising and falling, and the attitude that makes the instructions work.'),
+        ('Guided meditation 1', 'Your first sit with Dmitry: one simple object, and coming back again and again.')]),
+    ('Stage 3', 'Meeting the mind', 'When it gets interesting: obstacles, and adding new objects one at a time.', [
+        ('Yoga for meditation: second practice', 'A deeper set for longer sits.'),
+        ('The obstacles of meditation are the hindrances of life', 'Desire, ill will, sleepiness, restlessness and doubt, and how to meet each one, on the cushion and off it.'),
+        ('Guided meditation 2', 'A second object of attention is added.'),
+        ('Yoga for meditation: third practice', 'A short daily sequence to keep for good.')]),
+    ('Stage 4', 'Going deeper', 'Taking the practice further, and into the rest of your life.', [
+        ('Guided meditation: introducing the fourth object', 'Widening awareness while keeping it precise.'),
+        ('Advancing your meditation: the fifth object', 'For the adventurous: the next step in the retreat method.'),
+        ('The karma of prosperity, and a loving-kindness meditation', 'Generosity, intention, and a closing mettā to seal the course.')]),
+]
+GUIDE_QUOTES = [
+    ('John M.', 'Dmitry is an excellent teacher and it is clear that he lives what he teaches. The authenticity is obvious.'),
+    ('Karen S.', 'I feel the teachings will stay with me for a lifetime. I learnt so much in a simple, practical and humorous way.'),
+    ('Sahra W.', 'I am now doing daily meditation and trying to fit yoga in when I can as a result. It has helped me to let go and make peace with a lot of things.'),
+    ('Isabella H.', 'Wasn\'t sure I could manage seven days of silence and meditation, but the retreat is done in a way that it never felt too much.'),
+]
+GUIDE_FAQ = [
+    ('I have never meditated. Is this for me?', 'Yes. The course starts from the very beginning and adds one step at a time. Experienced meditators also use it to refresh the method and go deeper with the fourth and fifth objects.'),
+    ('Do I need to be a Buddhist, or believe anything?', 'No. Vipassana is a practical training of attention: you simply look at what is happening, as it is. People of every faith, and of none, practise it.'),
+    ('How much time does it take?', 'The course is designed so you can learn the method in about a week, then keep coming back to it. The guided meditations and yoga sets become a daily practice: twenty to forty minutes a day is a lovely start.'),
+    ('I have a stiff back, knees or hips. Can I do the yoga?', 'The yoga is gentle and made for meditators. A whole lesson covers contraindications and how to adapt each practice. If you have a medical condition, check with your doctor first.'),
+    ('How do I access the course?', 'After you sign up you get your own login on Sadhama\'s course platform, and can watch and listen in your browser or on your phone, at your own pace.'),
+    ('Is it the same as coming on retreat?', 'Nothing quite replaces a week of silence by the river. But the course teaches the same method we use on retreat, so it is perfect preparation, and the best way to keep your practice alive afterwards.'),
+    ('I have a question before I join.', 'Write to us at <a href="mailto:info@sadhama.com">info@sadhama.com</a>. Dmitry or Karen will answer personally.'),
+]
+GUIDE_HEAD = '''<style>
+.cg-hero{position:relative;color:#fff;overflow:hidden;min-height:min(86vh,720px);display:grid;align-items:end}
+.cg-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.cg-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,25,20,.75) 0%,rgba(10,25,20,.35) 70%),linear-gradient(180deg,rgba(10,25,20,0) 40%,rgba(10,25,20,.7) 100%)}
+.cg-hero .wrap{position:relative;z-index:1;padding-block:clamp(40px,8vw,90px)}
+.cg-hero h1{color:#fff;font-size:clamp(36px,6vw,64px);line-height:1.05;margin:.15em 0 .3em;max-width:16ch}
+.cg-hero .lede{color:#f3efe6;max-width:40ch;font-size:clamp(18px,2.2vw,22px)}
+.cg-kicker{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.cg-cta{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:22px}
+.cg-cta a.link{color:#fff;font:15px var(--sans)}
+.cg-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;font:14px var(--sans);opacity:.95}
+.cg-facts li::before{content:"✓ ";color:var(--sun)}
+.cg-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;text-align:center}
+.cg-trust b{display:block;font:600 clamp(26px,3.4vw,36px) var(--serif);color:var(--oak)}
+.cg-trust span{font:14px var(--sans);color:var(--soft)}
+.cg-video{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;max-width:900px;margin:0 auto;box-shadow:0 20px 50px rgba(20,40,30,.2)}
+.cg-video img,.cg-video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.cg-video button{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer;display:grid;place-items:center;color:#fff}
+.cg-video button span{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--sun);font-size:30px;padding-left:6px;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .2s}
+.cg-video button:hover span{transform:scale(1.07)}
+.cg-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.cg-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,30px)}
+.cg-card h3{margin-top:0}
+.cg-not li::before{background:var(--line)!important}
+.cg-pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.cg-pillars .cg-card p:last-child{margin-bottom:0}
+.cg-num{font:600 13px var(--sans);color:var(--sun-deep);letter-spacing:.08em;text-transform:uppercase}
+.cg-stage{border:1px solid var(--line);border-radius:18px;background:var(--paper);margin:0 0 14px;overflow:hidden}
+.cg-stage summary{position:relative;cursor:pointer;list-style:none;padding:20px 56px 20px 24px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.cg-stage summary::-webkit-details-marker{display:none}
+.cg-stage summary h3{margin:0;font-size:clamp(20px,2.6vw,24px)}
+.cg-stage summary p{margin:4px 0 0;color:var(--soft);flex-basis:100%;font-size:16px}
+.cg-stage summary::after{content:"+";position:absolute;right:24px;top:16px;font:400 26px var(--sans);color:var(--oak)}
+.cg-stage[open] summary::after{content:"–"}
+.cg-stage ol{margin:0;padding:0 24px 20px 24px;list-style:none;counter-reset:none}
+.cg-stage li{padding:12px 0;border-top:1px solid var(--line)}
+.cg-stage li b{display:block;font-weight:600}
+.cg-stage li span{color:var(--soft);font-size:16px}
+.cg-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.cg-quotes blockquote{margin:0;background:var(--paper);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.cg-quotes blockquote p{font:italic 18px/1.5 var(--serif);margin:0 0 10px}
+.cg-quotes cite{font:600 14px var(--sans);font-style:normal;color:var(--soft)}
+.cg-price{max-width:560px;margin:0 auto;background:var(--paper);border:2px solid var(--oak);border-radius:24px;padding:clamp(24px,4vw,40px);text-align:center;box-shadow:0 20px 50px rgba(20,40,30,.12)}
+.cg-price .amt{font:600 clamp(48px,7vw,64px)/1 var(--serif);color:var(--oak);margin:.2em 0 .1em}
+.cg-price .ticks{text-align:left;margin:22px 0}
+.cg-price .btn{width:100%;justify-content:center;font-size:18px}
+.cg-free{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.cg-free a.cg-card{text-decoration:none;color:inherit;display:block}
+.cg-free a.cg-card:hover{border-color:var(--oak)}
+.cg-sticky{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(20,40,30,.12);padding:10px max(16px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center;transform:translateY(110%);transition:transform .3s}
+.cg-sticky.on{transform:none}
+.cg-sticky p{margin:0;font:15px var(--sans)}
+.cg-sticky .btn{min-height:44px;padding:10px 18px}
+@media(max-width:560px){.cg-sticky p{display:none}.cg-sticky .btn{flex:1;justify-content:center}}
+body:has(.cg-sticky) .float-book{display:none}
+</style>'''
+
+def build_guide():
+    stages = ''
+    for i, (lbl, name, sub, lessons) in enumerate(GUIDE_STAGES):
+        lis = ''.join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in lessons)
+        stages += (f'<details class="cg-stage"{" open" if i == 0 else ""}><summary><span class="cg-num">{lbl}</span><h3>{name}</h3><p>{sub} · {len(lessons)} lessons</p></summary><ol>{lis}</ol></details>')
+    quotes = ''.join(f'<blockquote><p>“{html.escape(q)}”</p><cite>{n} · Insight Vipassana retreat</cite></blockquote>' for n, q in GUIDE_QUOTES)
+    faq = ''.join(f'<details class="faq-item"><summary>{q}</summary><p>{a}</p></details>' for q, a in GUIDE_FAQ)
+    buy = lambda label='Start the course · £77', cls='btn book': f'<a class="{cls}" href="{GUIDE_URL}" target="_blank" rel="noopener">{label}</a>'
+    body = (
+f'<section class="cg-hero">{img("dmitry-teaching", ALT["dmitry-teaching"], eager=True)}<div class="wrap">'
+'<p class="cg-kicker">Online course with Dmitry Glazkov</p>'
+'<h1>The Complete Guide to Vipassana Meditation</h1>'
+'<p class="lede">Learn insight meditation at home, step by step, the way we teach it on retreat. Recorded straight after a 21-day silent retreat.</p>'
+f'<div class="cg-cta">{buy()}<a class="link" href="#watch">▶ Watch the introduction</a></div>'
+'<ul class="cg-facts"><li>14 lessons</li><li>4 guided meditations</li><li>3 yoga sets for meditators</li><li>At your own pace</li></ul>'
+'</div></section>'
+
+'<section class="band" style="padding-block:clamp(28px,4vw,44px)"><div class="wrap cg-trust">'
+'<div><b>16+ years</b><span>Dmitry\'s own practice</span></div><div><b>35+</b><span>retreats led</span></div>'
+'<div><b>1,700+</b><span>people taught</span></div><div><b>★ 4.9</b><span>from 250+ retreat reviews</span></div></div></section>'
+
+'<section class="band mist" id="watch"><div class="wrap">'
+'<h2 style="text-align:center">A quiet way in</h2><p class="lede" style="text-align:center;max-width:60ch;margin:0 auto 28px">Many of us know we would feel better if we meditated. Few of us were ever shown how, clearly, by someone who practises deeply themselves. This course is that teaching, made to sit with at home.</p>'
+f'<div class="cg-video" data-yt="{GUIDE_VIDEO}"><img src="https://i.ytimg.com/vi/{GUIDE_VIDEO}/hqdefault.jpg" alt="Dmitry introducing the Complete Guide to Vipassana Meditation" loading="lazy">'
+'<button type="button" aria-label="Play the introduction video"><span>▶</span></button></div>'
+'</div></section>'
+
+'<section class="band"><div class="wrap"><h2>Is this course for you?</h2><div class="cg-two">'
+'<div class="cg-card"><h3>It is, if…</h3><ul class="ticks">'
+'<li>you would like a calmer, clearer mind, and a practice that actually lasts</li>'
+'<li>you have tried apps, but want a real method and a real teacher</li>'
+'<li>you are curious about vipassana but not ready for a week of silence yet</li>'
+'<li>you have sat a retreat (with us, or a 10-day course elsewhere) and want to keep going at home</li>'
+'<li>sitting is uncomfortable, and you would like it not to be</li></ul></div>'
+'<div class="cg-card"><h3>Perhaps not, if…</h3><ul class="ticks cg-not">'
+'<li>you are looking for a quick fix or a relaxation track</li>'
+'<li>you would rather be told what to experience than look for yourself</li>'
+'<li>you are going through a mental health crisis: please speak to your doctor first, and write to us if you would like to talk it through</li></ul>'
+'<p class="small muted" style="margin:16px 0 0">No belief is needed, and no experience. Just a willingness to look honestly.</p></div>'
+'</div></div></section>'
+
+'<section class="band mist"><div class="wrap"><h2>What students often notice</h2>'
+'<p class="lede" style="max-width:62ch">Insight meditation is not about escaping life. It is about seeing it clearly. With regular practice, people tell us they find:</p>'
+'<div class="cg-pillars" style="margin-top:22px">'
+'<div class="cg-card"><h3>Less stress, more space</h3><p>Worries still come, but they no longer run the show. There is room to breathe around them.</p></div>'
+'<div class="cg-card"><h3>A clearer head</h3><p>Better focus, kinder decisions, less noise. You learn to see thoughts as thoughts.</p></div>'
+'<div class="cg-card"><h3>At home in the body</h3><p>Pain-free sitting, steadier energy, and a body that feels like a friend rather than an obstacle.</p></div>'
+'<div class="cg-card"><h3>Emotional balance</h3><p>Difficult feelings are met with patience instead of fear, and they pass more easily.</p></div>'
+'</div></div></section>'
+
+'<section class="band"><div class="wrap"><h2>Why this course works</h2><div class="cg-pillars">'
+'<div class="cg-card"><p class="cg-num">One</p><h3>An authentic method</h3><p>Dmitry teaches the insight tradition that is the most widely practised in Burma and Thailand: the one monks themselves practise and study at the great Buddhist universities. Nothing watered down, nothing invented.</p></div>'
+'<div class="cg-card"><p class="cg-num">Two</p><h3>One step at a time</h3><p>Just as on retreat, each guided meditation adds a single new object of attention. You never have to take in more than you are ready for.</p></div>'
+'<div class="cg-card"><p class="cg-num">Three</p><h3>Yoga made for meditators</h3><p>Three yoga sets, each recorded after a month-long retreat, and the seven-priorities method to protect hips, knees and lower back, so you can sit with ease.</p></div>'
+'</div></div></section>'
+
+f'<section class="band mist" id="curriculum"><div class="wrap" style="max-width:860px"><h2>What you will learn</h2><p class="lede">Fourteen lessons in four stages. Open each stage to see inside.</p>{stages}'
+f'<p style="text-align:center;margin-top:26px">{buy()}</p></div></section>'
+
+'<section class="band"><div class="wrap split">'
+f'{img("circle-dmitry", ALT["circle-dmitry"], sizes="(max-width:820px) 100vw, 560px")}'
+'<div><p class="cg-kicker" style="color:var(--sun-deep)">Your teacher</p><h2>Dmitry Glazkov</h2>'
+'<p>Dmitry has practised vipassana for more than sixteen years and taught for over eleven. Every year he sits a month-long or 21-day intensive retreat himself. He recorded this course straight after one of them, meditating up to sixteen hours a day, while the practice was at its freshest.</p>'
+'<p>He teaches at the Indriya Retreat Centre in Thailand, and with his wife Karen founded Sadhama, where they have welcomed more than 1,700 people on retreat by the River Thames.</p>'
+'<p>“I don\'t offer my personal experience,” he says. “I give tools, so that your own unique personality can see its own inner wisdom.”</p>'
+'<p><a href="teacher.html">More about Dmitry →</a></p></div></div></section>'
+
+f'<section class="band mist"><div class="wrap"><h2>What students say about learning with Dmitry</h2><p class="small muted" style="margin:-6px 0 22px">From guests on our silent retreats, where Dmitry teaches the same method.</p><div class="cg-quotes">{quotes}</div>'
+'<p style="margin-top:22px"><a href="testimonials.html">Read all 250+ reviews →</a></p></div></section>'
+
+'<section class="band" id="join"><div class="wrap"><div class="cg-price">'
+'<p class="cg-kicker" style="color:var(--sun-deep)">The Complete Guide to Vipassana Meditation</p>'
+'<p class="amt">£77</p><p class="small muted" style="margin:0">One payment · learn at your own pace</p>'
+'<ul class="ticks"><li>14 video and audio lessons with Dmitry</li><li>4 guided meditations, building one object at a time</li><li>3 Vipassana Yoga sets for pain-free sitting</li>'
+'<li>The hindrances, and how to work with them in daily life</li><li>A closing teaching on generosity, with a loving-kindness meditation</li><li>Watch in your browser or on your phone</li></ul>'
+f'{buy("Start the course")}<p class="small muted" style="margin:14px 0 0">Questions first? <a href="mailto:info@sadhama.com">info@sadhama.com</a>. We answer personally.</p>'
+'</div></div></section>'
+
+'<section class="band mist"><div class="wrap"><h2>Not quite ready? Start for free</h2><p class="lede" style="max-width:60ch">There is no hurry. Try a little of Dmitry\'s teaching first, and come back whenever it feels right.</p><div class="cg-free">'
+'<a class="cg-card" href="loving-kindness.html"><h3>Loving-kindness course</h3><p>Six free sessions recorded live on retreat: talks and guided mettā.</p><p class="small" style="margin:0;color:var(--sun-deep)">Begin →</p></a>'
+'<a class="cg-card" href="timer.html"><h3>Meditation timer</h3><p>Sit at home with the Burmese gong we use at Hardwick.</p><p class="small" style="margin:0;color:var(--sun-deep)">Open the timer →</p></a>'
+'<a class="cg-card" href="articles/noting-meditation-rising-falling.html"><h3>Noting meditation</h3><p>A simple written guide to the rising and falling of the belly.</p><p class="small" style="margin:0;color:var(--sun-deep)">Read →</p></a>'
+'</div></div></section>'
+
+f'<section class="band"><div class="wrap" style="max-width:820px"><h2>Questions</h2><div class="faq">{faq}</div></div></section>'
+
+'<section class="band mist"><div class="wrap cta-box" style="max-width:820px;margin:0 auto;text-align:center;flex-direction:column;align-items:center">'
+'<p>“If you don\'t study the diamond itself, how are you going to know what diamond is?” Begin your practice today.</p>'
+f'<p>{buy()}</p><p class="small" style="margin:12px 0 0">Or come and sit with us in person: <a href="retreats.html">silent retreats at Hardwick and in Thailand</a>.</p></div></section>'
+
++ f'<div class="cg-sticky" id="cg-sticky" aria-hidden="true"><p><b>Complete Guide to Vipassana</b> · £77</p>{buy("Start the course")}</div>')
+    js = f'''<script>{{const v=document.querySelector('.cg-video');if(v)v.querySelector('button').addEventListener('click',()=>{{v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/{GUIDE_VIDEO}?autoplay=1&rel=0" title="Introduction to the Complete Guide to Vipassana Meditation" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}});
+const s=document.getElementById('cg-sticky'),h=document.querySelector('.cg-hero'),j=document.getElementById('join');
+if(s&&'IntersectionObserver' in window){{let hv=true,jv=false;const up=()=>{{const on=!hv&&!jv;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true')}};
+new IntersectionObserver(e=>{{hv=e[0].isIntersecting;up()}}).observe(h);new IntersectionObserver(e=>{{jv=e[0].isIntersecting;up()}}).observe(j)}}}}</script>'''
+    ld = [{"@context": "https://schema.org", "@type": "Course", "name": "The Complete Guide to Vipassana Meditation",
+           "description": "An online course in insight (vipassana) meditation with Dmitry Glazkov: 14 lessons, 4 guided meditations and 3 yoga sets for meditators, recorded after a 21-day silent retreat.",
+           "provider": ORG, "instructor": AUTHOR, "inLanguage": "en", "url": DOMAIN + "/" + GUIDE_PAGE, "image": DOMAIN + "/img/dmitry-teaching.jpg",
+           "offers": {"@type": "Offer", "price": "77", "priceCurrency": "GBP", "category": "Paid", "url": GUIDE_URL, "availability": "https://schema.org/InStock"},
+           "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "P7D"}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in GUIDE_FAQ]}]
+    page(GUIDE_PAGE, 'The Complete Guide to Vipassana Meditation: Online Course | Vipassana Retreat UK',
+         'Learn insight (vipassana) meditation at home with teacher Dmitry Glazkov: 14 lessons, 4 guided meditations and 3 yoga sets for pain-free sitting. £77, at your own pace.',
+         body, GUIDE_PAGE, 'dmitry-teaching', ld, scripts=js, extra_head=GUIDE_HEAD)
 
 # ---------- meditation timer ----------
 GUIDED = [
@@ -589,7 +798,7 @@ def build_timer():
 '<h1>Meditation timer with a Burmese gong</h1>'
 '<p class="lede">Sit at home the way we sit at Hardwick: one deep gong to begin, quiet in between, three gongs to close. Free, no app, nothing to sign up for.</p>'
 '<div class="mt-card">'
-'<div class="mt-done" id="mt-done" hidden><p id="mt-done-msg" style="margin:0"></p></div>'
+'<div class="mt-done" id="mt-done" hidden><p id="mt-done-msg" style="margin:0"></p><p class="small" style="margin:8px 0 0">Enjoying sitting? Learn the full method with Dmitry in <a href="complete-guide.html">the Complete Guide to Vipassana Meditation</a>.</p></div>'
 '<div id="mt-form">'
 '<div class="mt-row mt-mode"><div class="mt-chips"><button type="button" class="mt-chip" data-mode="silent" aria-pressed="true">Silent sitting</button><button type="button" class="mt-chip" data-mode="guided" aria-pressed="false">Guided loving-kindness</button></div></div>'
 '<div class="mt-silent">'
@@ -622,7 +831,7 @@ f'<div class="mt-row"><span class="mt-lbl">Settle in first</span><div class="mt-
 '<p>New to the method? Read <a href="articles/noting-meditation-rising-falling.html">noting meditation: rising and falling</a>, or try <a href="articles/walking-meditation-how-to.html">walking meditation</a> between sits. And when you are ready to go deeper, come and <a href="retreats.html">sit with us for seven days by the Thames</a>.</p>'
 '<p>Would you like to go deeper into loving-kindness? Our free <a href="loving-kindness.html">short course in loving-kindness</a> gathers all three evening talks and meditations with a few short teachings from the retreat.</p>'
 '<p class="small muted">Your sits are counted on this device only; nothing is sent anywhere. The gong is a deep, slow Burmese-style gong, like those that call meditators to the hall in Myanmar, and on our Sadhama silent retreats at Hardwick and in Thailand.</p>'
-'</div>' + feedback_html('Meditation timer', ['What do you enjoy about the timer?', 'What would make it better for you?']) + '</div></section>' + dana_html() +
+'</div>' + guide_offer_html() + feedback_html('Meditation timer', ['What do you enjoy about the timer?', 'What would make it better for you?']) + '</div></section>' + dana_html() +
 '<div class="mini" id="mini" hidden role="region" aria-label="Meditation in progress"><div class="mini-info"><strong id="mini-title">Meditation</strong><span id="mini-status"></span></div>'
 '<div class="mini-btns"><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-stop" type="button" aria-label="End">■</button></div></div>')
     ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Meditation timer with Burmese gong", "url": DOMAIN + "/timer.html",
@@ -671,8 +880,7 @@ def build_course():
             '<p class="lede">Every evening on retreat, as the sun goes down over the meadow, we put the noting aside for half an hour and practise mettā, loving-kindness. These are the real recordings from our May 2026 retreat: three evening talks, three guided meditations, and three short teachings from the day talks.</p>'
             '<p>Take one session a day, or come back to whichever one you need. Sit comfortably, somewhere you won\'t be disturbed. The recordings were made live in the marquee, so you will hear the birds, the wind and, now and then, a passing shower. Your place in each recording is remembered on this device.</p>'
             f'{lessons}'
-            + feedback_html('Loving-kindness course', ['Which session spoke to you most?', 'What did you find most helpful?', 'Was anything unclear, too long or missing?', 'What would you like us to share next?']) +
-            guide_offer_html() +
+            + guide_offer_html() + feedback_html('Loving-kindness course', ['Which session spoke to you most?', 'What did you find most helpful?', 'Was anything unclear, too long or missing?', 'What would you like us to share next?']) +
             '<div class="lk-l" style="background:var(--mist);border:0"><h2>Carry it with you</h2><p>Loving-kindness grows with use. Try it in the queue, in traffic, with the person who annoys you most. May all beings be happy. May all beings be free.</p>'
             f'<p><a class="btn ghost" href="timer.html">Open the meditation timer</a> {book_btn("Sit with us in 2027")}</p></div>'
             '<p class="small muted">Talks and guided meditations by Dmitry Glazkov, Sadhama, recorded in May 2026. Please listen and share freely; do not re-upload elsewhere. Sutta references: Bhikkhu Sujato\'s translation on SuttaCentral.</p>'
@@ -694,7 +902,7 @@ a.addEventListener('ended',()=>{const o=get();o[id]={t:0,done:true};put(o);art.c
          body, '', 'fb-marquee-sunset', ld, scripts=js, extra_head=COURSE_HEAD)
 
 def build_seo(arts):
-    urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html'] + [f'articles/{a["slug"]}.html' for a in arts]
+    urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html', 'complete-guide.html'] + [f'articles/{a["slug"]}.html' for a in arts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>2026-11-27</lastmod></url>\n' for u in urls) + '</urlset>\n'
     (OUT / 'sitemap.xml').write_text(sm)
     (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
@@ -704,7 +912,7 @@ if __name__ == '__main__':
     for f in ('site.css', 'site.js', 'ananda.js', 'reader.js', 'tts-worker.js', 'timer.js'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
     arts = load_articles()
-    build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_seo(arts)
+    build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_guide(); build_seo(arts)
     # Cloudflare Pages serves /page for /page.html (308): use the clean form in absolute URLs (canonical, og, JSON-LD, sitemap)
     clean = re.compile(r'(https://vipassanaretreat\.com/[^"\'<>\s]*?)\.html')
     for f in list(OUT.rglob('*.html')) + [OUT / 'sitemap.xml']:

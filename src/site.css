@@ -231,3 +231,15 @@ body.has-mini .nl-pop{display:none}body.has-mini .float-book{display:none}
 .fb-stars{display:flex;gap:4px;margin:6px 0 18px}.fb-stars button{background:none;border:0;font-size:32px;line-height:1;color:var(--line);cursor:pointer;padding:2px}
 .fb-stars button.on{color:var(--sun)}
 .more-sadhama{margin-top:26px;padding:18px 22px;border-left:3px solid var(--sun);background:var(--paper);border-radius:0 14px 14px 0}.more-sadhama h3{margin:0 0 6px;font-size:18px}.more-sadhama p{margin:0}
+/* social links */
+.social{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:inherit;text-decoration:none;font:14px var(--sans)}
+.social a:hover{background:rgba(255,255,255,.12)}
+.social svg{width:20px;height:20px}
+.social.on-light a{border-color:var(--line)}.social.on-light a:hover{background:var(--mist)}
+/* course-offer card (used on several pages) */
+.lk-l{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);margin:0 0 18px}
+.lk-l h2{margin:.1em 0 .2em;font-size:clamp(22px,3vw,28px)}
+.lk-meta{font:13px var(--sans);color:var(--soft);letter-spacing:.02em}
+.lk-l.guide{border:2px solid var(--oak);margin-top:32px}
+.lk-l.guide .ticks{margin:14px 0 22px}
