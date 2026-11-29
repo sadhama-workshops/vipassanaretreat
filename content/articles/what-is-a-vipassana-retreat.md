@@ -53,7 +53,7 @@ The schedule follows the rhythm of a monastery. A bell tells you where to be, so
 - Meditation instructions, then walking and sitting through the morning
 - Lunch and rest
 - Walking and sitting through the afternoon, with another Dhamma talk and optional teacher interviews
-- Evening Dhamma talk or loving-kindness (*mettā*) meditation
+- Guided loving-kindness (*mettā*) meditation
 - 21:30 sleep
 
 The full timetable is on our [retreats page](/retreats/).
