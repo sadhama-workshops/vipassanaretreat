@@ -2,14 +2,25 @@
 VOICE: quiet, warm, unhurried; a teacher speaking, not a brochure.
 IDEA: dawn at Hardwick — white marquee under the old oak, mist on the meadow, the bell that tells you where to be.
 PICTURE: full-bleed retreat photographs (own photos), the timetable with large hanging times.
-COLOUR and TYPE: mist white and dawn blue ground, deep oak green ink, Sadhama orange only for booking; Newsreader + Instrument Sans.
+COLOUR and TYPE: warm sandstone white ground (Dhamek Stupa), Sadhama brush-orange gradient for actions, deep oak green ink, Sadhama orange only for booking; Newsreader + Instrument Sans.
 LAYOUT: wide photographic bands, a calm 68ch reading column, cards that end together; stacks under 600px.
 */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-ext-opsz-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light dark;
---bg:light-dark(#f7f9fa,#0e1714);--paper:light-dark(#ffffff,#15211c);--mist:light-dark(#e6eef3,#1b2a24);
---ink:light-dark(#18302a,#e5ede8);--soft:light-dark(#4b6158,#a9bbb2);--line:light-dark(#d3dee2,#2a3c35);
---oak:light-dark(#1f3a2e,#9fd0b4);--sky:light-dark(#cfe0ec,#22343f);--sun:#e8743b;--sun-ink:#ffffff;--sun-deep:light-dark(#b8521f,#ff9a66);
---serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:14px}
+--bg:light-dark(#fbf8f3,#0f1613);--paper:light-dark(#ffffff,#161f1b);--mist:light-dark(#f2ebdf,#1b2620);
+--ink:light-dark(#1b2f28,#e8ede9);--soft:light-dark(#56645c,#aebbb3);--line:light-dark(#e6dccd,#2c3a33);
+--oak:light-dark(#1f3a2e,#a6d3b9);--sky:light-dark(#efe5d6,#22302a);--sun:#e0661c;--sun-ink:#ffffff;--sun-deep:light-dark(#b4480f,#ff9a66);
+--stone:light-dark(#a87a4c,#c9a37b);--brand:linear-gradient(100deg,#f79610 0%,#ef5a12 55%,#e3340e 100%);
+--btn:linear-gradient(100deg,#dc6418 0%,#cf3c10 100%);
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px;
+--shadow:0 1px 2px rgba(40,30,15,.05),0 10px 30px rgba(40,30,15,.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -243,3 +254,62 @@ body.has-mini .nl-pop{display:none}body.has-mini .float-book{display:none}
 .lk-meta{font:13px var(--sans);color:var(--soft);letter-spacing:.02em}
 .lk-l.guide{border:2px solid var(--oak);margin-top:32px}
 .lk-l.guide .ticks{margin:14px 0 22px}
+
+/* ===== Design system 2026: Dhamek Stupa friezes + Sadhama brush ===== */
+h1,h2,h3{font-weight:560;letter-spacing:-.012em;font-optical-sizing:auto}
+h1{font-weight:520}
+.lede,.prose,.quote p,.rv-text{font-optical-sizing:auto}
+/* actions: the Sadhama brush-orange gradient */
+.btn.book{background:var(--btn);box-shadow:0 6px 18px rgba(207,60,16,.22);transition:transform .2s,box-shadow .2s,filter .2s}
+.btn.book:hover{background:var(--btn);filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 10px 24px rgba(207,60,16,.3)}
+.btn.ghost{border-width:1.5px}
+/* ornament primitives (colour from currentColor) */
+.orn{display:block;color:var(--stone);background:currentColor;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:auto 100%;mask-size:auto 100%}
+.orn-scroll{height:30px;-webkit-mask-image:url(orn/stupa-scroll.svg);mask-image:url(orn/stupa-scroll.svg)}
+.orn-lattice{height:24px;-webkit-mask-image:url(orn/stupa-lattice.svg);mask-image:url(orn/stupa-lattice.svg)}
+.orn-petals{height:12px;-webkit-mask-image:url(orn/stupa-petals.svg);mask-image:url(orn/stupa-petals.svg)}
+.orn-div{display:flex;align-items:center;gap:16px;max-width:420px;margin:0 auto 26px;color:var(--stone)}
+.orn-div::before,.orn-div::after{content:"";flex:1;height:1px;background:currentColor;opacity:.55}
+.orn-div i{width:30px;height:30px;background:currentColor;-webkit-mask:url(orn/rosette.svg) center/contain no-repeat;mask:url(orn/rosette.svg) center/contain no-repeat}
+/* header: a fine lotus-petal frieze, like the stupa's base band */
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:7px;background:#c9a37b;opacity:.55;-webkit-mask:url(orn/stupa-petals.svg) repeat-x center/auto 100%;mask:url(orn/stupa-petals.svg) repeat-x center/auto 100%;pointer-events:none}
+/* heroes: carved lotus-vine frieze along the lower edge */
+.hero::before,.page-hero::before,.cg-hero::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:10px;height:26px;background:#fff;opacity:.5;-webkit-mask:url(orn/stupa-scroll.svg) repeat-x center/auto 100%;mask:url(orn/stupa-scroll.svg) repeat-x center/auto 100%;pointer-events:none}
+.hero .wrap,.page-hero .wrap{padding-bottom:max(56px,clamp(32px,6vw,72px))}
+/* section headings carry one Sadhama brush stroke */
+.band h2::after,.band h1::after,.article h1::after{width:92px;content:"";display:block;width:92px;height:11px;margin-top:.32em;background:var(--brand);-webkit-mask:url(orn/brush-line.png) no-repeat left center/100% 100%;mask:url(orn/brush-line.png) no-repeat left center/100% 100%;opacity:.95}
+.band h2[style*="center"]::after,.band .center h2::after,[style*="text-align:center"]>h2::after,.cta-box h2::after{margin-left:auto;margin-right:auto}
+:where(.card,.lk-l,.mt-done,.cg-price,.cg-card,.fb,.bb-in,.mt-card,.quote,.rv,.th,.why-c,.inc>div,.date-card,.more-sadhama,.lb,.nl-pop) h2::after,.prose h2::after{display:none}
+.band.oak h2::after{background:linear-gradient(100deg,#ffb347,#ff7a3d)}
+/* lists: little eight-petal rosettes instead of dots */
+.ticks li::before{width:14px;height:14px;top:.38em;left:2px;border-radius:0;background:var(--sun);-webkit-mask:url(orn/rosette.svg) center/contain no-repeat;mask:url(orn/rosette.svg) center/contain no-repeat}
+/* kickers / eyebrows */
+.kicker,.cg-kicker{display:inline-flex;align-items:center;gap:8px}
+.kicker::before,.cg-kicker::before{content:"";width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(orn/rosette.svg) center/contain no-repeat;mask:url(orn/rosette.svg) center/contain no-repeat}
+.kicker{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sun-deep);margin:0 0 10px}
+/* cards: one family — warm border, soft shadow, same radius */
+.card,.date-card,.quote,.rv,.why-c,.th,.inc>div,.lk-l,.fb,.cg-card,.days li,.pk div{border-color:var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(40,30,15,.06),0 18px 40px rgba(40,30,15,.12)}
+.split img,.mosaic img,.team img,.gal .tile{border-radius:var(--r)}
+/* quotes: a vertical Sadhama brush instead of a plain rule */
+blockquote.pull,.prose blockquote{border-left:0;position:relative;padding-left:26px}
+blockquote.pull::before,.prose blockquote::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:9px;background:var(--brand);-webkit-mask:url(orn/brush-vert.png) no-repeat center/100% 100%;mask:url(orn/brush-vert.png) no-repeat center/100% 100%}
+.quote,.rv{position:relative}
+.quote::before{content:"“";position:absolute;top:8px;right:18px;font:600 72px/1 var(--serif);color:var(--stone);opacity:.35}
+/* oak (deep green) bands: a carved lattice frieze top and bottom */
+.band.oak{position:relative}
+.band.oak::before,.band.oak::after{content:"";position:absolute;left:0;right:0;height:18px;background:#c9a37b;opacity:.35;-webkit-mask:url(orn/stupa-lattice.svg) repeat-x center/auto 100%;mask:url(orn/stupa-lattice.svg) repeat-x center/auto 100%}
+.band.oak::before{top:14px}.band.oak::after{bottom:14px}
+/* newsletter band: a soft brush wave */
+.nl-band{position:relative;overflow:hidden}
+.nl-band::before{content:"";position:absolute;left:-80px;bottom:-18px;width:560px;height:110px;transform:rotate(-3deg);background:var(--brand);opacity:.10;-webkit-mask:url(orn/brush-wave.png) no-repeat center/100% 100%;mask:url(orn/brush-wave.png) no-repeat center/100% 100%;pointer-events:none}
+.nl-in{position:relative}
+/* footer: Dhamek geometric band across the top */
+footer{position:relative;padding-top:78px}
+footer::before{content:"";position:absolute;left:0;right:0;top:22px;height:22px;background:#c9a37b;opacity:.4;-webkit-mask:url(orn/stupa-lattice.svg) repeat-x center/auto 100%;mask:url(orn/stupa-lattice.svg) repeat-x center/auto 100%}
+/* stats: brush dot behind the numbers */
+.stats b,.cg-trust b{position:relative;z-index:0}
+.cg-trust b::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:1.7em;height:1.6em;transform:translate(-50%,-52%);background:var(--brand);opacity:.12;-webkit-mask:url(orn/brush-dot.png) no-repeat center/contain;mask:url(orn/brush-dot.png) no-repeat center/contain}
+@media(max-width:600px){.hero::before,.page-hero::before,.cg-hero::before{height:20px}.band.oak::before,.band.oak::after{height:14px}}
+@media print{.orn,.top::after,.hero::before,.page-hero::before,footer::before,.band.oak::before,.band.oak::after{display:none}}
+.page-hero{min-height:380px}.page-hero .wrap{padding-top:56px}
