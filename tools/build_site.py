@@ -216,6 +216,7 @@ def build_home(arts):
 <h1>Silent vipassana retreats in nature, an hour from London</h1>
 <p>Seven days to rest a busy mind, put the phone away and discover the peace of a quiet, clear mind. Noble silence, insight meditation and gentle care in a meadow on the River Thames, with the teaching offered for donation.</p>
 <div class="ctas">{book_btn()}<a class="btn light" href="/retreats/">See 2027 dates</a></div></div></section>
+<div class="frieze" aria-hidden="true" style="margin-top:26px"></div>
 
 <section class="band"><div class="wrap"><h2>2027 retreat dates</h2><p class="lede" style="margin-bottom:24px">Three 7-day Insight Vipassana retreats at Hardwick Estate, South Oxfordshire, in early summer, high summer and the turning of the season. Each has five full days of silence, and every group welcomes first-timers.</p>{dates_html()}<p class="small muted" style="margin-top:18px">Not ready for seven days? Sadhama also offers gentler, shorter retreats, yoga, sweat lodge and international retreats, and online courses, at <a href="https://sadhama.com" rel="noopener">sadhama.com</a>.</p></div></section>
 
@@ -336,7 +337,7 @@ def build_retreats():
 <ol class="days"><li><b>Day 1</b> Arrive from the afternoon, settle into your tent, orientation and first talk. Noble silence begins in the evening.</li><li><b>Days 2–6</b> Five days of silent practice: sitting and walking meditation, yoga, Dhamma talks, interviews. One new meditation object each day.</li><li><b>Day 7</b> Closing talk on taking the practice home, silence ends, sharing circle, sauna and departure.</li></ol>
 <h3>A day on retreat</h3><p class="muted">A bell instead of a clock. The schedule replicates monastery life and is designed for continuity of practice.</p>{timetable_html()}</section>
 
-<section id="tradition" class="sec"><h2>Why the Mahasi tradition?</h2>
+<section id="tradition" class="sec"><div class="frieze slim" aria-hidden="true" style="margin:0 0 22px"></div><h2>Why the Mahasi tradition?</h2>
 <p>The method we teach comes from Mahasi Sayadaw (1904–1982), the Burmese master who opened insight meditation to monks and lay people alike, and who helped edit the scriptures at the Sixth Buddhist Council. Today it is the most widely practised vipassana tradition in Burma and Thailand: the practice monks do themselves, and the one they study at the main Buddhist universities. It rests directly on the Buddha's own teaching on mindfulness, the Satipaṭṭhāna Sutta, and it comes with a clear map of how insight unfolds.</p>
 <blockquote class="pull"><p>“If you want to learn the traditional meditation that unfailingly delivers, this is the one. It has been delivering for thousands of years.”</p><cite>Dmitry</cite></blockquote>
 <p>In the UK most people know vipassana through the Goenka courses. Dmitry has practised the Mahasi method for years, with 21-day and month-long retreats in Thailand, and wanted to bring this potent insight tradition home to England, taught live by a teacher you can sit down and talk with. <a href="/articles/goenka-10-day-vs-7-day-insight-retreat.html">How it compares with a Goenka course →</a></p></section>

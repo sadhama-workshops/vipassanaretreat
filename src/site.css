@@ -255,61 +255,62 @@ body.has-mini .nl-pop{display:none}body.has-mini .float-book{display:none}
 .lk-l.guide{border:2px solid var(--oak);margin-top:32px}
 .lk-l.guide .ticks{margin:14px 0 22px}
 
-/* ===== Design system 2026: Dhamek Stupa friezes + Sadhama brush ===== */
+/* ===== Design system 2026: Dhamek Stupa friezes, Bodhi leaves + Sadhama brush ===== */
 h1,h2,h3{font-weight:560;letter-spacing:-.012em;font-optical-sizing:auto}
 h1{font-weight:520}
-.lede,.prose,.quote p,.rv-text{font-optical-sizing:auto}
 /* actions: the Sadhama brush-orange gradient */
 .btn.book{background:var(--btn);box-shadow:0 6px 18px rgba(207,60,16,.22);transition:transform .2s,box-shadow .2s,filter .2s}
 .btn.book:hover{background:var(--btn);filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 10px 24px rgba(207,60,16,.3)}
-.btn.ghost{border-width:1.5px}
-/* ornament primitives (colour from currentColor) */
-.orn{display:block;color:var(--stone);background:currentColor;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:auto 100%;mask-size:auto 100%}
-.orn-scroll{height:30px;-webkit-mask-image:url(orn/stupa-scroll.svg);mask-image:url(orn/stupa-scroll.svg)}
-.orn-lattice{height:24px;-webkit-mask-image:url(orn/stupa-lattice.svg);mask-image:url(orn/stupa-lattice.svg)}
-.orn-petals{height:12px;-webkit-mask-image:url(orn/stupa-petals.svg);mask-image:url(orn/stupa-petals.svg)}
+/* the Dhamek frieze: daisy-rosette rows framing the diagonal key-fret band */
+.frieze{display:block;height:86px;color:var(--stone);background:currentColor;opacity:.75;
+ -webkit-mask:url(orn/stupa-rosettes.svg) repeat-x left top/auto 16px,url(orn/stupa-fret.svg) repeat-x left center/auto 46px,url(orn/stupa-rosettes.svg) repeat-x left bottom/auto 16px;
+ mask:url(orn/stupa-rosettes.svg) repeat-x left top/auto 16px,url(orn/stupa-fret.svg) repeat-x left center/auto 46px,url(orn/stupa-rosettes.svg) repeat-x left bottom/auto 16px}
+.frieze.slim{height:52px;-webkit-mask-size:auto 10px,auto 28px,auto 10px;mask-size:auto 10px,auto 28px,auto 10px}
 .orn-div{display:flex;align-items:center;gap:16px;max-width:420px;margin:0 auto 26px;color:var(--stone)}
 .orn-div::before,.orn-div::after{content:"";flex:1;height:1px;background:currentColor;opacity:.55}
-.orn-div i{width:30px;height:30px;background:currentColor;-webkit-mask:url(orn/rosette.svg) center/contain no-repeat;mask:url(orn/rosette.svg) center/contain no-repeat}
-/* header: a fine lotus-petal frieze, like the stupa's base band */
-.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:7px;background:#c9a37b;opacity:.55;-webkit-mask:url(orn/stupa-petals.svg) repeat-x center/auto 100%;mask:url(orn/stupa-petals.svg) repeat-x center/auto 100%;pointer-events:none}
-/* heroes: carved lotus-vine frieze along the lower edge */
-.hero::before,.page-hero::before,.cg-hero::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:10px;height:26px;background:#fff;opacity:.5;-webkit-mask:url(orn/stupa-scroll.svg) repeat-x center/auto 100%;mask:url(orn/stupa-scroll.svg) repeat-x center/auto 100%;pointer-events:none}
-.hero .wrap,.page-hero .wrap{padding-bottom:max(56px,clamp(32px,6vw,72px))}
+.orn-div i{width:22px;height:33px;background:currentColor;-webkit-mask:url(orn/bodhi-leaf.svg) center/contain no-repeat;mask:url(orn/bodhi-leaf.svg) center/contain no-repeat}
+/* header: a fine row of stupa rosettes */
+.top::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:9px;background:#c9a37b;opacity:.45;-webkit-mask:url(orn/stupa-rosettes.svg) repeat-x center/auto 100%;mask:url(orn/stupa-rosettes.svg) repeat-x center/auto 100%;pointer-events:none}
+.top .wrap{padding-bottom:10px}
+/* heroes: a Bodhi-leaf vine along the lower edge */
+.hero::before,.page-hero::before,.cg-hero::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:8px;height:34px;background:#fff;opacity:.55;-webkit-mask:url(orn/bodhi-vine.svg) repeat-x center/auto 100%;mask:url(orn/bodhi-vine.svg) repeat-x center/auto 100%;pointer-events:none}
+.hero .wrap,.page-hero .wrap{padding-bottom:max(60px,clamp(32px,6vw,72px))}
 /* section headings carry one Sadhama brush stroke */
-.band h2::after,.band h1::after,.article h1::after{width:92px;content:"";display:block;width:92px;height:11px;margin-top:.32em;background:var(--brand);-webkit-mask:url(orn/brush-line.png) no-repeat left center/100% 100%;mask:url(orn/brush-line.png) no-repeat left center/100% 100%;opacity:.95}
-.band h2[style*="center"]::after,.band .center h2::after,[style*="text-align:center"]>h2::after,.cta-box h2::after{margin-left:auto;margin-right:auto}
+.band h2::after,.band h1::after,.article h1::after{content:"";display:block;width:92px;height:11px;margin-top:.32em;background:var(--brand);-webkit-mask:url(orn/brush-line.png) no-repeat left center/100% 100%;mask:url(orn/brush-line.png) no-repeat left center/100% 100%;opacity:.95}
+.band h2[style*="center"]::after,[style*="text-align:center"]>h2::after{margin-left:auto;margin-right:auto}
 :where(.card,.lk-l,.mt-done,.cg-price,.cg-card,.fb,.bb-in,.mt-card,.quote,.rv,.th,.why-c,.inc>div,.date-card,.more-sadhama,.lb,.nl-pop) h2::after,.prose h2::after{display:none}
 .band.oak h2::after{background:linear-gradient(100deg,#ffb347,#ff7a3d)}
-/* lists: little eight-petal rosettes instead of dots */
-.ticks li::before{width:14px;height:14px;top:.38em;left:2px;border-radius:0;background:var(--sun);-webkit-mask:url(orn/rosette.svg) center/contain no-repeat;mask:url(orn/rosette.svg) center/contain no-repeat}
+/* lists: small Bodhi leaves */
+.ticks li{padding-left:30px}
+.ticks li::before{width:13px;height:19px;top:.22em;left:4px;border-radius:0;background:var(--sun);-webkit-mask:url(orn/bodhi-leaf.svg) center/contain no-repeat;mask:url(orn/bodhi-leaf.svg) center/contain no-repeat}
 /* kickers / eyebrows */
 .kicker,.cg-kicker{display:inline-flex;align-items:center;gap:8px}
-.kicker::before,.cg-kicker::before{content:"";width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(orn/rosette.svg) center/contain no-repeat;mask:url(orn/rosette.svg) center/contain no-repeat}
+.kicker::before,.cg-kicker::before{content:"";width:11px;height:16px;flex:none;background:currentColor;-webkit-mask:url(orn/bodhi-leaf.svg) center/contain no-repeat;mask:url(orn/bodhi-leaf.svg) center/contain no-repeat}
 .kicker{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sun-deep);margin:0 0 10px}
-/* cards: one family — warm border, soft shadow, same radius */
+/* cards: one family */
 .card,.date-card,.quote,.rv,.why-c,.th,.inc>div,.lk-l,.fb,.cg-card,.days li,.pk div{border-color:var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 .card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(40,30,15,.06),0 18px 40px rgba(40,30,15,.12)}
 .split img,.mosaic img,.team img,.gal .tile{border-radius:var(--r)}
-/* quotes: a vertical Sadhama brush instead of a plain rule */
+/* quotes: a vertical Sadhama brush */
 blockquote.pull,.prose blockquote{border-left:0;position:relative;padding-left:26px}
 blockquote.pull::before,.prose blockquote::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:9px;background:var(--brand);-webkit-mask:url(orn/brush-vert.png) no-repeat center/100% 100%;mask:url(orn/brush-vert.png) no-repeat center/100% 100%}
-.quote,.rv{position:relative}
+.quote{position:relative}
 .quote::before{content:"“";position:absolute;top:8px;right:18px;font:600 72px/1 var(--serif);color:var(--stone);opacity:.35}
-/* oak (deep green) bands: a carved lattice frieze top and bottom */
+/* deep green bands: stupa rosette rows top and bottom */
 .band.oak{position:relative}
-.band.oak::before,.band.oak::after{content:"";position:absolute;left:0;right:0;height:18px;background:#c9a37b;opacity:.35;-webkit-mask:url(orn/stupa-lattice.svg) repeat-x center/auto 100%;mask:url(orn/stupa-lattice.svg) repeat-x center/auto 100%}
-.band.oak::before{top:14px}.band.oak::after{bottom:14px}
-/* newsletter band: a soft brush wave */
+.band.oak::before,.band.oak::after{content:"";position:absolute;left:0;right:0;height:12px;background:#c9a37b;opacity:.4;-webkit-mask:url(orn/stupa-rosettes.svg) repeat-x center/auto 100%;mask:url(orn/stupa-rosettes.svg) repeat-x center/auto 100%}
+.band.oak::before{top:16px}.band.oak::after{bottom:16px}
+/* newsletter: a soft brush wave */
 .nl-band{position:relative;overflow:hidden}
 .nl-band::before{content:"";position:absolute;left:-80px;bottom:-18px;width:560px;height:110px;transform:rotate(-3deg);background:var(--brand);opacity:.10;-webkit-mask:url(orn/brush-wave.png) no-repeat center/100% 100%;mask:url(orn/brush-wave.png) no-repeat center/100% 100%;pointer-events:none}
 .nl-in{position:relative}
-/* footer: Dhamek geometric band across the top */
-footer{position:relative;padding-top:78px}
-footer::before{content:"";position:absolute;left:0;right:0;top:22px;height:22px;background:#c9a37b;opacity:.4;-webkit-mask:url(orn/stupa-lattice.svg) repeat-x center/auto 100%;mask:url(orn/stupa-lattice.svg) repeat-x center/auto 100%}
-/* stats: brush dot behind the numbers */
-.stats b,.cg-trust b{position:relative;z-index:0}
+/* footer: the full Dhamek frieze across the top */
+footer{position:relative;padding-top:128px}
+footer::before{content:"";position:absolute;left:0;right:0;top:22px;height:80px;background:#c9a37b;opacity:.38;
+ -webkit-mask:url(orn/stupa-rosettes.svg) repeat-x left top/auto 15px,url(orn/stupa-fret.svg) repeat-x left center/auto 42px,url(orn/stupa-rosettes.svg) repeat-x left bottom/auto 15px;
+ mask:url(orn/stupa-rosettes.svg) repeat-x left top/auto 15px,url(orn/stupa-fret.svg) repeat-x left center/auto 42px,url(orn/stupa-rosettes.svg) repeat-x left bottom/auto 15px}
+.cg-trust b{position:relative;z-index:0}
 .cg-trust b::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:1.7em;height:1.6em;transform:translate(-50%,-52%);background:var(--brand);opacity:.12;-webkit-mask:url(orn/brush-dot.png) no-repeat center/contain;mask:url(orn/brush-dot.png) no-repeat center/contain}
-@media(max-width:600px){.hero::before,.page-hero::before,.cg-hero::before{height:20px}.band.oak::before,.band.oak::after{height:14px}}
-@media print{.orn,.top::after,.hero::before,.page-hero::before,footer::before,.band.oak::before,.band.oak::after{display:none}}
+@media(max-width:600px){.hero::before,.page-hero::before,.cg-hero::before{height:26px}.frieze{height:64px;-webkit-mask-size:auto 12px,auto 34px,auto 12px;mask-size:auto 12px,auto 34px,auto 12px}footer{padding-top:110px}footer::before{height:64px;-webkit-mask-size:auto 12px,auto 34px,auto 12px;mask-size:auto 12px,auto 34px,auto 12px}}
+@media print{.frieze,.top::after,.hero::before,.page-hero::before,footer::before,.band.oak::before,.band.oak::after{display:none}}
 .page-hero{min-height:380px}.page-hero .wrap{padding-top:56px}
