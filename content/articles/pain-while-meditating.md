@@ -23,7 +23,7 @@ You don't need to suffer for the sake of suffering.
 - **Let the body be cared for.** A warm sauna in the evening break and a massage with one of our on-site therapists can ease a stiff back wonderfully.
 - **If it's an injury or chronic pain,** change position, use a chair, and tell the teacher. That's wisdom, not weakness.
 
-I call this the triangle of stillness. A still body through āsana, a still breath through prāṇāyāma, and on top of them, a still mind. Yoga and vipassana are not rivals; they hold each other up.
+I call this the triangle of stillness. A still body through āsana, a still breath through prāṇāyāma, and on top of them, a still mind. Each supports the others: that's why yogis calm the mind by calming the breath. It's not easy to tame the monkey mind without a tool. Yoga and vipassana are not rivals; they hold each other up.
 
 Even after many years, my own legs still go numb sometimes.
 

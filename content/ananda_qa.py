@@ -408,19 +408,21 @@ a='''Yes. It starts from the very beginning, one step at a time, and no belief i
 refs=[['Start the free lessons','https://sadhama.gurucan.com/plans/666231a693bb9d00124dad4c']]),
 
 dict(id='why-seven-days', q='Why is the retreat seven days?', k='seven days 7 day retreat length why short long continuity satipatthana countdown',
-a='''In the Satipaṭṭhāna Sutta the Buddha counts down. Practise like this for seven years, and you can expect one of two results. Not seven years? Six. Five. All the way down to seven days. Seven days is enough to really taste concentration.
+a='''In the Satipaṭṭhāna Sutta the Buddha counts down. Practise like this for seven years, and you can expect one of two results. Not seven years? Six. Five. All the way down to seven days. Seven days is enough to really taste concentration and the Dhamma.
 
-It's about continuity. One hour at home is precious, but then come twenty-three hours of everything else. On retreat we take away the hooks of the senses: no phones, no entertainment, no food after midday. When those go quiet, another source of happiness has room to appear.''',
-refs=[['Satipaṭṭhāna Sutta (MN 10) on SuttaCentral','https://suttacentral.net/mn10/en/sujato'],['Satipaṭṭhāna Saṁyutta (SN 47): listen or read in our library','/library/read.html#samyutta-nikaya-sn47'],['Goenka 10-day vs 7-day insight retreat','/articles/goenka-10-day-vs-7-day-insight-retreat.html']]),
+And what do you gain? The Buddha is clear: "The four kinds of mindfulness meditation are the path to convergence. They are in order to purify sentient beings, to get past sorrow and crying, to make an end of pain and sadness, to discover the system, and to realize extinguishment." (SN 47)
+
+It's about continuity. One hour at home is precious, but then, out of a day of twenty-four hours, come twenty-three hours of everything else. On retreat we take away the hooks of the senses: no phones, no entertainment, no food after midday. When those go quiet, another source of happiness has room to appear. It's the very definition of the first absorption, the first deep concentration: "quite secluded from sensual pleasures, secluded from unskillful qualities", the mind enters "the first absorption, which has the rapture and bliss born of seclusion". (SN 45.8)''',
+refs=[['Satipaṭṭhāna Sutta (MN 10) on SuttaCentral','https://suttacentral.net/mn10/en/sujato'],['Satipaṭṭhāna Saṁyutta (SN 47): listen or read in our library','/library/read.html#samyutta-nikaya-sn47'],['Right immersion (SN 45.8): listen or read in our library','/library/read.html#samyutta-nikaya-sn45'],['Goenka 10-day vs 7-day insight retreat','/articles/goenka-10-day-vs-7-day-insight-retreat.html']]),
 
 dict(id='why-mahasi', q='Why the Mahasi tradition?', k='mahasi tradition lineage burma thailand monks authentic why this method noting school',
-a='''It's how most monks in Thailand and Burma practise, the countries where this Dhamma was kept alive. Think of a mango shop. If the mango isn't good, you don't go back to the same shop. Around two hundred thousand monks still go back to this one, generation after generation. It must deliver.
+a='''It's how most monks in Thailand and Burma practise, the countries where this Dhamma was preserved and kept alive. Think of a mango shop. If the mango isn't good, you don't go back to the same shop. Around two hundred thousand monks still go back to this particular meditation technique, generation after generation. Every generation tests it, and it unfailingly delivers.
 
 I brought it to the UK because here most people only know one form of vipassana. This is another authentic one, with the noting at its heart.''',
 refs=[['What is a vipassana retreat?','/articles/what-is-a-vipassana-retreat.html'],['Noting meditation, step by step','/articles/noting-meditation-rising-falling.html']]),
 
 dict(id='sense-pleasure', q="Why don't pleasures make me happy for long?", k='happiness pleasure senses six sense doors dose depression craving joy piti sukha satisfaction',
-a='''We chase happiness through six doors: eye, ear, nose, tongue, body and mind. Each pleasure needs a bigger dose next time. Look at films fifty years ago and films now. When the dose stops working, many people fall into depression.
+a='''We chase happiness through six doors: eye, ear, nose, tongue, body and mind. Each pleasure needs a bigger dose next time. Look at films fifty years ago and films now: so much more intensity. When the dose stops working, many people fall into depression.
 
 The Buddha put it simply: "The world's pretty things stay just as they are, but the attentive remove desire for them." (AN 6.63)
 
@@ -436,7 +438,9 @@ refs=[['Half the Spiritual Life (SN 45.2): listen or read in our library','/libr
 dict(id='yoga-vipassana', q='Can I do yoga and vipassana together?', k='yoga asana pranayama compatible together mix body stretching triangle stillness patanjali',
 a='''Yes, they support each other. On our retreats we do yoga and prāṇāyāma in the morning. It takes away pain from sitting and gives energy.
 
-I call it the triangle of stillness. A still body (āsana), still breath (prāṇāyāma), and on top of them a still mind. Patañjali's eight limbs lead to samādhi, and in the suttas samādhi means concentration.''',
+I call it the triangle of stillness. A still body (āsana), still breath (prāṇāyāma), and on top of them a still mind. Each supports the others; they are interdependent. That's why yogis calm the mind through prāṇāyāma, by calming the breath. It's not easy to tame the monkey mind without a tool.
+
+Patañjali's eight limbs lead to samādhi, and in the suttas samādhi means concentration.''',
 refs=[['Pain while meditating','/articles/pain-while-meditating.html']]),
 
 dict(id='karma', q='What is karma, really?', k='karma kamma intention cause effect action result roots greed hatred delusion four questions',

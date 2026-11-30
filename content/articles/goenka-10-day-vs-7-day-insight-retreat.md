@@ -56,7 +56,7 @@ It is also a kind first step if ten days feels like too much, or you can't take 
 
 In Burma and Thailand, the Mahasi method is the most widely practised form of vipassana. It is what monks practise themselves, and what they study at the main Buddhist universities. Here in the UK, almost everyone knows vipassana through Goenka. That gap is one of the reasons I started teaching.
 
-I think of it like a mango shop. If the mango isn't good, you don't go back to the same shop. Around two hundred thousand monks still go back to this one, generation after generation. It must deliver.
+I think of it like a mango shop. If the mango isn't good, you don't go back to the same shop. Around two hundred thousand monks still go back to this particular technique, generation after generation. Every generation tests it, and it unfailingly delivers.
 
 I have sat this practice for years, including 21-day and month-long retreats in Thailand, and what keeps striking me is how reliably it works. As I put it in a short film before our very first UK retreat:
 
