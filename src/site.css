@@ -405,3 +405,9 @@ footer .social a{border-color:#e6d3b8}footer .social a:hover{background:#fff}
 .card .more,.timetable time{color:var(--robe5)}
 .bar i{background:var(--brand)}
 @media(max-width:820px){.hero{min-height:88svh}.hero::after{background:linear-gradient(180deg,rgba(40,25,10,.15) 0%,rgba(40,25,10,.62) 60%,rgba(40,25,10,.7) 100%)}.page-hero{min-height:380px}}
+/* Teacher page: path section */
+.band.path{padding-top:0}
+.band.path .prose h2{width:fit-content}
+.band.path .prose h2::after{display:block}
+.band.path blockquote.pull cite{margin-left:.5em}
+.band.path .btn{white-space:normal;max-width:100%;text-align:center}

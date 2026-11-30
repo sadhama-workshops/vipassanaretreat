@@ -353,7 +353,9 @@ refs=[['The Dhamma library','/library/']]),
 dict(id='religion', q='Do I have to be Buddhist?', k='buddhist religion belief christian spiritual faith convert',
 a='''No. Vipassana comes from the Satipaṭṭhāna, a teaching of the Buddha, but it doesn't require any belief system. It's a universal technique of observation. People of any religion, or none, practise it without conflict.
 
-Nobody will try to convert you. You'll just see for yourself how it works. And faith comes naturally when you see it working.''',
+Nobody will try to convert you. You'll just see for yourself how it works. And faith comes naturally when you see it working.
+
+I don't call myself a Buddhist. The Buddha is one of my teachers, like Patañjali. The Dhamma was given as a practice, never as a religion.''',
 refs=[]),
 
 dict(id='entrainment', q='Why meditate in nature?', k='nature outdoors forest trees why nature entrainment',
@@ -404,4 +406,52 @@ refs=[['Silent retreats at Hardwick','/retreats.html']]),
 dict(id='course-beginner', q='Is the course suitable for complete beginners?', k='course beginner never meditated new first time experience religious buddhist belief',
 a='''Yes. It starts from the very beginning, one step at a time, and no belief is needed. Experienced meditators use it too, to refresh the method and go deeper.''',
 refs=[['Start the free lessons','https://sadhama.gurucan.com/plans/666231a693bb9d00124dad4c']]),
+
+dict(id='why-seven-days', q='Why is the retreat seven days?', k='seven days 7 day retreat length why short long continuity satipatthana countdown',
+a='''In the Satipaṭṭhāna Sutta the Buddha counts down. Practise like this for seven years, and you can expect one of two results. Not seven years? Six. Five. All the way down to seven days. Seven days is enough to really taste concentration.
+
+It's about continuity. One hour at home is precious, but then come twenty-three hours of everything else. On retreat we take away the hooks of the senses: no phones, no entertainment, no food after midday. When those go quiet, another source of happiness has room to appear.''',
+refs=[['Satipaṭṭhāna Sutta (MN 10) on SuttaCentral','https://suttacentral.net/mn10/en/sujato'],['Satipaṭṭhāna Saṁyutta (SN 47): listen or read in our library','/library/read.html#samyutta-nikaya-sn47'],['Goenka 10-day vs 7-day insight retreat','/articles/goenka-10-day-vs-7-day-insight-retreat.html']]),
+
+dict(id='why-mahasi', q='Why the Mahasi tradition?', k='mahasi tradition lineage burma thailand monks authentic why this method noting school',
+a='''It's how most monks in Thailand and Burma practise, the countries where this Dhamma was kept alive. Think of a mango shop. If the mango isn't good, you don't go back to the same shop. Around two hundred thousand monks still go back to this one, generation after generation. It must deliver.
+
+I brought it to the UK because here most people only know one form of vipassana. This is another authentic one, with the noting at its heart.''',
+refs=[['What is a vipassana retreat?','/articles/what-is-a-vipassana-retreat.html'],['Noting meditation, step by step','/articles/noting-meditation-rising-falling.html']]),
+
+dict(id='sense-pleasure', q="Why don't pleasures make me happy for long?", k='happiness pleasure senses six sense doors dose depression craving joy piti sukha satisfaction',
+a='''We chase happiness through six doors: eye, ear, nose, tongue, body and mind. Each pleasure needs a bigger dose next time. Look at films fifty years ago and films now. When the dose stops working, many people fall into depression.
+
+The Buddha put it simply: "The world's pretty things stay just as they are, but the attentive remove desire for them." (AN 6.63)
+
+There is a more refined happiness that doesn't depend on the senses: the joy and ease, pīti and sukha, of a concentrated mind. The retreat is a chance to find it for yourself.''',
+refs=[['The All (SN 35.23): listen or read in our library','/library/read.html#samyutta-nikaya-sn35'],['Penetrative (AN 6.63): listen or read in our library','/library/read.html#anguttara-nikaya-an6']]),
+
+dict(id='teacher-group', q="Do I need a teacher or a group? Can't I practise alone?", k='alone home teacher group sangha community friends spiritual friendship practise by myself',
+a='''You can, but it's much harder. At the start you need a little faith, someone who tells you the mango really is good. Then a group carries you: it's easier to wake at five when everyone around you is waking at five.
+
+When Ānanda said good friends are half of the spiritual life, the Buddha corrected him: "Good friends, companions, and associates are the whole of the spiritual life." (SN 45.2) Honey flows with honey.''',
+refs=[['Half the Spiritual Life (SN 45.2): listen or read in our library','/library/read.html#samyutta-nikaya-sn45'],['Your first silent retreat: what to expect','/articles/first-silent-retreat-what-to-expect.html']]),
+
+dict(id='yoga-vipassana', q='Can I do yoga and vipassana together?', k='yoga asana pranayama compatible together mix body stretching triangle stillness patanjali',
+a='''Yes, they support each other. On our retreats we do yoga and prāṇāyāma in the morning. It takes away pain from sitting and gives energy.
+
+I call it the triangle of stillness. A still body (āsana), still breath (prāṇāyāma), and on top of them a still mind. Patañjali's eight limbs lead to samādhi, and in the suttas samādhi means concentration.''',
+refs=[['Pain while meditating','/articles/pain-while-meditating.html']]),
+
+dict(id='karma', q='What is karma, really?', k='karma kamma intention cause effect action result roots greed hatred delusion four questions',
+a='''Karma is intention. The Buddha said it plainly: "It is intention that I call deeds." (AN 6.63)
+
+Actions rooted in greed, hatred or delusion bring suffering. Actions rooted in generosity, loving-kindness and wisdom bring happiness. Sometimes the result comes straight away, sometimes after a buffer of time.
+
+Before you act, ask four questions. Does it help others? Does it help me? Does it harm others? Does it harm me?''',
+refs=[['Penetrative (AN 6.63): listen or read in our library','/library/read.html#anguttara-nikaya-an6'],['Dhammapada, verses 1–2: listen or read in our library','/library/read.html#dhammapada-all']]),
+
+dict(id='healing', q='Is a vipassana retreat healing?', k='healing therapy heal trauma purification cleanse panchakarma mind body',
+a='''I don't call it healing. I call it purification. Ayurvedic panchakarma purifies the body; meditation purifies the mind. Healing often happens along the way, but that isn't the aim. The aim is to see clearly.''',
+refs=[['What is a vipassana retreat?','/articles/what-is-a-vipassana-retreat.html']]),
+
+dict(id='daily-rhythm', q='How should I arrange my day as a practitioner?', k='daily routine rhythm day schedule morning evening family work balance lay life',
+a='''A simple rhythm from my yoga studies. Early morning is for yourself: practice and cleansing. The day is for service, your work in society. The evening is for family and friends.''',
+refs=[['Keep practising after the retreat','/articles/keep-practising-after-retreat.html']]),
 ]
