@@ -46,7 +46,7 @@ At home afterwards, practise whichever one truly works for you.
 
 ## Is seven days enough?
 
-In the Satipaṭṭhāna the Buddha says that someone who develops the four foundations properly may see results within seven years, or seven months, or even seven days. That is not a promise of enlightenment by Sunday. But a week of continuous practice is enough to learn the method well and to taste real concentration and insight. Many people have their first clear experience of the present moment on a seven-day retreat.
+In the Satipaṭṭhāna Sutta the Buddha counts down from seven years to a fortnight, and ends: "anyone who develops these four kinds of mindfulness meditation in this way for seven days can expect one of two results: enlightenment in this very life, or if there's residue left behind, non-return" ([MN 10](https://suttacentral.net/mn10/en/sujato)). That is not a promise of enlightenment by Sunday. But a week of continuous practice is enough to learn the method well and to taste real concentration and insight. Many people have their first clear experience of the present moment on a seven-day retreat.
 
 Part of the answer is continuity. One hour of practice at home is precious, but then come twenty-three hours of everything else. On retreat the hooks of the senses are taken away: no phone, no entertainment, no food after midday. When they go quiet, another, quieter source of happiness has room to appear, the joy and ease of a concentrated mind.
 

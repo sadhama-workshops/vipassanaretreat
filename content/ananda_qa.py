@@ -408,7 +408,7 @@ a='''Yes. It starts from the very beginning, one step at a time, and no belief i
 refs=[['Start the free lessons','https://sadhama.gurucan.com/plans/666231a693bb9d00124dad4c']]),
 
 dict(id='why-seven-days', q='Why is the retreat seven days?', k='seven days 7 day retreat length why short long continuity satipatthana countdown',
-a='''In the Satipaṭṭhāna Sutta the Buddha counts down. Practise like this for seven years, and you can expect one of two results. Not seven years? Six. Five. All the way down to seven days. Seven days is enough to really taste concentration and the Dhamma.
+a='''In the Satipaṭṭhāna Sutta the Buddha counts down: "Anyone who develops these four kinds of mindfulness meditation in this way for seven years can expect one of two results: enlightenment in this very life, or if there's residue left behind, non-return." Then: let alone seven years. Six years, five, one year. Seven months, one month, a fortnight. And finally: "anyone who develops these four kinds of mindfulness meditation in this way for seven days can expect one of two results." (MN 10) Seven days is enough to really taste concentration and the Dhamma.
 
 And what do you gain? The Buddha is clear: "The four kinds of mindfulness meditation are the path to convergence. They are in order to purify sentient beings, to get past sorrow and crying, to make an end of pain and sadness, to discover the system, and to realize extinguishment." (SN 47)
 
