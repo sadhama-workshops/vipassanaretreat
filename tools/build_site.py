@@ -493,13 +493,15 @@ def build_library():
     shelves = f'''<h2 id="sutta">Sutta Piṭaka · the Basket of Discourses</h2><p class="lede">The Buddha's teachings. The four great Nikāyas first, then the Khuddaka Nikāya, the "minor collection".</p>
 {grp(lambda c: c.get("basket", "sutta") == "sutta" and c["slug"] not in KN)}
 <h3 style="margin-top:34px">Khuddaka Nikāya · the Minor Collection</h3>{grp(lambda c: c["slug"] in KN)}
-<h2 id="vinaya" style="margin-top:55px">Vinaya Piṭaka · the Basket of Discipline</h2><p class="lede">The monastic code: the rules for monks and nuns, the stories behind them, and how the Saṅgha lives together. Translated by Bhikkhu Brahmali.</p>
-{grp(lambda c: c.get("basket") == "vinaya")}
 <h2 id="beyond" style="margin-top:55px">Beyond the Pāḷi Canon</h2><p class="lede">A treasured text from the Mahāyāna tradition, for those who want to read more widely.</p>
-{grp(lambda c: c.get("basket") == "mahayana")}'''
+{grp(lambda c: c.get("basket") == "mahayana")}
+<h2 id="vinaya" style="margin-top:55px">Vinaya Piṭaka · the monastic code</h2>
+<article class="card book" style="max-width:820px"><div class="body"><span class="muted small">The Basket of Discipline · 4 books · tr. Bhikkhu Brahmali</span>
+<p>The rules the Buddha laid down for monks and nuns, each with the story of how it came about, and how the Saṅgha lives together. The eight precepts, no food after midday and noble silence on retreat all come from this discipline.</p>
+<p class="small">{" · ".join(f'<a href="read.html#{c["slug"]}">{c["title"]}</a> (<a href="downloads/{c["slug"]}.epub" download>EPUB</a>)' for c in cat if c.get("basket") == "vinaya")}</p></div></article>'''
     body = f'''<section class="page-hero">{img("lily-pond-mist", ALT["lily-pond-mist"], eager=True)}<div class="wrap"><h1>The Dhamma library</h1><p>The three baskets of the Pāḷi Canon, and the Lotus Sutra. Read online, download, or listen aloud.</p></div></section>
 <section class="band"><div class="wrap"><p class="lede" style="margin-bottom:28px">These are the original teachings from the Pāḷi Canon that Dmitry draws on in his Dhamma talks, in the clearest modern translations that their translators dedicated to the public domain: Bhikkhu Sujato for the discourses, Bhikkhu Brahmali for the Vinaya. Free for everyone, forever.</p>
-<p class="small"><a href="#sutta">Sutta Piṭaka</a> · <a href="#vinaya">Vinaya Piṭaka</a> · <a href="#beyond">Beyond the Pāḷi Canon</a></p>
+<p class="small"><a href="#sutta">Sutta Piṭaka</a> · <a href="#beyond">Beyond the Pāḷi Canon</a> · <a href="#vinaya">Vinaya Piṭaka</a></p>
 {shelves}
 <p class="muted small" style="margin-top:24px">Pāḷi Canon translations by Bhikkhu Sujato, Bhikkhu Brahmali and John Kelly (Milindapañha), from <a href="https://suttacentral.net" rel="noopener">SuttaCentral</a>, CC0 public domain. Lotus Sutra translated by H. Kern (1884), public domain. "Listen" reads aloud in natural voices that run in your browser and keep going with your phone locked. Your place is remembered. Want to sit, not read? Try the <a href="timer.html">meditation timer</a>.</p></div></section>'''
     head = '<style>.book-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.book-actions .btn{min-height:44px;padding:0 16px;font-size:15px}</style>'
