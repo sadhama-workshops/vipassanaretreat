@@ -12,7 +12,7 @@ HIDX = {f.name[:-len('_html.json')]: f for f in H.rglob('*_html.json')}
 SUJ = 'Bhikkhu Sujato'
 
 # basket: sutta | vinaya ; mode: dirs | each | group:N | prefix | all | vibhanga
-BOOKS = [
+BOOKS_ALL = [
   dict(slug='digha-nikaya', code='dn', base='sujato/sutta/dn', tr=SUJ, basket='sutta', mode='each', title='Dīgha Nikāya', en='The Long Discourses',
        blurb='34 long discourses, including the Mahāsatipaṭṭhāna Sutta (DN 22) and the Buddha\'s last days (DN 16).'),
   dict(slug='majjhima-nikaya', code='mn', base='sujato/sutta/mn', tr=SUJ, basket='sutta', mode='group:10', title='Majjhima Nikāya', en='The Middle Discourses',
@@ -50,6 +50,7 @@ BOOKS = [
   dict(slug='parivara', code='pvr', base='brahmali/vinaya/pli-tv-pvr', tr='Bhikkhu Brahmali', basket='vinaya', mode='prefix', title='Parivāra', en='The Compendium',
        blurb='A study guide and summary of the whole Vinaya.'),
 ]
+BOOKS = [b for b in BOOKS_ALL if b['basket'] != 'vinaya']  # Vinaya held back for now (Dmitry, Nov 2026)
 VB = dict(pj='Expulsion (Pārājika)', ss='Suspension (Saṅghādisesa)', ay='Undetermined (Aniyata)', np='Relinquishment (Nissaggiya Pācittiya)',
           pc='Confession (Pācittiya)', pd='Acknowledgement (Pāṭidesanīya)', sk='Training rules (Sekhiya)', as_='Settling legal issues (Adhikaraṇasamatha)')
 

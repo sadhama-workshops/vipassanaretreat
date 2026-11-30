@@ -168,54 +168,6 @@
   "epub": true
  },
  {
-  "slug": "bhikkhu-vibhanga",
-  "code": "bu",
-  "title": "Bhikkhu Vibhaṅga",
-  "en": "The Monks' Rules and Their Analysis",
-  "blurb": "The 227 rules of the Pātimokkha for monks, with the stories of how each rule came to be.",
-  "tr": "Bhikkhu Brahmali",
-  "basket": "vinaya",
-  "chapters": 9,
-  "suttas": 222,
-  "epub": true
- },
- {
-  "slug": "bhikkhuni-vibhanga",
-  "code": "bi",
-  "title": "Bhikkhunī Vibhaṅga",
-  "en": "The Nuns' Rules and Their Analysis",
-  "blurb": "The rules of the Pātimokkha for nuns, with their origin stories.",
-  "tr": "Bhikkhu Brahmali",
-  "basket": "vinaya",
-  "chapters": 8,
-  "suttas": 127,
-  "epub": true
- },
- {
-  "slug": "khandhaka",
-  "code": "kd",
-  "title": "Khandhaka",
-  "en": "The Chapters on Legal Topics",
-  "blurb": "How the Saṅgha lives together: ordination, the rains retreat, robes, meals, and the early councils.",
-  "tr": "Bhikkhu Brahmali",
-  "basket": "vinaya",
-  "chapters": 22,
-  "suttas": 22,
-  "epub": true
- },
- {
-  "slug": "parivara",
-  "code": "pvr",
-  "title": "Parivāra",
-  "en": "The Compendium",
-  "blurb": "A study guide and summary of the whole Vinaya.",
-  "tr": "Bhikkhu Brahmali",
-  "basket": "vinaya",
-  "chapters": 21,
-  "suttas": 51,
-  "epub": true
- },
- {
   "slug": "lotus-sutra",
   "code": "lotus",
   "title": "Saddharma Puṇḍarīka Sūtra",

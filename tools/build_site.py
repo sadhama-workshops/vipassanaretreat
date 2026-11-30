@@ -74,7 +74,7 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 <div><h4>Retreats</h4><ul><li><a href="{up}retreats.html">2027 dates &amp; booking</a></li><li><a href="{up}articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat?</a></li><li><a href="{up}articles/silent-retreat-near-london.html">Silent retreat near London</a></li><li><a href="https://sadhama.com" rel="noopener">Yoga, sweat lodge &amp; other retreats ↗</a></li><li><a href="https://sadhama.com/online-programmes-2/" rel="noopener">Sadhama online courses ↗</a></li></ul></div>
 <div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}complete-guide.html">Complete Guide to Vipassana (online course)</a></li><li><a href="{up}articles.html">All articles</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:info@sadhama.com">info@sadhama.com</a></li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="mailto:info@sadhama.com">Write to us</a></li></ul>{social_html('social foot-social')}</div>
-</div><p class="small" style="margin-top:28px;opacity:.75">Sutta and Vinaya translations by Bhikkhu Sujato and Bhikkhu Brahmali, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
+</div><p class="small" style="margin-top:28px;opacity:.75">Sutta translations by Bhikkhu Sujato, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
 {book_btn('Book a retreat', 'btn book float-book')}
 <script>window.NL_ACTION={json.dumps(BREVO_FORM_URL)};</script><script src="{up}assets/site.js"></script>{scripts}
 <script src="https://cdn.wetravel.com/widgets/embed_checkout.js"></script>
@@ -257,7 +257,7 @@ def build_home(arts):
 
 <section class="band mist"><div class="wrap split"><div>
 <h2>A free library of the Buddha's words</h2>
-<p class="lede">The Pāḷi Canon, from the Long and Middle Discourses to the Vinaya, plus the Lotus Sutra, in public-domain translations. Read online, download as an ebook, or press Listen and have them read aloud.</p>
+<p class="lede">The Pāḷi Canon, from the Long and Middle Discourses to the Khuddaka Nikāya, plus the Lotus Sutra, in public-domain translations. Read online, download as an ebook, or press Listen and have them read aloud.</p>
 <p><a class="btn ghost" href="/library/">Open the library</a></p></div>
 {img("fb-river-dawn", ALT["fb-river-dawn"], sizes="(max-width:820px) 100vw, 600px")}</div></section>
 
@@ -494,20 +494,16 @@ def build_library():
 {grp(lambda c: c.get("basket", "sutta") == "sutta" and c["slug"] not in KN)}
 <h3 style="margin-top:34px">Khuddaka Nikāya · the Minor Collection</h3>{grp(lambda c: c["slug"] in KN)}
 <h2 id="beyond" style="margin-top:55px">Beyond the Pāḷi Canon</h2><p class="lede">A treasured text from the Mahāyāna tradition, for those who want to read more widely.</p>
-{grp(lambda c: c.get("basket") == "mahayana")}
-<h2 id="vinaya" style="margin-top:55px">Vinaya Piṭaka · the monastic code</h2>
-<article class="card book" style="max-width:820px"><div class="body"><span class="muted small">The Basket of Discipline · 4 books · tr. Bhikkhu Brahmali</span>
-<p>The rules the Buddha laid down for monks and nuns, each with the story of how it came about, and how the Saṅgha lives together. The eight precepts, no food after midday and noble silence on retreat all come from this discipline.</p>
-<p class="small">{" · ".join(f'<a href="read.html#{c["slug"]}">{c["title"]}</a> (<a href="downloads/{c["slug"]}.epub" download>EPUB</a>)' for c in cat if c.get("basket") == "vinaya")}</p></div></article>'''
-    body = f'''<section class="page-hero">{img("lily-pond-mist", ALT["lily-pond-mist"], eager=True)}<div class="wrap"><h1>The Dhamma library</h1><p>The three baskets of the Pāḷi Canon, and the Lotus Sutra. Read online, download, or listen aloud.</p></div></section>
-<section class="band"><div class="wrap"><p class="lede" style="margin-bottom:28px">These are the original teachings from the Pāḷi Canon that Dmitry draws on in his Dhamma talks, in the clearest modern translations that their translators dedicated to the public domain: Bhikkhu Sujato for the discourses, Bhikkhu Brahmali for the Vinaya. Free for everyone, forever.</p>
-<p class="small"><a href="#sutta">Sutta Piṭaka</a> · <a href="#beyond">Beyond the Pāḷi Canon</a> · <a href="#vinaya">Vinaya Piṭaka</a></p>
+{grp(lambda c: c.get("basket") == "mahayana")}'''
+    body = f'''<section class="page-hero">{img("lily-pond-mist", ALT["lily-pond-mist"], eager=True)}<div class="wrap"><h1>The Dhamma library</h1><p>The Buddha's discourses from the Pāḷi Canon, and the Lotus Sutra. Read online, download, or listen aloud.</p></div></section>
+<section class="band"><div class="wrap"><p class="lede" style="margin-bottom:28px">These are the original teachings from the Pāḷi Canon that Dmitry draws on in his Dhamma talks, in the clearest modern translations that their translators dedicated to the public domain: Bhikkhu Sujato for the discourses. Free for everyone, forever.</p>
+<p class="small"><a href="#sutta">Sutta Piṭaka</a> · <a href="#beyond">Beyond the Pāḷi Canon</a></p>
 {shelves}
-<p class="muted small" style="margin-top:24px">Pāḷi Canon translations by Bhikkhu Sujato, Bhikkhu Brahmali and John Kelly (Milindapañha), from <a href="https://suttacentral.net" rel="noopener">SuttaCentral</a>, CC0 public domain. Lotus Sutra translated by H. Kern (1884), public domain. "Listen" reads aloud in natural voices that run in your browser and keep going with your phone locked. Your place is remembered. Want to sit, not read? Try the <a href="timer.html">meditation timer</a>.</p></div></section>'''
+<p class="muted small" style="margin-top:24px">Pāḷi Canon translations by Bhikkhu Sujato and John Kelly (Milindapañha), from <a href="https://suttacentral.net" rel="noopener">SuttaCentral</a>, CC0 public domain. Lotus Sutra translated by H. Kern (1884), public domain. "Listen" reads aloud in natural voices that run in your browser and keep going with your phone locked. Your place is remembered. Want to sit, not read? Try the <a href="timer.html">meditation timer</a>.</p></div></section>'''
     head = '<style>.book-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.book-actions .btn{min-height:44px;padding:0 16px;font-size:15px}</style>'
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Dhamma library", "hasPart": [{"@type": "Book", "name": f"{c['title']} ({c['en']})", "translator": {"@type": "Person", "name": c.get("tr", "Bhikkhu Sujato")}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "url": f"{DOMAIN}/read.html#{c['slug']}"} for c in cat]}]
     body += '<section class="band"><div class="wrap" style="max-width:820px">' + feedback_html('Dhamma library', ['How are you using the library (reading, listening, downloading)?', 'What would make it better, or which voice did you like best?']) + '</div></section>' + dana_html()
-    page('library.html', 'Free Dhamma Library: Read & Listen to the Suttas | Vipassana Retreat UK', 'Read, download or listen to the Pāḷi Canon free: Dīgha, Majjhima, Saṁyutta and Aṅguttara Nikāya, the Dhammapada and Khuddaka Nikāya, the Vinaya, plus the Lotus Sutra.', body, 'library.html', 'lily-pond-mist', ld, extra_head=head)
+    page('library.html', 'Free Dhamma Library: Read & Listen to the Suttas | Vipassana Retreat UK', 'Read, download or listen to the Pāḷi Canon free: Dīgha, Majjhima, Saṁyutta and Aṅguttara Nikāya, the Dhammapada and Khuddaka Nikāya, plus the Lotus Sutra.', body, 'library.html', 'lily-pond-mist', ld, extra_head=head)
     reader_head = '''<style>.reader{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
 .toc{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
 .toc select{width:100%;min-height:44px;font:15px var(--sans);border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;margin-bottom:10px}
