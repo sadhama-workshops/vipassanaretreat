@@ -1,10 +1,36 @@
 [
  {
+  "slug": "digha-nikaya",
+  "code": "dn",
+  "title": "Dīgha Nikāya",
+  "en": "The Long Discourses",
+  "blurb": "34 long discourses, including the Mahāsatipaṭṭhāna Sutta (DN 22) and the Buddha's last days (DN 16).",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
+  "chapters": 34,
+  "suttas": 34,
+  "epub": true
+ },
+ {
+  "slug": "majjhima-nikaya",
+  "code": "mn",
+  "title": "Majjhima Nikāya",
+  "en": "The Middle Discourses",
+  "blurb": "152 discourses of middle length, among them the Satipaṭṭhāna Sutta (MN 10), the heart of vipassana practice.",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
+  "chapters": 16,
+  "suttas": 152,
+  "epub": true
+ },
+ {
   "slug": "samyutta-nikaya",
   "code": "sn",
   "title": "Saṁyutta Nikāya",
   "en": "The Linked Discourses",
   "blurb": "Short discourses grouped by theme — including the Satipaṭṭhāna and Ānāpāna saṁyuttas that the vipassana method comes from.",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
   "chapters": 56,
   "suttas": 1819,
   "epub": true
@@ -15,8 +41,22 @@
   "title": "Aṅguttara Nikāya",
   "en": "The Numbered Discourses",
   "blurb": "Teachings arranged by number, from the Ones to the Elevens: practical, direct guidance for daily life and practice.",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
   "chapters": 11,
   "suttas": 1408,
+  "epub": true
+ },
+ {
+  "slug": "khuddakapatha",
+  "code": "kp",
+  "title": "Khuddakapāṭha",
+  "en": "The Short Passages",
+  "blurb": "Nine short texts chanted daily across the Theravāda world, including the Mettā and Maṅgala Suttas.",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
+  "chapters": 1,
+  "suttas": 9,
   "epub": true
  },
  {
@@ -25,18 +65,10 @@
   "title": "Dhammapada",
   "en": "Sayings of the Dhamma",
   "blurb": "423 verses on mind, heart and the path. The most-loved book of the Pāḷi canon.",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
   "chapters": 1,
   "suttas": 26,
-  "epub": true
- },
- {
-  "slug": "sutta-nipata",
-  "code": "snp",
-  "title": "Sutta Nipāta",
-  "en": "The Anthology of Discourses",
-  "blurb": "Some of the oldest teachings, including the Mettā Sutta and the Maṅgala Sutta (Blessings).",
-  "chapters": 5,
-  "suttas": 73,
   "epub": true
  },
  {
@@ -45,6 +77,8 @@
   "title": "Udāna",
   "en": "Heartfelt Sayings",
   "blurb": "Short stories that end in an inspired utterance of the Buddha.",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
   "chapters": 8,
   "suttas": 80,
   "epub": true
@@ -55,8 +89,22 @@
   "title": "Itivuttaka",
   "en": "So It Was Said",
   "blurb": "112 short teachings in prose and verse, remembered by the lay disciple Khujjuttarā.",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
   "chapters": 11,
   "suttas": 112,
+  "epub": true
+ },
+ {
+  "slug": "sutta-nipata",
+  "code": "snp",
+  "title": "Sutta Nipāta",
+  "en": "The Anthology of Discourses",
+  "blurb": "Some of the oldest teachings, including the Mettā Sutta and the Maṅgala Sutta (Blessings).",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
+  "chapters": 5,
+  "suttas": 73,
   "epub": true
  },
  {
@@ -65,6 +113,8 @@
   "title": "Theragāthā",
   "en": "Verses of the Senior Monks",
   "blurb": "Poems of awakening by the early monks — honest, vivid, often set in forest and mountain.",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
   "chapters": 1,
   "suttas": 264,
   "epub": true
@@ -75,8 +125,106 @@
   "title": "Therīgāthā",
   "en": "Verses of the Senior Nuns",
   "blurb": "The world’s oldest collection of women’s spiritual poetry.",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
   "chapters": 1,
   "suttas": 73,
+  "epub": true
+ },
+ {
+  "slug": "jataka",
+  "code": "ja",
+  "title": "Jātaka",
+  "en": "Stories of Past Lives",
+  "blurb": "The Bodhisatta's past lives in verse. The English translation is still in progress: these are the stories translated so far.",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
+  "chapters": 9,
+  "suttas": 83,
+  "epub": true
+ },
+ {
+  "slug": "cariyapitaka",
+  "code": "cp",
+  "title": "Cariyāpiṭaka",
+  "en": "The Basket of Conduct",
+  "blurb": "How the Bodhisatta fulfilled the perfections, told in verse.",
+  "tr": "Bhikkhu Sujato",
+  "basket": "sutta",
+  "chapters": 1,
+  "suttas": 35,
+  "epub": true
+ },
+ {
+  "slug": "milindapanha",
+  "code": "mil",
+  "title": "Milindapañha",
+  "en": "Milinda's Questions",
+  "blurb": "King Milinda questions the monk Nāgasena. Part of the Khuddaka Nikāya in the Burmese canon.",
+  "tr": "John Kelly",
+  "basket": "sutta",
+  "chapters": 19,
+  "suttas": 115,
+  "epub": true
+ },
+ {
+  "slug": "bhikkhu-vibhanga",
+  "code": "bu",
+  "title": "Bhikkhu Vibhaṅga",
+  "en": "The Monks' Rules and Their Analysis",
+  "blurb": "The 227 rules of the Pātimokkha for monks, with the stories of how each rule came to be.",
+  "tr": "Bhikkhu Brahmali",
+  "basket": "vinaya",
+  "chapters": 9,
+  "suttas": 222,
+  "epub": true
+ },
+ {
+  "slug": "bhikkhuni-vibhanga",
+  "code": "bi",
+  "title": "Bhikkhunī Vibhaṅga",
+  "en": "The Nuns' Rules and Their Analysis",
+  "blurb": "The rules of the Pātimokkha for nuns, with their origin stories.",
+  "tr": "Bhikkhu Brahmali",
+  "basket": "vinaya",
+  "chapters": 8,
+  "suttas": 127,
+  "epub": true
+ },
+ {
+  "slug": "khandhaka",
+  "code": "kd",
+  "title": "Khandhaka",
+  "en": "The Chapters on Legal Topics",
+  "blurb": "How the Saṅgha lives together: ordination, the rains retreat, robes, meals, and the early councils.",
+  "tr": "Bhikkhu Brahmali",
+  "basket": "vinaya",
+  "chapters": 22,
+  "suttas": 22,
+  "epub": true
+ },
+ {
+  "slug": "parivara",
+  "code": "pvr",
+  "title": "Parivāra",
+  "en": "The Compendium",
+  "blurb": "A study guide and summary of the whole Vinaya.",
+  "tr": "Bhikkhu Brahmali",
+  "basket": "vinaya",
+  "chapters": 21,
+  "suttas": 51,
+  "epub": true
+ },
+ {
+  "slug": "lotus-sutra",
+  "code": "lotus",
+  "title": "Saddharma Puṇḍarīka Sūtra",
+  "en": "The Lotus Sutra",
+  "blurb": "The most widely revered Mahāyāna sūtra, in 27 chapters: the one vehicle, skilful means, and the parables of the burning house and the prodigal son. Translated from the Sanskrit by Hendrik Kern (Sacred Books of the East, 1884).",
+  "tr": "H. Kern (1884)",
+  "basket": "mahayana",
+  "chapters": 27,
+  "suttas": 27,
   "epub": true
  }
 ]

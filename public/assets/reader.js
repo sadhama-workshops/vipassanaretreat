@@ -117,7 +117,9 @@
     const h = decodeURIComponent(location.hash.slice(1));
     const b = CAT.find(c => h === c.slug || h.startsWith(c.slug + '-'));
     if (!b) return [null, ''];
-    return [b, h.startsWith(b.slug + '-') ? h.slice(b.slug.length + 1) : ''];
+    const r = h.startsWith(b.slug + '-') ? h.slice(b.slug.length + 1) : '';
+    const [c, sid] = r.split('~');
+    return [b, c, sid || ''];
   };
 
   async function openBook(b, chunkId, blockIdx) {
@@ -367,11 +369,13 @@
 
   fetch('library/catalog.json').then(r => r.json()).then(async c => {
     CAT = c;
-    let [b, rest] = parseHash();
+    let [b, rest, sid] = parseHash();
     const last = jget('rv-last');
     if (!b && last) { b = CAT.find(x => x.slug === last.slug); rest = last.chunk; }
     if (!b) b = CAT.find(x => x.slug === 'dhammapada');
     await openBook(b, rest);
+    const goSid = id => { const el = id && document.getElementById(id); if (el) setTimeout(() => el.scrollIntoView({block: 'start'}), 60); return !!el; };
+    if (goSid(sid)) { /* deep link to one sutta */ } else
     if (last && last.slug === book.slug && last.chunk === chunk.id && last.b > 0) offerResume(last);
     window.addEventListener('hashchange', () => { const [b2, r2] = parseHash(); if (b2 && (!book || b2.slug !== book.slug || (r2 && r2 !== chunk?.id))) { stop(true); openBook(b2, r2); } });
     if (/[?&]listen=1/.test(location.search)) setStatus('Tap ▶ Listen to begin');

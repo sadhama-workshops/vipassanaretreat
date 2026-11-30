@@ -74,7 +74,7 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 <div><h4>Retreats</h4><ul><li><a href="{up}retreats.html">2027 dates &amp; booking</a></li><li><a href="{up}articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat?</a></li><li><a href="{up}articles/silent-retreat-near-london.html">Silent retreat near London</a></li><li><a href="https://sadhama.com" rel="noopener">Yoga, sweat lodge &amp; other retreats ↗</a></li><li><a href="https://sadhama.com/online-programmes-2/" rel="noopener">Sadhama online courses ↗</a></li></ul></div>
 <div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}complete-guide.html">Complete Guide to Vipassana (online course)</a></li><li><a href="{up}articles.html">All articles</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:info@sadhama.com">info@sadhama.com</a></li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="mailto:info@sadhama.com">Write to us</a></li></ul>{social_html('social foot-social')}</div>
-</div><p class="small" style="margin-top:28px;opacity:.75">Sutta translations by Bhikkhu Sujato, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
+</div><p class="small" style="margin-top:28px;opacity:.75">Sutta and Vinaya translations by Bhikkhu Sujato and Bhikkhu Brahmali, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
 {book_btn('Book a retreat', 'btn book float-book')}
 <script>window.NL_ACTION={json.dumps(BREVO_FORM_URL)};</script><script src="{up}assets/site.js"></script>{scripts}
 <script src="https://cdn.wetravel.com/widgets/embed_checkout.js"></script>
@@ -257,7 +257,7 @@ def build_home(arts):
 
 <section class="band mist"><div class="wrap split"><div>
 <h2>A free library of the Buddha's words</h2>
-<p class="lede">Eight collections from the Pāḷi Canon, in Bhikkhu Sujato's public-domain translation. Read online, download as an ebook, or press Listen and have them read aloud.</p>
+<p class="lede">The Pāḷi Canon, from the Long and Middle Discourses to the Vinaya, plus the Lotus Sutra, in public-domain translations. Read online, download as an ebook, or press Listen and have them read aloud.</p>
 <p><a class="btn ghost" href="/library/">Open the library</a></p></div>
 {img("fb-river-dawn", ALT["fb-river-dawn"], sizes="(max-width:820px) 100vw, 600px")}</div></section>
 
@@ -485,17 +485,28 @@ def build_library():
     cat = json.loads((OUT / 'library' / 'catalog.json').read_text())
     for c in cat: c['epub'] = (OUT / 'downloads' / (c['slug'] + '.epub')).exists()
     (OUT / 'library' / 'catalog.json').write_text(json.dumps(cat, ensure_ascii=False, indent=1))
-    cards = ''.join(f'''<article class="card book"><div class="body"><span class="muted small">{c["en"]} · {c["suttas"]} texts</span><h3>{c["title"]}</h3><p>{html.escape(c["blurb"])}</p>
+    def card(c): return f'''<article class="card book"><div class="body"><span class="muted small">{c["en"]} · {c["suttas"]} {"chapters" if c.get("basket") == "mahayana" else "texts"}</span><h3>{c["title"]}</h3><p>{html.escape(c["blurb"])}</p>
 <div class="book-actions"><a class="btn ghost" href="read.html#{c["slug"]}">Read online</a><a class="btn ghost" href="read.html#{c["slug"]}" data-listen="1">▶ Listen</a></div>
-<p class="small" style="margin-top:6px">Download: {(chr(60)+'a href="downloads/'+c["slug"]+'.epub" download>EPUB</a> · ') if c.get("epub") else ""}<a href="downloads/{c["slug"]}.txt" download>Text</a></p></div></article>''' for c in cat)
-    body = f'''<section class="page-hero">{img("lily-pond-mist", ALT["lily-pond-mist"], eager=True)}<div class="wrap"><h1>The Dhamma library</h1><p>Eight collections of the Buddha's discourses. Read online, download, or listen aloud.</p></div></section>
-<section class="band"><div class="wrap"><p class="lede" style="margin-bottom:28px">These are the original teachings from the Pāḷi Canon that Dmitry draws on in his Dhamma talks, in Bhikkhu Sujato's clear modern translation, which he dedicated to the public domain. Free for everyone, forever.</p>
-<div class="grid">{cards}</div>
-<p class="muted small" style="margin-top:24px">Translations by Bhikkhu Sujato, from <a href="https://suttacentral.net" rel="noopener">SuttaCentral</a>, CC0 public domain. "Listen" reads aloud in natural voices that run in your browser and keep going with your phone locked. Your place is remembered. Want to sit, not read? Try the <a href="timer.html">meditation timer</a>.</p></div></section>'''
+<p class="small" style="margin-top:6px">Download: {(chr(60)+'a href="downloads/'+c["slug"]+'.epub" download>EPUB</a> · ') if c.get("epub") else ""}<a href="downloads/{c["slug"]}.txt" download>Text</a> · <span class="muted">tr. {html.escape(c.get("tr", "Bhikkhu Sujato"))}</span></p></div></article>'''
+    KN = {'khuddakapatha', 'dhammapada', 'udana', 'itivuttaka', 'sutta-nipata', 'theragatha', 'therigatha', 'jataka', 'cariyapitaka', 'milindapanha'}
+    grp = lambda f: '<div class="grid">' + ''.join(card(c) for c in cat if f(c)) + '</div>'
+    shelves = f'''<h2 id="sutta">Sutta Piṭaka · the Basket of Discourses</h2><p class="lede">The Buddha's teachings. The four great Nikāyas first, then the Khuddaka Nikāya, the "minor collection".</p>
+{grp(lambda c: c.get("basket", "sutta") == "sutta" and c["slug"] not in KN)}
+<h3 style="margin-top:34px">Khuddaka Nikāya · the Minor Collection</h3>{grp(lambda c: c["slug"] in KN)}
+<h2 id="vinaya" style="margin-top:55px">Vinaya Piṭaka · the Basket of Discipline</h2><p class="lede">The monastic code: the rules for monks and nuns, the stories behind them, and how the Saṅgha lives together. Translated by Bhikkhu Brahmali.</p>
+{grp(lambda c: c.get("basket") == "vinaya")}
+<h2 id="abhidhamma" style="margin-top:55px">Abhidhamma Piṭaka · the Basket of Higher Teaching</h2><p class="lede">The seven books of the Abhidhamma analyse mind and matter moment by moment, and they are much studied in Burma, home of the Mahasi tradition. No complete English translation is free to share yet; the Pali Text Society editions are still under copyright. You can read the Pāḷi on <a href="https://suttacentral.net/pitaka/abhidhamma" rel="noopener">SuttaCentral</a>. We'll add an English version here as soon as an open one is published.</p>
+<h2 id="beyond" style="margin-top:55px">Beyond the Pāḷi Canon</h2><p class="lede">A treasured text from the Mahāyāna tradition, for those who want to read more widely.</p>
+{grp(lambda c: c.get("basket") == "mahayana")}'''
+    body = f'''<section class="page-hero">{img("lily-pond-mist", ALT["lily-pond-mist"], eager=True)}<div class="wrap"><h1>The Dhamma library</h1><p>The three baskets of the Pāḷi Canon, and the Lotus Sutra. Read online, download, or listen aloud.</p></div></section>
+<section class="band"><div class="wrap"><p class="lede" style="margin-bottom:28px">These are the original teachings from the Pāḷi Canon that Dmitry draws on in his Dhamma talks, in the clearest modern translations that their translators dedicated to the public domain: Bhikkhu Sujato for the discourses, Bhikkhu Brahmali for the Vinaya. Free for everyone, forever.</p>
+<p class="small"><a href="#sutta">Sutta Piṭaka</a> · <a href="#vinaya">Vinaya Piṭaka</a> · <a href="#abhidhamma">Abhidhamma Piṭaka</a> · <a href="#beyond">Beyond the Pāḷi Canon</a></p>
+{shelves}
+<p class="muted small" style="margin-top:24px">Pāḷi Canon translations by Bhikkhu Sujato, Bhikkhu Brahmali and John Kelly (Milindapañha), from <a href="https://suttacentral.net" rel="noopener">SuttaCentral</a>, CC0 public domain. Lotus Sutra translated by H. Kern (1884), public domain. "Listen" reads aloud in natural voices that run in your browser and keep going with your phone locked. Your place is remembered. Want to sit, not read? Try the <a href="timer.html">meditation timer</a>.</p></div></section>'''
     head = '<style>.book-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.book-actions .btn{min-height:44px;padding:0 16px;font-size:15px}</style>'
-    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Dhamma library", "hasPart": [{"@type": "Book", "name": f"{c['title']} ({c['en']})", "translator": {"@type": "Person", "name": "Bhikkhu Sujato"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "url": f"{DOMAIN}/read.html#{c['slug']}"} for c in cat]}]
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Dhamma library", "hasPart": [{"@type": "Book", "name": f"{c['title']} ({c['en']})", "translator": {"@type": "Person", "name": c.get("tr", "Bhikkhu Sujato")}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "url": f"{DOMAIN}/read.html#{c['slug']}"} for c in cat]}]
     body += '<section class="band"><div class="wrap" style="max-width:820px">' + feedback_html('Dhamma library', ['How are you using the library (reading, listening, downloading)?', 'What would make it better, or which voice did you like best?']) + '</div></section>' + dana_html()
-    page('library.html', 'Free Dhamma Library: Read & Listen to the Suttas | Vipassana Retreat UK', 'Read, download or listen to eight collections of the Buddha\'s discourses: Dhammapada, Saṁyutta and Aṅguttara Nikāya, Sutta Nipāta, Udāna, Itivuttaka, Thera- and Therīgāthā.', body, 'library.html', 'lily-pond-mist', ld, extra_head=head)
+    page('library.html', 'Free Dhamma Library: Read & Listen to the Suttas | Vipassana Retreat UK', 'Read, download or listen to the Pāḷi Canon free: Dīgha, Majjhima, Saṁyutta and Aṅguttara Nikāya, the Dhammapada and Khuddaka Nikāya, the Vinaya, plus the Lotus Sutra.', body, 'library.html', 'lily-pond-mist', ld, extra_head=head)
     reader_head = '''<style>.reader{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
 .toc{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
 .toc select{width:100%;min-height:44px;font:15px var(--sans);border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;margin-bottom:10px}
