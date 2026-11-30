@@ -70,7 +70,9 @@ It helps to be well looked after. At Hardwick your meals are cooked for you, the
 
 Nothing exotic. A skill. When anger, worry or sadness comes, you can step back and see it as something that arises, stays a while, and passes. While you take it personally, it keeps pushing your buttons. Once you see it isn't you, it can let go.
 
-The Buddha said that just as the ocean has one taste, the taste of salt, his teaching has one taste, the taste of freedom ([Ud 5.5](/library/read.html#udana-vagga5)). That is what we are tasting.
+Insight doesn't come from thinking harder. It comes in the present moment, suddenly, like understanding a joke. And it comes most easily when you stop wanting it: the wanting is in the way.
+
+The Buddha said that just as the ocean has one taste, the taste of salt, his teaching has one taste, the taste of freedom ([Ud 5.5](/library/read.html#udana-vagga5), which you can read or listen to in our library). That is what we are tasting.
 
 ## Try it in the right place
 

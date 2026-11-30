@@ -53,6 +53,14 @@ When you go home, life is waiting. The Buddha called them the eight worldly cond
 
 What changes is how you meet them. You start taking things a little less personally. Praise and blame, like water off a goose. And as you take things less personally, the suffering gets less. That's the whole point.
 
+## A simple rhythm for the day
+
+From my yoga studies I keep a rhythm that suits lay life well. Early morning is for yourself: practice and cleansing. The day is for service, your work in the world. The evening is for family and friends.
+
+## Keep good friends
+
+Practising alone is possible, but much harder. When Ānanda suggested that good friends are half of the spiritual life, the Buddha corrected him: "Good friends, companions, and associates are the whole of the spiritual life" ([SN 45.2](/library/read.html#samyutta-nikaya-sn45)). You can read it, or listen to it, in our library. Find a group, sit with friends, come back to retreat. Honey flows with honey.
+
 ## Keep the three pillars
 
 For lay people, the Buddha gave three: virtuous behaviour (the five precepts), generosity, and meditation. Keep all three a little, and they support each other.

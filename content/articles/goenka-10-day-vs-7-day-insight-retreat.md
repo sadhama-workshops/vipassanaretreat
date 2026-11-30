@@ -48,11 +48,15 @@ At home afterwards, practise whichever one truly works for you.
 
 In the Satipaṭṭhāna the Buddha says that someone who develops the four foundations properly may see results within seven years, or seven months, or even seven days. That is not a promise of enlightenment by Sunday. But a week of continuous practice is enough to learn the method well and to taste real concentration and insight. Many people have their first clear experience of the present moment on a seven-day retreat.
 
+Part of the answer is continuity. One hour of practice at home is precious, but then come twenty-three hours of everything else. On retreat the hooks of the senses are taken away: no phone, no entertainment, no food after midday. When they go quiet, another, quieter source of happiness has room to appear, the joy and ease of a concentrated mind.
+
 It is also a kind first step if ten days feels like too much, or you can't take that long away from work and family.
 
 ## Why we brought the Mahasi tradition to the UK
 
 In Burma and Thailand, the Mahasi method is the most widely practised form of vipassana. It is what monks practise themselves, and what they study at the main Buddhist universities. Here in the UK, almost everyone knows vipassana through Goenka. That gap is one of the reasons I started teaching.
+
+I think of it like a mango shop. If the mango isn't good, you don't go back to the same shop. Around two hundred thousand monks still go back to this one, generation after generation. It must deliver.
 
 I have sat this practice for years, including 21-day and month-long retreats in Thailand, and what keeps striking me is how reliably it works. As I put it in a short film before our very first UK retreat:
 
