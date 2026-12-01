@@ -518,7 +518,14 @@ def build_library():
 .text p,.text li,.text h1,.text h2{cursor:default}.listening .text p,.listening .text h1{cursor:pointer}
 .status{font:14px var(--sans);color:var(--soft)}.dl{font:14px var(--sans)}.tools select#voice{max-width:280px}
 .resume{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--mist);border-radius:14px;padding:14px 18px;margin:0 0 18px;font:15px var(--sans)}
-@media(max-width:900px){.reader{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:300px}}</style>'''
+@media(max-width:900px){.reader{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:300px}}
+.dlpanel{background:#fff7ec;border:1px solid rgba(239,107,26,.35);border-radius:14px;padding:13px 18px;margin:0 0 18px;font:15px/1.5 var(--sans)}
+.dlp-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.dlp-top span{font-weight:600;color:#a9541e;font-variant-numeric:tabular-nums}
+.dlp-bar{height:8px;border-radius:5px;background:rgba(201,130,46,.2);margin:8px 0 6px;overflow:hidden}.dlp-bar i{display:block;height:100%;width:0;background:linear-gradient(100deg,#f7a21b,#ef6b1a);transition:width .4s}
+.dlpanel p{margin:0;font-size:14px;color:#6b5a4a}
+.mini-dl{position:absolute;left:0;right:0;top:-24px;height:24px;background:#fff7ec;border:1px solid rgba(239,107,26,.35);border-bottom:0;border-radius:10px 10px 0 0;overflow:hidden;font:600 12.5px/24px var(--sans);color:#7d3326;text-align:center}
+.mini-dl i{position:absolute;inset:0 auto 0 0;width:0;background:rgba(245,138,31,.28);transition:width .4s}.mini-dl span{position:relative}
+.mini{position:fixed}</style>'''
     rbody = '''<section class="band" style="padding-top:28px"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/library/">Library</a> › <span id="crumb">Reader</span></nav>
 <h1 id="bookTitle">Dhamma library</h1><p class="muted" id="bookSub"></p>
@@ -528,11 +535,12 @@ def build_library():
 <select id="voice" aria-label="Voice"></select><button id="sample" type="button" aria-label="Hear this voice">Try voice</button><button id="smaller" type="button" aria-label="Smaller text">A−</button><button id="bigger" type="button" aria-label="Larger text">A+</button>
 <span class="dl" id="dl"></span><span class="status" id="status"></span></div>
 <p class="small muted" id="tts-note" style="margin:6px 0 14px"></p>
+<div class="dlpanel" id="dlpanel" hidden role="status" aria-live="polite"><div class="dlp-top"><strong id="dlp-title">Downloading George's voice</strong><span id="dlp-pct"></span></div><div class="dlp-bar"><i id="dlp-fill"></i></div><p id="dlp-note"></p></div>
 <div class="resume" id="resume" hidden><span>Welcome back. Carry on from <strong data-where></strong>?</span><button type="button" class="btn">▶ Continue listening</button></div>
 <article class="text" id="text"><p class="muted">Loading…</p></article>
-<p class="muted small" style="margin-top:32px">Translated by Bhikkhu Sujato (SuttaCentral), public domain. Natural voices: Piper (Rhasspy) running in your browser.</p></div></div></div></section>
+<p class="muted small" style="margin-top:32px">Translated by Bhikkhu Sujato (SuttaCentral), public domain. Natural voices: Kokoro and Piper, running in your browser.</p></div></div></div></section>
 <audio id="player" playsinline preload="auto"></audio>
-<div class="mini" id="mini" hidden role="region" aria-label="Now playing"><div class="mini-info"><strong id="mini-title">Dhamma library</strong><span id="mini-status"></span></div>
+<div class="mini" id="mini" hidden role="region" aria-label="Now playing"><div class="mini-dl" id="mini-dl" hidden><i></i><span></span></div><div class="mini-info"><strong id="mini-title">Dhamma library</strong><span id="mini-status"></span></div>
 <div class="mini-btns"><button id="mini-prev" type="button" aria-label="Previous text">⏮</button><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-next" type="button" aria-label="Next text">⏭</button><button id="mini-stop" type="button" aria-label="Stop">■</button></div></div>'''
     page('read.html', 'Read the Suttas Online | Vipassana Retreat UK', 'Read and listen to the Buddha\'s discourses online in Bhikkhu Sujato\'s public-domain translation.', rbody, 'library.html', 'lily-pond-mist', scripts=f'<script src="assets/reader.js?v={hashlib.md5(open(ROOT / "src" / "reader.js", "rb").read()).hexdigest()[:8]}"></script>', extra_head=reader_head)
 

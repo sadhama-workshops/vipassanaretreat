@@ -39,7 +39,8 @@
   const npath = id => { const [lc, name, q] = id.split('-'); return `en/${lc}/${name}/${q}/${id}.onnx`; };
   const canNatural = typeof WebAssembly === 'object' && 'Worker' in window && 'caches' in window && !!audio;
   const tts = 'speechSynthesis' in window ? window.speechSynthesis : null;
-  const isNat = () => voiceSel.value.startsWith('n:');
+  let interim = false, kokHave = null;   // interim: this phone's voice reads while George downloads
+  const isNat = () => voiceSel.value.startsWith('n:') && !interim;
 
   const ACC = {'en-GB':'British','en-US':'American','en-AU':'Australian','en-IE':'Irish','en-IN':'Indian','en-ZA':'South African','en-NZ':'New Zealand','en-CA':'Canadian'};
   const quality = v => { const n = v.name; let q = 0;
@@ -71,10 +72,47 @@
   };
   fillVoices();
   if (tts) { tts.onvoiceschanged = fillVoices; setTimeout(fillVoices, 800); }
-  voiceSel.onchange = () => { store.set('rv-voice3', voiceSel.value); showNote(); if (playing) restartHere(); };
+  voiceSel.onchange = () => { store.set('rv-voice3', voiceSel.value); interim = false; askHave().then(h => { if (!h) { startGeorgeDownload(); } }); showNote(); if (playing) restartHere(); };
 
   // ---------- natural engine (worker) ----------
   let dl = null, lastProgress = 0;
+  // ---- George download panel (big, clear, also on the mini player) ----
+  const panel = $('dlpanel'), miniDl = $('mini-dl');
+  const fmtLeft = sec => sec < 60 ? `about ${Math.max(5, Math.round(sec / 5) * 5)} seconds left` : `about ${Math.round(sec / 60)} min left`;
+  function dlPanel(m) {
+    if (!panel) return; panel.hidden = false;
+    const name = 'George';
+    if (m.waiting) {
+      $('dlp-note').textContent = navigator.onLine === false
+        ? 'Paused: no internet connection. It will carry on by itself as soon as you are back online.'
+        : 'Paused for a moment (the connection dropped or the phone slept). Trying again by itself, nothing is lost.';
+      if (miniDl) { miniDl.hidden = false; miniDl.lastChild.textContent = `${name} download paused · resumes by itself`; }
+      return;
+    }
+    const f = m.total ? m.loaded / m.total : 0, pct = Math.floor(f * 100), mb = x => Math.round(x / 1048576);
+    if (!dl || m.loaded < dl.last) dl = {t0: Date.now(), b0: m.loaded, last: m.loaded}; dl.last = m.loaded;
+    const sec = (Date.now() - dl.t0) / 1000, speed = (m.loaded - dl.b0) / Math.max(sec, .1);
+    const eta = speed > 0 && sec > 3 ? fmtLeft((m.total - m.loaded) / speed) : 'working out the time left…';
+    $('dlp-title').textContent = `Downloading ${name}'s voice · one time only`;
+    $('dlp-pct').textContent = pct + '%';
+    $('dlp-fill').style.width = pct + '%';
+    $('dlp-note').textContent = `${mb(m.loaded)} of ${mb(m.total)} MB · ${eta}. ` + (interim && playing
+      ? "Meanwhile this phone's own voice is reading: keep the screen on, and George takes over when the download is done."
+      : 'You can keep reading. If the phone sleeps or loses signal, the download carries on from where it stopped.');
+    if (miniDl) { miniDl.hidden = false; miniDl.firstChild.style.width = pct + '%'; miniDl.lastChild.textContent = `Downloading ${name} · ${pct}% · ${eta.replace('about ', '')}`; }
+  }
+  function georgeReady() {
+    if (panel) { $('dlp-title').textContent = "George's voice is ready"; $('dlp-pct').textContent = '100%'; $('dlp-fill').style.width = '100%';
+      $('dlp-note').textContent = interim && playing ? 'Switching to George now…' : 'Press ▶ Listen to hear him.'; setTimeout(() => { panel.hidden = true; }, 6000); }
+    if (miniDl) { miniDl.lastChild.textContent = 'George is ready'; setTimeout(() => { miniDl.hidden = true; }, 4000); }
+    if (interim) { interim = false; if (playing) { if (tts) tts.cancel(); restartHere(); } showNote(); }
+  }
+  const askHave = () => { if (!voiceSel.value.startsWith('n:kokoro-')) return Promise.resolve(true);
+    return ask({type: 'have'}).then(m => (kokHave = !!m.have)).catch(() => (kokHave = false)); };
+  const startGeorgeDownload = () => { getWorker('k').postMessage({type: 'download', id: 0}); };
+  setTimeout(() => askHave().then(h => { if (!h) { getWorker('k').postMessage({type: 'have', id: -1}); } }), 300);
+  window.addEventListener('online', () => { if (workers.k) workers.k.postMessage({type: 'resume'}); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && workers.k) workers.k.postMessage({type: 'resume'}); });
   const voiceName = () => { const o = voiceSel.selectedOptions[0]; return o ? o.textContent.split(' · ')[0] : 'the voice'; };
   const showDl = f => { let bar = $('dlbar');
     if (!bar) { bar = document.createElement('div'); bar.id = 'dlbar'; bar.innerHTML = '<i></i>'; status.after(bar); }
@@ -87,17 +125,12 @@
     const worker = workers[kind] = kind === 'k' ? new Worker('assets/kokoro-worker.js?v=__TTSV__', {type: 'module'}) : new Worker('assets/tts-worker.js?v=__TTSV__');
     worker.onmessage = e => {
       const m = e.data, w = waiters.get(m.id);
+      if (m.type === 'progress' && m.dl) { dlPanel(m); return; }
+      if (m.type === 'downloaded') { kokHave = true; georgeReady(); return; }
       if (m.type === 'progress') {
-        lastProgress = Date.now();
-        if (m.preparing) { dl = null; setStatus('Voice downloaded · getting it ready to speak…'); showDl(null); return; }
-        if (m.starting) { setStatus(`Getting ${voiceName()} ready · first time only…`); return; }
-        if (!dl || m.loaded < dl.last) dl = {t0: Date.now(), b0: m.loaded, last: m.loaded};
-        dl.last = m.loaded;
-        const mb = x => (x / 1048576).toFixed(0), sec = (Date.now() - dl.t0) / 1000, speed = (m.loaded - dl.b0) / Math.max(sec, 0.1);
-        const left = m.total && speed > 0 && sec > 2 ? (m.total - m.loaded) / speed : null;
-        const eta = left == null ? 'working out time left…' : left < 60 ? `about ${Math.max(5, Math.round(left / 5) * 5)} seconds left` : `about ${Math.round(left / 60)} min left`;
-        setStatus(`Downloading ${voiceName()}, just this once: ${mb(m.loaded)} of ${m.total ? mb(m.total) : '?'} MB · ${eta}. Please keep this page open.`);
-        showDl(m.total ? m.loaded / m.total : null); preparing = true; return;
+        if (m.preparing) { setStatus('Getting the voice ready to speak…'); showDl(null); return; }
+        const pct = m.total ? Math.round(m.loaded * 100 / m.total) : 0;
+        setStatus(`Downloading the voice, just this once… ${pct}%`); showDl(m.total ? m.loaded / m.total : null); preparing = true; return;
       }
       if (!w) return;
       waiters.delete(m.id);
@@ -252,8 +285,7 @@
     const p = synth(si);
     const quick = await Promise.race([p.then(() => 1, () => 1), new Promise(r => setTimeout(() => r(0), 60))]);
     if (!quick) { holdSession();
-      if (isKok()) { const my = myToken, check = () => { if (my !== token || !playing || audio.dataset.kind !== 'hold') return;
-        if (Date.now() - lastProgress > 90000) fallbackToDevice(new Error('no progress')); else setTimeout(check, 15000); }; setTimeout(check, 30000); } }
+}
     let first;
     try { first = await p; } catch (e) { if (myToken !== token || /cancelled/.test(e.message)) return; fallbackToDevice(e); return; }
     if (!playing || myToken !== token) return;
@@ -296,7 +328,8 @@
     if (si >= segs.length) { nextChapter(); return; }
     mark(); savePos(); updateMedia();
     const u = new SpeechSynthesisUtterance(sayable(segs[si].text));
-    const v = devVoices().find(x => 'd:' + x.name === voiceSel.value); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+    const v = devVoices().find(x => 'd:' + x.name === voiceSel.value) || (interim ? (devVoices().find(x => /en.GB/i.test(x.lang)) || devVoices().find(x => /^en/i.test(x.lang))) : null);
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
     u.rate = rate();
     u.onend = () => { if (myToken !== token || !playing) return; si++; speakDevice(myToken); };
     u.onerror = e => { if (myToken !== token) return; if (e.error !== 'interrupted' && e.error !== 'canceled') { si++; speakDevice(myToken); } };
@@ -316,6 +349,10 @@
 
   function start() {
     if (!segs.length) return;
+    if (voiceSel.value.startsWith('n:kokoro-') && kokHave === false && !interim) {
+      startGeorgeDownload();
+      if (devVoices().length) interim = true;        // read now with this phone's voice; George takes over when ready
+    }
     playing = true; paused = false; token++;
     if (isNat()) { audio.volume = 1; holdSession(); }   // first play() inside the tap unlocks audio on iPhone
     else if (tts) { tts.cancel(); keepAliveForDevice(); }

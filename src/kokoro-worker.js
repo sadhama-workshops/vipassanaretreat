@@ -46,14 +46,69 @@ function paliIPA(word) {
 }
 
 
+
+// ---- resumable download of the 90 MB model: saved piece by piece, so it carries on after the phone sleeps or goes offline ----
+const MODEL_URL = 'https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/onnx/model_quantized.onnx';
+const PIECE = 4 * 1048576;
+let dlRun = null, wake = null;
+const sleep = ms => new Promise(r => { const t = setTimeout(r, ms); wake = () => { clearTimeout(t); r(); }; });
+async function haveModel() { try { return !!(await (await caches.open('transformers-cache')).match(MODEL_URL)); } catch (e) { return false; } }
+function download(id) {
+  if (dlRun) return dlRun;
+  dlRun = (async () => {
+    if (await haveModel()) return;
+    const parts = await caches.open('kokoro-download');
+    let total = 0, fails = 0;
+    const meta = await parts.match('https://kokoro.local/total'); if (meta) total = +(await meta.text());
+    for (;;) {
+      try {
+        if (!total) {
+          const r = await fetch(MODEL_URL, { headers: { Range: 'bytes=0-0' } });
+          total = +((r.headers.get('Content-Range') || '').split('/')[1] || 0);
+          if (!total && r.status === 200) total = +(r.headers.get('Content-Length') || 0);
+          if (!total) { const h = await fetch(MODEL_URL, { method: 'HEAD' }); total = +(h.headers.get('Content-Length') || 0); }
+          if (total && total < 1e6) total = 0;
+          if (!total) throw new Error('size unknown');
+          await parts.put('https://kokoro.local/total', new Response(String(total)));
+        }
+        const n = Math.ceil(total / PIECE); let got = 0; const missing = [];
+        for (let i = 0; i < n; i++) { const hit = await parts.match('https://kokoro.local/p' + i); if (hit) got += +(hit.headers.get('X-Len') || 0); else missing.push(i); }
+        post({ type: 'progress', id, dl: true, loaded: got, total });
+        for (const i of missing) {
+          const a = i * PIECE, b = Math.min(total, a + PIECE) - 1;
+          const r = await fetch(MODEL_URL, { headers: { Range: `bytes=${a}-${b}` } });
+          if (r.status !== 206 && r.status !== 200) throw new Error('HTTP ' + r.status);
+          let buf = await r.arrayBuffer();
+          if (r.status === 200) buf = buf.slice(a, b + 1);          // server ignored the range
+          if (buf.byteLength !== b - a + 1) throw new Error('short piece');
+          await parts.put('https://kokoro.local/p' + i, new Response(buf, { headers: { 'X-Len': String(buf.byteLength) } }));
+          got += buf.byteLength; fails = 0;
+          post({ type: 'progress', id, dl: true, loaded: got, total });
+        }
+        const blobs = []; for (let i = 0; i < n; i++) blobs.push(await (await parts.match('https://kokoro.local/p' + i)).blob());
+        const whole = new Blob(blobs, { type: 'application/octet-stream' });
+        await (await caches.open('transformers-cache')).put(MODEL_URL, new Response(whole, { headers: { 'Content-Length': String(total), 'Content-Type': 'application/octet-stream' } }));
+        await caches.delete('kokoro-download');
+        post({ type: 'downloaded', id });
+        return;
+      } catch (e) {
+        fails++;
+        post({ type: 'progress', id, dl: true, waiting: true, message: String(e && e.message || e) });
+        await sleep(Math.min(30000, 2000 * fails));   // try again by itself; 'resume' wakes it straight away
+      }
+    }
+  })().finally(() => { dlRun = null; });
+  return dlRun;
+}
+
 async function load(id) {
   if (tts) return tts;
   if (!loading) loading = (async () => {
-    post({ type: 'progress', id, starting: true });
+    await download(id);
+    post({ type: 'progress', id, preparing: true });
     let lastT = 0;
     const opts = { dtype: 'q8', device: 'wasm',   // about 90 MB, the same on every device
-      progress_callback: p => { if (p.status === 'progress' && /onnx$/.test(p.file || '') && (Date.now() - lastT > 300 || p.loaded >= p.total)) { lastT = Date.now(); post({ type: 'progress', id, loaded: p.loaded, total: p.total }); }
-                                 if (p.status === 'ready') post({ type: 'progress', id, preparing: true }); } };
+      progress_callback: () => {} };
     tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', opts);
     return tts;
   })();
@@ -107,9 +162,13 @@ async function speak(voice, text, rate, pause) {
 self.onmessage = e => {
   const m = e.data;
   if (m.type === 'epoch') { epoch = m.n; return; }
+  if (m.type === 'resume') { if (wake) wake(); return; }
+  if (m.type === 'download') { download(m.id).then(() => {}, () => {}); return; }
+  if (m.type === 'have') { haveModel().then(h => post({ type: 'have', id: m.id, have: h })); return; }
   busy = busy.then(async () => {
     try {
       if (m.type === 'load') { await load(m.id); post({ type: 'ready', id: m.id }); }
+      else if (m.type === 'have') post({ type: 'have', id: m.id, have: await haveModel() });
       else if (m.type === 'speak') {
         if ((m.epoch ?? epoch) < epoch) { post({ type: 'error', id: m.id, message: 'cancelled' }); return; }
         const buf = await speak(m.voice, m.text, m.rate, m.pause ?? 0.45);
