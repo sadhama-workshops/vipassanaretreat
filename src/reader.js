@@ -156,7 +156,16 @@
   }
 
   // speakable segments: one or more per paragraph, at most ~200 characters each
-  const spoken = el => (el.innerText || el.textContent).replace(/\s+/g, ' ').trim();
+  // Pāḷi words: voices spell out letters with diacritics (ṅ, ā, ṁ…), so give them a plain, sayable spelling
+  const PALI = [[/\bbhikkhun[iī]s?\b/gi, m => /s$/i.test(m) ? 'bikkoonees' : 'bikkoonee'], [/\bbhikkhus\b/gi, 'bikkoos'], [/\bbhikkhu\b/gi, 'bikkoo'],
+    [/\bsaṅgh/gi, 'sangh'], [/\bnibbān/gi, 'nibbaan'], [/\btathāgat/gi, 'tathaagat'], [/\bsāriputt/gi, 'saariputt'], [/\bmoggallān/gi, 'moggallaan'],
+    [/\bsāvatth[iī]/gi, 'saavatthee'], [/\bjhān/gi, 'jhaan'], [/\bdukkh/gi, 'dukk'], [/\bsatipaṭṭhān/gi, 'satipattaan'], [/\bānāpān/gi, 'aanaapaan']];
+  const sayable = t => {
+    PALI.forEach(([re, to]) => { t = t.replace(re, m => { const r = typeof to === 'function' ? to(m) : to; return m[0] === m[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r; }); });
+    return t.replace(/ññ/g, 'ny').replace(/Ññ/g, 'Ny').replace(/ṅ/g, 'ng').replace(/Ṅ/g, 'Ng').replace(/ñ/g, 'ny').replace(/Ñ/g, 'Ny').replace(/[ṁṃ]/g, 'm').replace(/[ṀṂ]/g, 'M')
+      .normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
+  };
+  const spoken = el => sayable((el.innerText || el.textContent).replace(/\s+/g, ' ').trim());
   const split = s => s.length < 200 ? [s] : (s.match(/[^.!?;:]+[.!?;:]*["’”]?\s*/g) || [s]).reduce((a, x) => { if (a.length && (a[a.length - 1] + x).length < 200) a[a.length - 1] += x; else a.push(x); return a; }, []);
   function buildSegs() {
     segs = [];
@@ -335,11 +344,11 @@
     if (isNat()) {
       sample.disabled = true; const old = status.textContent;
       try { audio.loop = false; audio.dataset.kind = 'sample'; audio.src = silentUrl; audio.play().catch(() => {});
-        const url = await ask({type: 'speak', path: npath(voiceSel.value.slice(2)), text: line, rate: rate()});
+        const url = await ask({type: 'speak', path: npath(voiceSel.value.slice(2)), text: sayable(line), rate: rate()});
         audio.src = url; await audio.play(); setStatus(old); }
       catch (e) { setStatus('That voice could not load. Please try another.'); }
       sample.disabled = false;
-    } else if (tts) { tts.cancel(); const u = new SpeechSynthesisUtterance(line); const v = devVoices().find(x => 'd:' + x.name === voiceSel.value); if (v) { u.voice = v; u.lang = v.lang; } u.rate = rate(); tts.speak(u); }
+    } else if (tts) { tts.cancel(); const u = new SpeechSynthesisUtterance(sayable(line)); const v = devVoices().find(x => 'd:' + x.name === voiceSel.value); if (v) { u.voice = v; u.lang = v.lang; } u.rate = rate(); tts.speak(u); }
   };
 
   // floating mini player

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate vipassanaretreat.com as a static site into out/."""
+import hashlib
 import datetime
 import json, re, html, sys, shutil
 from pathlib import Path
@@ -533,7 +534,7 @@ def build_library():
 <audio id="player" playsinline preload="auto"></audio>
 <div class="mini" id="mini" hidden role="region" aria-label="Now playing"><div class="mini-info"><strong id="mini-title">Dhamma library</strong><span id="mini-status"></span></div>
 <div class="mini-btns"><button id="mini-prev" type="button" aria-label="Previous text">⏮</button><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-next" type="button" aria-label="Next text">⏭</button><button id="mini-stop" type="button" aria-label="Stop">■</button></div></div>'''
-    page('read.html', 'Read the Suttas Online | Vipassana Retreat UK', 'Read and listen to the Buddha\'s discourses online in Bhikkhu Sujato\'s public-domain translation.', rbody, 'library.html', 'lily-pond-mist', scripts='<script src="assets/reader.js"></script>', extra_head=reader_head)
+    page('read.html', 'Read the Suttas Online | Vipassana Retreat UK', 'Read and listen to the Buddha\'s discourses online in Bhikkhu Sujato\'s public-domain translation.', rbody, 'library.html', 'lily-pond-mist', scripts=f'<script src="assets/reader.js?v={hashlib.md5(open(ROOT / "src" / "reader.js", "rb").read()).hexdigest()[:8]}"></script>', extra_head=reader_head)
 
 SADHAMA_MORE = ('<div class="more-sadhama"><h3>More from Sadhama</h3><p>Looking for something shorter or gentler, or a different way in? Sadhama also runs '
   '<a href="https://sadhama.com/practiceofpeace/" rel="noopener">Practice of Peace</a>, four days of gentle silence and self-care; '
