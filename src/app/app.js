@@ -5,7 +5,7 @@
   const jget = (k, d) => { try { return JSON.parse(store.get(k)) ?? d; } catch (e) { return d; } };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const FRAMES = { meditate: '../timer.html', library: '../library.html', ask: '../ask-ananda.html' };
-  const views = ['today', 'meditate', 'courses', 'library', 'ask'];
+  const views = ['today', 'meditate', 'courses', 'library', 'ask', 'me', 'bell'];
   const toast = t => { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => el.hidden = true, 3200); };
 
   // ---------- navigation ----------
@@ -17,18 +17,20 @@
   }
   function show(name, src) {
     if (!views.includes(name)) name = 'today';
-    views.forEach(v => { $(`v-${v}`).hidden = v !== name; document.querySelector(`[data-tab="${v}"]`).setAttribute('aria-current', v === name ? 'page' : 'false'); });
+    views.forEach(v => { $(`v-${v}`).hidden = v !== name; const t = document.querySelector(`[data-tab="${v}"]`); if (t) t.setAttribute('aria-current', v === name ? 'page' : 'false'); });
     if (FRAMES[name]) frame(name, src);
     if (name === 'today') renderToday();
+    if (name === 'me') renderMe();
+    if (name === 'bell') ringBell(true);
     if (name === 'courses' && !src) renderCourses();
-    store.set('app-tab', name);
+    if (!['me', 'bell'].includes(name)) { store.set('app-tab', name); store.set('app-prev-tab', name); }
     if (location.hash.slice(1).split('/')[0] !== name) history.replaceState(null, '', '#' + name);
   }
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => show(b.dataset.tab));
   document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); show(a.dataset.go, a.dataset.src); });
 
   // ---------- Today ----------
-  let VERSES = null;
+  let VERSES = null, todayVerse = null;
   async function verse() {
     if (!VERSES) VERSES = await (await fetch('verses.json')).json();
     const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
@@ -44,7 +46,7 @@
     const d = new Date(), n = d.getDate(), ord = n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th';
     $('hello-d').textContent = `${d.toLocaleDateString('en-GB', { weekday: 'long' })} ${n}${ord} ${d.toLocaleDateString('en-GB', { month: 'long' })}`;
     const v = await verse().catch(() => null);
-    if (v) { $('verse').textContent = v.t; $('verse-src').firstChild.textContent = `Dhammapada · ${v.ch}`; $('verse-read').dataset.src = `../read.html#dhammapada-all~${v.id}`; }
+    if (v) { todayVerse = v; $('verse-fav').setAttribute('aria-pressed', String(isFav('verse:' + v.t.slice(0, 40)))); $('verse').textContent = v.t; $('verse-src').firstChild.textContent = `Dhammapada · ${v.ch}`; $('verse-read').dataset.src = `../read.html#dhammapada-all~${v.id}`; }
     // continue where you left off
     const items = [];
     const last = jget('rv-last', null);
@@ -67,13 +69,22 @@
   async function courses() { if (!COURSES) COURSES = await (await fetch('courses.json')).json(); return COURSES; }
   const allLessons = c => c.stages.flatMap(s => s.lessons);
   const pct = c => { const p = prog()[c.id] || {}, L = allLessons(c); return L.length ? Math.round(L.filter(l => p[l.id]).length * 100 / L.length) : 0; };
+  const OTHER = [
+    { t: 'What is your dosha?', s: 'A two-minute quiz to find your Ayurvedic nature', u: 'https://sadhama.com/online-programmes-2/' },
+    { t: 'Breath of Your Nature', s: 'Breathing practice for your constitution', u: 'https://sadhama.com/online-programmes-2/' },
+    { t: 'Vata, Pitta, Kapha', s: 'Wellness courses for each dosha', u: 'https://sadhama.com/online-programmes-2/' },
+    { t: 'Ayurveda for Yoga Teachers', s: 'Bring Ayurveda into your classes', u: 'https://sadhama.com/online-programmes-2/' },
+    { t: 'Whole Self', s: 'The complete bundle', u: 'https://sadhama.com/online-programmes-2/' },
+    { t: 'Retreats at Hardwick', s: 'Vipassana, yoga and Ayurveda by the Thames', u: '../retreats.html' }];
   async function renderCourses() {
     const cs = await courses(), el = $('v-courses');
     el.innerHTML = `<div class="pad"><h1 class="sec-t">Courses</h1><p class="sec-p">Learn step by step, at your own pace. Your progress stays on this device.</p>
       ${cs.map(c => `<button class="course" data-c="${c.id}"><div class="cover" style="${c.cover ? `background:${c.cover};color:${c.ink || '#6b1f24'}` : ''}">${ICON[c.icon] || ICON.lotus}<span class="tag">${c.price ? (access()[c.id] ? 'Yours' : c.price) : 'Free'}</span></div>
         <div class="meta"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span>${pct(c) ? `<div class="bar"><i style="width:${pct(c)}%"></i></div>` : ''}</div></button>`).join('')}
       <h2 class="sec-t" style="font-size:22px;margin-top:21px">Read and reflect</h2><p class="sec-p">Short articles from Dmitry's teaching.</p>
-      <div class="card" id="arts"></div></div>`;
+      <div class="card" id="arts"></div>
+      <h2 class="sec-t" style="font-size:22px;margin-top:21px">More from Sadhama</h2><p class="sec-p">Yoga and Ayurveda courses by Sadhama, on our course site for now.</p>
+      <div class="other">${OTHER.map(o => `<a href="${o.u}" target="_blank" rel="noopener"><b>${o.t}</b><span>${o.s}</span></a>`).join('')}</div></div>`;
     el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => openCourse(b.dataset.c));
     const arts = cs.articles || (await (await fetch('articles.json')).json());
     $('arts').innerHTML = arts.map(a => `<button class="lesson" data-art="${a.slug}"><span class="n">${ICON.leaf}</span><span><b>${esc(a.title)}</b><span>${esc(a.desc)}</span></span></button>`).join('');
@@ -164,6 +175,103 @@
     } catch (e) { toast('We could not confirm the purchase yet. Please try "Already bought it?"'); }
   }
 
+
+  // ---------- favourites (shared with the library and Ask Ananda pages) ----------
+  const favs = () => jget('sad-favs', []);
+  const isFav = id => favs().some(f => f.id === id);
+  function toggleFav(item) { let f = favs(); const had = f.some(x => x.id === item.id); f = had ? f.filter(x => x.id !== item.id) : [Object.assign({ t: Date.now() }, item), ...f]; store.set('sad-favs', JSON.stringify(f.slice(0, 300))); toast(had ? 'Removed from favourites' : 'Saved to favourites'); return !had; }
+  $('verse-fav').onclick = () => { if (!todayVerse) return; const on = toggleFav({ id: 'verse:' + todayVerse.t.slice(0, 40), type: 'Verse', title: todayVerse.t.split('\n')[0], text: todayVerse.t, src: `../read.html#dhammapada-all~${todayVerse.id}`, go: 'library' }); $('verse-fav').setAttribute('aria-pressed', String(on)); };
+
+  // ---------- your practice: favourites, reminders and bells, downloads ----------
+  const VAPID = 'BOQGb2AtYWBk5Ey-AA7Zf5CgFSFnOTVxSXMiKj3FWTcLfczCWhaW1sjUFqupJ5CfPedYXAee-_SfQnWxxL_BWeU';
+  const prefs = () => Object.assign({ reminder: { on: false, time: '07:00' }, bell: { on: false, from: '09:00', to: '18:00', every: 60 } }, jget('app-prefs', {}));
+  const savePrefs = p => store.set('app-prefs', JSON.stringify(p));
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone2 = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  async function syncPush(p) {   // ask the server to send notifications at the chosen times; only after the person switched something on
+    const any = p.reminder.on || p.bell.on;
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return 'local';
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!any) { if (sub) { await fetch('/api/push/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sub, reminder: { on: false }, bell: { on: false } }) }).catch(() => {}); await sub.unsubscribe().catch(() => {}); } return 'off'; }
+    if (Notification.permission !== 'granted' && await Notification.requestPermission() !== 'granted') return 'denied';
+    if (!sub) { const k = Uint8Array.from(atob(VAPID.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k }); }
+    const r = await fetch('/api/push/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sub, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, reminder: p.reminder, bell: p.bell }) }).catch(() => null);
+    if (!r || !r.ok) return 'local';
+    const { id } = await r.json(); await (await caches.open('sadhama-prefs')).put('/push-id', new Response('', { headers: { 'x-id': id } }));
+    return 'push';
+  }
+  const fmtT = t => { const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${h < 12 ? 'am' : 'pm'}`; };
+  async function renderMe() {
+    const p = prefs(), F = favs(), el = $('v-me');
+    el.innerHTML = `<div class="pad"><button class="back" id="me-back">← Back</button><h1 class="sec-t">Your practice</h1><p class="sec-p">Everything here stays on this phone. Nothing is switched on unless you choose it.</p>
+    <section class="card"><h2>Favourites</h2>${F.length ? F.map((f, i) => `<button class="lesson" data-fav="${i}"><span class="n">${ICON.lotus}</span><span><b>${esc(f.title)}</b><span>${esc(f.type)}${f.sub ? ' · ' + esc(f.sub) : ''}</span></span></button>`).join('') : '<p class="small">Tap ♡ on the verse of the day, on an answer from Ananda, or in the library, and it will be kept here.</p>'}</section>
+    <section class="card"><h2>Daily reminder</h2><p>A gentle note each day: "Time to sit". Off unless you switch it on.</p>
+      <label class="sw"><input type="checkbox" id="rem-on" ${p.reminder.on ? 'checked' : ''}><span>Remind me every day at</span><input type="time" id="rem-t" value="${p.reminder.time}"></label></section>
+    <section class="card"><h2>Bell of mindfulness · optional</h2><p>In monasteries a bell rings through the day; everyone pauses and takes three mindful breaths. If you would like this too, switch it on and choose when. It stays silent unless you do.</p>
+      <label class="sw"><input type="checkbox" id="bell-on" ${p.bell.on ? 'checked' : ''}><span>Ring a soft bell</span>
+      <select id="bell-every">${[30, 60, 90, 120, 180].map(m => `<option value="${m}" ${p.bell.every === m ? 'selected' : ''}>${m < 60 ? 'every 30 min' : m === 60 ? 'every hour' : m === 90 ? 'every 1½ hours' : `every ${m / 60} hours`}</option>`).join('')}</select></label>
+      <label class="sw" style="margin-top:8px"><span>between</span><input type="time" id="bell-from" value="${p.bell.from}"><span>and</span><input type="time" id="bell-to" value="${p.bell.to}"></label>
+      <p style="margin-top:13px"><button class="chip" id="bell-try" style="padding:8px 16px">Hear the bell</button></p>
+      <p class="small" id="push-note" style="margin-top:13px">${ios && !standalone2 ? 'On iPhone, notifications work once Sadhama is on your home screen (Share → Add to Home Screen).' : 'With the app open, you hear the gong. When it is closed, the bell arrives as a quiet notification.'}</p></section>
+    <section class="card"><h2>Downloads for offline</h2><p class="small" style="margin-bottom:8px">Keep talks and texts on this phone for retreats, travel or no signal.</p><div id="dls">…</div></section></div>`;
+    $('me-back').onclick = () => show(store.get('app-prev-tab') || 'today');
+    el.querySelectorAll('[data-fav]').forEach(b => b.onclick = () => { const f = F[+b.dataset.fav]; show(f.go || 'library', f.src); });
+    const save = async () => {
+      const q = prefs(); q.reminder = { on: $('rem-on').checked, time: $('rem-t').value || '07:00' };
+      q.bell = { on: $('bell-on').checked, from: $('bell-from').value || '09:00', to: $('bell-to').value || '18:00', every: +$('bell-every').value };
+      savePrefs(q);
+      const st = await syncPush(q).catch(() => 'local');
+      const words = [q.reminder.on ? `a reminder at ${fmtT(q.reminder.time)}` : '', q.bell.on ? `a bell ${$('bell-every').selectedOptions[0].text} from ${fmtT(q.bell.from)} to ${fmtT(q.bell.to)}` : ''].filter(Boolean).join(' and ');
+      $('push-note').textContent = !words ? 'All quiet: no reminders or bells.' : st === 'denied' ? `Saved: ${words}. Notifications are blocked for this app, so you will hear it only while the app is open. You can allow them in your phone settings.`
+        : st === 'push' ? `Saved: ${words}. It will come even when the app is closed.` : `Saved: ${words}. You will hear it while the app is open; notifications when it is closed will follow soon.`;
+    };
+    ['rem-on', 'rem-t', 'bell-on', 'bell-every', 'bell-from', 'bell-to'].forEach(id => $(id).addEventListener('change', save));
+    $('bell-try').onclick = () => ringBell(false);
+    renderDownloads();
+    el.scrollTop = 0;
+  }
+  // the bell: the soft gong, and three breaths on screen
+  const gong = new Audio('../assets/gong/gong-soft.mp3'); gong.preload = 'none';
+  function ringBell(screen) {
+    gong.currentTime = 0; gong.play().catch(() => {});
+    if (!screen) return;
+    const el = $('v-bell');
+    el.innerHTML = `<div class="bellv"><span class="emblem">${ICON.emblem || ''}</span><h1>Breathe in, breathe out</h1><p id="breaths">Three mindful breaths.</p><button class="btn ghost" id="bell-done">Return</button></div>`;
+    let n = 0; const words = ['Breathing in, I know I am breathing in.', 'Breathing out, I know I am breathing out.', 'In, out. Calm, ease.'];
+    const step = () => { if ($('breaths')) $('breaths').textContent = words[n++ % 3]; }; step(); const iv = setInterval(step, 6000);
+    $('bell-done').onclick = () => { clearInterval(iv); show(store.get('app-prev-tab') || 'today'); };
+  }
+  // while the app is open, ring at the chosen times (the notification covers the rest)
+  let lastRing = store.get('app-last-ring') || '';
+  setInterval(() => {
+    const p = prefs(); if (document.hidden || (!p.bell.on && !p.reminder.on)) return;
+    const d = new Date(), m = d.getHours() * 60 + d.getMinutes(), day = d.toISOString().slice(0, 10), mm = t => { const [h, x] = t.split(':').map(Number); return h * 60 + x; };
+    if (p.reminder.on && m === mm(p.reminder.time) && lastRing !== `${day}r${m}`) { lastRing = `${day}r${m}`; store.set('app-last-ring', lastRing); toast('Time to sit. Even ten minutes is good.'); }
+    if (p.bell.on) for (let s = mm(p.bell.from); s <= mm(p.bell.to); s += p.bell.every) if (m === s && lastRing !== `${day}b${s}`) { lastRing = `${day}b${s}`; store.set('app-last-ring', lastRing); show('bell'); }
+  }, 20000);
+
+  // downloads: course audio and library books, kept in their own cache
+  async function renderDownloads() {
+    const el = $('dls'); if (!el) return;
+    const cache = await caches.open('sadhama-offline'), keys = new Set((await cache.keys()).map(r => new URL(r.url).pathname));
+    const cs = await courses(), cat = await (await fetch('../library/catalog.json')).json();
+    const items = [];
+    for (const c of cs) { const files = allLessons(c).flatMap(l => (l.audio || []).map(a => new URL(a.src, location.href).pathname)); if (files.length) items.push({ id: 'c:' + c.id, title: c.title, sub: `${files.length} recordings`, files }); }
+    for (const b of cat) items.push({ id: 'b:' + b.slug, title: b.title, sub: b.en, book: b.slug });
+    const have = it => it.files ? it.files.every(f => keys.has(f)) : keys.has(`/library/${it.book}/index.json`) && (jget('app-books', []).includes(it.book));
+    el.innerHTML = items.map((it, i) => `<div class="dl"><span><b>${esc(it.title)}</b><span>${esc(it.sub)}</span></span><button class="chip ${have(it) ? '' : 'main'}" data-dl="${i}">${have(it) ? 'Saved ✓' : 'Save'}</button></div>`).join('');
+    el.querySelectorAll('[data-dl]').forEach(b => b.onclick = async () => {
+      const it = items[+b.dataset.dl];
+      if (have(it)) { const fs = it.files || await bookFiles(it.book); await Promise.all(fs.map(f => cache.delete(f))); if (it.book) store.set('app-books', JSON.stringify(jget('app-books', []).filter(x => x !== it.book))); toast('Removed from this phone'); return renderDownloads(); }
+      b.disabled = true; const fs = it.files || await bookFiles(it.book); let n = 0;
+      for (const f of fs) { try { const r = await fetch(f); if (r.ok) await cache.put(f, r); } catch (e) {} b.textContent = `${Math.round(++n * 100 / fs.length)}%`; }
+      if (it.book) store.set('app-books', JSON.stringify([...new Set([...jget('app-books', []), it.book])]));
+      toast('Saved on this phone'); renderDownloads();
+    });
+  }
+  async function bookFiles(slug) { const toc = (await (await fetch(`../library/${slug}/index.json`)).json()).toc; return [`/library/${slug}/index.json`, ...toc.map(c => `/library/${slug}/${c.id}.json`)]; }
+  $('me-btn').onclick = () => show('me');
+
   // ---------- install ----------
   let deferred = null;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('install').hidden = false; });
@@ -180,6 +288,8 @@
   // ---------- start ----------
   const ICON = window.APP_ICONS || {};
   const start = location.hash.slice(1).split('/')[0] || store.get('app-tab') || 'today';
+  if (location.hash === '#bell') setTimeout(() => ringBell(false), 400);
   show(start === 'courses' ? 'courses' : start);
+  addEventListener('hashchange', () => { const h = location.hash.slice(1).split('/')[0]; if (['bell', 'meditate', 'me'].includes(h)) show(h); });
   finishUnlock();
 })();

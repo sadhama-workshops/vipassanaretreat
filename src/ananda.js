@@ -31,7 +31,8 @@
     const paras = d.a.split(/\n\n/).map(p => `<p>${esc(p)}</p>`).join('');
     const refs = d.refs.length ? `<div class="refs">${d.refs.map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('')}</div>` : '';
     const more = ranked.slice(1, 4).filter(x => x[0] > ranked[0][0] * 0.45).map(x => x[1]);
-    return paras + refs + also(more);
+    const fid = 'ananda:' + d.id, on = (() => { try { return (JSON.parse(localStorage.getItem('sad-favs')) || []).some(f => f.id === fid); } catch (e) { return false; } })();
+    return `<button type="button" class="fav-a" data-fav="${esc(d.id)}" aria-pressed="${on}" aria-label="Keep this answer in favourites">${on ? '♥ Saved' : '♡ Keep'}</button>` + paras + refs + also(more);
   };
   const also = list => list.length ? `<div class="also">Related: ${list.map(d => `<button type="button" class="chip" data-q="${esc(d.q)}">${esc(d.q)}</button>`).join('')}</div>` : '';
   const ask = q => {
@@ -42,6 +43,12 @@
   };
   form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; input.focus(); });
   document.addEventListener('click', e => { const c = e.target.closest('.chip[data-q]'); if (c) { ask(c.dataset.q); } });
+  document.addEventListener('click', e => { const b = e.target.closest('.fav-a'); if (!b) return; const d = DATA.find(x => x.id === b.dataset.fav); if (!d) return;
+    let f; try { f = JSON.parse(localStorage.getItem('sad-favs')) || []; } catch (er) { f = []; }
+    const fid = 'ananda:' + d.id, had = f.some(x => x.id === fid);
+    f = had ? f.filter(x => x.id !== fid) : [{ id: fid, type: 'Ananda', title: d.q, src: `../ask-ananda.html?q=${encodeURIComponent(d.q)}`, go: 'ask', t: Date.now() }, ...f];
+    try { localStorage.setItem('sad-favs', JSON.stringify(f.slice(0, 300))); } catch (er) {}
+    b.setAttribute('aria-pressed', String(!had)); b.textContent = had ? '♡ Keep' : '♥ Saved'; });
   fetch('assets/ananda-data.json').then(r => r.json()).then(d => {
     DATA = d; DATA.forEach(x => x._f = fields(x));
     const df = {}; DATA.forEach(x => new Set([...x._f.q, ...x._f.k, ...x._f.a]).forEach(t => df[t] = (df[t] || 0) + 1));

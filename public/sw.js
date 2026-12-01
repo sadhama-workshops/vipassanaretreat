@@ -1,7 +1,19 @@
-const C='sadhama-v2';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json'];
+const C='sadhama-v3',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+// audio from the cache must answer "Range" requests with 206, or iPhones will not play it offline
+async function ranged(r,res){const range=r.headers.get('range');if(!range||!res)return res;const buf=await res.arrayBuffer(),n=buf.byteLength;
+ const m=/bytes=(\d*)-(\d*)/.exec(range);let a=m&&m[1]?+m[1]:0,b=m&&m[2]?+m[2]:n-1;if(b>=n)b=n-1;
+ return new Response(buf.slice(a,b+1),{status:206,headers:{'Content-Type':res.headers.get('Content-Type')||'audio/mpeg','Content-Range':`bytes ${a}-${b}/${n}`,'Content-Length':String(b-a+1),'Accept-Ranges':'bytes'}})}
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/'))return;
- const isStatic=/\/(assets\/(fonts|gong|guided)|library)\/|\.(png|jpe?g|webp|svg|woff2)$/.test(u.pathname);
- if(isStatic){e.respondWith(caches.match(r,{ignoreSearch:/\.(js|css)$/.test(u.pathname)?false:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok&&res.status===200&&!r.headers.has('range')){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})));return}
+ const isStatic=/\/(assets\/(fonts|gong|guided)|library|app\/fonts)\/|\.(png|jpe?g|webp|svg|woff2|mp3)$/.test(u.pathname);
+ if(isStatic){e.respondWith(caches.match(u.pathname.endsWith('.mp3')?u.href.split('#')[0]:r,{ignoreSearch:true}).then(hit=>hit?ranged(r,hit):fetch(r).then(res=>{if(res.ok&&res.status===200&&!r.headers.has('range')){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})));return}
  e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(hit=>hit||caches.match('/app/'))));});
+// opt-in reminders and bells (switched on by the person in the app)
+const MSG={bell:{title:'Bell of mindfulness',body:'Stop for a moment. Three mindful breaths.',url:'/app/#bell',tag:'bell'},
+ reminder:{title:'Time to sit',body:'Your daily sit is waiting. Even ten minutes is good.',url:'/app/#meditate',tag:'reminder'}};
+self.addEventListener('push',e=>{e.waitUntil((async()=>{let kind='bell';try{const id=(await (await caches.open('sadhama-prefs')).match('/push-id'))?.headers.get('x-id');
+ if(id){const j=await (await fetch('/api/push/last?id='+encodeURIComponent(id))).json();kind=j.kind||kind}}catch(x){}
+ const m=MSG[kind]||MSG.bell;return self.registration.showNotification(m.title,{body:m.body,tag:m.tag,icon:'/app/icon-192.png',badge:'/app/icon-192.png',data:{url:m.url},silent:false})})())});
+self.addEventListener('notificationclick',e=>{e.notification.close();const url=e.notification.data&&e.notification.data.url||'/app/';
+ e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(ws=>{for(const w of ws){if(w.url.includes('/app/')){w.navigate(url);return w.focus()}}return clients.openWindow(url)}))});

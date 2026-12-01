@@ -445,3 +445,8 @@ html.in-app .reading{background:rgba(227,167,47,.18)!important;box-shadow:inset 
 html.in-app .mini{background:#231a14}html.in-app .mini .mini-main,html.in-app .mini .chipbtn.on{background:#d9481c;color:#fff}
 html.in-app p,html.in-app li,html.in-app .lede,html.in-app .prose,html.in-app .text,html.in-app blockquote{font-family:"Source Sans 3",system-ui,sans-serif}
 html.in-app .text{font-size:18px;line-height:1.6}
+
+/* favourites */
+.fav-s{border:0;background:none;font:22px/1 sans-serif;color:var(--muted,#7a6a5a);cursor:pointer;padding:4px 8px;float:right;margin-top:-2.2em}
+.fav-s[aria-pressed="true"],.fav-a[aria-pressed="true"]{color:var(--sun,#d9481c)}
+.fav-a{float:right;border:1px solid currentColor;background:none;border-radius:34px;padding:3px 11px;margin:0 0 8px 8px;font:600 13px/1.4 inherit;color:var(--muted,#7a6a5a);cursor:pointer}

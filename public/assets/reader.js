@@ -207,6 +207,16 @@
     text.innerHTML = '<p class="muted">Loading…</p>';
     const data = await (await fetch(`library/${book.slug}/${id}.json`)).json();
     text.innerHTML = data.html; // generated at build time from the translation, text already escaped
+    // ♡ on each text, kept in the same favourites list as the app
+    const favs = () => jget('sad-favs') || [];
+    text.querySelectorAll('section[id]').forEach(sec => { const h = sec.querySelector('.sutta-title, h1, h2'); if (!h || h.closest('section[id]') !== sec || h.nextElementSibling?.classList.contains('fav-s')) return;
+      const fid = `sutta:${book.slug}:${sec.id}`, btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'fav-s'; btn.textContent = '♡'; btn.setAttribute('aria-label', 'Keep in favourites');
+      btn.setAttribute('aria-pressed', String(favs().some(f => f.id === fid)));
+      btn.onclick = () => { let f = favs(); const had = f.some(x => x.id === fid);
+        f = had ? f.filter(x => x.id !== fid) : [{ id: fid, type: 'Sutta', title: h.textContent.trim(), sub: book.title, src: `../read.html#${book.slug}-${id}~${sec.id}`, go: 'library', t: Date.now() }, ...f];
+        store.set('sad-favs', JSON.stringify(f.slice(0, 300))); btn.setAttribute('aria-pressed', String(!had)); };
+      h.after(btn); });
     suttasEl.innerHTML = chunk.suttas.map(([sid, t]) => `<li><a href="#${esc(book.slug)}-${esc(id)}" data-sid="${esc(sid)}">${esc(sid.toUpperCase())}${t ? ' · ' + esc(t) : ''}</a></li>`).join('');
     store.set('rv-pos-' + book.slug, id);
     const want = `${book.slug}-${id}`;

@@ -1,0 +1,1 @@
+{"sub":{"endpoint":"https://fcm.googleapis.com/fcm/send/abc","keys":{"p256dh":"x","auth":"y"}},"tz":"Europe/London","reminder":{"on":false,"time":"07:00"},"bell":{"on":true,"from":"00:00","to":"23:59","every":30},"sent":{"bell-1380":"2026-12-01"},"last":{"kind":"bell","at":1796166171950}}

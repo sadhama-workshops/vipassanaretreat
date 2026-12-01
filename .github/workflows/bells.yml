@@ -1,0 +1,14 @@
+# Rings the opt-in daily reminders and bells of mindfulness for app users who switched them on.
+name: Reminders and bells
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send what is due
+        run: |
+          if [ -z "${{ secrets.TICK_SECRET }}" ]; then echo "TICK_SECRET not set yet"; exit 0; fi
+          curl -fsS -X POST https://vipassanaretreat.com/api/push/tick -H "X-Tick-Secret: ${{ secrets.TICK_SECRET }}" || true
