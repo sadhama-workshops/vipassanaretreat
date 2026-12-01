@@ -74,6 +74,12 @@
   voiceSel.onchange = () => { store.set('rv-voice3', voiceSel.value); showNote(); if (playing) restartHere(); };
 
   // ---------- natural engine (worker) ----------
+  let dl = null, lastProgress = 0;
+  const voiceName = () => { const o = voiceSel.selectedOptions[0]; return o ? o.textContent.split(' · ')[0] : 'the voice'; };
+  const showDl = f => { let bar = $('dlbar');
+    if (!bar) { bar = document.createElement('div'); bar.id = 'dlbar'; bar.innerHTML = '<i></i>'; status.after(bar); }
+    bar.hidden = f == null; if (f != null) bar.firstChild.style.width = Math.round(f * 100) + '%';
+    const mb = $('mini-status'); if (mb) mb.style.setProperty('--dl', f == null ? '0%' : Math.round(f * 100) + '%'); };
   let workers = {}, token = 0, waiters = new Map(), gen = new Map(), preparing = false;
   const isKok = () => voiceSel.value.startsWith('n:kokoro-');
   const getWorker = (kind = isKok() ? 'k' : 'p') => {
@@ -82,9 +88,16 @@
     worker.onmessage = e => {
       const m = e.data, w = waiters.get(m.id);
       if (m.type === 'progress') {
-        if (m.preparing) { setStatus('Preparing the voice…'); return; }
-        const pct = m.total ? Math.round(m.loaded * 100 / m.total) : 0;
-        setStatus(`Downloading the voice, just this once… ${pct}%`); preparing = true; return;
+        lastProgress = Date.now();
+        if (m.preparing) { dl = null; setStatus('Voice downloaded · getting it ready to speak…'); showDl(null); return; }
+        if (m.starting) { setStatus(`Getting ${voiceName()} ready · first time only…`); return; }
+        if (!dl || m.loaded < dl.last) dl = {t0: Date.now(), b0: m.loaded, last: m.loaded};
+        dl.last = m.loaded;
+        const mb = x => (x / 1048576).toFixed(0), sec = (Date.now() - dl.t0) / 1000, speed = (m.loaded - dl.b0) / Math.max(sec, 0.1);
+        const left = m.total && speed > 0 && sec > 2 ? (m.total - m.loaded) / speed : null;
+        const eta = left == null ? 'working out time left…' : left < 60 ? `about ${Math.max(5, Math.round(left / 5) * 5)} seconds left` : `about ${Math.round(left / 60)} min left`;
+        setStatus(`Downloading ${voiceName()}, just this once: ${mb(m.loaded)} of ${m.total ? mb(m.total) : '?'} MB · ${eta}. Please keep this page open.`);
+        showDl(m.total ? m.loaded / m.total : null); preparing = true; return;
       }
       if (!w) return;
       waiters.delete(m.id);
@@ -238,7 +251,9 @@
     mark(); savePos(); updateMedia();
     const p = synth(si);
     const quick = await Promise.race([p.then(() => 1, () => 1), new Promise(r => setTimeout(() => r(0), 60))]);
-    if (!quick) holdSession();
+    if (!quick) { holdSession();
+      if (isKok()) { const my = myToken, check = () => { if (my !== token || !playing || audio.dataset.kind !== 'hold') return;
+        if (Date.now() - lastProgress > 90000) fallbackToDevice(new Error('no progress')); else setTimeout(check, 15000); }; setTimeout(check, 30000); } }
     let first;
     try { first = await p; } catch (e) { if (myToken !== token || /cancelled/.test(e.message)) return; fallbackToDevice(e); return; }
     if (!playing || myToken !== token) return;

@@ -49,13 +49,12 @@ function paliIPA(word) {
 async function load(id) {
   if (tts) return tts;
   if (!loading) loading = (async () => {
-    let webgpu = false;
-    try { webgpu = !!(navigator.gpu && await navigator.gpu.requestAdapter()); } catch (e) {}
-    const opts = { dtype: webgpu ? 'fp32' : 'q8', device: webgpu ? 'webgpu' : 'wasm',
-      progress_callback: p => { if (p.status === 'progress' && /onnx$/.test(p.file || '')) post({ type: 'progress', id, loaded: p.loaded, total: p.total });
+    post({ type: 'progress', id, starting: true });
+    let lastT = 0;
+    const opts = { dtype: 'q8', device: 'wasm',   // about 90 MB, the same on every device
+      progress_callback: p => { if (p.status === 'progress' && /onnx$/.test(p.file || '') && (Date.now() - lastT > 300 || p.loaded >= p.total)) { lastT = Date.now(); post({ type: 'progress', id, loaded: p.loaded, total: p.total }); }
                                  if (p.status === 'ready') post({ type: 'progress', id, preparing: true }); } };
-    try { tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', opts); }
-    catch (e) { if (!webgpu) throw e; tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { ...opts, dtype: 'q8', device: 'wasm' }); }
+    tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', opts);
     return tts;
   })();
   return loading;
