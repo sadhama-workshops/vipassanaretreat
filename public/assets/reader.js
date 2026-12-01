@@ -102,12 +102,12 @@
       pr.then(() => ready.add(key), () => {}); gen.set(key, pr); }
     return gen.get(key);
   };
-  const prefetch = () => { const ahead = document.hidden ? 60 : AHEAD; for (let k = 1; k <= ahead && si + k < segs.length; k++) synth(si + k).catch(() => {}); };
+  const prefetch = () => { const ahead = AHEAD; for (let k = 1; k <= ahead && si + k < segs.length; k++) synth(si + k).catch(() => {}); };
   const dropOld = () => { const pre = `${voiceSel.value}|${rate()}|${book.slug}/${chunk.id}|`;
-    for (const [k, p] of gen) { const i = +k.split('|').pop(); if (!k.startsWith(pre) || i < si - 2 || i > si + (document.hidden ? 60 : AHEAD) + 4) { gen.delete(k); ready.delete(k); } } };
+    for (const [k, p] of gen) { const i = +k.split('|').pop(); if (!k.startsWith(pre) || i < si - 2 || i > si + AHEAD + 4) { gen.delete(k); ready.delete(k); } } };
 
   // join ready paragraphs into one recording, so playback carries on with the screen off (no page code needed between paragraphs)
-  let AHEAD = 12, batch = null, curUrl = null;
+  let AHEAD = 150, batch = null, curUrl = null, rebatching = false;   // prepare the rest of the chapter while you listen
   const wavUrl = buf => URL.createObjectURL(new Blob([buf], {type: 'audio/wav'}));
   const joinWav = bufs => {
     const rateHz = new DataView(bufs[0]).getUint32(24, true);
@@ -239,7 +239,7 @@
     preparing = false;
     // take this paragraph plus every following one that is already prepared (up to ~40)
     const bufs = [first];
-    for (let k = si + 1; k < segs.length && bufs.length < 40 && ready.has(ckey(k)); k++) bufs.push(await synth(k));
+    for (let k = si + 1; k < segs.length && bufs.length < 400 && ready.has(ckey(k)); k++) bufs.push(await synth(k));
     const j = bufs.length > 1 ? joinWav(bufs) : {buf: first, ends: [(first.byteLength - 44) / (new DataView(first).getUint32(24, true) * 2)]};
     batch = {start: si, ends: j.ends};
     if (curUrl) URL.revokeObjectURL(curUrl); curUrl = wavUrl(j.buf);
@@ -253,6 +253,7 @@
     audio.addEventListener('timeupdate', () => {
       if (audio.dataset.kind !== 'speech' || !batch || !playing) return;
       let k = batch.ends.findIndex(e => audio.currentTime < e); if (k < 0) k = batch.ends.length - 1;
+      if (document.hidden && audio.duration - audio.currentTime < 20 && !rebatching) { rebatching = true; rebatch().finally(() => setTimeout(() => { rebatching = false; }, 5000)); }
       const n = batch.start + k; if (n !== si) { si = n; if (!document.hidden) mark(); savePos(); updateMedia(); prefetch(); }
     });
     audio.addEventListener('pause', () => { if (playing && isNat() && audio.dataset.kind === 'speech' && !audio.ended && !paused) { paused = true; setUI(); } });
@@ -397,7 +398,24 @@
     updateMedia(); showMini(true); setUI(); setStatus('Tap ▶ to carry on where you left off');
   }
 
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { savePos(); if (playing && isNat()) prefetch(); } else if (playing) mark(); });
+  // When the screen goes off the phone may freeze the page, so hand the audio player everything prepared so far as one recording
+  async function rebatch() {
+    if (!playing || paused || !isNat() || !batch || audio.dataset.kind !== 'speech' || audio.ended) return;
+    let k = batch.ends.findIndex(e => audio.currentTime < e); if (k < 0) return;
+    const from = batch.start + k, off = audio.currentTime - (k ? batch.ends[k - 1] : 0);
+    let n = from; while (n + 1 < segs.length && ready.has(ckey(n + 1))) n++;
+    if (n <= batch.start + batch.ends.length - 1) return;          // nothing new to add
+    const bufs = []; for (let i = from; i <= n; i++) { if (!ready.has(ckey(i))) break; bufs.push(await synth(i)); }
+    if (!bufs.length || !playing || paused) return;
+    const j = joinWav(bufs), url = wavUrl(j.buf), my = token;
+    batch = {start: from, ends: j.ends}; si = from;
+    const old = curUrl; curUrl = url; audio.src = url;
+    audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = off; } catch (e) {} }, {once: true});
+    audio.play().catch(() => {}); if (old) setTimeout(() => URL.revokeObjectURL(old), 2000);
+    if (my !== token) return;
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { savePos(); if (playing && isNat()) { rebatch(); prefetch(); } } else if (playing) mark(); });
+  window.addEventListener('pagehide', () => { if (playing && isNat()) rebatch(); });
   window.addEventListener('pagehide', savePos);
 
   fetch('library/catalog.json').then(r => r.json()).then(async c => {
