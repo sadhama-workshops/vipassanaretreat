@@ -73,7 +73,7 @@
   let worker = null, token = 0, waiters = new Map(), gen = new Map(), preparing = false;
   const getWorker = () => {
     if (worker) return worker;
-    worker = new Worker('assets/tts-worker.js');
+    worker = new Worker('assets/tts-worker.js?v=__TTSV__');
     worker.onmessage = e => {
       const m = e.data, w = waiters.get(m.id);
       if (m.type === 'progress') {
@@ -159,13 +159,13 @@
   // Pāḷi words: voices spell out letters with diacritics (ṅ, ā, ṁ…), so give them a plain, sayable spelling
   const PALI = [[/\bbhikkhun[iī]s?\b/gi, m => /s$/i.test(m) ? 'bikkoonees' : 'bikkoonee'], [/\bbhikkhus\b/gi, 'bikkoos'], [/\bbhikkhu\b/gi, 'bikkoo'],
     [/\bsaṅgh/gi, 'sangh'], [/\bnibbān/gi, 'nibbaan'], [/\btathāgat/gi, 'tathaagat'], [/\bsāriputt/gi, 'saariputt'], [/\bmoggallān/gi, 'moggallaan'],
-    [/\bsāvatth[iī]/gi, 'saavatthee'], [/\bjhān/gi, 'jhaan'], [/\bdukkh/gi, 'dukk'], [/\bsatipaṭṭhān/gi, 'satipattaan'], [/\bānāpān/gi, 'aanaapaan']];
+    [/\bsāvatth[iī]/gi, 'saavatthee'], [/\bjhān/gi, 'jhaan'], [/\bdukkh/gi, 'dookk'], [/\bsatipaṭṭhān/gi, 'satipattaan'], [/\bānāpān/gi, 'aanaapaan']];
   const sayable = t => {
     PALI.forEach(([re, to]) => { t = t.replace(re, m => { const r = typeof to === 'function' ? to(m) : to; return m[0] === m[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r; }); });
     return t.replace(/ññ/g, 'ny').replace(/Ññ/g, 'Ny').replace(/ṅ/g, 'ng').replace(/Ṅ/g, 'Ng').replace(/ñ/g, 'ny').replace(/Ñ/g, 'Ny').replace(/[ṁṃ]/g, 'm').replace(/[ṀṂ]/g, 'M')
       .normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
   };
-  const spoken = el => sayable((el.innerText || el.textContent).replace(/\s+/g, ' ').trim());
+  const spoken = el => (el.innerText || el.textContent).replace(/\s+/g, ' ').trim();
   const split = s => s.length < 200 ? [s] : (s.match(/[^.!?;:]+[.!?;:]*["’”]?\s*/g) || [s]).reduce((a, x) => { if (a.length && (a[a.length - 1] + x).length < 200) a[a.length - 1] += x; else a.push(x); return a; }, []);
   function buildSegs() {
     segs = [];
@@ -248,7 +248,7 @@
     if (!playing || myToken !== token) return;
     if (si >= segs.length) { nextChapter(); return; }
     mark(); savePos(); updateMedia();
-    const u = new SpeechSynthesisUtterance(segs[si].text);
+    const u = new SpeechSynthesisUtterance(sayable(segs[si].text));
     const v = devVoices().find(x => 'd:' + x.name === voiceSel.value); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
     u.rate = rate();
     u.onend = () => { if (myToken !== token || !playing) return; si++; speakDevice(myToken); };
@@ -344,7 +344,7 @@
     if (isNat()) {
       sample.disabled = true; const old = status.textContent;
       try { audio.loop = false; audio.dataset.kind = 'sample'; audio.src = silentUrl; audio.play().catch(() => {});
-        const url = await ask({type: 'speak', path: npath(voiceSel.value.slice(2)), text: sayable(line), rate: rate()});
+        const url = await ask({type: 'speak', path: npath(voiceSel.value.slice(2)), text: line, rate: rate()});
         audio.src = url; await audio.play(); setStatus(old); }
       catch (e) { setStatus('That voice could not load. Please try another.'); }
       sample.disabled = false;

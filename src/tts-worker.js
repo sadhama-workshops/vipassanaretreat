@@ -83,8 +83,84 @@ function wav(pcm, rate, padSec) {
   return v.buffer;
 }
 
+// Pāḷi → IPA (as Piper/espeak phoneme symbols), Theravāda pronunciation, aspiration softened for English voices
+const PALI_WORDS = new Set(('dhamma dhammas dukkha sangha sutta suttas metta karuna mudita upekkha anicca anatta kamma nibbana samadhi sati samatha vipassana jhana jhanas bhikkhu bhikkhus bhikkhuni bhikkhunis tathagata dana sila panna pali piti sukha nimitta kilesa kilesas tanha avijja vedana sankhara sankharas khandha khandhas arahant arahants paticca samuppada satipatthana anapanasati brahmavihara brahmaviharas parami paramis bodhisatta theravada sadhu uposatha vinaya abhidhamma pitaka nikaya').split(' '));
+const PALI_MARK = /[āīūṭḍṇṅñṃṁḷĀĪŪṬḌṆṄÑṂṀḶ]/;
+function isPali(w) { return PALI_MARK.test(w) || PALI_WORDS.has(w.toLowerCase()); }
+const CONS = [['kh','k'],['gh','ɡ'],['ch','tʃ'],['jh','dʒ'],['ṭh','t'],['ḍh','d'],['th','t'],['dh','d'],['ph','p'],['bh','b'],
+  ['k','k'],['g','ɡ'],['ṅ','ŋ'],['c','tʃ'],['j','dʒ'],['ñ','nj'],['ṭ','t'],['ḍ','d'],['ṇ','n'],['t','t'],['d','d'],['n','n'],['p','p'],['b','b'],['m','m'],
+  ['y','j'],['r','ɹ'],['l','l'],['ḷ','l'],['v','v'],['s','s'],['h','h'],['ṃ','ŋ'],['ṁ','ŋ']];
+const VOW = {a:['ʌ','ə'], ā:['ɑː','ɑː'], i:['ɪ','ɪ'], ī:['iː','iː'], u:['ʊ','ʊ'], ū:['uː','uː'], e:['eɪ','eɪ'], o:['oʊ','oʊ']};
+function paliIPA(word) {
+  let w = word.normalize('NFC').toLowerCase().replace(/[^a-zāīūṭḍṇṅñṃṁḷ]/g, '');
+  // tokenise into consonant units and vowels
+  const t = []; let i = 0;
+  while (i < w.length) {
+    const v = w[i]; if (VOW[v]) { t.push({v}); i++; continue; }
+    const c = CONS.find(([k]) => w.startsWith(k, i)); if (c) { t.push({c: c[1], k: c[0]}); i += c[0].length; } else i++;
+  }
+  // syllables: onset consonants + vowel + (coda decided later)
+  const syl = []; let onset = [];
+  t.forEach((x, n) => { if (x.v) { syl.push({on: onset, v: x.v, coda: []}); onset = []; } else onset.push(x); });
+  if (!syl.length) return null;
+  syl[syl.length - 1].coda = onset;               // trailing consonants
+  for (let n = 0; n < syl.length - 1; n++) {       // move all but the last onset consonant to the previous coda
+    const on = syl[n + 1].on; if (on.length > 1) { syl[n].coda = on.slice(0, -1); syl[n + 1].on = on.slice(-1); }
+  }
+  for (const s of syl) { const last = s.on; }
+  const heavy = s => ['ā','ī','ū','e','o'].includes(s.v) || s.coda.length > 0;
+  let st = 0; const L = syl.length;
+  if (L >= 3) st = heavy(syl[L - 2]) ? L - 2 : L - 3; else st = 0;
+  const out = [];
+  syl.forEach((s, n) => {
+    if (n === st) out.push('ˈ');
+    s.on.forEach(c => out.push(...c.c.split(/(?=ː)/)));
+    let vv = VOW[s.v][n === st ? 0 : 1];
+    if (s.coda.length && s.v === 'e') vv = 'ɛ'; if (s.coda.length && s.v === 'o') vv = 'ɔ';
+    out.push(vv);
+    s.coda.forEach((c, k) => { const nxt = syl[n + 1] && syl[n + 1].on[0];
+      const gem = k === s.coda.length - 1 && nxt && nxt.c === c.c;
+      out.push(gem ? ({'tʃ': 't', 'dʒ': 'd', 'nj': 'n'}[c.c] || c.c) : c.c); });
+  });
+  return out.join('');
+}
+
+// Mixed text: English through espeak, Pāḷi words through paliIPA, spliced at phoneme-id level
+const PALI_SPLIT = /([\wāīūṭḍṇṅñṃṁḷĀĪŪṬḌṆṄÑṂṀḶ’']+)/;
+async function phonemizeMixed(text) {
+  const parts = text.split(PALI_SPLIT); const map = config.phoneme_id_map;
+  if (!parts.some(w => w && isPali(w))) return phonemize(text);
+  const id = ch => (map[ch] || [])[0];
+  const BOS = id('^'), EOS = id('$'), PAD = id('_'), SP = id(' ');
+  const out = [BOS, PAD]; let buf = '', lastSpace = true;
+  const push = ch => { const x = id(ch); if (x != null) { out.push(x, PAD); lastSpace = ch === ' '; } };
+  const flush = async () => {
+    const m = buf.match(/^\s*([,.;:!?]+)/);
+    if (m && !lastSpace) { [...m[1]].forEach(push); buf = buf.slice(m[0].length); }
+    if (/[a-z0-9]/i.test(buf)) {
+      if (!lastSpace) push(' ');
+      let ids = await phonemize(buf.trim());
+      if (ids[0] === BOS) ids = ids.slice(ids[1] === PAD ? 2 : 1);
+      if (ids[ids.length - 1] === EOS) ids = ids.slice(0, -1);
+      out.push(...ids); lastSpace = false;
+    } else if (/[.,;:!?]/.test(buf)) [...buf.replace(/[^.,;:!?]/g, '')].forEach(push);
+    buf = '';
+  };
+  for (const w of parts) {
+    if (w && isPali(w)) {
+      const ipa = paliIPA(w.replace(/[’']s$/, ''));
+      if (!ipa) { buf += w; continue; }
+      await flush(); if (!lastSpace) push(' ');
+      [...ipa].forEach(push);
+      if (/[’']s$/.test(w)) push('z');
+    } else buf += w;
+  }
+  await flush(); out.push(EOS);
+  return out;
+}
+
 async function speak(text, rate, pause) {
-  const ids = await phonemize(text);
+  const ids = await phonemizeMixed(text);
   const inf = config.inference || {};
   const feeds = {
     input: new ort.Tensor('int64', ids, [1, ids.length]),

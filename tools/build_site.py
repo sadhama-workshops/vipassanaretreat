@@ -985,6 +985,9 @@ if __name__ == '__main__':
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
     for f in ('site.css', 'site.js', 'ananda.js', 'reader.js', 'tts-worker.js', 'timer.js'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
+    ttsv = hashlib.md5((SRC / 'tts-worker.js').read_bytes()).hexdigest()[:8]
+    for f in ('reader.js', 'timer.js', 'ananda.js'):
+        q = OUT / 'assets' / f; q.write_text(q.read_text().replace('__TTSV__', ttsv))
     arts = load_articles()
     build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_guide(); build_seo(arts)
     # Cloudflare Pages serves /page for /page.html (308): use the clean form in absolute URLs (canonical, og, JSON-LD, sitemap)
