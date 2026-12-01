@@ -20,6 +20,10 @@
   // ---------- voices ----------
   // Natural voices: Piper neural voices that run on the listener's own device (downloaded once, then cached).
   const NATURAL = [
+    ['kokoro-bm_george', 'George', 'British', 'male, warm and well-spoken'],
+    ['kokoro-bm_lewis', 'Lewis', 'British', 'male, clear and measured'],
+    ['kokoro-bm_daniel', 'Daniel', 'British', 'male, crisp'],
+    ['kokoro-bf_emma', 'Emma', 'British', 'female, warm'],
     ['en_GB-cori-medium', 'Cori', 'British', 'female, calm and clear'],
     ['en_GB-jenny_dioco-medium', 'Jenny', 'British', 'female, warm'],
     ['en_GB-alba-medium', 'Alba', 'Scottish', 'female, soft'],
@@ -48,7 +52,7 @@
   const devLabel = v => v.name.replace(/^(Microsoft|Google|Apple)\s+/i, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/ - English.*$/i, '').replace(/Online|Natural/gi, '').trim() + ` (${ACC[v.lang.replace('_', '-')] || v.lang})`;
 
   const fillVoices = () => {
-    const saved = store.get('rv-voice2') || (canNatural ? 'n:en_GB-cori-medium' : '');
+    const saved = store.get('rv-voice3') || (canNatural ? 'n:kokoro-bm_george' : '');
     let h = '';
     if (canNatural) h += '<optgroup label="Natural voices · work with the screen off">' +
       NATURAL.map(([id, nm, acc, d]) => `<option value="n:${id}">${nm} · ${acc}, ${d}</option>`).join('') + '</optgroup>';
@@ -62,18 +66,19 @@
   const showNote = () => {
     if (!note) return;
     note.innerHTML = isNat()
-      ? 'Natural voices download once (about 60 MB) and then live in this browser. Listening carries on with the screen off, and the lock screen gives you play, pause, next and previous. Your place is remembered.'
+      ? 'Natural voices download once and then live in this browser. George, Lewis, Daniel and Emma are the most lifelike (about 90 MB, best on newer phones); the others are lighter (about 60 MB). Listening carries on with the screen off, and the lock screen gives you play, pause, next and previous. Your place is remembered.'
       : 'Device voices start instantly, but on most phones they stop when the screen turns off. Choose a natural voice to listen with the screen off.';
   };
   fillVoices();
   if (tts) { tts.onvoiceschanged = fillVoices; setTimeout(fillVoices, 800); }
-  voiceSel.onchange = () => { store.set('rv-voice2', voiceSel.value); showNote(); if (playing) restartHere(); };
+  voiceSel.onchange = () => { store.set('rv-voice3', voiceSel.value); showNote(); if (playing) restartHere(); };
 
   // ---------- natural engine (worker) ----------
-  let worker = null, token = 0, waiters = new Map(), gen = new Map(), preparing = false;
-  const getWorker = () => {
-    if (worker) return worker;
-    worker = new Worker('assets/tts-worker.js?v=a73710ee');
+  let workers = {}, token = 0, waiters = new Map(), gen = new Map(), preparing = false;
+  const isKok = () => voiceSel.value.startsWith('n:kokoro-');
+  const getWorker = (kind = isKok() ? 'k' : 'p') => {
+    if (workers[kind]) return workers[kind];
+    const worker = workers[kind] = kind === 'k' ? new Worker('assets/kokoro-worker.js?v=8b44230e', {type: 'module'}) : new Worker('assets/tts-worker.js?v=8b44230e');
     worker.onmessage = e => {
       const m = e.data, w = waiters.get(m.id);
       if (m.type === 'progress') {
@@ -92,13 +97,14 @@
   };
   let reqId = 0;
   let epoch = 0;
+  const vmsg = () => isKok() ? {voice: voiceSel.value.slice(9)} : {path: npath(voiceSel.value.slice(2))};
   const ask = msg => new Promise((resolve, reject) => { const id = ++reqId; waiters.set(id, {resolve, reject}); getWorker().postMessage({...msg, id, epoch}); });
-  const newEpoch = () => { epoch++; if (worker) worker.postMessage({type: 'epoch', n: epoch}); gen.clear(); ready.clear(); batch = null; };
+  const newEpoch = () => { epoch++; Object.values(workers).forEach(w => w.postMessage({type: 'epoch', n: epoch})); gen.clear(); ready.clear(); batch = null; };
   const rate = () => parseFloat(rateSel.value) || 1;
   const ckey = i => `${voiceSel.value}|${rate()}|${book.slug}/${chunk.id}|${i}`;
   const synth = i => {
     const key = ckey(i);
-    if (!gen.has(key)) { const s = segs[i]; const pr = ask({type: 'speak', path: npath(voiceSel.value.slice(2)), text: s.text, rate: rate(), pause: s.last ? 0.6 : 0.25});
+    if (!gen.has(key)) { const s = segs[i]; const pr = ask({type: 'speak', ...vmsg(), text: s.text, rate: rate(), pause: s.last ? 0.6 : 0.25});
       pr.then(() => ready.add(key), () => {}); gen.set(key, pr); }
     return gen.get(key);
   };
@@ -262,6 +268,7 @@
 
   function fallbackToDevice(err) {
     console.warn('natural voice failed', err);
+    if (isKok()) { stop(true); voiceSel.value = 'n:en_GB-alan-medium'; showNote(); setStatus('George could not load on this device, so Alan is reading instead.'); start(); return; }
     const dv = devVoices();
     stop(true);
     if (dv.length) { voiceSel.value = 'd:' + dv[0].name; showNote(); setStatus('The natural voice could not load here, so this device’s voice is reading.'); start(); }
@@ -369,7 +376,7 @@
     if (isNat()) {
       sample.disabled = true; const old = status.textContent;
       try { audio.loop = false; audio.dataset.kind = 'sample'; audio.src = silentUrl; audio.play().catch(() => {});
-        const url = wavUrl(await ask({type: 'speak', path: npath(voiceSel.value.slice(2)), text: line, rate: rate()}));
+        const url = wavUrl(await ask({type: 'speak', ...vmsg(), text: line, rate: rate()}));
         audio.src = url; await audio.play(); setStatus(old); }
       catch (e) { setStatus('That voice could not load. Please try another.'); }
       sample.disabled = false;
