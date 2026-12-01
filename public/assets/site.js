@@ -1,3 +1,5 @@
+// inside the Sadhama app the page runs in a frame: hide the website's own header, footer and pop-ups
+if (window.self !== window.top) document.documentElement.classList.add('in-app');
 {
   const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
   if (btn && nav) btn.addEventListener('click', () => {

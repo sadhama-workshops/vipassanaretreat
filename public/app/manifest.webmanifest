@@ -1,0 +1,49 @@
+{
+ "name": "Sadhama · Vipassana & Dhamma",
+ "short_name": "Sadhama",
+ "id": "/app/",
+ "start_url": "/app/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#fbf4ea",
+ "theme_color": "#fbf4ea",
+ "orientation": "portrait",
+ "description": "Meditation timer with a Burmese gong, guided loving-kindness, courses, the Buddha's words read aloud, and Ask Ananda. From Sadhama, Hardwick.",
+ "categories": [
+  "health",
+  "lifestyle",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Sit now",
+   "url": "/app/#meditate"
+  },
+  {
+   "name": "Library",
+   "url": "/app/#library"
+  },
+  {
+   "name": "Ask Ananda",
+   "url": "/app/#ask"
+  }
+ ]
+}

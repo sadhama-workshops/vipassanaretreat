@@ -416,3 +416,12 @@ footer .social a{border-color:#e6d3b8}footer .social a:hover{background:#fff}
 #dlbar{height:5px;border-radius:3px;background:rgba(201,130,46,.18);margin:8px 0 2px;overflow:hidden;max-width:420px}
 #dlbar i{display:block;height:100%;width:0;background:var(--brand,#f58a1f);transition:width .3s}
 #mini-status{background-image:linear-gradient(90deg,rgba(245,138,31,.22) var(--dl,0%),transparent var(--dl,0%))}
+
+/* inside the Sadhama app */
+.in-app header.top,.in-app body>footer,.in-app .nl-pop,.in-app .skip,.in-app #dana,.in-app .crumbs,.in-app .float-book{display:none!important}
+.in-app .page-hero *{text-shadow:none!important}.in-app .page-hero .wrap{padding:0 0 0 0!important}.in-app .page-hero+.band{padding-top:21px!important}
+.in-app .page-hero{min-height:0!important;height:auto!important;padding:21px 0 0!important;background:none!important}
+.in-app .page-hero>img,.in-app .page-hero picture,.in-app .page-hero::before,.in-app .page-hero::after{display:none!important}
+.in-app .page-hero .wrap{position:static!important;padding-left:clamp(18px,5vw,34px)!important;padding-right:clamp(18px,5vw,34px)!important;color:var(--ink,#2a1a0e)!important;text-shadow:none!important}
+.in-app .page-hero h1{color:var(--ink,#2a1a0e)!important;font-size:clamp(26px,7vw,34px)!important}.in-app .page-hero p{color:#6b5a4a!important}
+.in-app body{padding-top:8px}.in-app .mini{bottom:max(10px,env(safe-area-inset-bottom))}

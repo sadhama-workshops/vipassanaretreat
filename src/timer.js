@@ -14,7 +14,8 @@
   const cfg = Object.assign({ mode: 'silent', min: 20, interval: 0, start: 1, prep: 10, guided: GUIDED[0]?.id || '', after: 0, intro: 1 }, jget('mt-cfg', {}));
   { const q = new URLSearchParams(location.search);
     if (q.get('guided') && GUIDED.some(g => g.id === q.get('guided'))) { cfg.mode = 'guided'; cfg.guided = q.get('guided'); }
-    if (q.has('intro')) cfg.intro = +q.get('intro') ? 1 : 0; }
+    if (q.has('intro')) cfg.intro = +q.get('intro') ? 1 : 0;
+    if (+q.get('min') > 0) { cfg.mode = 'silent'; cfg.min = Math.min(240, +q.get('min')); } }
   let track = null, plan = null, bufs = {}, running = false, finished = false, url = null;
 
   // ---------- settings UI ----------
