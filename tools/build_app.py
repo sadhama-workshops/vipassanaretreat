@@ -12,6 +12,8 @@ def icons():
     I = json.load(open(SRC / 'icons.json'))
     emb = (SRC / 'unity-emblem.svg').read_text()
     I['emblem'] = emb.replace('<svg ', '<svg aria-hidden="true" ', 1)
+    I['logo'] = (SRC / 'unity-logo.svg').read_text()   # official Unity Wheel (v24, male), themeable
+    I['main'] = (SRC / 'unity-main.svg').read_text().replace('<svg ', '<svg aria-hidden="true" ', 1)   # main logo: white on orange
     I['wheel'] = I['wheelrobe'].replace('<svg ', '<svg aria-hidden="true" ', 1)   # gold on Tibetan maroon
     I['ask'] = I['knot']; I['leaf'] = I['lotus']; I['kolovrat'] = I['solar']
     return I
@@ -85,7 +87,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
                'description': 'Meditation timer with a Burmese gong, guided loving-kindness, courses, the Buddha\'s words read aloud, and Ask Ananda. From Sadhama, Hardwick.',
                'categories': ['health', 'lifestyle', 'education'],
                'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
-                         {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
+                         {'src': 'maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
                'shortcuts': [{'name': 'Sit now', 'url': '/app/#meditate'}, {'name': 'Library', 'url': '/app/#library'}, {'name': 'Ask Ananda', 'url': '/app/#ask'}]},
               open(A / 'manifest.webmanifest', 'w'), ensure_ascii=False, indent=1)
     I = icons()
@@ -98,12 +100,12 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Sadhama">
 <link rel="canonical" href="{DOMAIN}/app/"><link rel="stylesheet" href="app.css?v={v}"></head><body>
-<header class="top"><picture><source srcset="../assets/sadhama-logo-white-lg.png" media="(prefers-color-scheme: dark)"><img src="../assets/sadhama-logo-colour-lg.png" alt="Sadhama" height="44" style="height:44px;width:auto;display:block"></picture>
-<span><small>Vipassana &amp; Dhamma</small></span><span class="sp"></span>
-<button class="tbtn" id="me-btn" aria-label="Your practice: favourites, reminders, bell, downloads" title="Your practice">{I['emblem']}</button><a class="tbtn" href="../retreats.html" target="_blank" rel="noopener" aria-label="Retreats at Hardwick" title="Retreats at Hardwick">{I['stupa']}</a></header>
+<header class="top"><span class="badge" role="img" aria-label="Sadhama">{I['main']}</span>
+<span><span class="word">Sadhama</span><small>Vipassana &amp; Dhamma</small></span><span class="sp"></span>
+<button class="tbtn" id="me-btn" aria-label="Your practice: favourites, reminders, bell, downloads" title="Your practice">{I['logo']}</button><a class="tbtn" href="../retreats.html" target="_blank" rel="noopener" aria-label="Retreats at Hardwick" title="Retreats at Hardwick">{I['stupa']}</a></header>
 
 <main id="v-today" class="view"><div class="pad">
-<div class="hello"><span class="emblem">{I['emblem']}</span><h1 id="hello-t">Welcome</h1><p id="hello-d"></p></div>
+<div class="hello"><span class="emblem logo">{I['logo']}</span><h1 id="hello-t">Welcome</h1><p id="hello-d"></p></div>
 <div class="card install" id="install" hidden><span>{I['sun']}</span><div style="flex:1"><b style="font:600 16px var(--sans)">Keep Sadhama on your home screen</b><div class="small">Opens like an app, works offline, no app store needed.</div></div><button class="chip main" id="install-btn" style="padding:8px 16px">Install</button><button class="tbtn" id="install-x" aria-label="Not now" style="border:0;background:none;color:var(--soft)">×</button></div>
 <section class="card"><button class="fav" id="verse-fav" aria-pressed="false" aria-label="Keep this verse in favourites">♡</button><h2>A verse for today</h2><p class="verse" id="verse">…</p><p class="verse-src" id="verse-src"><span></span><a href="#" id="verse-read" data-go="library" data-src="../read.html#dhammapada-all">Read or listen →</a></p><span class="orn">{I['lotus']}</span></section>
 <section class="card"><h2>Sit now</h2><p>A Burmese gong to begin and end. Choose your time.</p><div class="sitrow"><button class="chip" data-sit="10">10 min</button><button class="chip main" data-sit="20">20 min</button><button class="chip" data-sit="30">30 min</button></div>
@@ -130,7 +132,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <script>window.APP_ICONS={json.dumps({k: I[k] for k in ('lotus', 'stupa', 'leaf', 'kolovrat', 'sun', 'wheel', 'solar', 'knot', 'emblem')})};</script><script src="app.js?v={v}"></script></body></html>'''
     (A / 'index.html').write_text(page)
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
-    sw = '''const C='sadhama-v3',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
+    sw = '''const C='sadhama-v4',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // audio from the cache must answer "Range" requests with 206, or iPhones will not play it offline

@@ -89,3 +89,9 @@ nav.tabs svg{width:26px;height:26px}nav.tabs button[aria-current="page"]{color:v
 .other b{display:block;font:600 17px/1.2 var(--serif);color:var(--maroon)}.other span{font:13px var(--sans);color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.bellv .emblem{animation:none}}
 .other span{display:block;line-height:1.4;margin-top:3px}
+
+/* official Unity Wheel logo (v24 core six, male): main = white on orange */
+:root{--logo:#f15a29;--logo-ink:light-dark(#fbf8f2,#231f20)}
+.top .badge{width:38px;height:38px;border-radius:9px;overflow:hidden;flex:none;display:block}.top .badge svg{width:100%;height:100%;display:block}
+.hello .emblem.logo{color:var(--logo);--lb:var(--bg)}
+.top #me-btn{color:var(--logo);--lb:var(--bg)}
