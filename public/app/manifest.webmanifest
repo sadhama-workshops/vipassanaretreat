@@ -5,8 +5,8 @@
  "start_url": "/app/",
  "scope": "/",
  "display": "standalone",
- "background_color": "#fbf4ea",
- "theme_color": "#fbf4ea",
+ "background_color": "#efe7d6",
+ "theme_color": "#efe7d6",
  "orientation": "portrait",
  "description": "Meditation timer with a Burmese gong, guided loving-kindness, courses, the Buddha's words read aloud, and Ask Ananda. From Sadhama, Hardwick.",
  "categories": [

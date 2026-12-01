@@ -41,7 +41,8 @@
   async function renderToday() {
     const h = new Date().getHours(), hi = h < 5 ? 'Peaceful night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
     $('hello-t').textContent = hi;
-    $('hello-d').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    const d = new Date(), n = d.getDate(), ord = n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th';
+    $('hello-d').textContent = `${d.toLocaleDateString('en-GB', { weekday: 'long' })} ${n}${ord} ${d.toLocaleDateString('en-GB', { month: 'long' })}`;
     const v = await verse().catch(() => null);
     if (v) { $('verse').textContent = v.t; $('verse-src').firstChild.textContent = `Dhammapada · ${v.ch}`; $('verse-read').dataset.src = `../read.html#dhammapada-all~${v.id}`; }
     // continue where you left off
@@ -69,7 +70,7 @@
   async function renderCourses() {
     const cs = await courses(), el = $('v-courses');
     el.innerHTML = `<div class="pad"><h1 class="sec-t">Courses</h1><p class="sec-p">Learn step by step, at your own pace. Your progress stays on this device.</p>
-      ${cs.map(c => `<button class="course" data-c="${c.id}"><div class="cover" style="${c.cover ? `background:${c.cover}` : ''}">${ICON[c.icon] || ICON.lotus}<span class="tag">${c.price ? (access()[c.id] ? 'Yours' : c.price) : 'Free'}</span></div>
+      ${cs.map(c => `<button class="course" data-c="${c.id}"><div class="cover" style="${c.cover ? `background:${c.cover};color:${c.ink || '#6b1f24'}` : ''}">${ICON[c.icon] || ICON.lotus}<span class="tag">${c.price ? (access()[c.id] ? 'Yours' : c.price) : 'Free'}</span></div>
         <div class="meta"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span>${pct(c) ? `<div class="bar"><i style="width:${pct(c)}%"></i></div>` : ''}</div></button>`).join('')}
       <h2 class="sec-t" style="font-size:22px;margin-top:21px">Read and reflect</h2><p class="sec-p">Short articles from Dmitry's teaching.</p>
       <div class="card" id="arts"></div></div>`;

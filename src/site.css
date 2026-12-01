@@ -425,3 +425,23 @@ footer .social a{border-color:#e6d3b8}footer .social a:hover{background:#fff}
 .in-app .page-hero .wrap{position:static!important;padding-left:clamp(18px,5vw,34px)!important;padding-right:clamp(18px,5vw,34px)!important;color:var(--ink,#2a1a0e)!important;text-shadow:none!important}
 .in-app .page-hero h1{color:var(--ink,#2a1a0e)!important;font-size:clamp(26px,7vw,34px)!important}.in-app .page-hero p{color:#6b5a4a!important}
 .in-app body{padding-top:8px}.in-app .mini{bottom:max(10px,env(safe-area-inset-bottom))}
+
+/* inside the Sadhama app: the Design Brain look (hemp, ink, logo orange, Tibetan maroon, saffron; Cormorant Garamond + Source Sans 3) */
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(../app/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(../app/fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(../app/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(../app/fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(../app/fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(../app/fonts/source-sans-3-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+html.in-app{--bg:#efe7d6;--paper:#f8f3e8;--mist:#f3ecdf;--sky:#f3ecdf;--line:#d6c9b0;--ink:#231a14;--soft:#5c4d40;--oak:#6b1f24;--stone:#6b1f24;--sun:#d9481c;--sun-deep:#6b1f24;
+ --brand:#d9481c;--btn:#d9481c;--sans:"Source Sans 3",system-ui,sans-serif;--shadow:none}
+html.in-app body{background:#efe7d6;color:#231a14;font-family:"Source Sans 3",system-ui,sans-serif}
+html.in-app h1,html.in-app h2,html.in-app h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:#231a14;letter-spacing:-.005em}
+html.in-app a{color:#d9481c}html.in-app .btn.ghost{color:#6b1f24;border-color:#6b1f24}
+html.in-app .btn.book,html.in-app .btn:not(.ghost){background:#d9481c;text-shadow:none;box-shadow:none}
+html.in-app [aria-pressed="true"]{background:#6b1f24!important;border-color:#6b1f24!important;color:#f8f3e8!important}
+html.in-app .card,html.in-app .mt-card,html.in-app .rv,html.in-app .lk-l{background:#f8f3e8;border-color:#d6c9b0}
+html.in-app .reading{background:rgba(227,167,47,.18)!important;box-shadow:inset 3px 0 0 #d9481c}
+html.in-app .mini{background:#231a14}html.in-app .mini .mini-main,html.in-app .mini .chipbtn.on{background:#d9481c;color:#fff}
+html.in-app p,html.in-app li,html.in-app .lede,html.in-app .prose,html.in-app .text,html.in-app blockquote{font-family:"Source Sans 3",system-ui,sans-serif}
+html.in-app .text{font-size:18px;line-height:1.6}
