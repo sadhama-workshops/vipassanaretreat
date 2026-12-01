@@ -83,7 +83,7 @@
       }
       if (!w) return;
       waiters.delete(m.id);
-      if (m.type === 'audio') w.resolve(URL.createObjectURL(new Blob([m.buf], {type: 'audio/wav'})));
+      if (m.type === 'audio') w.resolve(m.buf);
       else if (m.type === 'error') w.reject(new Error(m.message));
       else w.resolve(m);
     };
@@ -93,17 +93,31 @@
   let reqId = 0;
   let epoch = 0;
   const ask = msg => new Promise((resolve, reject) => { const id = ++reqId; waiters.set(id, {resolve, reject}); getWorker().postMessage({...msg, id, epoch}); });
-  const newEpoch = () => { epoch++; if (worker) worker.postMessage({type: 'epoch', n: epoch}); for (const p of gen.values()) p.then(u => URL.revokeObjectURL(u)).catch(() => {}); gen.clear(); };
+  const newEpoch = () => { epoch++; if (worker) worker.postMessage({type: 'epoch', n: epoch}); gen.clear(); ready.clear(); batch = null; };
   const rate = () => parseFloat(rateSel.value) || 1;
   const ckey = i => `${voiceSel.value}|${rate()}|${book.slug}/${chunk.id}|${i}`;
   const synth = i => {
     const key = ckey(i);
-    if (!gen.has(key)) { const s = segs[i]; gen.set(key, ask({type: 'speak', path: npath(voiceSel.value.slice(2)), text: s.text, rate: rate(), pause: s.last ? 0.6 : 0.25})); }
+    if (!gen.has(key)) { const s = segs[i]; const pr = ask({type: 'speak', path: npath(voiceSel.value.slice(2)), text: s.text, rate: rate(), pause: s.last ? 0.6 : 0.25});
+      pr.then(() => ready.add(key), () => {}); gen.set(key, pr); }
     return gen.get(key);
   };
+  const prefetch = () => { const ahead = document.hidden ? 60 : AHEAD; for (let k = 1; k <= ahead && si + k < segs.length; k++) synth(si + k).catch(() => {}); };
   const dropOld = () => { const pre = `${voiceSel.value}|${rate()}|${book.slug}/${chunk.id}|`;
-    for (const [k, p] of gen) { const i = +k.split('|').pop(); if (!k.startsWith(pre) || i < si - 2 || i > si + 6) { p.then(u => URL.revokeObjectURL(u)).catch(() => {}); gen.delete(k); } } };
+    for (const [k, p] of gen) { const i = +k.split('|').pop(); if (!k.startsWith(pre) || i < si - 2 || i > si + (document.hidden ? 60 : AHEAD) + 4) { gen.delete(k); ready.delete(k); } } };
 
+  // join ready paragraphs into one recording, so playback carries on with the screen off (no page code needed between paragraphs)
+  let AHEAD = 12, batch = null, curUrl = null;
+  const wavUrl = buf => URL.createObjectURL(new Blob([buf], {type: 'audio/wav'}));
+  const joinWav = bufs => {
+    const rateHz = new DataView(bufs[0]).getUint32(24, true);
+    const total = bufs.reduce((n, b) => n + b.byteLength - 44, 0);
+    const out = new Uint8Array(44 + total); out.set(new Uint8Array(bufs[0], 0, 44));
+    const v = new DataView(out.buffer); v.setUint32(4, 36 + total, true); v.setUint32(40, total, true);
+    let o = 44; for (const b of bufs) { out.set(new Uint8Array(b, 44), o); o += b.byteLength - 44; }
+    return {buf: out.buffer, ends: (() => { let t = 0; return bufs.map(b => (t += (b.byteLength - 44) / (rateHz * 2))); })()};
+  };
+  const ready = new Set();
   // a short silent clip keeps the audio session alive while the next paragraph is being prepared
   const silentUrl = (() => { const r = 8000, n = r; const v = new DataView(new ArrayBuffer(44 + n * 2));
     const s = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
@@ -216,21 +230,31 @@
     if (!playing || myToken !== token) return;
     if (si >= segs.length) { await nextChapter(); return; }
     mark(); savePos(); updateMedia();
-    let url;
     const p = synth(si);
     const quick = await Promise.race([p.then(() => 1, () => 1), new Promise(r => setTimeout(() => r(0), 60))]);
     if (!quick) holdSession();
-    try { url = await p; } catch (e) { if (myToken !== token || /cancelled/.test(e.message)) return; fallbackToDevice(e); return; }
+    let first;
+    try { first = await p; } catch (e) { if (myToken !== token || /cancelled/.test(e.message)) return; fallbackToDevice(e); return; }
     if (!playing || myToken !== token) return;
     preparing = false;
-    audio.loop = false; audio.volume = 1; audio.dataset.kind = 'speech'; audio.src = url; audio.playbackRate = 1;
+    // take this paragraph plus every following one that is already prepared (up to ~40)
+    const bufs = [first];
+    for (let k = si + 1; k < segs.length && bufs.length < 40 && ready.has(ckey(k)); k++) bufs.push(await synth(k));
+    const j = bufs.length > 1 ? joinWav(bufs) : {buf: first, ends: [(first.byteLength - 44) / (new DataView(first).getUint32(24, true) * 2)]};
+    batch = {start: si, ends: j.ends};
+    if (curUrl) URL.revokeObjectURL(curUrl); curUrl = wavUrl(j.buf);
+    audio.loop = false; audio.volume = 1; audio.dataset.kind = 'speech'; audio.src = curUrl; audio.playbackRate = 1;
     try { await audio.play(); } catch (e) { paused = true; setUI(); setStatus('Tap ▶ to carry on listening'); return; }
     setStatus('Reading aloud · tap any paragraph to jump there');
-    for (let k = 1; k <= 3 && si + k < segs.length; k++) synth(si + k).catch(() => {});
-    dropOld();
+    prefetch(); dropOld();
   }
   if (audio) {
-    audio.addEventListener('ended', () => { if (audio.dataset.kind !== 'speech' || !playing || !isNat()) return; si++; playNatural(token); });
+    audio.addEventListener('ended', () => { if (audio.dataset.kind !== 'speech' || !playing || !isNat()) return; si = batch ? batch.start + batch.ends.length : si + 1; batch = null; playNatural(token); });
+    audio.addEventListener('timeupdate', () => {
+      if (audio.dataset.kind !== 'speech' || !batch || !playing) return;
+      let k = batch.ends.findIndex(e => audio.currentTime < e); if (k < 0) k = batch.ends.length - 1;
+      const n = batch.start + k; if (n !== si) { si = n; if (!document.hidden) mark(); savePos(); updateMedia(); prefetch(); }
+    });
     audio.addEventListener('pause', () => { if (playing && isNat() && audio.dataset.kind === 'speech' && !audio.ended && !paused) { paused = true; setUI(); } });
     audio.addEventListener('play', () => { if (playing && isNat() && paused) { paused = false; setUI(); } });
   }
@@ -344,7 +368,7 @@
     if (isNat()) {
       sample.disabled = true; const old = status.textContent;
       try { audio.loop = false; audio.dataset.kind = 'sample'; audio.src = silentUrl; audio.play().catch(() => {});
-        const url = await ask({type: 'speak', path: npath(voiceSel.value.slice(2)), text: line, rate: rate()});
+        const url = wavUrl(await ask({type: 'speak', path: npath(voiceSel.value.slice(2)), text: line, rate: rate()}));
         audio.src = url; await audio.play(); setStatus(old); }
       catch (e) { setStatus('That voice could not load. Please try another.'); }
       sample.disabled = false;
@@ -373,7 +397,7 @@
     updateMedia(); showMini(true); setUI(); setStatus('Tap ▶ to carry on where you left off');
   }
 
-  document.addEventListener('visibilitychange', () => { if (document.hidden) savePos(); else if (playing) mark(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { savePos(); if (playing && isNat()) prefetch(); } else if (playing) mark(); });
   window.addEventListener('pagehide', savePos);
 
   fetch('library/catalog.json').then(r => r.json()).then(async c => {
