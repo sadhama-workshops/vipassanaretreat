@@ -198,7 +198,7 @@
       chapterSel.innerHTML = toc.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
       $('dl').innerHTML = `Download ${b.epub ? `<a href="downloads/${b.slug}.epub" download>EPUB</a> · ` : ''}<a href="downloads/${b.slug}.txt" download>Text</a>`;
     }
-    const id = toc.some(c => c.id === chunkId) ? chunkId : (store.get('rv-pos-' + b.slug) || toc[0].id);
+    const id = chunkId === null ? toc[0].id : toc.some(c => c.id === chunkId) ? chunkId : (store.get('rv-pos-' + b.slug) || toc[0].id);
     await openChunk(toc.some(c => c.id === id) ? id : toc[0].id, blockIdx);
   }
 
@@ -262,11 +262,20 @@
   const mark = (scroll = true) => {
     text.querySelectorAll('.reading').forEach(x => x.classList.remove('reading'));
     const el = segs[si] && blocks[segs[si].b];
-    if (el) { el.classList.add('reading'); if (scroll && !document.hidden) el.scrollIntoView({block: 'center', behavior: 'smooth'}); }
+    if (el) { el.classList.add('reading');
+      if (scroll && !document.hidden) { if (follow) { autoScrolling = Date.now(); el.scrollIntoView({block: 'center', behavior: 'smooth'}); } else showBack(true); } }
   };
+  // follow along: stop following when the reader scrolls away, offer a way back (like Readwise / NaturalReader)
+  let follow = true, autoScrolling = 0;
+  const backBtn = $('backto');
+  const showBack = on => { if (backBtn) backBtn.hidden = !on; };
+  const userScroll = () => { if (playing && Date.now() - autoScrolling > 900) { follow = false; showBack(true); } };
+  window.addEventListener('wheel', userScroll, {passive: true}); window.addEventListener('touchmove', userScroll, {passive: true});
+  if (backBtn) backBtn.onclick = () => { follow = true; showBack(false); mark(); };
   const setStatus = t => { status.textContent = t; const ms = $('mini-status'); if (ms) ms.textContent = t; };
 
   function updateMedia() {
+    try { progress(); } catch (e) {}
     const el = segs[si] && blocks[segs[si].b];
     const title = sectionTitle(el), mt = $('mini-title');
     if (mt) mt.textContent = title ? `${title} · ${book.title}` : book.title;
@@ -292,7 +301,8 @@
     preparing = false;
     // take this paragraph plus every following one that is already prepared (up to ~40)
     const bufs = [first];
-    for (let k = si + 1; k < segs.length && bufs.length < 400 && ready.has(ckey(k)); k++) bufs.push(await synth(k));
+    let dur = (first.byteLength - 44) / (new DataView(first).getUint32(24, true) * 2);
+    for (let k = si + 1; k < segs.length && bufs.length < 400 && ready.has(ckey(k)) && dur < sleepLeft(); k++) { const b = await synth(k); dur += (b.byteLength - 44) / (new DataView(b).getUint32(24, true) * 2); bufs.push(b); }
     const j = bufs.length > 1 ? joinWav(bufs) : {buf: first, ends: [(first.byteLength - 44) / (new DataView(first).getUint32(24, true) * 2)]};
     batch = {start: si, ends: j.ends};
     if (curUrl) URL.revokeObjectURL(curUrl); curUrl = wavUrl(j.buf);
@@ -338,17 +348,23 @@
   }
 
   async function nextChapter() {
+    if (sleep && sleep.chapter) { setSleep(null); stop(); setStatus('Sleep timer: stopped at the end of the chapter. Sweet dreams.'); return; }
     const n = toc.findIndex(c => c.id === chunk.id) + 1;
-    if (n >= toc.length) { stop(); setStatus('You have reached the end of this book.'); return; }
     if (isNat()) holdSession();
-    await openChunk(toc[n].id, 0);
+    if (n >= toc.length) {                      // carry on into the next book of the library
+      const k = CAT.findIndex(x => x.slug === book.slug) + 1;
+      if (k <= 0 || k >= CAT.length) { stop(); setStatus('You have reached the end of the library. Sādhu!'); return; }
+      await openBook(CAT[k], null); chapterToast(`Now reading ${CAT[k].title}: ${chunk.label}`);
+    } else { await openChunk(toc[n].id, 0); chapterToast(`Next chapter: ${chunk.label}`); }
     si = 0; token++; run();
   }
+  const chapterToast = t => { setStatus(t); const el = $('toast'); if (!el) return; el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 5000); };
 
   function run() { if (isNat()) playNatural(token); else speakDevice(token); setUI(); }
 
   function start() {
     if (!segs.length) return;
+    hideChip();
     if (voiceSel.value.startsWith('n:kokoro-') && kokHave === false && !interim) {
       startGeorgeDownload();
       if (devVoices().length) interim = true;        // read now with this phone's voice; George takes over when ready
@@ -419,7 +435,23 @@
   stopBtn.onclick = () => stop();
   rateSel.onchange = () => { store.set('rv-rate', rateSel.value); if (playing) restartHere(); };
   if (store.get('rv-rate')) rateSel.value = store.get('rv-rate');
-  text.addEventListener('click', e => { if (!playing) return; const el = e.target.closest('[data-i]'); if (el) jumpToBlock(+el.dataset.i); });
+  // tap a paragraph: while listening it jumps there; otherwise a "Read from here" button appears. Double-tap starts straight away.
+  const chip = $('fromhere'); let chipFor = -1;
+  const hideChip = () => { if (chip) chip.hidden = true; chipFor = -1; };
+  text.addEventListener('click', e => {
+    if (e.target.closest('a') || String(getSelection()).trim()) return;
+    const el = e.target.closest('[data-i]'); if (!el) return;
+    if (playing && !paused) { follow = true; showBack(false); jumpToBlock(+el.dataset.i); return; }
+    const i = segs.findIndex(x => x.b >= +el.dataset.i); if (i < 0) return;
+    si = i; mark(false); savePos();
+    if (playing && paused) { hideChip(); restartHere(); return; }
+    if (chip) { chipFor = i; chip.hidden = false; const r = el.getBoundingClientRect(), host = text.getBoundingClientRect();
+      chip.style.top = (el.offsetTop + Math.min(r.height, 40) - 6) + 'px'; chip.style.left = Math.max(0, Math.min(host.width - 170, e.clientX - host.left - 70)) + 'px'; }
+  });
+  text.addEventListener('dblclick', e => { const el = e.target.closest('[data-i]'); if (!el || e.target.closest('a')) return;
+    getSelection()?.removeAllRanges?.(); const i = segs.findIndex(x => x.b >= +el.dataset.i); if (i < 0) return;
+    hideChip(); si = i; follow = true; showBack(false); if (playing) restartHere(); else { hideResume(); start(); } });
+  if (chip) chip.onclick = () => { if (chipFor >= 0) si = chipFor; hideChip(); follow = true; hideResume(); start(); };
 
   const sample = $('sample');
   if (sample) sample.onclick = async () => {
@@ -443,6 +475,47 @@
     $('mini-prev').onclick = () => prevText();
     $('mini-next').onclick = () => nextText();
     $('mini-stop').onclick = () => stop();
+    const back = $('mini-back'), fwd = $('mini-fwd');
+    if (back) back.onclick = () => jumpToSeg(si - 1);
+    if (fwd) fwd.onclick = () => jumpToSeg(si + 1);
+    const sp = $('mini-speed'), SPEEDS = ['.75', '.9', '1', '1.15', '1.3', '1.5'];
+    const showSpeed = () => { if (sp) sp.textContent = (+rateSel.value).toString().replace(/^0/, '') + '×'; };
+    if (sp) sp.onclick = () => { const k = (SPEEDS.indexOf(rateSel.value) + 1) % SPEEDS.length; rateSel.value = SPEEDS[k]; rateSel.onchange(); showSpeed(); };
+    rateSel.addEventListener('change', showSpeed); showSpeed();
+    const sl = $('mini-sleep'), SLEEPS = [null, 15, 30, 45, 60, 'chapter'];
+    if (sl) sl.onclick = () => { const cur = sleep ? (sleep.chapter ? 'chapter' : sleep.min) : null; setSleep(SLEEPS[(SLEEPS.indexOf(cur) + 1) % SLEEPS.length]); };
+    const bar = $('mini-bar');
+    if (bar) bar.onclick = e => { const r = bar.getBoundingClientRect(); jumpToSeg(Math.round((e.clientX - r.left) / r.width * (segs.length - 1))); };
+  }
+  // sleep timer: fades out gently, and caps the prepared recording so it also works with the screen off
+  let sleep = null;
+  function setSleep(v) {
+    sleep = v == null ? null : v === 'chapter' ? {chapter: true} : {min: v, at: Date.now() + v * 60000};
+    const sl = $('mini-sleep'); if (sl) { sl.textContent = !sleep ? '☾' : sleep.chapter ? '☾ ch' : `☾ ${v}`; sl.classList.toggle('on', !!sleep); }
+    setStatus(!sleep ? 'Sleep timer off' : sleep.chapter ? 'Sleep timer: stops at the end of this chapter' : `Sleep timer: stops in ${v} minutes`);
+  }
+  const sleepLeft = () => sleep && sleep.at ? (sleep.at - Date.now()) / 1000 : Infinity;
+  setInterval(() => {
+    if (!sleep || !sleep.at || !playing || paused) return;
+    const left = sleepLeft();
+    if (left <= 0) { audio.volume = 1; setSleep(null); pause(); setStatus('Sleep timer: paused. Your place is saved.'); }
+    else if (left < 10 && isNat()) audio.volume = Math.max(0.05, left / 10);
+  }, 1000);
+  // keyboard: space play/pause, ←/→ paragraph, shift+←/→ text
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input, select, textarea, button') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); if (playing && !paused) pause(); else if (playing) resume(); else { hideResume(); start(); } }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); e.shiftKey ? nextText() : jumpToSeg(si + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); e.shiftKey ? prevText() : jumpToSeg(si - 1); }
+  });
+  // progress through the chapter and time left
+  const WPM = 150;
+  function progress() {
+    const bar = $('mini-bar'); if (!segs.length) return;
+    const f = segs.length > 1 ? si / (segs.length - 1) : 0; if (bar) bar.firstChild.style.width = (f * 100).toFixed(1) + '%';
+    let words = 0; for (let k = si; k < segs.length; k++) words += segs[k].text.split(/\s+/).length;
+    const min = Math.max(1, Math.round(words / (WPM * rate())));
+    const pt = $('mini-prog'); if (pt) pt.textContent = `${si + 1} of ${segs.length} · ${min < 60 ? min + ' min' : Math.floor(min / 60) + ' h ' + (min % 60) + ' min'} left in chapter`;
   }
 
   // ---------- welcome back ----------
@@ -464,7 +537,8 @@
     const from = batch.start + k, off = audio.currentTime - (k ? batch.ends[k - 1] : 0);
     let n = from; while (n + 1 < segs.length && ready.has(ckey(n + 1))) n++;
     if (n <= batch.start + batch.ends.length - 1) return;          // nothing new to add
-    const bufs = []; for (let i = from; i <= n; i++) { if (!ready.has(ckey(i))) break; bufs.push(await synth(i)); }
+    const bufs = []; let dur = 0;
+    for (let i = from; i <= n && dur < sleepLeft() + 30; i++) { if (!ready.has(ckey(i))) break; const b = await synth(i); dur += (b.byteLength - 44) / (new DataView(b).getUint32(24, true) * 2); bufs.push(b); }
     if (!bufs.length || !playing || paused) return;
     const j = joinWav(bufs), url = wavUrl(j.buf), my = token;
     batch = {start: from, ends: j.ends}; si = from;

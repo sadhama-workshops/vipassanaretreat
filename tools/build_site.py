@@ -525,23 +525,46 @@ def build_library():
 .dlpanel p{margin:0;font-size:14px;color:#6b5a4a}
 .mini-dl{position:absolute;left:0;right:0;top:-24px;height:24px;background:#fff7ec;border:1px solid rgba(239,107,26,.35);border-bottom:0;border-radius:10px 10px 0 0;overflow:hidden;font:600 12.5px/24px var(--sans);color:#7d3326;text-align:center}
 .mini-dl i{position:absolute;inset:0 auto 0 0;width:0;background:rgba(245,138,31,.28);transition:width .4s}.mini-dl span{position:relative}
-.mini{position:fixed}</style>'''
+.mini{position:fixed}
+.mini2{flex-direction:column;align-items:stretch;gap:8px;padding-top:12px}
+.mini2 .mini-row{display:flex;gap:10px;align-items:center;min-width:0}
+.mini2 .mini-btns{justify-content:space-between}
+.mini-bar{position:absolute;left:14px;right:14px;top:5px;height:4px;border-radius:3px;background:rgba(255,255,255,.18);cursor:pointer}
+.mini-bar::before{content:"";position:absolute;inset:-8px 0}
+.mini-bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--sun,#f7a21b);transition:width .4s}
+.mini-prog{opacity:.6!important;font-size:12px!important}
+.mini-chips{display:flex;gap:6px}
+.mini .chipbtn{width:auto;height:30px;border-radius:15px;padding:0 11px;font:600 13px var(--sans)}
+.mini .chipbtn.on{background:var(--sun,#f7a21b);color:#2a1a0e}
+.textwrap{position:relative}
+.text [data-i]{cursor:pointer;border-radius:6px;transition:background .2s}
+.text [data-i]:hover{background:rgba(247,162,27,.07)}
+.fromhere{position:absolute;z-index:5;border:0;border-radius:20px;padding:9px 16px;background:linear-gradient(100deg,#f79610,#ee6418);color:#fff;font:600 14px var(--sans);box-shadow:0 6px 18px rgba(125,51,38,.25);cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:84px;z-index:60;background:#2a1a0e;color:#fff;border-radius:22px;padding:10px 18px;font:14px var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 30px)}
+.backto{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 150px);z-index:55;border:0;border-radius:20px;padding:9px 16px;background:#fff;color:#7d3326;font:600 14px var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
+body.has-mini{padding-bottom:170px}
+@media(max-width:480px){.mini2 .mini-btns button{width:42px;height:42px}.mini2 .mini-main{width:50px;height:50px}}</style>'''
     rbody = '''<section class="band" style="padding-top:28px"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/library/">Library</a> › <span id="crumb">Reader</span></nav>
 <h1 id="bookTitle">Dhamma library</h1><p class="muted" id="bookSub"></p>
 <div class="reader"><aside class="toc" aria-label="Contents"><label class="small muted" for="chapter">Chapter</label><select id="chapter"></select><ol id="suttas"></ol></aside>
 <div><div class="tools" role="toolbar" aria-label="Reading tools"><button class="play" id="play" type="button">▶ Listen</button><button id="stop" type="button">■ Stop</button>
-<select id="rate" aria-label="Reading speed"><option value=".75">Slow</option><option value=".9" selected>Gentle</option><option value="1">Normal</option><option value="1.15">Faster</option></select>
+<select id="rate" aria-label="Reading speed"><option value=".75">Slow</option><option value=".9" selected>Gentle</option><option value="1">Normal</option><option value="1.15">Faster</option><option value="1.3">Quick</option><option value="1.5">Quickest</option></select>
 <select id="voice" aria-label="Voice"></select><button id="sample" type="button" aria-label="Hear this voice">Try voice</button><button id="smaller" type="button" aria-label="Smaller text">A−</button><button id="bigger" type="button" aria-label="Larger text">A+</button>
 <span class="dl" id="dl"></span><span class="status" id="status"></span></div>
 <p class="small muted" id="tts-note" style="margin:6px 0 14px"></p>
 <div class="dlpanel" id="dlpanel" hidden role="status" aria-live="polite"><div class="dlp-top"><strong id="dlp-title">Downloading George's voice</strong><span id="dlp-pct"></span></div><div class="dlp-bar"><i id="dlp-fill"></i></div><p id="dlp-note"></p></div>
 <div class="resume" id="resume" hidden><span>Welcome back. Carry on from <strong data-where></strong>?</span><button type="button" class="btn">▶ Continue listening</button></div>
-<article class="text" id="text"><p class="muted">Loading…</p></article>
+<div class="textwrap"><article class="text" id="text"><p class="muted">Loading…</p></article><button class="fromhere" id="fromhere" type="button" hidden>▶ Read from here</button></div>
+<p class="small muted" style="margin-top:14px">Tip: tap a paragraph to jump there, double-tap to start reading from it. On a keyboard: space to play or pause, ← → to move a paragraph.</p>
 <p class="muted small" style="margin-top:32px">Translated by Bhikkhu Sujato (SuttaCentral), public domain. Natural voices: Kokoro and Piper, running in your browser.</p></div></div></div></section>
 <audio id="player" playsinline preload="auto"></audio>
-<div class="mini" id="mini" hidden role="region" aria-label="Now playing"><div class="mini-dl" id="mini-dl" hidden><i></i><span></span></div><div class="mini-info"><strong id="mini-title">Dhamma library</strong><span id="mini-status"></span></div>
-<div class="mini-btns"><button id="mini-prev" type="button" aria-label="Previous text">⏮</button><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-next" type="button" aria-label="Next text">⏭</button><button id="mini-stop" type="button" aria-label="Stop">■</button></div></div>'''
+<div class="toast" id="toast" hidden role="status"></div><button class="backto" id="backto" type="button" hidden>↓ Back to where I'm reading</button>
+<div class="mini mini2" id="mini" hidden role="region" aria-label="Now playing"><div class="mini-dl" id="mini-dl" hidden><i></i><span></span></div>
+<div class="mini-bar" id="mini-bar" role="slider" aria-label="Position in chapter" title="Tap to jump"><i></i></div>
+<div class="mini-row"><div class="mini-info"><strong id="mini-title">Dhamma library</strong><span id="mini-status"></span><span id="mini-prog" class="mini-prog"></span></div>
+<div class="mini-chips"><button id="mini-speed" class="chipbtn" type="button" aria-label="Reading speed">.9×</button><button id="mini-sleep" class="chipbtn" type="button" aria-label="Sleep timer">☾</button></div></div>
+<div class="mini-btns"><button id="mini-prev" type="button" aria-label="Previous text">⏮</button><button id="mini-back" type="button" aria-label="Back one paragraph">↺</button><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-fwd" type="button" aria-label="Forward one paragraph">↻</button><button id="mini-next" type="button" aria-label="Next text">⏭</button><button id="mini-stop" type="button" aria-label="Stop">■</button></div></div>'''
     page('read.html', 'Read the Suttas Online | Vipassana Retreat UK', 'Read and listen to the Buddha\'s discourses online in Bhikkhu Sujato\'s public-domain translation.', rbody, 'library.html', 'lily-pond-mist', scripts=f'<script src="assets/reader.js?v={hashlib.md5(open(ROOT / "src" / "reader.js", "rb").read()).hexdigest()[:8]}"></script>', extra_head=reader_head)
 
 SADHAMA_MORE = ('<div class="more-sadhama"><h3>More from Sadhama</h3><p>Looking for something shorter or gentler, or a different way in? Sadhama also runs '

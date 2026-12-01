@@ -29,7 +29,25 @@
 .dlpanel p{margin:0;font-size:14px;color:#6b5a4a}
 .mini-dl{position:absolute;left:0;right:0;top:-24px;height:24px;background:#fff7ec;border:1px solid rgba(239,107,26,.35);border-bottom:0;border-radius:10px 10px 0 0;overflow:hidden;font:600 12.5px/24px var(--sans);color:#7d3326;text-align:center}
 .mini-dl i{position:absolute;inset:0 auto 0 0;width:0;background:rgba(245,138,31,.28);transition:width .4s}.mini-dl span{position:relative}
-.mini{position:fixed}</style>
+.mini{position:fixed}
+.mini2{flex-direction:column;align-items:stretch;gap:8px;padding-top:12px}
+.mini2 .mini-row{display:flex;gap:10px;align-items:center;min-width:0}
+.mini2 .mini-btns{justify-content:space-between}
+.mini-bar{position:absolute;left:14px;right:14px;top:5px;height:4px;border-radius:3px;background:rgba(255,255,255,.18);cursor:pointer}
+.mini-bar::before{content:"";position:absolute;inset:-8px 0}
+.mini-bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--sun,#f7a21b);transition:width .4s}
+.mini-prog{opacity:.6!important;font-size:12px!important}
+.mini-chips{display:flex;gap:6px}
+.mini .chipbtn{width:auto;height:30px;border-radius:15px;padding:0 11px;font:600 13px var(--sans)}
+.mini .chipbtn.on{background:var(--sun,#f7a21b);color:#2a1a0e}
+.textwrap{position:relative}
+.text [data-i]{cursor:pointer;border-radius:6px;transition:background .2s}
+.text [data-i]:hover{background:rgba(247,162,27,.07)}
+.fromhere{position:absolute;z-index:5;border:0;border-radius:20px;padding:9px 16px;background:linear-gradient(100deg,#f79610,#ee6418);color:#fff;font:600 14px var(--sans);box-shadow:0 6px 18px rgba(125,51,38,.25);cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:84px;z-index:60;background:#2a1a0e;color:#fff;border-radius:22px;padding:10px 18px;font:14px var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 30px)}
+.backto{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 150px);z-index:55;border:0;border-radius:20px;padding:9px 16px;background:#fff;color:#7d3326;font:600 14px var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
+body.has-mini{padding-bottom:170px}
+@media(max-width:480px){.mini2 .mini-btns button{width:42px;height:42px}.mini2 .mini-main{width:50px;height:50px}}</style>
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="./"><img src="assets/sadhama-logo-colour.png" width="91" height="56" alt="Sadhama"><span>Vipassana Retreat</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -39,17 +57,22 @@
 <h1 id="bookTitle">Dhamma library</h1><p class="muted" id="bookSub"></p>
 <div class="reader"><aside class="toc" aria-label="Contents"><label class="small muted" for="chapter">Chapter</label><select id="chapter"></select><ol id="suttas"></ol></aside>
 <div><div class="tools" role="toolbar" aria-label="Reading tools"><button class="play" id="play" type="button">▶ Listen</button><button id="stop" type="button">■ Stop</button>
-<select id="rate" aria-label="Reading speed"><option value=".75">Slow</option><option value=".9" selected>Gentle</option><option value="1">Normal</option><option value="1.15">Faster</option></select>
+<select id="rate" aria-label="Reading speed"><option value=".75">Slow</option><option value=".9" selected>Gentle</option><option value="1">Normal</option><option value="1.15">Faster</option><option value="1.3">Quick</option><option value="1.5">Quickest</option></select>
 <select id="voice" aria-label="Voice"></select><button id="sample" type="button" aria-label="Hear this voice">Try voice</button><button id="smaller" type="button" aria-label="Smaller text">A−</button><button id="bigger" type="button" aria-label="Larger text">A+</button>
 <span class="dl" id="dl"></span><span class="status" id="status"></span></div>
 <p class="small muted" id="tts-note" style="margin:6px 0 14px"></p>
 <div class="dlpanel" id="dlpanel" hidden role="status" aria-live="polite"><div class="dlp-top"><strong id="dlp-title">Downloading George's voice</strong><span id="dlp-pct"></span></div><div class="dlp-bar"><i id="dlp-fill"></i></div><p id="dlp-note"></p></div>
 <div class="resume" id="resume" hidden><span>Welcome back. Carry on from <strong data-where></strong>?</span><button type="button" class="btn">▶ Continue listening</button></div>
-<article class="text" id="text"><p class="muted">Loading…</p></article>
+<div class="textwrap"><article class="text" id="text"><p class="muted">Loading…</p></article><button class="fromhere" id="fromhere" type="button" hidden>▶ Read from here</button></div>
+<p class="small muted" style="margin-top:14px">Tip: tap a paragraph to jump there, double-tap to start reading from it. On a keyboard: space to play or pause, ← → to move a paragraph.</p>
 <p class="muted small" style="margin-top:32px">Translated by Bhikkhu Sujato (SuttaCentral), public domain. Natural voices: Kokoro and Piper, running in your browser.</p></div></div></div></section>
 <audio id="player" playsinline preload="auto"></audio>
-<div class="mini" id="mini" hidden role="region" aria-label="Now playing"><div class="mini-dl" id="mini-dl" hidden><i></i><span></span></div><div class="mini-info"><strong id="mini-title">Dhamma library</strong><span id="mini-status"></span></div>
-<div class="mini-btns"><button id="mini-prev" type="button" aria-label="Previous text">⏮</button><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-next" type="button" aria-label="Next text">⏭</button><button id="mini-stop" type="button" aria-label="Stop">■</button></div></div></main>
+<div class="toast" id="toast" hidden role="status"></div><button class="backto" id="backto" type="button" hidden>↓ Back to where I'm reading</button>
+<div class="mini mini2" id="mini" hidden role="region" aria-label="Now playing"><div class="mini-dl" id="mini-dl" hidden><i></i><span></span></div>
+<div class="mini-bar" id="mini-bar" role="slider" aria-label="Position in chapter" title="Tap to jump"><i></i></div>
+<div class="mini-row"><div class="mini-info"><strong id="mini-title">Dhamma library</strong><span id="mini-status"></span><span id="mini-prog" class="mini-prog"></span></div>
+<div class="mini-chips"><button id="mini-speed" class="chipbtn" type="button" aria-label="Reading speed">.9×</button><button id="mini-sleep" class="chipbtn" type="button" aria-label="Sleep timer">☾</button></div></div>
+<div class="mini-btns"><button id="mini-prev" type="button" aria-label="Previous text">⏮</button><button id="mini-back" type="button" aria-label="Back one paragraph">↺</button><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-fwd" type="button" aria-label="Forward one paragraph">↻</button><button id="mini-next" type="button" aria-label="Next text">⏭</button><button id="mini-stop" type="button" aria-label="Stop">■</button></div></div></main>
 <section class="nl-band" data-nl hidden><div class="wrap nl-in"><div><h2>Retreat news and Dhamma letters</h2><p>New dates, early-bird places and short teachings from Dmitry, a few times a year. No spam; unsubscribe any time.</p></div>
 <form class="nl-form" novalidate><label class="sr" for="nl-e1">Email address</label><input id="nl-e1" type="email" name="EMAIL" placeholder="Your email" autocomplete="email" required><button class="btn book" type="submit">Subscribe</button><p class="nl-msg small" role="status"></p></form></div></section>
 <aside class="nl-pop" id="nl-pop" aria-labelledby="nl-t" hidden data-nl><button type="button" class="nl-x" aria-label="Close">×</button>
@@ -63,6 +86,6 @@
 <div><h4>Contact</h4><ul><li><a href="mailto:info@sadhama.com">info@sadhama.com</a></li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="mailto:info@sadhama.com">Write to us</a></li></ul><p class="social foot-social"><a href="https://www.instagram.com/sadhamayoga/" rel="noopener" target="_blank" aria-label="Sadhama on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a href="https://www.facebook.com/sadhamayoga/" rel="noopener" target="_blank" aria-label="Sadhama on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.6V21z"/></svg><span>Facebook</span></a><a href="https://www.youtube.com/channel/UCWyHUGYlJ9egYGGUe-HIUsQ" rel="noopener" target="_blank" aria-label="Sadhama on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg><span>YouTube</span></a></p></div>
 </div><p class="small" style="margin-top:28px;opacity:.75">Sutta translations by Bhikkhu Sujato, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
 <a class="btn book float-book wtrvl-checkout_button" data-env="https://www.wetravel.com" data-version="v0.4" data-uid="202227" data-uuid="68342383" href="https://www.wetravel.com/checkout_embed?uuid=68342383" rel="noopener">Book a retreat</a>
-<script>window.NL_ACTION="https://3cda042e.sibforms.com/serve/MUIFAFoC-7B41FIhIknUzWi_EUL8s3z2sYQtNM_B_DoOpqzE-NmmmIELIeGLVuX0svfNNv3IqSGmLw_usAlpmUi1TFNDGW-NdusISRrS0lIUueimXwtAMefntX5Ws7QGxRKr2xcBnGlteih456aRNd4Vgfo1QSX6BYnDFNl0jzzkavaqBGnZ071pFqX61oRiUc4U4OYOFQdzvQm3";</script><script src="assets/site.js"></script><script src="assets/reader.js?v=01a4669b"></script>
+<script>window.NL_ACTION="https://3cda042e.sibforms.com/serve/MUIFAFoC-7B41FIhIknUzWi_EUL8s3z2sYQtNM_B_DoOpqzE-NmmmIELIeGLVuX0svfNNv3IqSGmLw_usAlpmUi1TFNDGW-NdusISRrS0lIUueimXwtAMefntX5Ws7QGxRKr2xcBnGlteih456aRNd4Vgfo1QSX6BYnDFNl0jzzkavaqBGnZ071pFqX61oRiUc4U4OYOFQdzvQm3";</script><script src="assets/site.js"></script><script src="assets/reader.js?v=8c28c317"></script>
 <script src="https://cdn.wetravel.com/widgets/embed_checkout.js"></script>
 </body></html>
