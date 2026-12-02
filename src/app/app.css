@@ -132,3 +132,8 @@ nav.tabs svg{width:26px;height:26px}nav.tabs button[aria-current="page"]{color:v
 .acct p{margin:0}.acct .link{border:0;background:none;color:var(--maroon);text-decoration:underline;font:inherit;padding:0;cursor:pointer}
 .npill[hidden],.nsheet[hidden],.ntoast[hidden],.nq[hidden]{display:none!important}
 .top small{white-space:nowrap;letter-spacing:.08em}
+
+.verse-why{font:italic 14px var(--sans);color:var(--maroon);margin:8px 0 0;opacity:.85}
+.abt{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}.abt label{display:flex;flex-direction:column;gap:5px;font:600 14px var(--sans)}
+.abt select{font:15px var(--sans);border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}.chips2 .chip{padding:7px 13px;font-size:14px}

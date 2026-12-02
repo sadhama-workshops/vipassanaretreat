@@ -32,12 +32,52 @@
 
   // ---------- Today ----------
   let VERSES = null, todayVerse = null;
+  // A thought for today, chosen to fit this person's day. Everything it looks at stays on this phone:
+  // the time of day, the course they are on, the book they are reading, their notes, how they have been sitting,
+  // and, only if they chose to tell us, their age, their gender and what they would like support with.
+  const WORDS = { kind: /lov|kind|metta|mettā|friend|compassion|heart/, give: /giv|generos|dāna|dana/, mind: /mind|thought|citta/, eq: /equanim|upekkh|balance/,
+    now: /present|moment|breath|now|mindful|sati|noting/, pain: /pain|suffer|dukkha|ill|sick|hurt/, anger: /anger|angry|hatred|ill will/, joy: /happ|joy|bliss/,
+    self: /self|anatt|not-self/, practice: /practi|diligen|effort|retreat|lesson|stage|insight|vipassan/, letgo: /let go|craving|desire|attach|renunc/,
+    calm: /calm|peace|tranquil|stress|sleep|rest/, wisdom: /wisdom|understand|see|insight/, change: /imperman|change|death|old|grief|loss|anicca/, friends: /friend|teacher|sangha|family/ };
+  const tagsIn = t => Object.keys(WORDS).filter(k => WORDS[k].test((t || '').toLowerCase()));
+  const SUPPORT = { calm: ['Calm and stress', ['calm', 'now']], kind: ['Kindness and relationships', ['kind', 'friends']], pain: ['Pain and health', ['pain', 'eq']],
+    change: ['Grief and change', ['change', 'letgo']], sleep: ['Sleep and rest', ['calm']], anger: ['Anger', ['anger', 'kind']], practice: ['Focus and practice', ['practice', 'mind']],
+    give: ['Generosity', ['give']], joy: ['Joy and gratitude', ['joy', 'give']] };
+  const about = () => jget('app-about', {});
+  const dayPart = () => { const h = new Date().getHours(); return h < 5 ? 'night' : h < 12 ? 'morning' : h < 18 ? 'day' : h < 22 ? 'evening' : 'night'; };
+  const hash = (a, b) => { let x = (a * 2654435761 ^ b * 40503) >>> 0; x ^= x >>> 13; x = Math.imul(x, 0x5bd1e995) >>> 0; return (x % 1000) / 1000; };
   async function verse() {
-    // a thought for today: mostly Dmitry's own words from his talks, every third day the Buddha
     if (!VERSES) VERSES = await (await fetch('quotes.json')).json();
-    const day = Math.floor((Date.now() - new Date(2026, 0, 1)) / 864e5);
-    const q = VERSES[((day % VERSES.length) + VERSES.length) % VERSES.length];
-    return { ...q, id: 'q' + day };
+    const day = Math.floor((Date.now() - new Date(2026, 0, 1)) / 864e5), part = dayPart(), slot = `${day}-${part}`;
+    const picked = jget('app-qpick', {});
+    if (picked.slot === slot) { const q = VERSES.find(x => x.t === picked.t); if (q) return { ...q, why: picked.why }; }
+    const who = day % 3 === 2 ? 'The Buddha' : 'Dmitry';
+    // what this person's life looks like today
+    const ab = about(), want = {}, add = (tags, w, why) => tags.forEach(t => { if (!want[t] || want[t].w < w) want[t] = { w, why }; });
+    const cl = jget('app-lastlesson', null);
+    if (cl) add(cl.course === 'loving-kindness' ? ['kind', 'joy'] : ['practice', 'now', 'mind', ...tagsIn(cl.title)], 3, cl.course === 'loving-kindness' ? 'For your loving-kindness practice' : 'For your Vipassana course');
+    const rd = jget('rv-last', null);
+    if (rd) add(tagsIn(`${rd.title} ${rd.label}`), 2, `Chosen to go with your reading in the ${rd.book}`);
+    (jget('sad-notes', []).filter(n => !n.del).slice(0, 5)).forEach(n => add(tagsIn(`${n.title} ${n.why} ${n.text}`), 1.5, 'Chosen with your notes in mind'));
+    (ab.support || []).forEach(k => SUPPORT[k] && add(SUPPORT[k][1], 2.5, `For ${SUPPORT[k][0].toLowerCase()}`));
+    const wk = weekMinutes(); if (!wk.days) add(['practice'], 1, 'A gentle nudge back to the cushion'); else if (wk.days >= 5) add(['eq', 'joy'], 1, 'For a week of steady practice');
+    const seen = jget('app-qseen', {}), window = who === 'Dmitry' ? 60 : 30;
+    let best = null;
+    VERSES.forEach((q, i) => {
+      if (q.by !== who) return;
+      if (seen[q.t] != null && day - seen[q.t] < window && day - seen[q.t] >= 0 && seen[q.t] !== day) return;
+      let sc = hash(day, i) * 1.5, why = null, top = 0;
+      (q.tags || []).forEach(t => { if (want[t]) { sc += want[t].w; if (want[t].w > top) { top = want[t].w; why = want[t].why; } } });
+      if ((q.day || []).includes(part)) { sc += 1.2; if (top < 1.2) why = { morning: 'For your morning', evening: 'For your evening', night: 'For a quiet night', day: null }[part]; }
+      if (q.book && rd && q.book === rd.slug) { sc += 2; why = `From the ${rd.book}, which you are reading`; }
+      if (q.voice && ab.gender && q.voice === ab.gender) sc += 1.5;
+      if (q.age && ab.age) { if (q.age === 'older' && /50|70/.test(ab.age)) sc += 1.5; if (q.age === 'younger' && /under30/.test(ab.age)) sc += 1.5; }
+      if (!best || sc > best.sc) best = { q, sc, why };
+    });
+    if (!best) best = { q: VERSES.find(x => x.by === who) || VERSES[0], why: null };
+    seen[best.q.t] = day; store.set('app-qseen', JSON.stringify(seen));
+    store.set('app-qpick', JSON.stringify({ slot, t: best.q.t, why: best.why }));
+    return { ...best.q, why: best.why, id: 'q' + day };
   }
   function weekMinutes() {
     const log = jget('mt-log', []), since = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10);
@@ -51,7 +91,8 @@
     const v = await verse().catch(() => null);
     if (v) { todayVerse = v; $('verse-fav').setAttribute('aria-pressed', String(isFav('verse:' + v.t.slice(0, 40)))); $('verse').textContent = v.t;
       $('verse-src').firstChild.textContent = v.by === 'Dmitry' ? 'Dmitry · from his retreat talks' : `The Buddha · ${v.src}`;
-      const rd = $('verse-read'); rd.hidden = !v.link; if (v.link) rd.dataset.src = '..' + v.link; }
+      const rd = $('verse-read'); rd.hidden = !v.link; if (v.link) rd.dataset.src = '..' + v.link;
+      const vw = $('verse-why'); vw.textContent = v.why || ''; vw.hidden = !v.why; }
     // continue where you left off
     const items = [];
     const last = jget('rv-last', null);
@@ -207,9 +248,13 @@
   }
   const fmtT = t => { const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${h < 12 ? 'am' : 'pm'}`; };
   async function renderMe() {
-    const p = prefs(), F = favs(), el = $('v-me');
+    const p = prefs(), F = favs(), el = $('v-me'), ab = about();
     el.innerHTML = `<div class="pad"><button class="back" id="me-back">← Back</button><h1 class="sec-t">Your practice</h1><p class="sec-p">Everything here stays on this phone. Nothing is switched on unless you choose it.</p>
     <section class="card"><h2>Favourites</h2>${F.length ? F.map((f, i) => `<button class="lesson" data-fav="${i}"><span class="n">${ICON.lotus}</span><span><b>${esc(f.title)}</b><span>${esc(f.type)}${f.sub ? ' · ' + esc(f.sub) : ''}</span></span></button>`).join('') : '<p class="small">Tap ♡ on the verse of the day, on an answer from Ananda, or in the library, and it will be kept here.</p>'}</section>
+    <section class="card"><h2>About you · optional</h2><p>Only if you'd like: it helps the thought for today speak to your life. It stays on this phone, and you can change or clear it any time.</p>
+      <div class="abt"><label>Age<select id="ab-age"><option value="">Prefer not to say</option>${[['under30', 'Under 30'], ['30to50', '30 to 50'], ['50to70', '50 to 70'], ['70plus', '70 or over']].map(([v, l]) => `<option value="${v}" ${ab.age === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label>I am<select id="ab-gender"><option value="">Prefer not to say</option><option value="woman" ${ab.gender === 'woman' ? 'selected' : ''}>A woman</option><option value="man" ${ab.gender === 'man' ? 'selected' : ''}>A man</option></select></label></div>
+      <p class="small" style="margin:13px 0 8px">I'd welcome support with:</p><div class="chips2">${Object.entries(SUPPORT).map(([k, [l]]) => `<button class="chip ${(ab.support || []).includes(k) ? 'main' : ''}" data-sup="${k}" aria-pressed="${(ab.support || []).includes(k)}">${l}</button>`).join('')}</div></section>
     <section class="card"><h2>Daily reminder</h2><p>A gentle note each day: "Time to sit". Off unless you switch it on.</p>
       <label class="sw"><input type="checkbox" id="rem-on" ${p.reminder.on ? 'checked' : ''}><span>Remind me every day at</span><input type="time" id="rem-t" value="${p.reminder.time}"></label></section>
     <section class="card"><h2>Bell of mindfulness · optional</h2><p>In monasteries a bell rings through the day; everyone pauses and takes three mindful breaths. If you would like this too, switch it on and choose when. It stays silent unless you do.</p>
@@ -220,6 +265,10 @@
       <p class="small" id="push-note" style="margin-top:13px">${ios && !standalone2 ? 'On iPhone, notifications work once Sadhama is on your home screen (Share → Add to Home Screen).' : 'With the app open, you hear the gong. When it is closed, the bell arrives as a quiet notification.'}</p></section>
     <section class="card"><h2>Downloads for offline</h2><p class="small" style="margin-bottom:8px">Keep talks and texts on this phone for retreats, travel or no signal.</p><div id="dls">…</div></section></div>`;
     $('me-back').onclick = () => show(store.get('app-prev-tab') || 'today');
+    const saveAbout = () => { const a = about(); a.age = $('ab-age').value; a.gender = $('ab-gender').value; a.support = [...el.querySelectorAll('[data-sup][aria-pressed="true"]')].map(b => b.dataset.sup);
+      store.set('app-about', JSON.stringify(a)); store.set('app-qpick', '{}'); };
+    $('ab-age').onchange = saveAbout; $('ab-gender').onchange = saveAbout;
+    el.querySelectorAll('[data-sup]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.classList.toggle('main', on); saveAbout(); });
     el.querySelectorAll('[data-fav]').forEach(b => b.onclick = () => { const f = F[+b.dataset.fav]; show(f.go || 'library', f.src); });
     const save = async () => {
       const q = prefs(); q.reminder = { on: $('rem-on').checked, time: $('rem-t').value || '07:00' };
