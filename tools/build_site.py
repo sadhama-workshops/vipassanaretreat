@@ -1017,7 +1017,7 @@ def build_seo(arts):
 
 if __name__ == '__main__':
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
-    for f in ('site.css', 'site.js', 'notes.js', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js'):
+    for f in ('site.css', 'site.js', 'notes.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
     (OUT / 'assets' / 'kokoro').mkdir(exist_ok=True); shutil.copy(SRC / 'kokoro' / 'kokoro.web.js', OUT / 'assets' / 'kokoro' / 'kokoro.web.js')
     ttsv = hashlib.md5((SRC / 'tts-worker.js').read_bytes() + (SRC / 'kokoro-worker.js').read_bytes()).hexdigest()[:8]

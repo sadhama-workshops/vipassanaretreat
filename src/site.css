@@ -484,3 +484,14 @@ html.in-app .text{font-size:18px;line-height:1.6}
 .in-app .band h2{font-size:26px;line-height:1.2}
 .in-app p,.in-app .lede{font-size:16px;line-height:1.618}
 .in-app .small,.in-app small{font-size:13px}
+
+/* ===== Harmony pass (design skill), December 2026 ===== */
+/* section menu on retreat pages: links keep their width and the row scrolls, instead of overlapping on phones */
+.secnav .wrap{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:var(--s1)}.secnav .wrap::-webkit-scrollbar{display:none}
+.secnav a{flex:none;padding:var(--s3) var(--s2)}
+/* header lockup: logo height = phi² × the title size (56 : 21.6 desktop, 42 : 16 phone); gaps on the Fibonacci steps */
+:root:not(.in-app) .brand{gap:var(--s3);font-size:var(--t1)}:root:not(.in-app) .brand span{padding-left:var(--s3)}
+@media(max-width:480px){:root:not(.in-app) .brand img{height:42px}:root:not(.in-app) .brand{font-size:16px;gap:var(--s2)}:root:not(.in-app) .brand span{padding-left:var(--s2)}}
+/* small labels carry the right-turning Sadhama spiral, 13 px, in the brand gradient */
+.kicker,.cg-kicker{display:inline-flex;align-items:center;gap:var(--s2)}
+.kicker::before,.cg-kicker::before{content:"";flex:none;width:13px;height:13px;background:linear-gradient(90deg,#f79610,#f7310f);-webkit-mask:url(spiral-mask.svg) center/contain no-repeat;mask:url(spiral-mask.svg) center/contain no-repeat}
