@@ -2,7 +2,7 @@
 """Generate vipassanaretreat.com as a static site into out/."""
 import hashlib
 import datetime
-import json, re, html, sys, shutil
+import json, re, html, sys, shutil, os
 from pathlib import Path
 import markdown
 
@@ -1017,6 +1017,8 @@ def build_seo(arts):
 
 if __name__ == '__main__':
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
+    os.makedirs(os.path.join(OUT, 'brand'), exist_ok=True)
+    for f in os.listdir(os.path.join(SRC, 'brand')): shutil.copy(os.path.join(SRC, 'brand', f), os.path.join(OUT, 'brand', f))
     for f in ('site.css', 'site.js', 'notes.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
     (OUT / 'assets' / 'kokoro').mkdir(exist_ok=True); shutil.copy(SRC / 'kokoro' / 'kokoro.web.js', OUT / 'assets' / 'kokoro' / 'kokoro.web.js')
