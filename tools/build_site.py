@@ -1012,6 +1012,11 @@ a.addEventListener('ended',()=>{const o=get();o[id]={t:0,done:true};put(o);art.c
 def build_seo(arts):
     urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html', 'complete-guide.html'] + [f'articles/{a["slug"]}.html' for a in arts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n'
+    # knot border 3a between the main sections of the home page (2nd to 6th section)
+    kb = (SRC / 'knotband.html').read_text(); ix = OUT / 'index.html'; h = ix.read_text(); parts = h.split('<section class="band')
+    if len(parts) > 6 and 'class="kb"' not in h:
+        h = parts[0] + '<section class="band' + parts[1] + ''.join((kb if 1 <= i <= 5 else '') + '<section class="band' + x for i, x in enumerate(parts[2:], 1))
+        ix.write_text(h)
     (OUT / 'sitemap.xml').write_text(sm)
     (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\nSitemap: {DOMAIN}/sitemap.xml\n')
 

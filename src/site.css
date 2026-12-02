@@ -495,3 +495,11 @@ html.in-app .text{font-size:18px;line-height:1.6}
 /* small labels carry the right-turning Sadhama spiral, 13 px, in the brand gradient */
 .kicker,.cg-kicker{display:inline-flex;align-items:center;gap:var(--s2)}
 .kicker::before,.cg-kicker::before{content:"";flex:none;width:13px;height:13px;background:linear-gradient(90deg,#f79610,#f7310f);-webkit-mask:url(spiral-mask.svg) center/contain no-repeat;mask:url(spiral-mask.svg) center/contain no-repeat}
+
+/* knot border 3a (chosen by Dmitry): left-turning knot · classic endless knot · right-turning knot, on a brand-gradient line with brush dots; golden steps 55 / 34, gaps 21, dots 8 */
+.kb{display:flex;align-items:center;justify-content:center;gap:21px;max-width:1240px;margin:0 auto;padding:34px max(5vw,18px)}
+.kb .k{width:34px;height:34px;flex:none;color:#ef6b1a;--lb:var(--bg,#fffcf7)}.kb .c{width:55px;height:55px}
+.kb i{flex:1;height:2px;background:linear-gradient(90deg,transparent,#f79610 38.2%,#f7310f)}.kb i:last-child{background:linear-gradient(270deg,transparent,#f79610 38.2%,#f7310f)}
+.kb b{width:8px;height:8px;flex:none;border-radius:50%;background:linear-gradient(90deg,#f79610,#f7310f)}
+@media(max-width:600px){.kb{gap:13px}.kb .k{width:26px;height:26px}.kb .c{width:42px;height:42px}}
+.in-app .kb{display:none}
