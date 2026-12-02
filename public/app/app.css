@@ -149,3 +149,54 @@ nav.tabs svg{width:26px;height:26px}nav.tabs button[aria-current="page"]{color:v
 .top small{font-size:10px;letter-spacing:.06em;margin-top:2px;line-height:11px;text-align:center}
 .top .badge{width:42px;height:42px}.top .lockup{height:42px}.top .word{height:29px}
 .top small{letter-spacing:.045em}
+
+/* ================= Harmony layer: one golden-ratio system for every screen =================
+   Type: two phi ladders, 13·21·34 and 16·26·42 (each step × 1.618); body line-height = phi.
+   Space: Fibonacci 5·8·13·21·34·55. Brand: Sadhama orange gradient #f79610 → #f7310f for brush and spiral marks;
+   the plait border under the header, a brush stroke under every page title, the right-turning spiral before
+   every card label, and the Unity Wheel as a quiet colophon at the end of each page. */
+:root{--grad:linear-gradient(90deg,#f79610,#f7310f);--phi:1.618}
+html,body{font-size:16px;line-height:1.618}
+.pad{padding:34px 21px 55px}
+/* page titles: 34 px, brush stroke 89 px (Fibonacci) in the brand gradient */
+.sec-t,.lv h1,.pad>h1{font:600 34px/1.15 var(--serif);margin:0}
+.sec-t::after,.lv h1::after,.pad>h1::after{content:"";display:block;width:89px;height:8px;margin:13px 0 0;background:var(--grad);-webkit-mask:url(brush-line.png) no-repeat left center/100% 100%;mask:url(brush-line.png) no-repeat left center/100% 100%}
+.sec-p,.lv .sec-p{font:16px/1.618 var(--sans);color:var(--soft);margin:21px 0 34px}
+.back{font:600 16px var(--sans);padding:0;margin:0 0 21px;display:block}
+/* cards: 21 padding, 13 gap and radius; label 13 px with the Sadhama spiral before it */
+.card{padding:21px;margin:0 0 13px;border-radius:13px}
+.card h2{font:600 13px/1.3 var(--sans);letter-spacing:.12em;display:flex;align-items:center;gap:8px;margin:0 0 13px}
+.card h2::before{content:"";flex:none;width:13px;height:13px;background:var(--grad);-webkit-mask:url(spiral-mask.svg) center/contain no-repeat;mask:url(spiral-mask.svg) center/contain no-repeat}
+.card.robe h2{justify-content:center}.card.robe h2::before{background:var(--gold)}
+.card p,.card li{font-size:16px;line-height:1.618}
+.small,.card .small,.verse-src,.meta,.lesson span,.course span,.cont span,.note .meta{font-size:13px!important;line-height:1.618}
+/* ornaments sit on the card's corner with 0.236 of their size outside it (89 × 0.236 = 21) */
+.card .orn{width:89px;height:89px;right:-21px;bottom:-21px;opacity:.2}
+/* the thought for today: 26 px quote, why-line and source on the 13 px step */
+.verse{font:italic 500 26px/1.382 var(--serif)!important}
+.verse-why{font-size:13px;margin:13px 0 0}.verse-src{margin:8px 0 0!important}
+/* Today greeting: emblem 233 (Fibonacci), title 42, date 16 */
+.hello{margin:0 0 34px;gap:8px}.hello .emblem{width:min(61.8vw,233px)}.hello h1{font-size:42px;margin:21px 0 0}.hello p{font-size:16px}
+/* buttons and chips: 16 px text, 44 px tall touch targets */
+.chip{font-size:16px;min-height:44px;padding:8px 13px}.btn{font-size:16px;min-height:44px;padding:11px 21px}
+.sitrow{gap:8px;margin-top:21px}
+/* install card: icon 34 | text | button */
+.install{display:grid;grid-template-columns:34px 1fr auto auto;gap:13px;align-items:center}.install b{font:600 16px/1.3 var(--sans);display:block}.install span span{font-size:13px;line-height:1.5;color:var(--soft)}
+/* courses: cover 1 : 1.618, card title 26 */
+.course{margin:0 0 21px;border-radius:13px}.course .meta{padding:13px 21px 21px}.course b{font-size:26px;line-height:1.2}
+.course .cover svg{width:38.2%}
+.lesson{padding:13px 0;gap:13px}.lesson .n{width:34px;height:34px;font-size:13px}.lesson b{font-size:16px}
+.stage{font-size:13px;margin:34px 0 8px;display:flex;align-items:center;gap:8px}
+.stage::before{content:"";width:13px;height:13px;background:var(--grad);-webkit-mask:url(spiral-mask.svg) center/contain no-repeat;mask:url(spiral-mask.svg) center/contain no-repeat}
+/* notes and practice */
+.note .nt-t{font-size:26px}.note blockquote{font-size:21px}
+.nbar{margin:0 0 21px}.acct{margin:0 0 21px;padding:13px 21px}
+/* colophon: the Unity Wheel at the end of every page, 34 px, between two hairlines of 89 px */
+.pad::after{content:"";display:block;height:34px;margin:55px auto 0;width:212px;
+  background:url(unity-emblem.svg) center/34px 34px no-repeat,linear-gradient(var(--line),var(--line)) left center/89px 1px no-repeat,linear-gradient(var(--line),var(--line)) right center/89px 1px no-repeat;opacity:.8}
+/* bell: emblem 144, title 34, line 21 */
+.bellv h1{font-size:34px}.bellv p{font-size:21px}
+/* bottom tabs: icons 26, labels 13 */
+nav.tabs button{font-size:13px;gap:5px}nav.tabs svg{width:26px;height:26px}
+nav.tabs button[aria-current="page"] svg{color:#f7310f}
+.note h2::before,.note .nt-t::before{display:none}.note .nt-t{display:block;text-transform:none;letter-spacing:0;font:600 26px/1.2 var(--serif);color:var(--ink)}

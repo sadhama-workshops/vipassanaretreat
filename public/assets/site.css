@@ -472,3 +472,15 @@ html.in-app .text{font-size:18px;line-height:1.6}
 .noted{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sun) 22%,transparent) 62%);border-radius:2px}
 .mini-note{font-size:16px!important}
 .npill[hidden],.nsheet[hidden],.ntoast[hidden],.nq[hidden]{display:none!important}
+
+/* in-app harmony: titles 34 with an 89 px brush stroke, text 16/1.618, Fibonacci spacing */
+.in-app .page-hero{padding:34px 0 0!important}
+.in-app .page-hero h1{font-size:34px!important;line-height:1.15!important;margin:0!important}
+.in-app .page-hero h1::after{content:"";display:block;width:89px;height:8px;margin-top:13px;background:linear-gradient(90deg,#f79610,#f7310f);-webkit-mask:url(orn/brush-line.png) no-repeat left center/100% 100%;mask:url(orn/brush-line.png) no-repeat left center/100% 100%}
+.in-app .band h1::after,.in-app .band h2::after{width:89px;height:8px;margin-top:13px;background:linear-gradient(90deg,#f79610,#f7310f)}
+.in-app .page-hero p{font-size:16px!important;line-height:1.618!important;margin:21px 0 0!important}
+.in-app .page-hero+.band{padding-top:34px!important}
+.in-app .band{padding-top:34px;padding-bottom:34px}
+.in-app .band h2{font-size:26px;line-height:1.2}
+.in-app p,.in-app .lede{font-size:16px;line-height:1.618}
+.in-app .small,.in-app small{font-size:13px}
