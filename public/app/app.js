@@ -249,7 +249,7 @@
   const fmtT = t => { const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${h < 12 ? 'am' : 'pm'}`; };
   async function renderMe() {
     const p = prefs(), F = favs(), el = $('v-me'), ab = about();
-    el.innerHTML = `<div class="pad"><button class="back" id="me-back">← Back</button><h1 class="sec-t">Your practice</h1><p class="sec-p">Everything here stays on this phone. Nothing is switched on unless you choose it.</p>
+    el.innerHTML = `<div class="pad guarded"><span class="guard" title="Thunder wheel: protection, set at the top of the house">${ICON.b_thunder || ''}</span><button class="back" id="me-back">← Back</button><h1 class="sec-t">Your practice</h1><p class="sec-p">Everything here stays on this phone. Nothing is switched on unless you choose it.</p>
     <section class="card"><h2>Favourites</h2>${F.length ? F.map((f, i) => `<button class="lesson" data-fav="${i}"><span class="n">${ICON.lotus}</span><span><b>${esc(f.title)}</b><span>${esc(f.type)}${f.sub ? ' · ' + esc(f.sub) : ''}</span></span></button>`).join('') : '<p class="small">Tap ♡ on the verse of the day, on an answer from Ananda, or in the library, and it will be kept here.</p>'}</section>
     <section class="card"><h2>About you · optional</h2><p>Only if you'd like: it helps the thought for today speak to your life. It stays on this phone, and you can change or clear it any time.</p>
       <div class="abt"><label>Age<select id="ab-age"><option value="">Prefer not to say</option>${[['under30', 'Under 30'], ['30to50', '30 to 50'], ['50to70', '50 to 70'], ['70plus', '70 or over']].map(([v, l]) => `<option value="${v}" ${ab.age === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>

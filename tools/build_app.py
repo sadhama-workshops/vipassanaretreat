@@ -15,6 +15,8 @@ def icons():
     I['logo'] = (SRC / 'unity-logo.svg').read_text()   # official Unity Wheel (v24, male), themeable
     I['main'] = (SRC / 'unity-main.svg').read_text().replace('<svg ', '<svg aria-hidden="true" ', 1)   # main logo: white on orange
     I['wheel'] = I['wheelrobe'].replace('<svg ', '<svg aria-hidden="true" ', 1)   # gold on Tibetan maroon
+    B = json.loads((SRC / 'bank-symbols.json').read_text())   # symbols from Dima's Design Brain bank, chosen for their meaning
+    for k, v in B.items(): I['b_' + k] = v
     I['ask'] = I['knot']; I['leaf'] = I['lotus']; I['kolovrat'] = I['solar']
     return I
 
@@ -108,13 +110,13 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <main id="v-today" class="view"><div class="pad">
 <div class="hello"><span class="emblem logo">{I['logo']}</span><h1 id="hello-t">Welcome</h1><p id="hello-d"></p></div>
 <div class="card install" id="install" hidden><span>{I['sun']}</span><div style="flex:1"><b style="font:600 16px var(--sans)">Keep Sadhama on your home screen</b><div class="small">Opens like an app, works offline, no app store needed.</div></div><button class="chip main" id="install-btn" style="padding:8px 16px">Install</button><button class="tbtn" id="install-x" aria-label="Not now" style="border:0;background:none;color:var(--soft)">×</button></div>
-<section class="card"><button class="fav" id="verse-fav" aria-pressed="false" aria-label="Keep this thought in favourites">♡</button><h2>A thought for today</h2><p class="verse" id="verse">…</p><p class="verse-why" id="verse-why" hidden></p><p class="verse-src" id="verse-src"><span></span><a href="#" id="verse-read" data-go="library" data-src="../read.html#dhammapada-all">Read or listen →</a></p><span class="orn">{I['lotus']}</span></section>
+<section class="card"><button class="fav" id="verse-fav" aria-pressed="false" aria-label="Keep this thought in favourites">♡</button><h2>A thought for today</h2><p class="verse" id="verse">…</p><p class="verse-why" id="verse-why" hidden></p><p class="verse-src" id="verse-src"><span></span><a href="#" id="verse-read" data-go="library" data-src="../read.html#dhammapada-all">Read or listen →</a></p><span class="orn" title="Right-turning conch: the sound of the Dhamma waking beings">{I['b_conch']}</span></section>
 <section class="card"><h2>Sit now</h2><p>A Burmese gong to begin and end. Choose your time.</p><div class="sitrow"><button class="chip" data-sit="10">10 min</button><button class="chip main" data-sit="20">20 min</button><button class="chip" data-sit="30">30 min</button></div>
-<p class="small" style="margin:13px 0 0">Or <a href="#" data-go="meditate" data-src="../timer.html?guided=metta-1&amp;intro=1">sit with Dmitry's guided loving-kindness</a>.</p><span class="orn">{I['solar']}</span></section>
+<p class="small" style="margin:13px 0 0">Or <a href="#" data-go="meditate" data-src="../timer.html?guided=metta-1&amp;intro=1">sit with Dmitry's guided loving-kindness</a>.</p><span class="orn" title="Stupa: the seated Buddha, the five elements">{I['b_stupa']}</span></section>
 <section class="card"><h2>Carry on</h2><div id="continue"></div></section>
-<section class="card"><h2>Ask Ananda</h2><p style="margin:0 0 13px">A question about the practice? Ananda answers from Dmitry's teaching and the suttas.</p><form class="askbox" id="askform"><input id="askq" placeholder="e.g. What do I do with a wandering mind?" aria-label="Your question"><button class="chip main" style="padding:10px 18px">Ask</button></form><span class="orn" style="top:-13px;bottom:auto">{I['knot']}</span></section>
-<section class="card" id="notes-card" hidden><h2>My notes</h2><p id="notes-last" class="small"></p><button class="btn ghost" id="notes-open" style="margin-top:8px">Open my notes</button></section>
-<section class="card"><h2>Your week</h2><p class="stat" id="week"></p></section>
+<section class="card"><h2>Ask Ananda</h2><p style="margin:0 0 13px">A question about the practice? Ananda answers from Dmitry's teaching and the suttas.</p><form class="askbox" id="askform"><input id="askq" placeholder="e.g. What do I do with a wandering mind?" aria-label="Your question"><button class="chip main" style="padding:10px 18px">Ask</button></form><span class="orn" title="Endless knot: wisdom and compassion interwoven">{I['b_knot']}</span></section>
+<section class="card" id="notes-card" hidden><span class="orn" title="Treasure vase: the inexhaustible teaching">{I['b_vase']}</span><h2>My notes</h2><p id="notes-last" class="small"></p><button class="btn ghost" id="notes-open" style="margin-top:8px">Open my notes</button></section>
+<section class="card"><span class="orn" title="Sown field: the seeded earth">{I['b_sownfield']}</span><h2>Your week</h2><p class="stat" id="week"></p></section>
 <section class="card robe"><span class="orn">{I['wheel']}</span><h2>Sit with us at Hardwick</h2><p style="margin:0 0 13px;font:500 21px/1.35 var(--serif)">Seven days of noble silence by the Thames, beneath an old oak.</p><a class="btn ghost" href="../retreats.html" target="_blank" rel="noopener">See the retreats</a></section>
 <p class="small" style="text-align:center;margin:21px 0 0">Everything here is offered freely, as dāna. <a href="https://www.paypal.com/ncp/payment/8DJ7EV2FSQ4JC" target="_blank" rel="noopener">Give dāna</a></p>
 </div></main>
@@ -132,10 +134,10 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <button data-tab="library">{I['stupa']}<span>Library</span></button>
 <button data-tab="ask">{I['knot']}<span>Ask</span></button></nav>
 <div class="toast" id="toast" hidden role="status"></div>
-<script>window.APP_ICONS={json.dumps({k: I[k] for k in ('lotus', 'stupa', 'leaf', 'kolovrat', 'sun', 'wheel', 'solar', 'knot', 'emblem')})};</script><script src="../assets/notes.js?v={v}"></script><script src="app.js?v={v}"></script></body></html>'''
+<script>window.APP_ICONS={json.dumps({k: I[k] for k in ('lotus', 'stupa', 'leaf', 'kolovrat', 'sun', 'wheel', 'solar', 'knot', 'emblem', 'b_thunder')})};</script><script src="../assets/notes.js?v={v}"></script><script src="app.js?v={v}"></script></body></html>'''
     (A / 'index.html').write_text(page)
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
-    sw = '''const C='sadhama-v7',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
+    sw = '''const C='sadhama-v8',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // audio from the cache must answer "Range" requests with 206, or iPhones will not play it offline

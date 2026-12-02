@@ -200,3 +200,12 @@ html,body{font-size:16px;line-height:1.618}
 nav.tabs button{font-size:13px;gap:5px}nav.tabs svg{width:26px;height:26px}
 nav.tabs button[aria-current="page"] svg{color:#f7310f}
 .note h2::before,.note .nt-t::before{display:none}.note .nt-t{display:block;text-transform:none;letter-spacing:0;font:600 26px/1.2 var(--serif);color:var(--ink)}
+
+/* symbols from the Design Brain bank, each chosen for its meaning (titles name them):
+   conch on the thought for today, stupa on Sit now, endless knot on Ask, sown field on Your week,
+   treasure vase on My notes, the thunder wheel guarding the top of Your practice,
+   and the wavy line of water and time along the bottom, the Earth zone, above the tabs */
+.card .orn{color:var(--maroon);opacity:.13}
+.card.robe .orn{color:var(--gold);opacity:.18}
+.pad.guarded{position:relative}.guard{position:absolute;top:21px;right:21px;width:89px;height:89px;color:var(--maroon);opacity:.12;pointer-events:none}.guard svg{width:100%;height:100%}
+nav.tabs::before{content:"";position:absolute;left:0;right:0;top:-9px;height:8px;background:var(--saffron);opacity:.85;-webkit-mask:url(wavy-band.svg) repeat-x 0 0/21px 8px;mask:url(wavy-band.svg) repeat-x 0 0/21px 8px;pointer-events:none}
