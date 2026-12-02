@@ -137,3 +137,6 @@ nav.tabs svg{width:26px;height:26px}nav.tabs button[aria-current="page"]{color:v
 .abt{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}.abt label{display:flex;flex-direction:column;gap:5px;font:600 14px var(--sans)}
 .abt select{font:15px var(--sans);border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
 .chips2{display:flex;flex-wrap:wrap;gap:8px}.chips2 .chip{padding:7px 13px;font-size:14px}
+
+/* wordmark in the brand font, Dreamers Brush (drawn as outlines, like the logo) */
+.top .word{display:block;height:24px;color:var(--ink);line-height:0}.top .word svg{height:100%;width:auto;display:block}

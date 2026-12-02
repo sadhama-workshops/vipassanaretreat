@@ -102,7 +102,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Sadhama">
 <link rel="canonical" href="{DOMAIN}/app/"><link rel="stylesheet" href="app.css?v={v}"></head><body>
 <header class="top"><span class="badge" role="img" aria-label="Sadhama">{I['main']}</span>
-<span><span class="word">Sadhama</span><small>Vipassana &amp; Dhamma</small></span><span class="sp"></span>
+<span><span class="word" role="img" aria-label="Sadhama">{(SRC / 'sadhama-word.svg').read_text()}</span><small>Vipassana &amp; Dhamma</small></span><span class="sp"></span>
 <button class="tbtn" id="notes-btn" aria-label="My notes" title="My notes"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10l4 4V20.5H5z"/><path d="M15 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h7M8.5 8.5h3"/></svg></button><button class="tbtn" id="me-btn" aria-label="Your practice: favourites, reminders, bell, downloads" title="Your practice">{I['logo']}</button><a class="tbtn" href="../retreats.html" target="_blank" rel="noopener" aria-label="Retreats at Hardwick" title="Retreats at Hardwick">{I['stupa']}</a></header>
 
 <main id="v-today" class="view"><div class="pad">
