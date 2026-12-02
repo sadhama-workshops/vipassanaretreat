@@ -283,7 +283,8 @@
   function renderNotes() {
     const all = N(), q = noteQ.toLowerCase(), list = q ? all.filter(n => noteText(n).toLowerCase().includes(q)) : all, el = $('v-notes');
     el.innerHTML = `<div class="pad"><button class="back" id="notes-back">← Back</button><h1 class="sec-t">My notes</h1>
-      <p class="sec-p">While reading or listening, select any words and tap <b>Save to my notes</b>, or tap <b>✎ Save</b> on the player to keep what is being read and say why. Your notes stay on this phone.</p>
+      <p class="sec-p">While reading or listening, select any words and tap <b>Save to my notes</b>, or tap <b>✎ Save</b> on the player to keep what is being read and say why. Notes stay on this phone, or on all your devices once you sign in.</p>
+      <div id="acct"></div>
       <div class="nbar"><input type="search" id="note-q" placeholder="Search your notes" value="${esc(noteQ)}"><button class="chip main" id="note-new">+ New note</button></div>
       ${list.length ? list.map(n => `<article class="note card" data-id="${esc(n.id)}">${n.title ? `<h2 class="nt-t">${esc(n.title)}</h2>` : ''}${n.text ? `<blockquote>${esc(n.text)}</blockquote>` : ''}
         ${n.why ? `<p class="why">${esc(n.why)}</p>` : ''}<p class="meta">${n.source ? esc(n.source) + ' · ' : ''}${ago(n.t)}</p>
@@ -291,6 +292,7 @@
         : `<section class="card"><p>${q ? 'No notes match your search.' : 'No notes yet. Open the Library, select a passage that speaks to you, and tap <b>Save to my notes</b>.'}</p></section>`}
       ${all.length ? `<p class="small" style="margin-top:21px"><button class="chip" id="note-export">Download all notes</button></p>` : ''}</div>`;
     $('notes-back').onclick = () => show(store.get('app-prev-tab') || 'today');
+    renderAccount();
     const qi = $('note-q'); qi.oninput = () => { noteQ = qi.value; const pos = qi.selectionStart; renderNotes(); const n2 = $('note-q'); n2.focus(); n2.setSelectionRange(pos, pos); };
     $('note-new').onclick = () => window.SadNotes && window.SadNotes.open({ text: '', source: '', after: s2 => s2 && renderNotes() });
     if ($('note-export')) $('note-export').onclick = () => { const blob = new Blob([N().map(noteText).join('\n— — —\n\n')], { type: 'text/plain' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-sadhama-notes.txt'; a.click(); };
@@ -308,6 +310,40 @@
   addEventListener('storage', e => { if (e.key === 'sad-notes') { notesCard(); if (!$('v-notes').hidden) renderNotes(); } });
   addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.sadhama === 'notes') show('notes'); });
   addEventListener('sad-note-saved', () => { notesCard(); if (!$('v-notes').hidden) renderNotes(); });
+  addEventListener('sad-notes-synced', () => { notesCard(); if (!$('v-notes').hidden) renderNotes(); });
+
+  // account: sign in with your email (a code, no password) and your notes follow you to every device
+  const A = () => window.SadNotes && window.SadNotes.account;
+  let acctStep = null, acctEmail = '';
+  function renderAccount() {
+    const el = $('acct'); if (!el || !A()) return; const me = A().email();
+    if (me) {
+      const t = A().synced();
+      el.innerHTML = `<div class="acct on"><span class="dot" aria-hidden="true"></span><span><b>Synced with ${esc(me)}</b><span>${t ? 'Last synced ' + new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : 'Syncing…'} · your notes are on every device you sign in on</span></span><button class="chip" id="acct-out">Sign out</button></div>`;
+      $('acct-out').onclick = () => { if (!confirmOut) { confirmOut = true; $('acct-out').textContent = 'Tap again to sign out'; return; } confirmOut = false; A().signOut(); toast('Signed out. Your notes stay on this phone.'); renderAccount(); };
+      return;
+    }
+    if (acctStep === 'code') {
+      el.innerHTML = `<div class="acct"><p><b>Check your email.</b> We sent a 6-digit code to ${esc(acctEmail)}. Type it here, or tap the link in the email.</p>
+        <form class="arow" id="acct-f"><input id="acct-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" aria-label="Code from the email"><button class="chip main" type="submit">Sign in</button></form>
+        <p class="small" id="acct-msg"><button type="button" class="link" id="acct-back">Use another email</button></p></div>`;
+      $('acct-back').onclick = () => { acctStep = null; renderAccount(); };
+      $('acct-f').onsubmit = async e => { e.preventDefault(); const m = $('acct-msg'); m.textContent = 'Signing in…';
+        const r = await A().finish({ email: acctEmail, code: $('acct-code').value });
+        if (r.ok) { acctStep = null; toast('Signed in. Your notes are now synced.'); renderNotes(); } else m.textContent = r.error || 'Sorry, that did not work.'; };
+      setTimeout(() => $('acct-code') && $('acct-code').focus(), 50); return;
+    }
+    el.innerHTML = `<details class="acct"><summary><b>Keep your notes on all your devices</b><span>Sign in with your email: no password, just a code.</span></summary>
+      <form class="arow" id="acct-f"><input id="acct-email" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required><button class="chip main" type="submit">Send code</button></form><p class="small" id="acct-msg">We only use your email to sign you in.</p></details>`;
+    $('acct-f').onsubmit = async e => { e.preventDefault(); const m = $('acct-msg'); acctEmail = $('acct-email').value.trim(); m.textContent = 'Sending…';
+      const r = await A().start(acctEmail);
+      if (r.ok) { acctStep = 'code'; renderAccount(); } else m.textContent = r.error === 'not configured' ? 'Sign-in is being set up and will be ready very soon.' : (r.error || 'Sorry, that did not work.'); };
+  }
+  let confirmOut = false;
+  // arriving from the link in the email
+  const loginTok = new URLSearchParams(location.search).get('login');
+  if (loginTok) { history.replaceState(null, '', location.pathname + location.hash);
+    setTimeout(async () => { const r = A() ? await A().finish({ link: loginTok }) : { ok: false }; toast(r.ok ? 'Signed in. Your notes are now synced.' : (r.error || 'That link did not work.')); show('notes'); }, 300); }
   notesCard();
 
   // ---------- install ----------

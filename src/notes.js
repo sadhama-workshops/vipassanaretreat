@@ -2,8 +2,13 @@
 // Notes live on this device (localStorage 'sad-notes'), shared by the website and the Sadhama app.
 (() => {
   const KEY = 'sad-notes';
-  const get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
-  const put = a => { try { localStorage.setItem(KEY, JSON.stringify(a.slice(0, 2000))); } catch (e) {} };
+  const raw = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  const get = () => raw().filter(n => !n.del);
+  const store = a => { try { localStorage.setItem(KEY, JSON.stringify(a.slice(0, 5000))); } catch (e) {} };
+  // keep deleted notes as small markers, so the deletion also reaches your other devices
+  const put = a => { const keep = new Set(a.map(n => n.id)), now = Date.now();
+    const gone = raw().filter(n => !keep.has(n.id)).map(n => n.del ? n : {id: n.id, del: true, u: now});
+    store([...a, ...gone]); sync(); };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const inApp = window.self !== window.top;
@@ -81,7 +86,7 @@
       if (!cur.text && !cur.title && !cur.why) { save = false; }
       else {
       const all = get(), i = all.findIndex(x => x.id === cur.id);
-      if (editing && i >= 0) all[i] = cur; else all.unshift(cur); put(all); toast(editing ? 'Note updated' : 'Saved to your notes');
+      cur.u = Date.now(); if (editing && i >= 0) all[i] = cur; else all.unshift(cur); put(all); toast(editing ? 'Note updated' : 'Saved to your notes');
       try { window.dispatchEvent(new CustomEvent('sad-note-saved', {detail: cur})); } catch (e) {}
     } }
     sheet.hidden = true; const done = cur && cur.after || afterCb; cur = null; afterCb = null; if (done) done(save);
@@ -105,5 +110,36 @@
     let el = document.querySelector('.ntoast'); if (!el) { el = document.createElement('div'); el.className = 'ntoast'; el.setAttribute('role', 'status'); document.body.append(el); }
     el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 2600);
   }
-  window.SadNotes = {open, all: get, save: n => put([n, ...get()]), set: put};
+  // ---------- account: the same notes on every device ----------
+  const SK = 'sad-session';
+  const sess = () => { try { return JSON.parse(localStorage.getItem(SK)); } catch (e) { return null; } };
+  let syncing = null, again = false, st2;
+  function sync(now) {
+    const se = sess(); if (!se) return Promise.resolve(false);
+    clearTimeout(st2); if (!now) { st2 = setTimeout(() => sync(true), 1200); return Promise.resolve(true); }
+    if (syncing) { again = true; return syncing; }
+    syncing = fetch('/api/sync', {method: 'PUT', headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + se.s}, body: JSON.stringify({notes: raw()})})
+      .then(async r => { if (r.status === 401) { localStorage.removeItem(SK); return false; } if (!r.ok) return false;
+        const {notes} = await r.json(); const before = localStorage.getItem(KEY);
+        // anything added here while the request was on its way stays
+        const m = new Map(notes.map(n => [n.id, n])); for (const n of raw()) { const o = m.get(n.id); if (!o || (n.u || n.t || 0) > (o.u || o.t || 0)) m.set(n.id, n); }
+        store([...m.values()].sort((x, y) => (y.t || 0) - (x.t || 0)));
+        localStorage.setItem('sad-synced', String(Date.now()));
+        if (localStorage.getItem(KEY) !== before) window.dispatchEvent(new CustomEvent('sad-notes-synced'));
+        return true; })
+      .catch(() => false).finally(() => { syncing = null; if (again) { again = false; sync(true); } });
+    return syncing;
+  }
+  const post = (u, b) => fetch(u, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(b)}).then(async r => ({ok: r.ok, ...(await r.json().catch(() => ({})))})).catch(() => ({ok: false, error: 'No connection. Please try again.'}));
+  const account = {
+    email: () => (sess() || {}).email || null,
+    start: email => post('/api/auth/start', {email}),
+    finish: async b => { const r = await post('/api/auth/finish', b); if (r.ok && r.session) { localStorage.setItem(SK, JSON.stringify({s: r.session, email: r.email})); await sync(true); } return r; },
+    signOut: () => { localStorage.removeItem(SK); localStorage.removeItem('sad-synced'); },
+    synced: () => +localStorage.getItem('sad-synced') || 0,
+    sync: () => sync(true)
+  };
+  if (sess()) setTimeout(() => sync(true), 1500);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && sess()) sync(true); });
+  window.SadNotes = {open, all: get, save: n => put([{...n, u: Date.now()}, ...get()]), set: put, account};
 })();

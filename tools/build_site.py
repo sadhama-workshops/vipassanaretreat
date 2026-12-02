@@ -77,7 +77,7 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 <div><h4>Contact</h4><ul><li><a href="mailto:info@sadhama.com">info@sadhama.com</a></li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="mailto:info@sadhama.com">Write to us</a></li></ul>{social_html('social foot-social')}</div>
 </div><p class="small" style="margin-top:28px;opacity:.75">Sutta translations by Bhikkhu Sujato, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
 {book_btn('Book a retreat', 'btn book float-book')}
-<script>window.NL_ACTION={json.dumps(BREVO_FORM_URL)};</script><script src="{up}assets/site.js"></script><script src="{up}assets/notes.js?v=2" defer></script>{scripts}
+<script>window.NL_ACTION={json.dumps(BREVO_FORM_URL)};</script><script src="{up}assets/site.js"></script><script src="{up}assets/notes.js?v=3" defer></script>{scripts}
 <script src="https://cdn.wetravel.com/widgets/embed_checkout.js"></script>
 </body></html>'''
     p = OUT / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(doc)
