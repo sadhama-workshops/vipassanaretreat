@@ -290,7 +290,7 @@
     gong.currentTime = 0; gong.play().catch(() => {});
     if (!screen) return;
     const el = $('v-bell');
-    el.innerHTML = `<div class="bellv"><img class="flame" src="flame-meditator.svg" alt="" title="The flame meditator from the Sadhama sauna: the inner fire of practice"><h1>Breathe in, breathe out</h1><p id="breaths">Three mindful breaths.</p><button class="btn ghost" id="bell-done">Return</button></div>`;
+    el.innerHTML = `<div class="bellv"><img class="flame" src="flame-meditator.svg" alt="" title="The flame meditator from the Sadhama sauna: the inner fire of practice">${document.querySelector(".kb") ? document.querySelector(".kb").outerHTML : ""}<h1>Breathe in, breathe out</h1><p id="breaths">Three mindful breaths.</p><button class="btn ghost" id="bell-done">Return</button></div>`;
     let n = 0; const words = ['Breathing in, I know I am breathing in.', 'Breathing out, I know I am breathing out.', 'In, out. Calm, ease.'];
     const step = () => { if ($('breaths')) $('breaths').textContent = words[n++ % 3]; }; step(); const iv = setInterval(step, 6000);
     $('bell-done').onclick = () => { clearInterval(iv); show(store.get('app-prev-tab') || 'today'); };
