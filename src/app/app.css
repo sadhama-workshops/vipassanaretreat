@@ -131,3 +131,4 @@ nav.tabs svg{width:26px;height:26px}nav.tabs button[aria-current="page"]{color:v
 .arow{display:flex;gap:8px;margin:13px 0 5px}.arow input{flex:1;min-width:0;font:16px var(--sans);border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--bg);color:var(--ink)}
 .acct p{margin:0}.acct .link{border:0;background:none;color:var(--maroon);text-decoration:underline;font:inherit;padding:0;cursor:pointer}
 .npill[hidden],.nsheet[hidden],.ntoast[hidden],.nq[hidden]{display:none!important}
+.top small{white-space:nowrap;letter-spacing:.08em}

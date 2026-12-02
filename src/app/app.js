@@ -33,9 +33,11 @@
   // ---------- Today ----------
   let VERSES = null, todayVerse = null;
   async function verse() {
-    if (!VERSES) VERSES = await (await fetch('verses.json')).json();
-    const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
-    return VERSES[(day * 37) % VERSES.length];
+    // a thought for today: mostly Dmitry's own words from his talks, every third day the Buddha
+    if (!VERSES) VERSES = await (await fetch('quotes.json')).json();
+    const day = Math.floor((Date.now() - new Date(2026, 0, 1)) / 864e5);
+    const q = VERSES[((day % VERSES.length) + VERSES.length) % VERSES.length];
+    return { ...q, id: 'q' + day };
   }
   function weekMinutes() {
     const log = jget('mt-log', []), since = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10);
@@ -47,7 +49,9 @@
     const d = new Date(), n = d.getDate(), ord = n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th';
     $('hello-d').textContent = `${d.toLocaleDateString('en-GB', { weekday: 'long' })} ${n}${ord} ${d.toLocaleDateString('en-GB', { month: 'long' })}`;
     const v = await verse().catch(() => null);
-    if (v) { todayVerse = v; $('verse-fav').setAttribute('aria-pressed', String(isFav('verse:' + v.t.slice(0, 40)))); $('verse').textContent = v.t; $('verse-src').firstChild.textContent = `Dhammapada · ${v.ch}`; $('verse-read').dataset.src = `../read.html#dhammapada-all~${v.id}`; }
+    if (v) { todayVerse = v; $('verse-fav').setAttribute('aria-pressed', String(isFav('verse:' + v.t.slice(0, 40)))); $('verse').textContent = v.t;
+      $('verse-src').firstChild.textContent = v.by === 'Dmitry' ? 'Dmitry · from his retreat talks' : `The Buddha · ${v.src}`;
+      const rd = $('verse-read'); rd.hidden = !v.link; if (v.link) rd.dataset.src = '..' + v.link; }
     // continue where you left off
     const items = [];
     const last = jget('rv-last', null);
@@ -181,7 +185,7 @@
   const favs = () => jget('sad-favs', []);
   const isFav = id => favs().some(f => f.id === id);
   function toggleFav(item) { let f = favs(); const had = f.some(x => x.id === item.id); f = had ? f.filter(x => x.id !== item.id) : [Object.assign({ t: Date.now() }, item), ...f]; store.set('sad-favs', JSON.stringify(f.slice(0, 300))); toast(had ? 'Removed from favourites' : 'Saved to favourites'); return !had; }
-  $('verse-fav').onclick = () => { if (!todayVerse) return; const on = toggleFav({ id: 'verse:' + todayVerse.t.slice(0, 40), type: 'Verse', title: todayVerse.t.split('\n')[0], text: todayVerse.t, src: `../read.html#dhammapada-all~${todayVerse.id}`, go: 'library' }); $('verse-fav').setAttribute('aria-pressed', String(on)); };
+  $('verse-fav').onclick = () => { if (!todayVerse) return; const on = toggleFav({ id: 'verse:' + todayVerse.t.slice(0, 40), type: todayVerse.by === 'Dmitry' ? 'Thought' : 'Verse', title: todayVerse.t.split('\n')[0].slice(0, 90), text: todayVerse.t, sub: todayVerse.by === 'Dmitry' ? 'Dmitry' : todayVerse.src, src: todayVerse.link ? '..' + todayVerse.link : '', go: todayVerse.link ? 'library' : 'today' }); $('verse-fav').setAttribute('aria-pressed', String(on)); };
 
   // ---------- your practice: favourites, reminders and bells, downloads ----------
   const VAPID = 'BOQGb2AtYWBk5Ey-AA7Zf5CgFSFnOTVxSXMiKj3FWTcLfczCWhaW1sjUFqupJ5CfPedYXAee-_SfQnWxxL_BWeU';
