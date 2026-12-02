@@ -53,7 +53,7 @@
   const devLabel = v => v.name.replace(/^(Microsoft|Google|Apple)\s+/i, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/ - English.*$/i, '').replace(/Online|Natural/gi, '').trim() + ` (${ACC[v.lang.replace('_', '-')] || v.lang})`;
 
   const fillVoices = () => {
-    const saved = store.get('rv-voice3') || (canNatural ? 'n:kokoro-bm_george' : '');
+    const saved = store.get('rv-voice3') || (canNatural ? (store.get('rv-kok-slow') ? 'n:en_GB-alan-medium' : 'n:kokoro-bm_george') : '');
     let h = '';
     if (canNatural) h += '<optgroup label="Natural voices · work with the screen off">' +
       NATURAL.map(([id, nm, acc, d]) => `<option value="n:${id}">${nm} · ${acc}, ${d}</option>`).join('') + '</optgroup>';
@@ -148,12 +148,20 @@
   const newEpoch = () => { epoch++; Object.values(workers).forEach(w => w.postMessage({type: 'epoch', n: epoch})); gen.clear(); ready.clear(); batch = null; };
   const rate = () => parseFloat(rateSel.value) || 1;
   const ckey = i => `${voiceSel.value}|${rate()}|${book.slug}/${chunk.id}|${i}`;
+  // how fast this phone makes speech: seconds of work per second of audio (below 1 = faster than it is read)
+  let lastDone = 0; const speed = {v: null, n: 0, voice: ''};
+  const noteSpeed = (t0, buf) => { const now = performance.now(), work = (now - Math.max(t0, lastDone)) / 1000; lastDone = now;
+    const dur = (buf.byteLength - 44) / (new DataView(buf).getUint32(24, true) * 2); if (dur < 1.5) return;
+    if (speed.voice !== voiceSel.value) { speed.voice = voiceSel.value; speed.v = null; speed.n = 0; }
+    if (document.hidden) return;   // a sleeping phone slows the work down; don't count that
+    const r = work / dur; speed.v = speed.v == null ? r : speed.v * 0.7 + r * 0.3; speed.n++; };
   const synth = i => {
     const key = ckey(i);
-    if (!gen.has(key)) { const s = segs[i]; const pr = ask({type: 'speak', ...vmsg(), text: s.text, rate: rate(), pause: s.last ? 0.6 : 0.25});
-      pr.then(() => ready.add(key), () => {}); gen.set(key, pr); }
+    if (!gen.has(key)) { const s = segs[i], t0 = performance.now(); const pr = ask({type: 'speak', ...vmsg(), text: s.text, rate: rate(), pause: s.last ? 0.6 : 0.25});
+      pr.then(b => { ready.add(key); try { noteSpeed(t0, b); } catch (e) {} }, () => {}); gen.set(key, pr); }
     return gen.get(key);
   };
+  const readyAhead = () => { let n = 0; for (let k = si + 1; k < segs.length && ready.has(ckey(k)); k++) n++; return n; };
   const prefetch = () => { const ahead = AHEAD; for (let k = 1; k <= ahead && si + k < segs.length; k++) synth(si + k).catch(() => {}); };
   const dropOld = () => { const pre = `${voiceSel.value}|${rate()}|${book.slug}/${chunk.id}|`;
     for (const [k, p] of gen) { const i = +k.split('|').pop(); if (!k.startsWith(pre) || i < si - 2 || i > si + AHEAD + 4) { gen.delete(k); ready.delete(k); } } };
@@ -225,8 +233,12 @@
     blocks.forEach((el, i) => el.dataset.i = i);
     buildSegs();
     const saved = blockIdx ?? (jget('rv-blk') || {})[`${book.slug}/${id}`];
+    const lp = jget('rv-last');
     si = 0;
-    if (saved != null && saved > 0) { si = Math.max(0, segs.findIndex(s => s.b >= saved)); mark(false); blocks[segs[si].b]?.scrollIntoView({block: 'center'}); }
+    if (saved != null && saved > 0) { si = Math.max(0, segs.findIndex(s => s.b >= saved));
+      // the exact sentence, if this is where you last listened
+      if (blockIdx == null && lp && lp.slug === book.slug && lp.chunk === id && lp.n === segs.length && segs[lp.s] && segs[lp.s].b === saved) si = lp.s;
+      mark(false); blocks[segs[si].b]?.scrollIntoView({block: 'center'}); }
     else window.scrollTo({top: 0});
     setStatus(`${chunk.suttas.length} texts in this chapter`);
   }
@@ -265,7 +277,7 @@
     if (!book || !chunk || !segs[si]) return;
     const b = segs[si].b, all = jget('rv-blk') || {};
     all[`${book.slug}/${chunk.id}`] = b; store.set('rv-blk', JSON.stringify(all));
-    store.set('rv-last', JSON.stringify({slug: book.slug, chunk: chunk.id, b, title: sectionTitle(blocks[b]), book: book.title, label: chunk.label, t: Date.now()}));
+    store.set('rv-last', JSON.stringify({slug: book.slug, chunk: chunk.id, b, s: si, n: segs.length, title: sectionTitle(blocks[b]), book: book.title, label: chunk.label, t: Date.now()}));
   };
 
   // ---------- playback ----------
@@ -297,17 +309,38 @@
     } catch (e) {}
   }
 
+  let switching = 0, underruns = 0, startSi = 0, lastProg = 0;
+  const sleepVol = () => { const l = sleepLeft(); return l < 10 ? Math.max(0.05, l / 10) : 1; };
+  // George is too slow on this phone: Alan (lighter, still natural) reads instead, and the phone remembers
+  function slowVoice() {
+    store.set('rv-kok-slow', '1'); voiceSel.value = 'n:en_GB-alan-medium'; store.set('rv-voice3', voiceSel.value); showNote(); underruns = 0;
+    restartHere(); chapterToast('George is too slow on this phone to read without stopping, so Alan is reading instead. You can switch back under Voice.');
+  }
   async function playNatural(myToken) {
     if (!playing || myToken !== token) return;
     if (si >= segs.length) { await nextChapter(); return; }
     mark(); savePos(); updateMedia();
     const p = synth(si);
     const quick = await Promise.race([p.then(() => 1, () => 1), new Promise(r => setTimeout(() => r(0), 60))]);
-    if (!quick) { holdSession();
-}
     let first;
+    if (!quick) {
+      holdSession();
+      // ran dry in the middle of reading: this voice is slower than reading speed here
+      if (si > startSi) {
+        underruns++;
+        if (isKok() && speed.n >= 2 && (speed.v > 1.05 || (underruns >= 2 && speed.v > 0.9))) { slowVoice(); return; }
+        setStatus(`Preparing the next part… (${voiceName()} is working ahead)`);
+      } else setStatus(`Preparing ${voiceName()}…`);
+      prefetch();
+      try { first = await p; } catch (e) { if (myToken !== token || /cancelled/.test(e.message)) return; fallbackToDevice(e); return; }
+      // build a small cushion before carrying on, so it reads in long stretches instead of stopping and starting
+      if (si > startSi) { const want = Math.min(segs.length - si - 1, speed.v > 0.6 ? 6 : 3), t = Date.now();
+        while (readyAhead() < want && Date.now() - t < 30000 && playing && !paused && myToken === token) {
+          if (isKok() && speed.n >= 2 && speed.v > 1.05) { slowVoice(); return; }
+          await new Promise(r => setTimeout(r, 250)); } }
+    }
     try { first = await p; } catch (e) { if (myToken !== token || /cancelled/.test(e.message)) return; fallbackToDevice(e); return; }
-    if (!playing || myToken !== token) return;
+    if (!playing || paused || myToken !== token) return;
     preparing = false;
     // take this paragraph plus every following one that is already prepared (up to ~40)
     const bufs = [first];
@@ -315,21 +348,25 @@
     for (let k = si + 1; k < segs.length && bufs.length < 400 && ready.has(ckey(k)) && dur < sleepLeft(); k++) { const b = await synth(k); dur += (b.byteLength - 44) / (new DataView(b).getUint32(24, true) * 2); bufs.push(b); }
     const j = bufs.length > 1 ? joinWav(bufs) : {buf: first, ends: [(first.byteLength - 44) / (new DataView(first).getUint32(24, true) * 2)]};
     batch = {start: si, ends: j.ends};
+    if (!playing || paused || myToken !== token) return;
     if (curUrl) URL.revokeObjectURL(curUrl); curUrl = wavUrl(j.buf);
-    audio.loop = false; audio.volume = 1; audio.dataset.kind = 'speech'; audio.src = curUrl; audio.playbackRate = 1;
-    try { await audio.play(); } catch (e) { paused = true; setUI(); setStatus('Tap ▶ to carry on listening'); return; }
+    switching = Date.now(); audio.loop = false; audio.volume = sleepVol(); audio.dataset.kind = 'speech'; audio.src = curUrl; audio.playbackRate = 1;
+    try { await audio.play(); } catch (e) { if (myToken !== token) return; paused = true; setUI(); setStatus('Tap ▶ to carry on listening'); return; }
     setStatus('Reading aloud · tap any paragraph to jump there');
     prefetch(); dropOld();
   }
   if (audio) {
-    audio.addEventListener('ended', () => { if (audio.dataset.kind !== 'speech' || !playing || !isNat()) return; si = batch ? batch.start + batch.ends.length : si + 1; batch = null; playNatural(token); });
+    audio.addEventListener('ended', () => { if (audio.dataset.kind !== 'speech' || !playing || paused || !isNat()) return; si = batch ? batch.start + batch.ends.length : si + 1; batch = null; playNatural(token); });
     audio.addEventListener('timeupdate', () => {
       if (audio.dataset.kind !== 'speech' || !batch || !playing) return;
       let k = batch.ends.findIndex(e => audio.currentTime < e); if (k < 0) k = batch.ends.length - 1;
       if (document.hidden && audio.duration - audio.currentTime < 20 && !rebatching) { rebatching = true; rebatch().finally(() => setTimeout(() => { rebatching = false; }, 5000)); }
       const n = batch.start + k; if (n !== si) { si = n; if (!document.hidden) mark(); savePos(); updateMedia(); prefetch(); }
+      if (Date.now() - lastProg > 3000) { lastProg = Date.now(); try { progress(); } catch (e) {} }
     });
-    audio.addEventListener('pause', () => { if (playing && isNat() && audio.dataset.kind === 'speech' && !audio.ended && !paused) { paused = true; setUI(); } });
+    // a pause we did not ask for (phone call, headphones out, another app): remember the place
+    audio.addEventListener('pause', () => { if (Date.now() - switching < 800) return;
+      if (playing && isNat() && audio.dataset.kind === 'speech' && !audio.ended && !paused) { paused = true; token++; savePos(); wake(false); setUI(); } });
     audio.addEventListener('play', () => { if (playing && isNat() && paused) { paused = false; setUI(); } });
   }
 
@@ -366,7 +403,7 @@
       if (k <= 0 || k >= CAT.length) { stop(); setStatus('You have reached the end of the library. Sādhu!'); return; }
       await openBook(CAT[k], null); chapterToast(`Now reading ${CAT[k].title}: ${chunk.label}`);
     } else { await openChunk(toc[n].id, 0); chapterToast(`Next chapter: ${chunk.label}`); }
-    si = 0; token++; run();
+    si = 0; startSi = 0; token++; run();
   }
   const chapterToast = t => { setStatus(t); const el = $('toast'); if (!el) return; el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 5000); };
 
@@ -379,32 +416,32 @@
       startGeorgeDownload();
       if (devVoices().length) interim = true;        // read now with this phone's voice; George takes over when ready
     }
-    playing = true; paused = false; token++;
+    playing = true; paused = false; token++; underruns = 0; startSi = si; wake(true);
     if (isNat()) { audio.volume = 1; holdSession(); }   // first play() inside the tap unlocks audio on iPhone
     else if (tts) { tts.cancel(); keepAliveForDevice(); }
     run(); showMini(true);
   }
   function pause() {
-    if (!playing || paused) return; paused = true;
+    if (!playing || paused) return; paused = true; token++;   // anything still being prepared must not start playing by itself later
     if (isNat()) audio.pause(); else if (tts) tts.pause();
-    savePos(); setUI(); setStatus('Paused');
+    savePos(); wake(false); setUI(); setStatus('Paused · your place is saved');
   }
   function resume() {
-    if (!playing) { start(); return; } if (!paused) return; paused = false;
-    if (isNat()) { if (audio.dataset.kind === 'speech' && audio.src && !audio.ended) audio.play().catch(() => {}); else playNatural(token); }
+    if (!playing) { start(); return; } if (!paused) return; paused = false; token++; underruns = 0; startSi = si; wake(true);
+    if (isNat()) { if (audio.dataset.kind === 'speech' && audio.src && !audio.ended && batch) audio.play().catch(() => {}); else { holdSession(); playNatural(token); } }
     else if (tts) { if (tts.paused) tts.resume(); else { tts.cancel(); token++; speakDevice(token); } }
     setUI(); setStatus('Reading aloud · tap any paragraph to jump there');
   }
   function stop(silent) {
     if (playing) savePos();
-    playing = false; paused = false; token++;
+    playing = false; paused = false; token++; wake(false);
     if (audio) { audio.pause(); audio.loop = false; audio.dataset.kind = ''; }
     if (tts) tts.cancel();
     text.querySelectorAll('.reading').forEach(x => x.classList.remove('reading'));
     setUI(); if (!silent) { showMini(false); setStatus('Stopped · your place is saved'); }
     try { navigator.mediaSession.playbackState = 'none'; } catch (e) {}
   }
-  function restartHere() { newEpoch(); token++; if (tts) tts.cancel(); if (audio) audio.pause(); paused = false; run(); }
+  function restartHere() { newEpoch(); token++; startSi = si; if (tts) tts.cancel(); if (audio) { switching = Date.now(); audio.pause(); } paused = false; if (isNat() && playing) holdSession(); run(); }
   function jumpToSeg(i) { si = Math.max(0, Math.min(segs.length - 1, i)); if (playing) restartHere(); else { mark(); savePos(); } }
   function jumpToBlock(b) { const i = segs.findIndex(s => s.b >= b); if (i >= 0) jumpToSeg(i); }
 
@@ -433,6 +470,15 @@
 
   // Device voices have no audio element of their own; a silent loop lets the system show media controls
   function keepAliveForDevice() { if (audio) { audio.dataset.kind = 'hold'; audio.loop = true; audio.src = silentUrl; audio.volume = 0.01; audio.play().catch(() => {}); } }
+
+  // keep the screen awake while reading, so the voice can prepare the whole chapter; locking the phone yourself still keeps it reading
+  let lock = null;
+  async function wake(on) {
+    try {
+      if (on && !lock && 'wakeLock' in navigator && !document.hidden) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+      else if (!on && lock) { const l = lock; lock = null; await l.release(); }
+    } catch (e) { lock = null; }
+  }
 
   // ---------- controls ----------
   const setUI = () => {
@@ -525,7 +571,10 @@
     const f = segs.length > 1 ? si / (segs.length - 1) : 0; if (bar) bar.firstChild.style.width = (f * 100).toFixed(1) + '%';
     let words = 0; for (let k = si; k < segs.length; k++) words += segs[k].text.split(/\s+/).length;
     const min = Math.max(1, Math.round(words / (WPM * rate())));
-    const pt = $('mini-prog'); if (pt) pt.textContent = `${si + 1} of ${segs.length} · ${min < 60 ? min + ' min' : Math.floor(min / 60) + ' h ' + (min % 60) + ' min'} left in chapter`;
+    let prep = '';
+    if (playing && isNat()) { const left = segs.length - si - 1, r = readyAhead();
+      prep = left <= 0 ? '' : r >= left ? ' · whole chapter ready: fine to lock your phone' : ` · ${r} of ${left} ready`; }
+    const pt = $('mini-prog'); if (pt) pt.textContent = `${si + 1} of ${segs.length} · ${min < 60 ? min + ' min' : Math.floor(min / 60) + ' h ' + (min % 60) + ' min'} left${prep}`;
   }
 
   // ---------- welcome back ----------
@@ -544,20 +593,20 @@
   async function rebatch() {
     if (!playing || paused || !isNat() || !batch || audio.dataset.kind !== 'speech' || audio.ended) return;
     let k = batch.ends.findIndex(e => audio.currentTime < e); if (k < 0) return;
-    const from = batch.start + k, off = audio.currentTime - (k ? batch.ends[k - 1] : 0);
+    const my0 = token, from = batch.start + k, off = audio.currentTime - (k ? batch.ends[k - 1] : 0);
     let n = from; while (n + 1 < segs.length && ready.has(ckey(n + 1))) n++;
     if (n <= batch.start + batch.ends.length - 1) return;          // nothing new to add
     const bufs = []; let dur = 0;
     for (let i = from; i <= n && dur < sleepLeft() + 30; i++) { if (!ready.has(ckey(i))) break; const b = await synth(i); dur += (b.byteLength - 44) / (new DataView(b).getUint32(24, true) * 2); bufs.push(b); }
-    if (!bufs.length || !playing || paused) return;
+    if (!bufs.length || !playing || paused || my0 !== token) return;
     const j = joinWav(bufs), url = wavUrl(j.buf), my = token;
     batch = {start: from, ends: j.ends}; si = from;
-    const old = curUrl; curUrl = url; audio.src = url;
-    audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = off; } catch (e) {} }, {once: true});
+    const old = curUrl; curUrl = url; switching = Date.now(); audio.src = url;
+    audio.addEventListener('loadedmetadata', () => { if (audio.src !== url) return; try { audio.currentTime = off; } catch (e) {} }, {once: true});
     audio.play().catch(() => {}); if (old) setTimeout(() => URL.revokeObjectURL(old), 2000);
     if (my !== token) return;
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { savePos(); if (playing && isNat()) { rebatch(); prefetch(); } } else if (playing) mark(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { savePos(); if (playing && isNat()) { rebatch(); prefetch(); } } else if (playing) { mark(); if (!paused) wake(true); } });
   window.addEventListener('pagehide', () => { if (playing && isNat()) rebatch(); });
   window.addEventListener('pagehide', savePos);
 
