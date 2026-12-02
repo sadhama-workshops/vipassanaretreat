@@ -140,3 +140,12 @@ nav.tabs svg{width:26px;height:26px}nav.tabs button[aria-current="page"]{color:v
 
 /* wordmark in the brand font, Dreamers Brush (drawn as outlines, like the logo) */
 .top .word{display:block;height:24px;color:var(--ink);line-height:0}.top .word svg{height:100%;width:auto;display:block}
+/* header lockup to the golden ratio: wordmark : strapline width = φ, strapline centred under the word,
+   word : strapline height ≈ φ², and the two lines together exactly as tall as the badge */
+.top{gap:10px}.top .tbtn{width:38px;margin-left:-4px}
+.top .badge{width:40px;height:40px}
+.top .lockup{display:flex;flex-direction:column;align-items:center;justify-content:center;height:40px}
+.top .word{height:27px}
+.top small{font-size:10px;letter-spacing:.06em;margin-top:2px;line-height:11px;text-align:center}
+.top .badge{width:42px;height:42px}.top .lockup{height:42px}.top .word{height:29px}
+.top small{letter-spacing:.045em}
