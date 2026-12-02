@@ -73,7 +73,7 @@ def verses(lib):
 def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     A = OUT / 'app'; A.mkdir(exist_ok=True)
     for f in SRC.iterdir():
-        if f.suffix in ('.css', '.js', '.svg', '.png'): shutil.copy(f, A / f.name)
+        if f.suffix in ('.css', '.js', '.svg', '.png', '.webp'): shutil.copy(f, A / f.name)
     if (SRC / 'fonts').exists(): shutil.copytree(SRC / 'fonts', A / 'fonts', dirs_exist_ok=True)
     cs = courses(COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO)
     json.dump(cs, open(A / 'courses.json', 'w'), ensure_ascii=False)
@@ -117,7 +117,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <section class="card"><h2>Ask Ananda</h2><p style="margin:0 0 13px">A question about the practice? Ananda answers from Dmitry's teaching and the suttas.</p><form class="askbox" id="askform"><input id="askq" placeholder="e.g. What do I do with a wandering mind?" aria-label="Your question"><button class="chip main" style="padding:10px 18px">Ask</button></form><span class="orn" title="Endless knot: wisdom and compassion interwoven">{I['b_knot']}</span></section>
 <section class="card" id="notes-card" hidden><span class="orn" title="Treasure vase: the inexhaustible teaching">{I['b_vase']}</span><h2>My notes</h2><p id="notes-last" class="small"></p><button class="btn ghost" id="notes-open" style="margin-top:8px">Open my notes</button></section>
 <section class="card"><span class="orn" title="Sown field: the seeded earth">{I['b_sownfield']}</span><h2>Your week</h2><p class="stat" id="week"></p></section>
-<section class="card robe"><span class="orn">{I['wheel']}</span><h2>Sit with us at Hardwick</h2><p style="margin:0 0 13px;font:500 21px/1.35 var(--serif)">Seven days of noble silence by the Thames, beneath an old oak.</p><a class="btn ghost" href="../retreats.html" target="_blank" rel="noopener">See the retreats</a></section>
+<section class="card robe"><img class="tiger" src="tiger.webp" alt="" aria-hidden="true" title="The painted tiger from the Sadhama sauna: guardian of the taiga and of practice"><h2>Sit with us at Hardwick</h2><p style="margin:0 0 13px;font:500 21px/1.35 var(--serif)">Seven days of noble silence by the Thames, beneath an old oak.</p><a class="btn ghost" href="../retreats.html" target="_blank" rel="noopener">See the retreats</a></section>
 <p class="small" style="text-align:center;margin:21px 0 0">Everything here is offered freely, as dāna. <a href="https://www.paypal.com/ncp/payment/8DJ7EV2FSQ4JC" target="_blank" rel="noopener">Give dāna</a></p>
 </div></main>
 <section id="v-meditate" class="view frame" hidden></section>
@@ -137,7 +137,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <script>window.APP_ICONS={json.dumps({k: I[k] for k in ('lotus', 'stupa', 'leaf', 'kolovrat', 'sun', 'wheel', 'solar', 'knot', 'emblem', 'b_thunder')})};</script><script src="../assets/notes.js?v={v}"></script><script src="app.js?v={v}"></script></body></html>'''
     (A / 'index.html').write_text(page)
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
-    sw = '''const C='sadhama-v8',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
+    sw = '''const C='sadhama-v9',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // audio from the cache must answer "Range" requests with 206, or iPhones will not play it offline
