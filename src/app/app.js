@@ -61,7 +61,7 @@
     (jget('sad-notes', []).filter(n => !n.del).slice(0, 5)).forEach(n => add(tagsIn(`${n.title} ${n.why} ${n.text}`), 1.5, 'Chosen with your notes in mind'));
     (ab.support || []).forEach(k => SUPPORT[k] && add(SUPPORT[k][1], 2.5, `For ${SUPPORT[k][0].toLowerCase()}`));
     const wk = weekMinutes(); if (!wk.days) add(['practice'], 1, 'A gentle nudge back to the cushion'); else if (wk.days >= 5) add(['eq', 'joy'], 1, 'For a week of steady practice');
-    const seen = jget('app-qseen', {}), window = who === 'Dmitry' ? 60 : 30;
+    const seen = jget('app-qseen', {}), window = who === 'Dmitry' ? 60 : 90;
     let best = null;
     VERSES.forEach((q, i) => {
       if (q.by !== who) return;
