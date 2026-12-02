@@ -18,9 +18,13 @@
 .entry-content h3{font-size:clamp(22px,2.4vw,32.4px);line-height:1.272;margin-bottom:var(--s3)}
 .entry-content h4{font-size:25.4px;line-height:1.272}
 
-/* a Sadhama brush stroke under centred section titles, 89 px, brand gradient */
-.entry-content h2.has-text-align-center::after{content:"";display:block;width:89px;height:8px;margin:var(--s3) auto 0;background:var(--brand);
+/* a Sadhama brush stroke under section titles, in harmony with the words above it:
+   the heading shrinks to its own text width, and the stroke is 1/φ (61.8 %) of that width, centred under centred titles */
+.entry-content h2.has-text-align-center,.entry-content h2.has-text-align-left{width:fit-content;max-width:100%}
+.entry-content h2.has-text-align-center{margin-left:auto;margin-right:auto}
+.entry-content h2.has-text-align-center::after,.entry-content h2.has-text-align-left::after{content:"";display:block;width:61.8%;aspect-ratio:12.9/1;min-height:6px;max-height:13px;margin:var(--s3) auto 0;background:var(--brand);
  -webkit-mask:url(https://vipassanaretreat.com/assets/orn/brush-line.png) no-repeat center/100% 100%;mask:url(https://vipassanaretreat.com/assets/orn/brush-line.png) no-repeat center/100% 100%}
+.entry-content h2.has-text-align-left::after{margin-left:0}
 
 /* section dividers: 55 px of air either side */
 .entry-content .wp-block-separator{margin-top:var(--s6);margin-bottom:var(--s6)}
