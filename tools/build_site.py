@@ -17,6 +17,15 @@ PROFILE = 'https://www.wetravel.com/users/sadhama'
 # Brevo subscription form link (Brevo > Contacts > Forms > your form > Share > link). Empty = sign-up hidden.
 BREVO_FORM_URL = 'https://3cda042e.sibforms.com/serve/MUIFAFoC-7B41FIhIknUzWi_EUL8s3z2sYQtNM_B_DoOpqzE-NmmmIELIeGLVuX0svfNNv3IqSGmLw_usAlpmUi1TFNDGW-NdusISRrS0lIUueimXwtAMefntX5Ws7QGxRKr2xcBnGlteih456aRNd4Vgfo1QSX6BYnDFNl0jzzkavaqBGnZ071pFqX61oRiUc4U4OYOFQdzvQm3'
 DATES = [('2027-05-31', '2027-06-06', '31 May – 6 June'), ('2027-07-26', '2027-08-01', '26 July – 1 August'), ('2027-08-30', '2027-09-05', '30 August – 5 September')]
+import json as _j
+_BANK = _j.loads((SRC / 'app' / 'bank-symbols.json').read_text())
+THUNDER = _BANK['thunder']; KNOT_R = _BANK['knot_right']
+KB_FOOT = (SRC / 'knotband.html').read_text().replace('class="kb"', 'class="kb kb-foot"', 1)
+APP_PROMPT = ('<aside class="appcta"><img src="app/unity-main.svg" width="55" height="55" alt="" loading="lazy">'
+  '<div><span class="appcta-k">The Sadhama app</span><h3>Keep your notes with you</h3>'
+  '<p>Select any words as you read or listen and tap <b>Save to my notes</b>. In the free Sadhama app they gather in one place, '
+  'with your favourites, the thought for today and the bell of mindfulness, and they can sync across your devices.</p>'
+  '<a class="btn book" href="app/">Open the app</a> <span class="small muted appcta-n">Free · no app store · add it to your home screen</span></div></aside>')
 NAV = [('retreats.html', 'Retreats & booking'), ('testimonials.html', 'Reviews'), ('gallery.html', 'Gallery'), ('articles.html', 'Articles'), ('ask-ananda.html', 'Ask Ananda'), ('library.html', 'Dhamma library'), ('timer.html', 'Meditation timer'), ('complete-guide.html', 'Online course'), ('teacher.html', 'Teacher')]
 
 def book_btn(label='Book your place', cls='btn book', extra='', uuid=None):
@@ -70,14 +79,14 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 <nav class="nav" id="nav" aria-label="Main">{nav}</nav></div></header>
 <main id="main">{fix_links(body, depth)}</main>
 {NEWSLETTER}
-<footer><div class="wrap"><div class="cols">
+{KB_FOOT}<footer><div class="wrap"><div class="cols">
 <div><img src="{up}assets/sadhama-logo-colour-lg.png" width="160" height="99" alt="Sadhama" style="margin-bottom:14px"><p>Silent Insight Vipassana retreats in nature, on the River Thames at Hardwick Estate, Oxfordshire. Run by <a href="https://sadhama.com" rel="noopener">Sadhama</a>.</p></div>
 <div><h4>Retreats</h4><ul><li><a href="{up}retreats.html">2027 dates &amp; booking</a></li><li><a href="{up}articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat?</a></li><li><a href="{up}articles/silent-retreat-near-london.html">Silent retreat near London</a></li><li><a href="https://sadhama.com" rel="noopener">Yoga, sweat lodge &amp; other retreats ↗</a></li><li><a href="https://sadhama.com/online-programmes-2/" rel="noopener">Sadhama online courses ↗</a></li></ul></div>
 <div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}complete-guide.html">Complete Guide to Vipassana (online course)</a></li><li><a href="{up}articles.html">All articles</a></li><li><a href="/app/">The Sadhama app</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:info@sadhama.com">info@sadhama.com</a></li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="mailto:info@sadhama.com">Write to us</a></li></ul>{social_html('social foot-social')}</div>
 </div><p class="small" style="margin-top:28px;opacity:.75">Sutta translations by Bhikkhu Sujato, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
 {book_btn('Book a retreat', 'btn book float-book')}
-<script>window.NL_ACTION={json.dumps(BREVO_FORM_URL)};</script><script src="{up}assets/site.js"></script><script src="{up}assets/notes.js?v=3" defer></script>{scripts}
+<script>window.NL_ACTION={json.dumps(BREVO_FORM_URL)};</script><script src="{up}assets/site.js"></script><script src="{up}assets/notes.js?v=3" defer></script><script src="{up}assets/tips.js?v=1" defer></script>{scripts}
 <script src="https://cdn.wetravel.com/widgets/embed_checkout.js"></script>
 </body></html>'''
     p = OUT / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(doc)
@@ -135,7 +144,7 @@ def build_articles(arts):
 <h1>{html.escape(a["title"])}</h1>
 <p class="meta">By <a href="/teacher/">Dmitry Glazkov</a>, vipassana teacher · {a["mins"]} min read</p>
 {img(a["image"], ALT.get(a["image"], ""), sizes="(max-width:760px) 100vw, 720px", depth=1, eager=True).replace("<img ", "<img style=\"border-radius:14px;aspect-ratio:16/9;object-fit:cover;width:100%;margin-bottom:28px\" ")}
-<div class="prose">{body_html}</div>
+<div class="prose">{body_html}</div><div class="endmark" title="Thunder wheel: protection on the path">{THUNDER}</div>
 <div class="cta-box"><p>Practise this with a teacher, in silence, by the river. Seven days at Hardwick, 2027.</p>{book_btn("Book a place")}</div>
 <p class="muted small" style="margin-top:18px">Have a question about the practice? <a href="/ask-ananda/">Ask Ananda</a>, our Dhamma assistant.</p>
 </div></div></div>
@@ -461,11 +470,12 @@ def build_ananda():
     starters = ['I keep falling asleep when I meditate. What can I do?', 'How do I deal with knee or back pain while sitting?', 'My mind keeps wandering. Am I doing it wrong?', 'What does "note, know, let go" mean?', 'Can a beginner come on a silent retreat?', 'How do I keep practising after the retreat?']
     chips = ''.join(f'<button type="button" class="chip" data-q="{html.escape(s)}">{html.escape(s)}</button>' for s in starters)
     body = f'''<section class="band" style="padding-top:clamp(28px,4vw,48px)"><div class="wrap ananda">
-<div class="ananda-head"><div><h1>Ask Ananda</h1><p class="lede">A Dhamma assistant that answers from Dmitry's retreat talks, in his words. Ask about the practice, the teaching or the retreat.</p></div></div>
-<div class="chat" id="chat" aria-live="polite"><div class="msg bot"><div class="who">Ananda</div><div class="bubble"><p>Welcome. Arrive for a moment. Hearing is occurring… Good.</p><p>What would you like to ask about the practice?</p></div></div></div>
+<div class="ananda-head"><span class="ah-knot" title="Endless knot, turning right: wisdom and compassion interwoven">{KNOT_R}</span><div><h1>Ask Ananda</h1><p class="lede">A Dhamma assistant that answers from Dmitry's retreat talks, in his words. Ask about the practice, the teaching or the retreat.</p></div></div>
+<div data-tip="ask"></div><div class="chat" id="chat" aria-live="polite"><div class="msg bot"><div class="who">Ananda</div><div class="bubble"><p>Welcome. Arrive for a moment. Hearing is occurring… Good.</p><p>What would you like to ask about the practice?</p></div></div></div>
 <form class="ask" id="ask" autocomplete="off"><label for="q" class="sr">Your question</label><input id="q" name="q" type="text" placeholder="Ask about meditation, the Dhamma or the retreat…" maxlength="300" required><button class="btn book" type="submit">Ask</button></form>
 <div class="chips" id="chips">{chips}</div>
 <p class="muted small">Ananda chooses the closest answer from a curated collection of Dmitry's teachings. It is not a live AI and can't discuss your personal situation in depth. For anything about your health, please speak to a professional. For the retreat, write to info@sadhama.com.</p>
+{APP_PROMPT}
 </div></section>'''
     head = '''<style>.ananda{max-width:820px}.chat{display:flex;flex-direction:column;gap:16px;margin:24px 0 18px;min-height:220px}
 .msg .who{font:600 13px var(--sans);color:var(--soft);margin:0 0 4px 4px}.msg .bubble{background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:16px 18px;font-family:var(--serif);font-size:19px;line-height:1.55;max-width:100%}
@@ -498,9 +508,9 @@ def build_library():
 <h2 id="beyond" style="margin-top:55px">Beyond the Pāḷi Canon</h2><p class="lede">A treasured text from the Mahāyāna tradition, for those who want to read more widely.</p>
 {grp(lambda c: c.get("basket") == "mahayana")}'''
     body = f'''<section class="page-hero">{img("lily-pond-mist", ALT["lily-pond-mist"], eager=True)}<div class="wrap"><h1>The Dhamma library</h1><p>The Buddha's discourses from the Pāḷi Canon, and the Lotus Sutra. Read online, download, or listen aloud.</p></div></section>
-<section class="band"><div class="wrap"><div id="carry" class="carry" hidden><span class="carry-k">Carry on where you left off</span><a class="carry-go" id="carry-go" href="read.html"><span class="carry-play" aria-hidden="true">▶</span><span><b id="carry-t"></b><span id="carry-s"></span></span></a></div>
+<section class="band"><div class="wrap"><div data-tip="library"></div><div id="carry" class="carry" hidden><span class="carry-k">Carry on where you left off</span><a class="carry-go" id="carry-go" href="read.html"><span class="carry-play" aria-hidden="true">▶</span><span><b id="carry-t"></b><span id="carry-s"></span></span></a></div>
 {CARRY_JS}
-<p class="lede" style="margin-bottom:28px">These are the original teachings from the Pāḷi Canon that Dmitry draws on in his Dhamma talks, in the clearest modern translations that their translators dedicated to the public domain: Bhikkhu Sujato for the discourses. Free for everyone, forever.</p>
+<p class="lede" style="margin-bottom:28px">These are the original teachings from the Pāḷi Canon that Dmitry draws on in his Dhamma talks, in the clearest modern translations that their translators dedicated to the public domain: Bhikkhu Sujato for the discourses. Free for everyone, forever.</p>{APP_PROMPT}
 <p class="small"><a href="#sutta">Sutta Piṭaka</a> · <a href="#beyond">Beyond the Pāḷi Canon</a></p>
 {shelves}
 <p class="muted small" style="margin-top:24px">Pāḷi Canon translations by Bhikkhu Sujato and John Kelly (Milindapañha), from <a href="https://suttacentral.net" rel="noopener">SuttaCentral</a>, CC0 public domain. Lotus Sutra translated by H. Kern (1884), public domain. "Listen" reads aloud in natural voices that run in your browser and keep going with your phone locked. Your place is remembered. Want to sit, not read? Try the <a href="timer.html">meditation timer</a>.</p></div></section>'''
@@ -550,7 +560,7 @@ body.has-mini{padding-bottom:170px}
     rbody = '''<section class="band" style="padding-top:28px"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/library/">Library</a> › <span id="crumb">Reader</span></nav>
 <h1 id="bookTitle">Dhamma library</h1><p class="muted" id="bookSub"></p>
-<div class="reader"><aside class="toc" aria-label="Contents"><label class="small muted" for="chapter">Chapter</label><select id="chapter"></select><ol id="suttas"></ol></aside>
+<div data-tip="player"></div><div class="reader"><aside class="toc" aria-label="Contents"><label class="small muted" for="chapter">Chapter</label><select id="chapter"></select><ol id="suttas"></ol></aside>
 <div><div class="tools" role="toolbar" aria-label="Reading tools"><button class="play" id="play" type="button">▶ Listen</button><button id="stop" type="button">■ Stop</button>
 <select id="rate" aria-label="Reading speed"><option value=".75">Slow</option><option value=".9" selected>Gentle</option><option value="1">Normal</option><option value="1.15">Faster</option><option value="1.3">Quick</option><option value="1.5">Quickest</option></select>
 <select id="voice" aria-label="Voice"></select><button id="sample" type="button" aria-label="Hear this voice">Try voice</button><button id="smaller" type="button" aria-label="Smaller text">A−</button><button id="bigger" type="button" aria-label="Larger text">A+</button>
@@ -561,7 +571,7 @@ body.has-mini{padding-bottom:170px}
 <div class="textwrap"><article class="text" id="text"><p class="muted">Loading…</p></article><button class="fromhere" id="fromhere" type="button" hidden>▶ Read from here</button></div>
 <p class="small muted" style="margin-top:14px">Tip: tap a paragraph to jump there, double-tap to start reading from it. On a keyboard: space to play or pause, ← → to move a paragraph.</p>
 <p class="muted small" style="margin-top:32px">Translated by Bhikkhu Sujato (SuttaCentral), public domain. Natural voices: Kokoro and Piper, running in your browser.</p></div></div></div></section>
-<audio id="player" playsinline preload="auto"></audio>
+'''+APP_PROMPT+'''<audio id="player" playsinline preload="auto"></audio>
 <div class="toast" id="toast" hidden role="status"></div><button class="backto" id="backto" type="button" hidden>↓ Back to where I'm reading</button>
 <div class="mini mini2" id="mini" hidden role="region" aria-label="Now playing"><div class="mini-dl" id="mini-dl" hidden><i></i><span></span></div>
 <div class="mini-bar" id="mini-bar" role="slider" aria-label="Position in chapter" title="Tap to jump"><i></i></div>
@@ -905,7 +915,7 @@ def build_timer():
 '<section class="band" style="padding-top:clamp(28px,4vw,48px)"><div class="wrap mt">'
 '<h1>Meditation timer with a Burmese gong</h1>'
 '<p class="lede">Sit at home the way we sit at Hardwick: one deep gong to begin, quiet in between, three gongs to close. Free, no app, nothing to sign up for.</p>'
-'<div class="mt-card">'
+'<div data-tip="timer"></div><div class="mt-card">'
 '<div class="mt-done" id="mt-done" hidden><p id="mt-done-msg" style="margin:0"></p><p class="small" style="margin:8px 0 0">Enjoying sitting? Learn the full method with Dmitry in <a href="complete-guide.html">the Complete Guide to Vipassana Meditation</a>.</p></div>'
 '<div id="mt-form">'
 '<div class="mt-row mt-mode"><div class="mt-chips"><button type="button" class="mt-chip" data-mode="silent" aria-pressed="true">Silent sitting</button><button type="button" class="mt-chip" data-mode="guided" aria-pressed="false">Guided loving-kindness</button></div></div>'
@@ -1024,7 +1034,7 @@ if __name__ == '__main__':
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
     os.makedirs(os.path.join(OUT, 'brand'), exist_ok=True)
     for f in os.listdir(os.path.join(SRC, 'brand')): shutil.copy(os.path.join(SRC, 'brand', f), os.path.join(OUT, 'brand', f))
-    for f in ('site.css', 'site.js', 'notes.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js'):
+    for f in ('site.css', 'site.js', 'notes.js', 'tips.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
     (OUT / 'assets' / 'kokoro').mkdir(exist_ok=True); shutil.copy(SRC / 'kokoro' / 'kokoro.web.js', OUT / 'assets' / 'kokoro' / 'kokoro.web.js')
     ttsv = hashlib.md5((SRC / 'tts-worker.js').read_bytes() + (SRC / 'kokoro-worker.js').read_bytes()).hexdigest()[:8]

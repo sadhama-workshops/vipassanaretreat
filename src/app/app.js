@@ -24,6 +24,7 @@
     if (name === 'notes') renderNotes();
     if (name === 'bell') ringBell(true);
     if (name === 'courses' && !src) renderCourses();
+    setTimeout(() => window.SadTip && SadTip.scan(), 30);
     if (!['me', 'bell', 'notes'].includes(name)) { store.set('app-tab', name); store.set('app-prev-tab', name); }
     if (location.hash.slice(1).split('/')[0] !== name) history.replaceState(null, '', '#' + name);
   }
@@ -249,7 +250,7 @@
   const fmtT = t => { const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${h < 12 ? 'am' : 'pm'}`; };
   async function renderMe() {
     const p = prefs(), F = favs(), el = $('v-me'), ab = about();
-    el.innerHTML = `<div class="pad guarded"><span class="guard" title="Thunder wheel: protection, set at the top of the house">${ICON.b_thunder || ''}</span><button class="back" id="me-back">← Back</button><h1 class="sec-t">Your practice</h1><p class="sec-p">Everything here stays on this phone. Nothing is switched on unless you choose it.</p>
+    el.innerHTML = `<div class="pad guarded"><span class="guard" title="Thunder wheel: protection, set at the top of the house">${ICON.b_thunder || ''}</span><button class="back" id="me-back">← Back</button><h1 class="sec-t">Your practice</h1><p class="sec-p">Everything here stays on this phone. Nothing is switched on unless you choose it.</p><div data-tip="practice"></div>
     <section class="card"><h2>Favourites</h2>${F.length ? F.map((f, i) => `<button class="lesson" data-fav="${i}"><span class="n">${ICON.lotus}</span><span><b>${esc(f.title)}</b><span>${esc(f.type)}${f.sub ? ' · ' + esc(f.sub) : ''}</span></span></button>`).join('') : '<p class="small">Tap ♡ on the verse of the day, on an answer from Ananda, or in the library, and it will be kept here.</p>'}</section>
     <section class="card"><h2>About you · optional</h2><p>Only if you'd like: it helps the thought for today speak to your life. It stays on this phone, and you can change or clear it any time.</p>
       <div class="abt"><label>Age<select id="ab-age"><option value="">Prefer not to say</option>${[['under30', 'Under 30'], ['30to50', '30 to 50'], ['50to70', '50 to 70'], ['70plus', '70 or over']].map(([v, l]) => `<option value="${v}" ${ab.age === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -263,7 +264,8 @@
       <label class="sw" style="margin-top:8px"><span>between</span><input type="time" id="bell-from" value="${p.bell.from}"><span>and</span><input type="time" id="bell-to" value="${p.bell.to}"></label>
       <p style="margin-top:13px"><button class="chip" id="bell-try" style="padding:8px 16px">Hear the bell</button></p>
       <p class="small" id="push-note" style="margin-top:13px">${ios && !standalone2 ? 'On iPhone, notifications work once Sadhama is on your home screen (Share → Add to Home Screen).' : 'With the app open, you hear the gong. When it is closed, the bell arrives as a quiet notification.'}</p></section>
-    <section class="card"><h2>Downloads for offline</h2><p class="small" style="margin-bottom:8px">Keep talks and texts on this phone for retreats, travel or no signal.</p><div id="dls">…</div></section></div>`;
+    <section class="card"><h2>Downloads for offline</h2><p class="small" style="margin-bottom:8px">Keep talks and texts on this phone for retreats, travel or no signal.</p><div id="dls">…</div></section>
+    <p class="small" style="text-align:center;margin-top:21px"><button class="linkbtn" id="tips-again">Show the "How it works" guides again</button></p></div>`;
     $('me-back').onclick = () => show(store.get('app-prev-tab') || 'today');
     const saveAbout = () => { const a = about(); a.age = $('ab-age').value; a.gender = $('ab-gender').value; a.support = [...el.querySelectorAll('[data-sup][aria-pressed="true"]')].map(b => b.dataset.sup);
       store.set('app-about', JSON.stringify(a)); store.set('app-qpick', '{}'); };
@@ -281,6 +283,7 @@
     };
     ['rem-on', 'rem-t', 'bell-on', 'bell-every', 'bell-from', 'bell-to'].forEach(id => $(id).addEventListener('change', save));
     $('bell-try').onclick = () => ringBell(false);
+    $('tips-again').onclick = () => { window.SadTip && SadTip.reset(); toast('The guides will show again'); };
     renderDownloads();
     el.scrollTop = 0;
   }
@@ -337,7 +340,7 @@
     const all = N(), q = noteQ.toLowerCase(), list = q ? all.filter(n => noteText(n).toLowerCase().includes(q)) : all, el = $('v-notes');
     el.innerHTML = `<div class="pad"><button class="back" id="notes-back">← Back</button><h1 class="sec-t">My notes</h1>
       <p class="sec-p">While reading or listening, select any words and tap <b>Save to my notes</b>, or tap <b>✎ Save</b> on the player to keep what is being read and say why. Notes stay on this phone, or on all your devices once you sign in.</p>
-      <div id="acct"></div>
+      <div data-tip="notes"></div><div id="acct"></div>
       <div class="nbar"><input type="search" id="note-q" placeholder="Search your notes" value="${esc(noteQ)}"><button class="chip main" id="note-new">+ New note</button></div>
       ${list.length ? list.map(n => `<article class="note card" data-id="${esc(n.id)}">${n.title ? `<h2 class="nt-t">${esc(n.title)}</h2>` : ''}${n.text ? `<blockquote>${esc(n.text)}</blockquote>` : ''}
         ${n.why ? `<p class="why">${esc(n.why)}</p>` : ''}<p class="meta">${n.source ? esc(n.source) + ' · ' : ''}${ago(n.t)}</p>
@@ -357,9 +360,12 @@
       if (b.dataset.act === 'share') { const t = noteText(n) + (n.link ? '\n' + location.origin + n.link : ''); try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); toast('Copied'); } } catch (er) {} }
     }));
   }
-  function notesCard() { const all = N(), c = $('notes-card'); if (!c) return; c.hidden = !all.length; if (!all.length) return;
+  function notesCard() { const all = N(), c = $('notes-card'), bd = $('notes-count'); if (bd) { bd.textContent = all.length > 99 ? '99+' : all.length; bd.hidden = !all.length; }
+    const nt = document.querySelector('[data-tab="notes"]'); if (nt) nt.setAttribute('aria-label', all.length ? `Notes, ${all.length} saved` : 'Notes');
+    if (!c) return; c.hidden = false;
+    if (!all.length) { $('notes-last').textContent = 'While reading or listening, select any words and tap Save to my notes. They gather here.'; return; }
     const n = all[0]; $('notes-last').textContent = `${all.length} saved · latest: ${n.title || (n.text || n.why || '').slice(0, 70)}${n.source ? ' (' + n.source + ')' : ''}`; }
-  $('notes-btn').onclick = () => show('notes'); $('notes-open').onclick = () => show('notes');
+  $('notes-open').onclick = () => show('notes');
   addEventListener('storage', e => { if (e.key === 'sad-notes') { notesCard(); if (!$('v-notes').hidden) renderNotes(); } });
   addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.sadhama === 'notes') show('notes'); });
   addEventListener('sad-note-saved', () => { notesCard(); if (!$('v-notes').hidden) renderNotes(); });

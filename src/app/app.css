@@ -30,7 +30,7 @@ h1,h2,h3{font-family:var(--serif);letter-spacing:-.005em}
 .view{position:fixed;inset:calc(55px + var(--safe-t) + 12px) 0 calc(var(--nav) + var(--safe-b)) 0;overflow:auto;-webkit-overflow-scrolling:touch}
 .view[hidden]{display:none}.view.frame{overflow:hidden}.view iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
 .pad{padding:21px 21px 34px;max-width:720px;margin:0 auto}
-nav.tabs{position:fixed;inset:auto 0 0;z-index:20;height:calc(var(--nav) + var(--safe-b));padding-bottom:var(--safe-b);display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border-top:1px solid var(--line)}
+nav.tabs{position:fixed;inset:auto 0 0;z-index:20;height:calc(var(--nav) + var(--safe-b));padding-bottom:var(--safe-b);display:grid;grid-template-columns:repeat(6,1fr);background:var(--panel);border-top:1px solid var(--line)}
 nav.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px var(--sans);color:var(--soft);cursor:pointer;letter-spacing:.02em}
 nav.tabs svg{width:26px;height:26px}nav.tabs button[aria-current="page"]{color:var(--sun)}
 /* Today */
@@ -227,3 +227,25 @@ nav.tabs [data-tab="ask"] svg{width:28px;height:28px}
 .kb b{width:8px;height:8px;flex:none;border-radius:50%;background:linear-gradient(90deg,#f79610,#f7310f)}
 @media(max-width:600px){.kb{gap:13px}.kb .k{width:26px;height:26px}.kb .c{width:42px;height:42px}}
 .bellv .kb{width:100%;max-width:340px;margin:21px auto 0}
+/* "How it works" cards (tips.js): golden-ratio steps 5·8·13·21·34; fade away for good after "Got it" */
+[data-tip]:empty{display:none}
+.tip{position:relative;margin:0 0 21px;padding:21px 21px 13px 21px;border-radius:13px;background:var(--tip-bg,color-mix(in srgb,#f79610 8%,var(--panel,var(--paper,#fff))));border:1px solid color-mix(in srgb,#f79610 34%,transparent);box-shadow:0 8px 21px -13px color-mix(in srgb,#f7310f 40%,transparent);overflow:hidden;max-height:900px;
+ transition:opacity .55s ease,transform .55s ease,max-height .5s ease .35s,margin .5s ease .35s,padding .5s ease .35s,border-width .5s ease .35s}
+.tip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#f79610,#f7310f)}
+.tip.gone{opacity:0;transform:translateY(-8px) scale(.98);max-height:0;margin:0;padding-top:0;padding-bottom:0;border-width:0}
+.tip-k{display:flex;align-items:center;gap:8px;font:600 13px/1.3 var(--tip-sans,inherit);letter-spacing:.13em;text-transform:uppercase;color:#d9481c}
+.tip-k::before{content:"";width:13px;height:13px;flex:none;background:linear-gradient(90deg,#f79610,#f7310f);-webkit-mask:url(/assets/spiral-mask.svg) center/contain no-repeat;mask:url(/assets/spiral-mask.svg) center/contain no-repeat}
+.tip h3{margin:5px 0 8px;font-size:21px;line-height:1.3}
+.tip p{margin:0 0 8px;line-height:1.618}
+.tip ul{margin:0 0 5px;padding:0;list-style:none}
+.tip li{position:relative;padding-left:21px;margin:0 0 5px;line-height:1.5}
+.tip li::before{content:"";position:absolute;left:3px;top:.6em;width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,#f79610,#f7310f)}
+.tip-x{display:flex;justify-content:flex-end;margin-top:8px}
+.tip-got{border:0;border-radius:999px;background:linear-gradient(90deg,#f79610,#f7310f);color:#fff;font:600 15px/1 var(--tip-sans,inherit);padding:13px 34px;min-height:42px;cursor:pointer}
+.tip-got:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.tip{transition:opacity .3s}}
+.linkbtn{background:none;border:0;padding:8px;color:var(--soft);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:380px){nav.tabs button{font-size:12px}nav.tabs svg{width:24px;height:24px}}
+nav.tabs .tico{position:relative;display:block;line-height:0}
+nav.tabs .ncount{position:absolute;top:-5px;right:-13px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:linear-gradient(90deg,#f79610,#f7310f);color:#fff;font:700 11px/18px var(--sans);text-align:center;box-shadow:0 0 0 2px var(--panel)}
+nav.tabs .ncount[hidden]{display:none}
