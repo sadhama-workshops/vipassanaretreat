@@ -241,6 +241,7 @@
       mark(false); blocks[segs[si].b]?.scrollIntoView({block: 'center'}); }
     else window.scrollTo({top: 0});
     setStatus(`${chunk.suttas.length} texts in this chapter`);
+    setTimeout(markNoted, 0);
   }
 
   // speakable segments: one or more per paragraph, at most ~200 characters each
@@ -576,6 +577,28 @@
       prep = left <= 0 ? '' : r >= left ? ' · whole chapter ready: fine to lock your phone' : ` · ${r} of ${left} ready`; }
     const pt = $('mini-prog'); if (pt) pt.textContent = `${si + 1} of ${segs.length} · ${min < 60 ? min + ' min' : Math.floor(min / 60) + ' h ' + (min % 60) + ' min'} left${prep}`;
   }
+
+  // ---------- my notes ----------
+  // where a selected passage comes from: book, text (sutta) and a link straight back to it
+  window.__noteCtx = node => {
+    if (!book || !chunk || !node || !text.contains(node)) return null;
+    const el = node.nodeType === 1 ? node : node.parentElement, sec = sectionOf(el), blk = el.closest('[data-i]');
+    const t = sectionTitle(el);
+    return {source: t && t !== chunk.label ? `${t} · ${book.title}` : `${book.title} · ${chunk.label}`, book: book.title,
+      link: `/read.html#${book.slug}-${chunk.id}${sec ? '~' + sec.id : ''}`, key: `${book.slug}/${chunk.id}`, b: blk ? +blk.dataset.i : null};
+  };
+  const markNoted = () => { if (!window.SadNotes || !book || !chunk) return; const k = `${book.slug}/${chunk.id}`;
+    window.SadNotes.all().forEach(n => { if (n.key === k && n.b != null && blocks[n.b]) blocks[n.b].classList.add('noted'); }); };
+  window.addEventListener('sad-note-saved', e => { const n = e.detail; if (book && chunk && n.key === `${book.slug}/${chunk.id}` && blocks[n.b]) blocks[n.b].classList.add('noted'); });
+  // while listening (in the car, on a walk): one tap keeps the paragraph being read, then say a title
+  const noteBtn = $('mini-note');
+  if (noteBtn) noteBtn.onclick = () => {
+    if (!window.SadNotes || !segs.length) return;
+    const b = segs[si] ? segs[si].b : 0, el = blocks[b]; if (!el) return;
+    const wasPlaying = playing && !paused; if (wasPlaying) pause();
+    const c = window.__noteCtx(el);
+    window.SadNotes.open({text: spoken(el), ...c, speak: true, after: () => { if (wasPlaying) resume(); }});
+  };
 
   // ---------- welcome back ----------
   const resumeBox = $('resume');

@@ -102,7 +102,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <link rel="canonical" href="{DOMAIN}/app/"><link rel="stylesheet" href="app.css?v={v}"></head><body>
 <header class="top"><span class="badge" role="img" aria-label="Sadhama">{I['main']}</span>
 <span><span class="word">Sadhama</span><small>Vipassana &amp; Dhamma</small></span><span class="sp"></span>
-<button class="tbtn" id="me-btn" aria-label="Your practice: favourites, reminders, bell, downloads" title="Your practice">{I['logo']}</button><a class="tbtn" href="../retreats.html" target="_blank" rel="noopener" aria-label="Retreats at Hardwick" title="Retreats at Hardwick">{I['stupa']}</a></header>
+<button class="tbtn" id="notes-btn" aria-label="My notes" title="My notes"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10l4 4V20.5H5z"/><path d="M15 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h7M8.5 8.5h3"/></svg></button><button class="tbtn" id="me-btn" aria-label="Your practice: favourites, reminders, bell, downloads" title="Your practice">{I['logo']}</button><a class="tbtn" href="../retreats.html" target="_blank" rel="noopener" aria-label="Retreats at Hardwick" title="Retreats at Hardwick">{I['stupa']}</a></header>
 
 <main id="v-today" class="view"><div class="pad">
 <div class="hello"><span class="emblem logo">{I['logo']}</span><h1 id="hello-t">Welcome</h1><p id="hello-d"></p></div>
@@ -112,6 +112,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <p class="small" style="margin:13px 0 0">Or <a href="#" data-go="meditate" data-src="../timer.html?guided=metta-1&amp;intro=1">sit with Dmitry's guided loving-kindness</a>.</p><span class="orn">{I['solar']}</span></section>
 <section class="card"><h2>Carry on</h2><div id="continue"></div></section>
 <section class="card"><h2>Ask Ananda</h2><p style="margin:0 0 13px">A question about the practice? Ananda answers from Dmitry's teaching and the suttas.</p><form class="askbox" id="askform"><input id="askq" placeholder="e.g. What do I do with a wandering mind?" aria-label="Your question"><button class="chip main" style="padding:10px 18px">Ask</button></form><span class="orn" style="top:-13px;bottom:auto">{I['knot']}</span></section>
+<section class="card" id="notes-card" hidden><h2>My notes</h2><p id="notes-last" class="small"></p><button class="btn ghost" id="notes-open" style="margin-top:8px">Open my notes</button></section>
 <section class="card"><h2>Your week</h2><p class="stat" id="week"></p></section>
 <section class="card robe"><span class="orn">{I['wheel']}</span><h2>Sit with us at Hardwick</h2><p style="margin:0 0 13px;font:500 21px/1.35 var(--serif)">Seven days of noble silence by the Thames, beneath an old oak.</p><a class="btn ghost" href="../retreats.html" target="_blank" rel="noopener">See the retreats</a></section>
 <p class="small" style="text-align:center;margin:21px 0 0">Everything here is offered freely, as dāna. <a href="https://www.paypal.com/ncp/payment/8DJ7EV2FSQ4JC" target="_blank" rel="noopener">Give dāna</a></p>
@@ -121,6 +122,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <section id="v-library" class="view frame" hidden></section>
 <section id="v-ask" class="view frame" hidden></section>
 <main id="v-me" class="view" hidden></main>
+<main id="v-notes" class="view" hidden></main>
 <main id="v-bell" class="view" hidden></main>
 <nav class="tabs" aria-label="App sections">
 <button data-tab="today" aria-current="page">{I['sun']}<span>Today</span></button>
@@ -129,7 +131,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <button data-tab="library">{I['stupa']}<span>Library</span></button>
 <button data-tab="ask">{I['knot']}<span>Ask</span></button></nav>
 <div class="toast" id="toast" hidden role="status"></div>
-<script>window.APP_ICONS={json.dumps({k: I[k] for k in ('lotus', 'stupa', 'leaf', 'kolovrat', 'sun', 'wheel', 'solar', 'knot', 'emblem')})};</script><script src="app.js?v={v}"></script></body></html>'''
+<script>window.APP_ICONS={json.dumps({k: I[k] for k in ('lotus', 'stupa', 'leaf', 'kolovrat', 'sun', 'wheel', 'solar', 'knot', 'emblem')})};</script><script src="../assets/notes.js?v={v}"></script><script src="app.js?v={v}"></script></body></html>'''
     (A / 'index.html').write_text(page)
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
     sw = '''const C='sadhama-v4',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];

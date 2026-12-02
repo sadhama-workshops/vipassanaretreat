@@ -5,7 +5,7 @@
   const jget = (k, d) => { try { return JSON.parse(store.get(k)) ?? d; } catch (e) { return d; } };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const FRAMES = { meditate: '../timer.html', library: '../library.html', ask: '../ask-ananda.html' };
-  const views = ['today', 'meditate', 'courses', 'library', 'ask', 'me', 'bell'];
+  const views = ['today', 'meditate', 'courses', 'library', 'ask', 'me', 'bell', 'notes'];
   const toast = t => { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => el.hidden = true, 3200); };
 
   // ---------- navigation ----------
@@ -21,9 +21,10 @@
     if (FRAMES[name]) frame(name, src);
     if (name === 'today') renderToday();
     if (name === 'me') renderMe();
+    if (name === 'notes') renderNotes();
     if (name === 'bell') ringBell(true);
     if (name === 'courses' && !src) renderCourses();
-    if (!['me', 'bell'].includes(name)) { store.set('app-tab', name); store.set('app-prev-tab', name); }
+    if (!['me', 'bell', 'notes'].includes(name)) { store.set('app-tab', name); store.set('app-prev-tab', name); }
     if (location.hash.slice(1).split('/')[0] !== name) history.replaceState(null, '', '#' + name);
   }
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => show(b.dataset.tab));
@@ -272,6 +273,43 @@
   async function bookFiles(slug) { const toc = (await (await fetch(`../library/${slug}/index.json`)).json()).toc; return [`/library/${slug}/index.json`, ...toc.map(c => `/library/${slug}/${c.id}.json`)]; }
   $('me-btn').onclick = () => show('me');
 
+  // ---------- my notes: passages saved from books, articles and Ananda, plus your own notes ----------
+  const N = () => (window.SadNotes ? window.SadNotes.all() : jget('sad-notes', []));
+  const ago = t => { const d = new Date(t), n = d.getDate(), o = n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th';
+    return `${d.toLocaleDateString('en-GB', { weekday: 'long' })} ${n}${o} ${d.toLocaleDateString('en-GB', { month: 'long' })}${d.getFullYear() === new Date().getFullYear() ? '' : ' ' + d.getFullYear()}`; };
+  const noteTab = l => /read\.html|library/.test(l) ? 'library' : /ask-ananda/.test(l) ? 'ask' : /timer/.test(l) ? 'meditate' : null;
+  const noteText = n => `${n.title ? n.title + '\n' : ''}${n.text ? '“' + n.text + '”\n' : ''}${n.source ? '— ' + n.source + '\n' : ''}${n.why ? n.why + '\n' : ''}`;
+  let noteQ = '';
+  function renderNotes() {
+    const all = N(), q = noteQ.toLowerCase(), list = q ? all.filter(n => noteText(n).toLowerCase().includes(q)) : all, el = $('v-notes');
+    el.innerHTML = `<div class="pad"><button class="back" id="notes-back">← Back</button><h1 class="sec-t">My notes</h1>
+      <p class="sec-p">While reading or listening, select any words and tap <b>Save to my notes</b>, or tap <b>✎ Save</b> on the player to keep what is being read and say why. Your notes stay on this phone.</p>
+      <div class="nbar"><input type="search" id="note-q" placeholder="Search your notes" value="${esc(noteQ)}"><button class="chip main" id="note-new">+ New note</button></div>
+      ${list.length ? list.map(n => `<article class="note card" data-id="${esc(n.id)}">${n.title ? `<h2 class="nt-t">${esc(n.title)}</h2>` : ''}${n.text ? `<blockquote>${esc(n.text)}</blockquote>` : ''}
+        ${n.why ? `<p class="why">${esc(n.why)}</p>` : ''}<p class="meta">${n.source ? esc(n.source) + ' · ' : ''}${ago(n.t)}</p>
+        <div class="acts">${n.link ? `<button class="chip" data-act="go">Open</button>` : ''}<button class="chip" data-act="edit">Edit</button><button class="chip" data-act="share">Share</button><button class="chip" data-act="del">Delete</button></div></article>`).join('')
+        : `<section class="card"><p>${q ? 'No notes match your search.' : 'No notes yet. Open the Library, select a passage that speaks to you, and tap <b>Save to my notes</b>.'}</p></section>`}
+      ${all.length ? `<p class="small" style="margin-top:21px"><button class="chip" id="note-export">Download all notes</button></p>` : ''}</div>`;
+    $('notes-back').onclick = () => show(store.get('app-prev-tab') || 'today');
+    const qi = $('note-q'); qi.oninput = () => { noteQ = qi.value; const pos = qi.selectionStart; renderNotes(); const n2 = $('note-q'); n2.focus(); n2.setSelectionRange(pos, pos); };
+    $('note-new').onclick = () => window.SadNotes && window.SadNotes.open({ text: '', source: '', after: s2 => s2 && renderNotes() });
+    if ($('note-export')) $('note-export').onclick = () => { const blob = new Blob([N().map(noteText).join('\n— — —\n\n')], { type: 'text/plain' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-sadhama-notes.txt'; a.click(); };
+    el.querySelectorAll('.note').forEach(card => card.addEventListener('click', async e => {
+      const b = e.target.closest('[data-act]'); if (!b) return; const n = N().find(x => x.id === card.dataset.id); if (!n) return;
+      if (b.dataset.act === 'go') { const tab = noteTab(n.link); if (tab) show(tab, '..' + n.link); else window.open(n.link, '_blank'); }
+      if (b.dataset.act === 'edit') window.SadNotes.open({ ...n, after: () => renderNotes() });
+      if (b.dataset.act === 'del') { if (card.dataset.sure) { window.SadNotes.set(N().filter(x => x.id !== n.id)); toast('Note deleted'); renderNotes(); } else { card.dataset.sure = 1; b.textContent = 'Tap again to delete'; } }
+      if (b.dataset.act === 'share') { const t = noteText(n) + (n.link ? '\n' + location.origin + n.link : ''); try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); toast('Copied'); } } catch (er) {} }
+    }));
+  }
+  function notesCard() { const all = N(), c = $('notes-card'); if (!c) return; c.hidden = !all.length; if (!all.length) return;
+    const n = all[0]; $('notes-last').textContent = `${all.length} saved · latest: ${n.title || (n.text || n.why || '').slice(0, 70)}${n.source ? ' (' + n.source + ')' : ''}`; }
+  $('notes-btn').onclick = () => show('notes'); $('notes-open').onclick = () => show('notes');
+  addEventListener('storage', e => { if (e.key === 'sad-notes') { notesCard(); if (!$('v-notes').hidden) renderNotes(); } });
+  addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.sadhama === 'notes') show('notes'); });
+  addEventListener('sad-note-saved', () => { notesCard(); if (!$('v-notes').hidden) renderNotes(); });
+  notesCard();
+
   // ---------- install ----------
   let deferred = null;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('install').hidden = false; });
@@ -290,6 +328,6 @@
   const start = location.hash.slice(1).split('/')[0] || store.get('app-tab') || 'today';
   if (location.hash === '#bell') setTimeout(() => ringBell(false), 400);
   show(start === 'courses' ? 'courses' : start);
-  addEventListener('hashchange', () => { const h = location.hash.slice(1).split('/')[0]; if (['bell', 'meditate', 'me'].includes(h)) show(h); });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1).split('/')[0]; if (['bell', 'meditate', 'me', 'notes'].includes(h)) show(h); });
   finishUnlock();
 })();

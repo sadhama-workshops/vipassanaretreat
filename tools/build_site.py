@@ -77,7 +77,7 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 <div><h4>Contact</h4><ul><li><a href="mailto:info@sadhama.com">info@sadhama.com</a></li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="mailto:info@sadhama.com">Write to us</a></li></ul>{social_html('social foot-social')}</div>
 </div><p class="small" style="margin-top:28px;opacity:.75">Sutta translations by Bhikkhu Sujato, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
 {book_btn('Book a retreat', 'btn book float-book')}
-<script>window.NL_ACTION={json.dumps(BREVO_FORM_URL)};</script><script src="{up}assets/site.js"></script>{scripts}
+<script>window.NL_ACTION={json.dumps(BREVO_FORM_URL)};</script><script src="{up}assets/site.js"></script><script src="{up}assets/notes.js?v=2" defer></script>{scripts}
 <script src="https://cdn.wetravel.com/widgets/embed_checkout.js"></script>
 </body></html>'''
     p = OUT / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(doc)
@@ -566,7 +566,7 @@ body.has-mini{padding-bottom:170px}
 <div class="mini mini2" id="mini" hidden role="region" aria-label="Now playing"><div class="mini-dl" id="mini-dl" hidden><i></i><span></span></div>
 <div class="mini-bar" id="mini-bar" role="slider" aria-label="Position in chapter" title="Tap to jump"><i></i></div>
 <div class="mini-row"><div class="mini-info"><strong id="mini-title">Dhamma library</strong><span id="mini-status"></span><span id="mini-prog" class="mini-prog"></span></div>
-<div class="mini-chips"><button id="mini-speed" class="chipbtn" type="button" aria-label="Reading speed">.9×</button><button id="mini-sleep" class="chipbtn" type="button" aria-label="Sleep timer">☾</button></div></div>
+<div class="mini-chips"><button id="mini-speed" class="chipbtn" type="button" aria-label="Reading speed">.9×</button><button id="mini-sleep" class="chipbtn" type="button" aria-label="Sleep timer">☾</button><button id="mini-note" class="chipbtn mini-note" type="button" aria-label="Save what is being read to my notes" title="Save this to my notes">✎ Save</button></div></div>
 <div class="mini-btns"><button id="mini-prev" type="button" aria-label="Previous text">⏮</button><button id="mini-back" type="button" aria-label="Back one paragraph">↺</button><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-fwd" type="button" aria-label="Forward one paragraph">↻</button><button id="mini-next" type="button" aria-label="Next text">⏭</button><button id="mini-stop" type="button" aria-label="Stop">■</button></div></div>'''
     page('read.html', 'Read the Suttas Online | Vipassana Retreat UK', 'Read and listen to the Buddha\'s discourses online in Bhikkhu Sujato\'s public-domain translation.', rbody, 'library.html', 'lily-pond-mist', scripts=f'<script src="assets/reader.js?v={hashlib.md5(open(ROOT / "src" / "reader.js", "rb").read()).hexdigest()[:8]}"></script>', extra_head=reader_head)
 
@@ -1017,7 +1017,7 @@ def build_seo(arts):
 
 if __name__ == '__main__':
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
-    for f in ('site.css', 'site.js', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js'):
+    for f in ('site.css', 'site.js', 'notes.js', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
     (OUT / 'assets' / 'kokoro').mkdir(exist_ok=True); shutil.copy(SRC / 'kokoro' / 'kokoro.web.js', OUT / 'assets' / 'kokoro' / 'kokoro.web.js')
     ttsv = hashlib.md5((SRC / 'tts-worker.js').read_bytes() + (SRC / 'kokoro-worker.js').read_bytes()).hexdigest()[:8]
