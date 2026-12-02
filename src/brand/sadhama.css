@@ -25,9 +25,10 @@
 /* section dividers: 55 px of air either side */
 .entry-content .wp-block-separator{margin-top:var(--s6);margin-bottom:var(--s6)}
 
-/* cards: gaps 34, photos as golden rectangles (1.618 : 1) with 13 px corners */
+/* cards: gaps 34 */
 .entry-content .wp-block-columns{gap:var(--s5)}
-.entry-content .wp-block-columns .wp-block-image img{aspect-ratio:1.618/1;object-fit:cover;width:100%;border-radius:13px}
+/* photos keep their own shape (course covers and posters carry text that must not be cropped); soft 13 px corners */
+.entry-content .wp-block-columns .wp-block-image img{border-radius:13px}
 .entry-content .wp-block-column h3,.entry-content .wp-block-column h2{margin-top:var(--s4)}
 
 /* buttons: brand gradient, pill, 47 px tall */
