@@ -7,7 +7,7 @@
   // All segments are MP3, 24 kHz mono, 48 kbps CBR, so they join into one seamless track.
   // Durations are the exact encoded lengths (frames x 576 / 24000).
   const SEG = { gong1: 22.056, gong3: 36.048, soft: 16.056, sil10: 10.056, sil1: 1.056 };
-  const FILE = { gong1: 'gong1.mp3', gong3: 'gong3.mp3', soft: 'gong-soft.mp3', sil10: 'sil10.mp3', sil1: 'sil1.mp3' };
+  const FILE = { gong1: 'gong1.mp3', gong3: 'gong3.mp3', soft: 'gong-soft.mp3', sil10: 'room10.mp3', sil1: 'room1.mp3' };
   const GUIDED = window.MT_GUIDED || [];   // [{id, title, file, dur, blurb}] filled in when recordings are added
 
   const audio = $('mt-audio'), form = $('mt-form'), live = $('mt-live'), clock = $('mt-clock'), phase = $('mt-phase'), ring = $('mt-ring');
@@ -91,7 +91,7 @@
   const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
   async function begin() {
     // unlock audio inside the tap (iPhone), then build the track
-    audio.src = 'assets/gong/sil1.mp3'; audio.play().catch(() => {});
+    audio.src = 'assets/gong/room1.mp3'; audio.play().catch(() => {});
     $('mt-go').disabled = true; $('mt-go').textContent = 'Preparing…';
     try {
       plan = makePlan();

@@ -957,7 +957,7 @@ f'<div class="mt-row"><span class="mt-lbl">Settle in first</span><div class="mt-
            "description": "Free online meditation timer with a deep Burmese gong, interval gongs, silent or guided loving-kindness sessions. Works with the screen off.", "publisher": ORG}]
     page('timer.html', 'Free Meditation Timer with Burmese Gong | Vipassana Retreat UK',
          'A free online meditation timer with a deep Burmese gong: choose your time, add soft interval gongs, or sit with a guided loving-kindness meditation. Works with your phone locked.',
-         body, 'timer.html', 'fb-golden-sunrise', ld, scripts=f'<script>window.MT_GUIDED={json.dumps(GUIDED)};</script><script src="assets/timer.js"></script>', extra_head=TIMER_HEAD)
+         body, 'timer.html', 'fb-golden-sunrise', ld, scripts=f'<script>window.MT_GUIDED={json.dumps(GUIDED)};</script><script src="assets/timer.js?v=2"></script>', extra_head=TIMER_HEAD)
 
 # ---------- loving-kindness course ----------
 COURSE = [
