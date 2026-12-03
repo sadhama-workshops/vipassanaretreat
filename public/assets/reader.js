@@ -1,4 +1,5 @@
 {
+  const LIBV = '20261203'; // bump when the library texts are rebuilt
   const $ = id => document.getElementById(id);
   const text = $('text'), chapterSel = $('chapter'), suttasEl = $('suttas'), playBtn = $('play'), stopBtn = $('stop'),
         rateSel = $('rate'), voiceSel = $('voice'), status = $('status'), note = $('tts-note'), audio = $('player');
@@ -198,7 +199,7 @@
 
   async function openBook(b, chunkId, blockIdx) {
     if (!book || book.slug !== b.slug) {
-      book = b; toc = (await (await fetch(`library/${b.slug}/index.json`)).json()).toc;
+      book = b; toc = (await (await fetch(`library/${b.slug}/index.json?v=${LIBV}`)).json()).toc;
       $('bookTitle').textContent = `${b.title}: ${b.en}`;
       $('bookSub').textContent = b.blurb;
       $('crumb').textContent = b.title;
@@ -213,7 +214,7 @@
   async function openChunk(id, blockIdx) {
     chunk = toc.find(c => c.id === id); chapterSel.value = id;
     text.innerHTML = '<p class="muted">Loading…</p>';
-    const data = await (await fetch(`library/${book.slug}/${id}.json`)).json();
+    const data = await (await fetch(`library/${book.slug}/${id}.json?v=${LIBV}`)).json();
     text.innerHTML = data.html; // generated at build time from the translation, text already escaped
     // ♡ on each text, kept in the same favourites list as the app
     const favs = () => jget('sad-favs') || [];
@@ -240,7 +241,7 @@
       if (blockIdx == null && lp && lp.slug === book.slug && lp.chunk === id && lp.n === segs.length && segs[lp.s] && segs[lp.s].b === saved) si = lp.s;
       mark(false); blocks[segs[si].b]?.scrollIntoView({block: 'center'}); }
     else window.scrollTo({top: 0});
-    setStatus(`${chunk.suttas.length} texts in this chapter`);
+    setStatus(chunk.suttas.length === 1 ? "One text in this chapter" : `${chunk.suttas.length} texts in this chapter`);
     setTimeout(markNoted, 0);
   }
 
@@ -633,7 +634,7 @@
   window.addEventListener('pagehide', () => { if (playing && isNat()) rebatch(); });
   window.addEventListener('pagehide', savePos);
 
-  fetch('library/catalog.json').then(r => r.json()).then(async c => {
+  fetch('library/catalog.json?v=' + LIBV).then(r => r.json()).then(async c => {
     CAT = c;
     let [b, rest, sid] = parseHash();
     const last = jget('rv-last');

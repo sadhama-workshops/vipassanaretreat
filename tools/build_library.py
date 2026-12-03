@@ -57,6 +57,26 @@ VB = dict(pj='Expulsion (Pārājika)', ss='Suspension (Saṅghādisesa)', ay='Un
 def natkey(p):
     return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', p.name)]
 
+def seg_html(v):
+    """Escape a translation segment, then keep the few inline tags SuttaCentral uses inside the text:
+    <j> = a line break inside a verse line, <b>/<em> = emphasis, <i lang='pi'> = a Pali word. Links are dropped (text kept)."""
+    v = re.sub(r'<a\b[^>]*>|</a>', '', v)
+    v = re.sub(r' {2,}', ' ', v)
+    e = html.escape(v)
+    e = re.sub(r'—\s*&lt;j&gt;\s*', '—<br/>', e)
+    e = re.sub(r'\s*&lt;j&gt;\s*', ' <br/>', e)
+    e = re.sub(r'&lt;(/?)(b|em|strong)&gt;', r'<\1\2>', e)
+    e = re.sub(r"&lt;i lang=&#x27;pi&#x27;(?: translate=&#x27;no&#x27;)?&gt;(.*?)&lt;/i&gt;", r'<i lang="pi" translate="no">\1</i>', e)
+    return e
+
+def tidy(t):
+    """Old scanned translations (Kern's Lotus Sutra): restore missing spaces after punctuation and verse numbers, collapse double spaces."""
+    t = t.replace('everlasti.ngly', 'everlastingly')
+    t = re.sub(r'(?<=[a-z\u00c0-\u024f])([,;:])(?=[A-Za-z])', r'\1 ', t)
+    t = re.sub(r'(?<=\b\d)\.(?=[A-Z])|(?<=\d\d)\.(?=[A-Z])', '. ', t)
+    t = re.sub(r'(?<=[a-z])([.!?])(?=[A-Z][a-z])', r'\1 ', t)
+    return re.sub(r' {2,}', ' ', t).strip()
+
 def segments(tfile):
     tr = json.load(open(tfile))
     sid = tfile.name.split('_')[0]
@@ -65,9 +85,11 @@ def segments(tfile):
     parts = []
     for k, v in tr.items():
         tmpl = hm.get(k, '{}')
-        parts.append(tmpl.replace('{}', html.escape(v)))
+        parts.append(tmpl.replace('{}', seg_html(v)))
     body = ''.join(parts)
-    body = re.sub(r'<article[^>]*>|</article>', '', body)
+    for _ in range(3):   # untranslated segments leave empty lines, headings and verse blocks behind
+        body = re.sub(r"<span class='verse-line'>\s*</span>|<h\d[^>]*>\s*</h\d>|<li[^>]*>\s*</li>|<p[^>]*>\s*</p>|<blockquote[^>]*>\s*</blockquote>|<ul>\s*</ul>", '', body)
+    body = re.sub(r"<p class='endsutta'>\s*</p>", '', body)
     body = re.sub(r"=''([^'])", r"='\1", body)
     body = re.sub(r"(class='[^']*')'", r'\1', body)
     title = ''
@@ -187,6 +209,7 @@ for b in EXTRA:
         label = f"Chapter {c['ch']}" + (f" · {name}" if name else '')
         parts = [f"<header><ul><li class='division'>The Lotus Sutra</li></ul><h1 class='sutta-title'>{html.escape(label)}</h1></header>"]
         for tag, t in bl[k+2 if name else k+1:]:
+            t = tidy(t)
             parts.append(f"<h2>{html.escape(t)}</h2>" if tag != 'p' else f"<p>{html.escape(t)}</p>")
         body = f"<section id='{sid}'>{''.join(parts)}</section>"
         json.dump({'label': label, 'html': body}, open(bdir / f'{cid}.json', 'w'), ensure_ascii=False, separators=(',', ':'))

@@ -13,31 +13,22 @@ The Chapter on What Occupies the Mind
 So I have heard. At one time the Buddha was staying near Sāvatthī in Jeta’s Grove, Anāthapiṇḍika’s monastery. There the Buddha addressed the mendicants, “Mendicants!” 
 “Venerable sir,” they replied. The Buddha said this: 
 “Mendicants, I do not see a single sight that occupies a man’s mind like the sight of a woman. The sight of a woman occupies a man’s mind.” 
-
 2 
 “Mendicants, I do not see a single sound that occupies a man’s mind like the sound of a woman. The sound of a woman occupies a man’s mind.” 
-
 3 
 “Mendicants, I do not see a single smell that occupies a man’s mind like the smell of a woman. The smell of a woman occupies a man’s mind.” 
-
 4 
 “Mendicants, I do not see a single taste that occupies a man’s mind like the taste of a woman. The taste of a woman occupies a man’s mind.” 
-
 5 
 “Mendicants, I do not see a single touch that occupies a man’s mind like the touch of a woman. The touch of a woman occupies a man’s mind.” 
-
 6 
 “Mendicants, I do not see a single sight that occupies a woman’s mind like the sight of a man. The sight of a man occupies a woman’s mind.” 
-
 7 
 “Mendicants, I do not see a single sound that occupies a woman’s mind like the sound of a man. The sound of a man occupies a woman’s mind.” 
-
 8 
 “Mendicants, I do not see a single smell that occupies a woman’s mind like the smell of a man. The smell of a man occupies a woman’s mind.” 
-
 9 
 “Mendicants, I do not see a single taste that occupies a woman’s mind like the taste of a man. The taste of a man occupies a woman’s mind.” 
-
 10 
 “Mendicants, I do not see a single touch that occupies a woman’s mind like the touch of a man. The touch of a man occupies a woman’s mind.” 
 
@@ -46,31 +37,22 @@ The Chapter on Giving Up the Hindrances
 
 11 
 “Mendicants, I do not see a single thing that gives rise to sensual desire, or, when it has arisen, makes it increase and grow like the feature of beauty. When you apply the mind irrationally to the feature of beauty, sensual desire arises, and once arisen it increases and grows.” 
-
 12 
 “Mendicants, I do not see a single thing that gives rise to ill will, or, when it has arisen, makes it increase and grow like the feature of aversion. When you apply the mind irrationally to the feature of aversion, ill will arises, and once arisen it increases and grows.” 
-
 13 
 “Mendicants, I do not see a single thing that gives rise to dullness and drowsiness, or, when they have arisen, makes them increase and grow like discontent, sloth, yawning, sleepiness after eating, and mental sluggishness. When you have a sluggish mind, dullness and drowsiness arise, and once arisen they increase and grow.” 
-
 14 
 “Mendicants, I do not see a single thing that gives rise to restlessness and remorse, or, when they have arisen, makes them increase and grow like an unsettled mind. When your mind is unsettled, restlessness and remorse arise, and once arisen they increase and grow.” 
-
 15 
 “Mendicants, I do not see a single thing that gives rise to doubt, or, when it has arisen, makes it increase and grow like irrational application of mind. When you apply the mind irrationally, doubt arises, and once arisen it increases and grows.” 
-
 16 
 “Mendicants, I do not see a single thing that prevents sensual desire from arising, or, when it has arisen, gives it up like the feature of ugliness. When you apply the mind rationally to the feature of ugliness, sensual desire does not arise, or, if it has already arisen, it’s given up.” 
-
 17 
 “Mendicants, I do not see a single thing that prevents ill will from arising, or, when it has arisen, gives it up like the heart’s release by love. When you apply the mind rationally to the heart’s release by love, ill will does not arise, or, if it has already arisen, it’s given up.” 
-
 18 
 “Mendicants, I do not see a single thing that prevents dullness and drowsiness from arising, or, when they have arisen, gives them up like the elements of initiative, persistence, and vigor. When you’re energetic, dullness and drowsiness do not arise, or, if they’ve already arisen, they’re given up.” 
-
 19 
 “Mendicants, I do not see a single thing that prevents restlessness and remorse from arising, or, when they have arisen, gives them up like a settled mind. When the mind is settled, restlessness and remorse do not arise, or, if they’ve already arisen, they’re given up.” 
-
 20 
 “Mendicants, I do not see a single thing that prevents doubt from arising, or, when it has arisen, gives it up like rational application of mind. When you apply the mind rationally, doubt does not arise, or, if it’s already arisen, it’s given up.” 
 
@@ -79,31 +61,22 @@ The Chapter on the Unworkable
 
 21 
 “Mendicants, I do not see a single thing that is so unworkable as this mind that is not developed. An undeveloped mind is unworkable.” 
-
 22 
 “Mendicants, I do not see a single thing that is so workable as this mind that is developed A developed mind is workable.” 
-
 23 
 “Mendicants, I do not see a single thing that is so very harmful as this mind that is not developed. An undeveloped mind is very harmful.” 
-
 24 
 “Mendicants, I do not see a single thing that is so very beneficial as this mind that is developed. A developed mind is very beneficial.” 
-
 25 
 “Mendicants, I do not see a single thing that is so very harmful as this mind that is not developed or manifested. An undeveloped and unmanifested mind is very harmful.” 
-
 26 
 “Mendicants, I do not see a single thing that is so very beneficial as this mind that is developed and manifested. A developed and manifested mind is very beneficial.” 
-
 27 
 “Mendicants, I do not see a single thing that is so very harmful as this mind that is not developed and cultivated. An undeveloped and uncultivated mind is very harmful.” 
-
 28 
 “Mendicants, I do not see a single thing that is so very beneficial as this mind that is developed and cultivated. A developed and cultivated mind is very beneficial.” 
-
 29 
 “Mendicants, I do not see a single thing that brings such suffering as this mind that is not developed and cultivated. An undeveloped and uncultivated mind brings suffering.” 
-
 30 
 “Mendicants, I do not see a single thing that brings such happiness as this mind that is developed and cultivated. A developed and cultivated mind brings happiness.” 
 
@@ -112,31 +85,22 @@ The Chapter on the Untamed
 
 31 
 “Mendicants, I do not see a single thing that is so very harmful as this mind that is not tamed. An untamed mind is very harmful.” 
-
 32 
 “Mendicants, I do not see a single thing that is so very beneficial as this mind that is tamed. A tamed mind is very beneficial.” 
-
 33 
 “Mendicants, I do not see a single thing that is so very harmful as this mind that is not guarded. An unguarded mind is very harmful.” 
-
 34 
 “Mendicants, I do not see a single thing that is so very beneficial as this mind that is guarded. A guarded mind is very beneficial.” 
-
 35 
 “Mendicants, I do not see a single thing that is so very harmful as this mind that is not protected. An unprotected mind is very harmful.” 
-
 36 
 “Mendicants, I do not see a single thing that is so very beneficial as this mind that is protected. A protected mind is very beneficial.” 
-
 37 
 “Mendicants, I do not see a single thing that is so very harmful as this mind that is not restrained. An unrestrained mind is very harmful.” 
-
 38 
 “Mendicants, I do not see a single thing that is so very beneficial as this mind that is restrained. A restrained mind is very beneficial.” 
-
 39 
 “Mendicants, I do not see a single thing that is so very harmful as this mind that is not tamed, guarded, protected, and restrained. An untamed, unguarded, unprotected, and unrestrained mind is very harmful.” 
-
 40 
 “Mendicants, I do not see a single thing that is so very beneficial as this mind that is tamed, guarded, protected, and restrained. A tamed, guarded, protected, and restrained mind is very beneficial.” 
 
@@ -145,31 +109,22 @@ The Chapter on a Spike
 
 41 
 “Mendicants, suppose a spike of rice or barley was pointing the wrong way. If you trod on it with hand or foot, it is impossible for it to break the skin and produce blood. Why is that? Because the spike is pointing the wrong way. In the same way, it is quite impossible for a mendicant whose mind is pointing the wrong way to break ignorance, produce knowledge, and realize extinguishment. Why is that? Because their mind is pointing the wrong way.” 
-
 42 
 “Mendicants, suppose a spike of rice or barley was pointing the right way. If you trod on it with hand or foot, it’s possible it may break the skin and produce blood. Why is that? Because the spike is pointing the right way. In the same way, it is quite possible for a mendicant whose mind is pointing the right way to break ignorance, produce knowledge, and realize extinguishment. Why is that? Because the mind is pointing the right way.” 
-
 43 
 “Mendicants, when I’ve comprehended the mind of an individual whose mind is corrupted, I understand: ‘If this individual were to die right now, they would be placed in hell as if delivered there.’ Why is that? Because their mind is corrupted. Corruption of mind is the reason why some sentient beings, when their body breaks up, after death, are reborn in a place of loss, a bad place, the underworld, hell.” 
-
 44 
 “Mendicants, when I’ve comprehended the mind of an individual whose mind is pure, I understand: ‘If this individual were to die right now, they would be placed in heaven as if delivered there.’ Why is that? Because their mind is pure. Purity of mind is the reason why some sentient beings, when their body breaks up, after death, are reborn in a good place, a heavenly realm.” 
-
 45 
 “Suppose, mendicants, there was a lake that was cloudy, murky, and muddy. A person with clear eyes standing on the bank would not see the clams and mussels, pebbles and gravel, and schools of fish swimming about or staying still. Why is that? Because the water is clouded. In the same way, that a mendicant whose mind is clouded would know what’s for their own good, the good of another, or the good of both; or that they would realize any superhuman distinction in knowledge and vision worthy of the noble ones: this is quite impossible. Why is that? Because their mind is clouded.” 
-
 46 
 “Suppose, mendicants, there was a lake that was transparent, clear, and unclouded. A person with clear eyes standing on the bank would see the clams and mussels, pebbles and gravel, and schools of fish swimming about or staying still. Why is that? Because the water is unclouded. In the same way, that a mendicant whose mind is not clouded would know what’s for their own good, the good of another, or the good of both; or that they would realize any superhuman distinction in knowledge and vision worthy of the noble ones: this is quite possible. Why is that? Because their mind is unclouded.” 
-
 47 
 “Just as, mendicants, the sandan is said to be the best kind of tree in terms of its pliability and workability, so too, I do not see a single thing that’s as pliable and workable as this mind that is developed and cultivated. A mind that is developed and cultivated is pliable and workable.” 
-
 48 
 “Mendicants, I do not see a single thing that’s as quick to change as this mind. So much so that it’s not easy to give a simile for how quickly the mind changes.” 
-
 49 
 “This mind, mendicants, is radiant. But it’s corrupted by visiting corruptions.” 
-
 50 
 “This mind, mendicants, is radiant. And it is freed from visiting corruptions.” 
 
@@ -178,31 +133,22 @@ The Chapter on a Finger-Snap
 
 51 
 “This mind, mendicants, is radiant. But it is corrupted by visiting corruptions. An unlearned ordinary person does not truly understand this. So I say that the unlearned ordinary person has no development of the mind.” 
-
 52 
 “This mind, mendicants, is radiant. And it is freed from visiting corruptions. A learned noble disciple truly understands this. So I say that the learned noble disciple has development of the mind.” 
-
 53 
 “If, mendicants, a mendicant cultivates a mind of love even as long as a finger-snap, they’re called a mendicant who does not lack absorption, who follows the Teacher’s instructions, who responds to advice, and who does not eat the country’s alms in vain. How much more so those who make much of it!” 
-
 54 
 “If, mendicants, a mendicant develops a mind of love even as long as a finger-snap, they’re called a mendicant who does not lack absorption, who follows the Teacher’s instructions, who responds to advice, and who does not eat the country’s alms in vain. How much more so those who make much of it!” 
-
 55 
 “If, mendicants, a mendicant focuses on a mind of love even as long as a finger-snap, they’re called a mendicant who does not lack absorption, who follows the Teacher’s instructions, who responds to advice, and who does not eat the country’s alms in vain. How much more so those who make much of it!” 
-
 56 
 “Mendicants, intention is the leader of all things whatsoever that are unskillful, part of the unskillful, on the side of the unskillful. Intention is the first of those things to arise, and unskillful things follow right behind.” 
-
 57 
 “Mendicants, intention is the leader of all things whatsoever that are skillful, part of the skillful, on the side of the skillful. Intention is the first of those things to arise, and skillful things follow right behind.” 
-
 58 
 “Mendicants, I do not see a single thing that gives rise to unskillful qualities, or makes skillful qualities decline like negligence. When you’re negligent, unskillful qualities arise and skillful qualities decline.” 
-
 59 
 “Mendicants, I do not see a single thing that gives rise to skillful qualities, or makes unskillful qualities decline like diligence. When you’re diligent, skillful qualities arise and unskillful qualities decline.” 
-
 60 
 “Mendicants, I do not see a single thing that gives rise to unskillful qualities, or makes skillful qualities decline like laziness. When you’re lazy, unskillful qualities arise and skillful qualities decline.” 
 
@@ -211,31 +157,22 @@ The Chapter on Arousing Energy
 
 61 
 “Mendicants, I do not see a single thing that gives rise to skillful qualities, or makes unskillful qualities decline like arousing energy. When you’re energetic, skillful qualities arise and unskillful qualities decline.” 
-
 62 
 “Mendicants, I do not see a single thing that gives rise to unskillful qualities, or makes skillful qualities decline like having many wishes. When you have many wishes, unskillful qualities arise and skillful qualities decline.” 
-
 63 
 “Mendicants, I do not see a single thing that gives rise to skillful qualities, or makes unskillful qualities decline like having few wishes. When you have few wishes, skillful qualities arise and unskillful qualities decline.” 
-
 64 
 “Mendicants, I do not see a single thing that gives rise to unskillful qualities, or makes skillful qualities decline like lack of contentment. When you lack contentment, unskillful qualities arise and skillful qualities decline.” 
-
 65 
 “Mendicants, I do not see a single thing that gives rise to skillful qualities, or makes unskillful qualities decline like contentment. When you’re contented, skillful qualities arise and unskillful qualities decline.” 
-
 66 
 “Mendicants, I do not see a single thing that gives rise to unskillful qualities, or makes skillful qualities decline like irrational application of mind. When you apply the mind irrationally, unskillful qualities arise and skillful qualities decline.” 
-
 67 
 “Mendicants, I do not see a single thing that gives rise to skillful qualities, or makes unskillful qualities decline like rational application of mind. When you apply the mind rationally, skillful qualities arise and unskillful qualities decline.” 
-
 68 
 “Mendicants, I do not see a single thing that gives rise to unskillful qualities, or makes skillful qualities decline like lack of situational awareness. When you lack situational awareness, unskillful qualities arise and skillful qualities decline.” 
-
 69 
 “Mendicants, I do not see a single thing that gives rise to skillful qualities, or makes unskillful qualities decline like situational awareness. When you have situational awareness, skillful qualities arise and unskillful qualities decline.” 
-
 70 
 “Mendicants, I do not see a single thing that gives rise to unskillful qualities, or makes skillful qualities decline like bad friends. When you have bad friends, unskillful qualities arise and skillful qualities decline.” 
 
@@ -244,36 +181,26 @@ The Chapter on Good Friends
 
 71 
 “Mendicants, I do not see a single thing that gives rise to skillful qualities, or makes unskillful qualities decline like good friends. When you have good friends, skillful qualities arise and unskillful qualities decline.” 
-
 72 
 “Mendicants, I do not see a single thing that gives rise to unskillful qualities, or makes skillful qualities decline like pursuing bad habits and not good habits. When you pursue bad habits and not good habits, unskillful qualities arise and skillful qualities decline.” 
-
 73 
 “Mendicants, I do not see a single thing that gives rise to skillful qualities, or makes unskillful qualities decline like pursuing good habits and not bad habits. When you pursue good habits and not bad habits, skillful qualities arise and unskillful qualities decline.” 
-
 74 
 “Mendicants, I do not see a single thing that prevents the awakening factors from arising, or, if they’ve already arisen, prevents them from being fully developed like irrational application of mind. When you apply the mind irrationally, the awakening factors don’t arise, or, if they’ve already arisen, they’re not fully developed.” 
-
 75 
 “Mendicants, I do not see a single thing that gives rise to the awakening factors, or, if they’ve already arisen, fully develops them like rational application of mind. When you apply the mind rationally, the awakening factors arise, or, if they’ve already arisen, they’re fully developed.” 
-
 76 
 “Loss of relatives, mendicants, is a small thing. Wisdom is the worst thing to lose.” 
-
 77 
 “Growth of relatives, mendicants, is a small thing. Wisdom is the best thing to grow. 
 So you should train like this: ‘We will grow in wisdom.’ That’s how you should train.” 
-
 78 
 “Loss of wealth, mendicants, is a small thing. Wisdom is the worst thing to lose.” 
-
 79 
 “Growth of wealth, mendicants, is a small thing. Wisdom is the best thing to grow. 
 So you should train like this: ‘We will grow in wisdom.’ That’s how you should train.” 
-
 80 
 “Loss of fame, mendicants, is a small thing. Wisdom is the worst thing to lose.” 
-
 81 
 “Growth of fame, mendicants, is a small thing. Wisdom is the best thing to grow. 
 So you should train like this: ‘We will grow in wisdom.’ That’s how you should train.” 
@@ -283,49 +210,34 @@ The Chapter on Negligence
 
 82 
 “Mendicants, I do not see a single thing that is so very harmful as negligence. Negligence is very harmful.” 
-
 83 
 “Mendicants, I do not see a single thing that is so very beneficial as diligence. Diligence is very beneficial.” 
-
 84 
 “Mendicants, I do not see a single thing that is so very harmful as laziness. Laziness is very harmful.” 
-
 85 
 “Mendicants, I do not see a single thing that is so very beneficial as arousing energy. Arousing energy is very beneficial.” 
-
 86 
 “Mendicants, I do not see a single thing that is so very harmful as having many wishes. Having many wishes is very harmful.” 
-
 87 
 “Mendicants, I do not see a single thing that is so very beneficial as having few wishes. Having few wishes is very beneficial.” 
-
 88 
 “Mendicants, I do not see a single thing that is so very harmful as lack of contentment. Lack of contentment is very harmful.” 
-
 89 
 “Mendicants, I do not see a single thing that is so very beneficial as contentment. Contentment is very beneficial.” 
-
 90 
 “Mendicants, I do not see a single thing that is so very harmful as irrational application of mind. Irrational application of mind is very harmful.” 
-
 91 
 “Mendicants, I do not see a single thing that is so very beneficial as rational application of mind. Rational application of mind is very beneficial.” 
-
 92 
 “Mendicants, I do not see a single thing that is so very harmful as lack of situational awareness. Lack of situational awareness is very harmful.” 
-
 93 
 “Mendicants, I do not see a single thing that is so very beneficial as situational awareness. Situational awareness is very beneficial.” 
-
 94 
 “Mendicants, I do not see a single thing that is so very harmful as bad friends. Bad friends are very harmful.” 
-
 95 
 “Mendicants, I do not see a single thing that is so very beneficial as good friends. Good friends are very beneficial.” 
-
 96 
 “Mendicants, I do not see a single thing that is so very harmful as pursuing bad habits and not good habits. Pursuing bad habits and not good habits is very harmful.” 
-
 97 
 “Mendicants, I do not see a single thing that is so very beneficial as pursuing good habits and not bad habits. Pursuing good habits and not bad habits is very beneficial.” 
 
@@ -334,54 +246,38 @@ The Chapter on Negligence (2nd)
 
 98 
 “Taking into account interior factors, mendicants, I do not see a single one that is so very harmful as negligence. Negligence is very harmful.” 
-
 99 
 “Taking into account interior factors, mendicants, I do not see a single one that is so very beneficial as diligence. Diligence is very beneficial.” 
-
 100 
 “Taking into account interior factors, mendicants, I do not see a single one that is so very harmful as laziness. Laziness is very harmful.” 
-
 101 
 “Taking into account interior factors, mendicants, I do not see a single one that is so very beneficial as arousing energy. Arousing energy is very beneficial.” 
-
 102–109 
 “Taking into account interior factors, mendicants, I do not see a single one that is so very harmful as having many wishes … having few wishes … lack of contentment … contentment … irrational application of mind … rational application of mind … lack of situational awareness … situational awareness …” 
 110 
 “Taking into account exterior factors, mendicants, I do not see a single one that is so very harmful as bad friends. Bad friends are very harmful.” 
-
 111 
 “Taking into account exterior factors, mendicants, I do not see a single one that is so very beneficial as good friends. Good friends are very beneficial.” 
-
 112 
 “Taking into account interior factors, mendicants, I do not see a single one that is so very harmful as pursuing bad habits and not good habits. Pursuing bad habits and not good habits is very harmful.” 
-
 113 
 “Taking into account interior factors, mendicants, I do not see a single one that is so very beneficial as pursuing good habits and not bad habits. Pursuing good habits and not bad habits is very beneficial.” 
-
 114 
 “Mendicants, I do not see a single thing that leads to the decline and disappearance of the true teaching like negligence. Negligence leads to the decline and disappearance of the true teaching.” 
-
 115 
 “Mendicants, I do not see a single thing that leads to the continuation, persistence, and enduring of the true teaching like diligence. Diligence leads to the continuation, persistence, and enduring of the true teaching.” 
-
 116 
 “Mendicants, I do not see a single thing that leads to the decline and disappearance of the true teaching like laziness. Laziness leads to the decline and disappearance of the true teaching.” 
-
 117 
 “Mendicants, I do not see a single thing that leads to the continuation, persistence, and enduring of the true teaching like arousing energy. Arousing energy leads to the continuation, persistence, and enduring of the true teaching.” 
-
 118–128 
 “Mendicants, I do not see a single thing that leads to the decline and disappearance of the true teaching like having many wishes … having few wishes … lack of contentment … contentment … irrational application of mind … rational application of mind … lack of situational awareness … situational awareness … bad friends … good friends … pursuing bad habits and not good habits. Pursuing bad habits and not good habits leads to the decline and disappearance of the true teaching.” 
-
 129 
 “Mendicants, I do not see a single thing that leads to the continuation, persistence, and enduring of the true teaching like pursuing good habits and not bad habits. Pursuing good habits and not bad habits leads to the continuation, persistence, and enduring of the true teaching” 
-
 130 
 “Mendicants, those mendicants who explain what is not the teaching as the teaching are acting for the detriment and unhappiness of the people, against the people, for the harm, detriment, and suffering of gods and humans. They brim with much wickedness and make the true teaching disappear.” 
-
 131 
 “Mendicants, those mendicants who explain what is the teaching as not the teaching are acting for the detriment and unhappiness of the people, against the people, for the harm, detriment, and suffering of gods and humans. They brim with much wickedness and make the true teaching disappear.” 
-
 132–139 
 “Those mendicants who explain what is not found in the monastic law as found in the monastic law … what is found in the monastic law as not found in the monastic law … what was not spoken and stated by the Realized One as spoken and stated by the Realized One … what was spoken and stated by the Realized One as not spoken and stated by the Realized One … what was not practiced by the Realized One as practiced by the Realized One … what was practiced by the Realized One as not practiced by the Realized One … what was not prescribed by the Realized One as prescribed by the Realized One … what was prescribed by the Realized One as not prescribed by the Realized One are acting for the detriment and unhappiness of the people, against the people, for the harm, detriment, and suffering of gods and humans. They brim with much wickedness and make the true teaching disappear.” 
 
@@ -390,10 +286,8 @@ The Chapter on Not the Teaching
 
 140 
 “Mendicants, those mendicants who explain what is not the teaching as not the teaching are acting for the welfare and happiness of the people, for the people, for the benefit, welfare, and happiness of gods and humans. They brim with much merit and make the true teaching continue.” 
-
 141 
 “Mendicants, those mendicants who explain what is the teaching as the teaching are acting for the welfare and happiness of the people, for the people, for the benefit, welfare, and happiness of gods and humans. They brim with much merit and make the true teaching continue.” 
-
 142–149 
 “Those mendicants who explain what is not found in the monastic law as not found in the monastic law … what is found in the monastic law as found in the monastic law … what was not spoken and stated by the Realized One as not spoken and stated by the Realized One … what was spoken and stated by the Realized One as spoken and stated by the Realized One … what was not practiced by the Realized One as not practiced by the Realized One … what was practiced by the Realized One as practiced by the Realized One … what was not prescribed by the Realized One as not prescribed by the Realized One … what was prescribed by the Realized One as prescribed by the Realized One … are acting for the welfare and happiness of the people, for the people, for the benefit, welfare, and happiness of gods and humans. They brim with much merit and make the true teaching continue.” 
 
@@ -402,19 +296,14 @@ The Chapter on Non-offense
 
 150 
 “Mendicants, those mendicants who explain a non-offense as an offense are acting for the detriment and unhappiness of the people, against the people, for the harm, detriment, and suffering of gods and humans. They brim with much wickedness and make the true teaching disappear.” 
-
 151 
 “Mendicants, those mendicants who explain an offense as a non-offense are acting for the detriment and unhappiness of the people, against the people, for the harm, detriment, and suffering of gods and humans. Those mendicants brim with much wickedness and make the true teaching disappear.” 
-
 152–159 
 “Those mendicants who explain a light offense as a heavy offense … a heavy offense as a light offense … a grave offense as a minor offense … a minor offense as a grave offense … a curable offense as an incurable offense … an incurable offense as a curable offense … an offense requiring amends as an offense not requiring amends … an offense not requiring amends as an offense requiring amends are acting for the detriment and unhappiness of the people, against the people, for the harm, detriment, and suffering of gods and humans. Those mendicants brim with much wickedness and make the true teaching disappear.” 
-
 160 
 “Mendicants, those mendicants who explain a non-offense as a non-offense are acting for the welfare and happiness of the people, for the people, for the benefit, welfare, and happiness of gods and humans. They brim with much merit and make the true teaching continue.” 
-
 161 
 “Mendicants, those mendicants who explain an offense as an offense are acting for the welfare and happiness of the people, for the people, for the benefit, welfare, and happiness of gods and humans. They brim with much merit and make the true teaching continue.” 
-
 162–169 
 “Those mendicants who explain a light offense as a light offense … a heavy offense as a heavy offense … a grave offense as a grave offense … a minor offense as a minor offense … a curable offense as a curable offense … an incurable offense as an incurable offense … an offense requiring amends as an offense requiring amends … an offense not requiring amends as an offense requiring amends are acting for the welfare and happiness of the people, for the people, for the benefit, welfare, and happiness of gods and humans. They brim with much merit and make the true teaching continue.” 
 
@@ -834,9 +723,7 @@ The Chapter on Freedom From Death
 “Mendicants, those who haven’t completely understood mindfulness of the body haven’t completely understood freedom from death. Those who have completely understood mindfulness of the body have completely understood freedom from death.” 
 627 
 “Mendicants, those who haven’t realized mindfulness of the body haven’t realized freedom from death. Those who have realized mindfulness of the body have realized freedom from death.” 
-
 That is what the Buddha said. Satisfied, the mendicants approved what the Buddha said. 
-
 The Book of the Ones is finished.
 
 ==== Book of the Twos ====
@@ -853,38 +740,29 @@ It occurs to them: ‘If I were to commit the kinds of bad deeds for which the k
 What is the fault to do with lives to come? It’s when someone reflects: ‘Bad conduct of body, speech, or mind has a bad, painful result in the next life. If I conduct myself badly, then, when my body breaks up, after death, won’t I be reborn in a place of loss, a bad place, the underworld, hell?’ Afraid of the fault to do with lives to come, they give up bad conduct by way of body, speech, and mind, and develop good conduct by way of body, speech, and mind, keeping themselves pure. This is called the fault to do with lives to come. 
 These are the two faults. 
 So you should train like this: ‘We will fear the fault apparent in this life, and we will fear the fault to do with lives to come. We will fear faults, seeing the danger in faults.’ That’s how you should train. If you fear faults, seeing the danger in faults, you can expect to be freed from all faults.” 
-
 2. Endeavor 
 “These two endeavors are challenging in the world. What two? The endeavor of laypeople staying in a home to provide robes, almsfood, lodgings, and medicines and supplies for the sick. And the endeavor of those gone forth from the lay life to homelessness to let go of all attachments. These are the two endeavors that are challenging in the world. 
 The better of these two endeavors is the effort to let go of all attachments. 
 So you should train like this: ‘We shall endeavor to let go of all attachments.’ That’s how you should train.” 
-
 3. Mortifying 
 “These two things, mendicants, are mortifying. What two? It’s when someone has done bad things and not done good things, by way of body, speech, and mind. Thinking, ‘I’ve done bad things by way of body, speech, and mind’, they’re mortified. Thinking, ‘I haven’t done good things by way of body, speech, and mind’, they’re mortified. These are the two things that are mortifying.” 
-
 4. Not Mortifying 
 “These two things, mendicants, are not mortifying. What two? It’s when someone has done good things and not done bad things, by way of body, speech, and mind. Thinking, ‘I’ve done good things by way of body, speech, and mind’, they’re not mortified. Thinking, ‘I haven’t done bad things by way of body, speech, and mind’, they’re not mortified. These are the two things that are not mortifying.” 
-
 5. Learned for Myself 
 “Mendicants, I have learned these two things for myself—to never be content with skillful qualities, and to never stop trying. 
 I never stopped trying, thinking: ‘Gladly, let only skin, sinews, and bones remain! Let the flesh and blood waste away in my body! I will not stop trying until I have achieved what is possible by human strength, energy, and vigor.’ 
 It was by diligence that I achieved awakening, and by diligence that I achieved the supreme sanctuary from the yoke. 
 If you too never stop trying, thinking: ‘Gladly, let only skin, sinews, and bones remain! Let the flesh and blood waste away in my body! I will not stop trying until I have achieved what is possible by human strength, energy, and vigor.’ You will soon realize the supreme culmination of the spiritual path in this very life. You will live having achieved with your own insight the goal for which gentlemen rightly go forth from the lay life to homelessness. 
 So you should train like this: ‘We will never stop trying, thinking: “Gladly, let only skin, sinews, and bones remain! Let the flesh and blood waste away in my body! I will not stop trying until I have achieved what is possible by human strength, energy, and vigor.”’ That’s how you should train.” 
-
 6. Fetters 
 “There are, mendicants, these two things. What two? Seeing things that tighten the fetters as gratifying, and seeing things that tighten the fetters as boring. When you keep seeing things that tighten the fetters as gratifying, you don’t give up greed, hate, and delusion. When these are not given up, you’re not freed from rebirth, old age, and death, from sorrow, lamentation, pain, sadness, and distress. You’re not freed from suffering, I say. 
 When you keep seeing things that tighten the fetters as boring, you give up greed, hate, and delusion. When these are given up, you’re freed from rebirth, old age, and death, from sorrow, lamentation, pain, sadness, and distress. You’re freed from suffering, I say. These are the two things.” 
-
 7. Dark 
 “These two things, mendicants, are dark. What two? Lack of conscience and prudence. These are the two things that are dark.” 
-
 8. Bright 
 “These two things, mendicants, are bright. What two? Conscience and prudence. These are the two things that are bright.” 
-
 9. Conduct 
 “These two bright things, mendicants, protect the world. What two? Conscience and prudence. If these two bright things did not protect the world, there would be no recognition of the status of mother, aunts, or wives and partners of tutors and respected people. The world would become dissolute, like goats and sheep, chickens and pigs, and hounds and jackals. But because the two bright things protect the world, there is recognition of the status of mother, aunts, and wives and partners of tutors and respected people.” 
-
 10. Entering the Rainy Season 
 “There are, mendicants, these two entries to the rainy season. What two? Earlier and later. These are the two entries to the rainy season.” 
 
@@ -1425,7 +1303,7 @@ The Chapter of Abbreviated Texts on Monastic Law
 “For two reasons the Realized One laid down training rules for his disciples. 
 What two? For the well-being and comfort of the Saṅgha … For keeping difficult individuals in check and for the comfort of good-hearted mendicants … For restraining defilements that affect this life and protecting against defilements that affect lives to come … For restraining threats to this life and protecting against threats to lives to come … For restraining faults that affect this life and protecting against faults that affect lives to come … For restraining hazards that affect this life and protecting against hazards that affect lives to come … For restraining unskillful qualities that affect this life and protecting against unskillful qualities that affect lives to come … Out of sympathy for laypeople and for breaking up factions of mendicants with corrupt wishes … For inspiring confidence in those without it, and increasing confidence in those who have it … For the continuation of the true teaching and the support of the training. These are the two reasons why the Realized One laid down training rules for his disciples.” 
 281–309 
-“For two reasons the Realized One laid down for his disciples the monastic code … the recitation of the monastic code … the suspension of the recitation of the monastic code … the invitation to admonish … the setting aside of the invitation to admonish … the disciplinary act of condemnation … placing under dependence … banishment … reconciliation … debarment … probation … being sent back to the beginning … penance … reinstatement … restoration … removal … ordination … an act with a motion … an act with a motion and one announcement … an act with a motion and three announcements … laying down what was not previously laid down … amending what was laid down … the settling of a disciplinary matter by the following methods: face-to-face … through recollection … because of past insanity … acting according to what has been admitted … majority decision … further penalty …  covering over as if with grass. 
+“For two reasons the Realized One laid down for his disciples the monastic code … the recitation of the monastic code … the suspension of the recitation of the monastic code … the invitation to admonish … the setting aside of the invitation to admonish … the disciplinary act of condemnation … placing under dependence … banishment … reconciliation … debarment … probation … being sent back to the beginning … penance … reinstatement … restoration … removal … ordination … an act with a motion … an act with a motion and one announcement … an act with a motion and three announcements … laying down what was not previously laid down … amending what was laid down … the settling of a disciplinary matter by the following methods: face-to-face … through recollection … because of past insanity … acting according to what has been admitted … majority decision … further penalty … covering over as if with grass. 
 What two? For the well-being and comfort of the Saṅgha … For keeping difficult individuals in check and for the comfort of good-hearted mendicants … For restraining defilements that affect this life and protecting against defilements that affect lives to come … For restraining threats to this life and protecting against threats to lives to come … For restraining faults that affect this life and protecting against faults that affect lives to come … For restraining hazards that affect this life and protecting against hazards that affect lives to come … For restraining unskillful qualities that affect this life and protecting against unskillful qualities that affect lives to come … Out of sympathy for laypeople and for breaking up factions of mendicants with corrupt wishes … For inspiring confidence in those without it, and increasing confidence in those who have it … For the continuation of the true teaching and the support of the training. 
 These are the two reasons why the Realized One laid down the settlement of a disciplinary matter by covering over with grass for his disciples.” 
 
@@ -1438,7 +1316,6 @@ The Chapter of Abbreviated Texts Beginning with Greed
 320–479 
 “Of hate … delusion … anger … acrimony … disdain … contempt … jealousy … stinginess … deceit … deviousness … obstinacy … aggression … conceit … arrogance … vanity … negligence … for insight … complete understanding … finishing … giving up … ending … vanishing … fading away … cessation … giving away … letting go … two things should be developed. What two? Serenity and discernment. For the letting go of negligence, these two things should be developed.” 
 That is what the Buddha said. Satisfied, the mendicants approved what the Buddha said. 
-
 The Book of the Twos is finished.
 
 ==== Book of the Threes ====
@@ -1724,7 +1601,8 @@ Who is the individual you shouldn’t associate with, accompany, or attend? It�
 Who is the individual you should associate with, accompany, and attend? It’s an individual who is similar in terms of ethics, immersion, and wisdom. You should associate with, accompany, and attend such an individual. Why is that? Thinking, ‘Since our ethical conduct is similar, we can discuss ethics, the conversation will flow, and we’ll both be at ease. Since our immersion is similar, we can discuss immersion, the conversation will flow, and we’ll both be at ease. Since our wisdom is similar, we can discuss wisdom, the conversation will flow, and we’ll both be at ease.’ That’s why you should associate with, accompany, and attend such an individual. 
 Who is the individual you should associate with, accompany, and attend with honor and respect? It’s an individual who is superior in terms of ethics, immersion, and wisdom. You should associate with, accompany, and attend such an individual with honor and respect. Why is that? Thinking, ‘I’ll fulfill the entire spectrum of ethical conduct I haven’t yet fulfilled, or support with wisdom in every situation the ethical conduct I’ve already fulfilled. I’ll fulfill the entire spectrum of immersion I haven’t yet fulfilled, or support with wisdom in every situation the immersion I’ve already fulfilled. I’ll fulfill the entire spectrum of wisdom I haven’t yet fulfilled, or support with wisdom in every situation the wisdom I’ve already fulfilled.’ That’s why you should associate with, accompany, and attend this individual with honor and respect. 
 These are the three individuals found in the world. 
-A man who associates with an inferior goes downhill, but associating with an equal, you’ll never decline; following the best, you’ll quickly rise up, so you should keep company <j>with people better than you.” 
+A man who associates with an inferior goes downhill, but associating with an equal, you’ll never decline; following the best, you’ll quickly rise up, so you should keep company 
+with people better than you.” 
 
 Numbered Discourses 3.27 
 3. Individuals 
@@ -1735,7 +1613,8 @@ Who is the individual you should be disgusted by, and not associate with, accomp
 Who is the individual you should regard with equanimity, and not associate with, accompany, or attend? It’s an individual who is irritable and bad-tempered. Even when lightly criticized they lose their temper, becoming annoyed, hostile, and hard-hearted, and they display annoyance, hate, and bitterness. They’re like a festering sore, which, when you hit it with a stick or a stone, discharges even more. In the same way, someone is irritable and bad-tempered. They’re like a firebrand of pale-moon ebony, which, when you hit it with a stick or a stone, sizzles and crackles even more. In the same way, someone is irritable and bad-tempered. They’re like a sewer, which, when you stir it with a stick or a stone, stinks even more. In the same way, an individual is irritable and bad-tempered. Even when lightly criticized they lose their temper, becoming annoyed, hostile, and hard-hearted, and they display annoyance, hate, and bitterness. You should regard such an individual with equanimity, and you shouldn’t associate with, accompany, or attend them. Why is that? Thinking, ‘They might abuse or insult me, or do me harm.’ That’s why you should regard such an individual with equanimity, and you shouldn’t associate with, accompany, or attend them. 
 Who is the individual you should associate with, accompany, and attend? It’s an individual who is ethical, of good character. You should associate with, accompany, and attend such an individual. Why is that? Even if you don’t follow the example of such an individual, you still get a good reputation: ‘That individual has good friends, companions, and associates.’ That’s why you should associate with, accompany, and attend such an individual. 
 These are the three individuals found in the world. 
-A man who associates with an inferior goes downhill, but associating with an equal, you’ll never decline; following the best, you’ll quickly rise up, so you should keep company <j>with people better than you.” 
+A man who associates with an inferior goes downhill, but associating with an equal, you’ll never decline; following the best, you’ll quickly rise up, so you should keep company 
+with people better than you.” 
 
 Numbered Discourses 3.28 
 3. Individuals 
@@ -1789,7 +1668,8 @@ With Divinity
 ‘First tutors’ is a term for your parents. 
 ‘Worthy of offerings dedicated to the gods’ is a term for your parents. 
 Why is that? Parents are very helpful to their children, they raise them, nurture them, and show them the world. 
-Parents are said to be ‘divinity’ and ‘first tutors’, it’s said. They’re worthy of offerings dedicated to the gods <j>from their children, for they love their offspring. 
+Parents are said to be ‘divinity’ and ‘first tutors’, it’s said. They’re worthy of offerings dedicated to the gods 
+from their children, for they love their offspring. 
 Therefore an astute person would revere them and honor them with food and drink, clothes and bedding, anointing and bathing, and by washing their feet. 
 Because they look after their parents like this, in this life they’re praised by the astute, and they depart to rejoice in heaven.” 
 
@@ -1804,7 +1684,8 @@ Then Venerable Ānanda went up to the Buddha, bowed, sat down to one side, and s
 “Ānanda, it’s when a mendicant thinks: ‘This is peaceful; this is sublime—that is, the stilling of all activities, the letting go of all attachments, the ending of craving, fading away, cessation, extinguishment.’ 
 That’s how, Ānanda, a mendicant might gain a state of immersion such that there’s no I-making, mine-making, or underlying tendency to conceit for this conscious body; and no I-making, mine-making, or underlying tendency to conceit for externally for all signs; and that they’d live having achieved the freedom of heart and freedom by wisdom where I-making, mine-making, and the underlying tendency to conceit are no more. 
 And Ānanda, this is what I was referring to in ‘The Way to the Far Shore’, in ‘The Questions of Puṇṇaka’ when I said: 
-‘Having appraised the world high and low, there is nothing in the world that disturbs them. Peaceful, unclouded, untroubled, <j>with no need for hope—they’ve crossed over rebirth and old age, I declare.’” 
+‘Having appraised the world high and low, there is nothing in the world that disturbs them. Peaceful, unclouded, untroubled, 
+with no need for hope—they’ve crossed over rebirth and old age, I declare.’” 
 
 Numbered Discourses 3.33 
 4. Messengers of the Gods 
@@ -1969,7 +1850,9 @@ And what, mendicants, is putting the teaching in charge? It’s when a mendicant
 These are the three things to put in charge. 
 There’s no privacy in the world, for someone who does bad deeds. You’ll know for yourself, whether you’ve lied or told the truth. 
 When you witness your good self, you despise it; while you disguise your bad self inside yourself. 
-The gods and the Realized One see the fool who lives unjustly in the world. So with yourself in charge, live mindfully; with the world in charge, <j>be alert and practice absorption; with the teaching in charge, <j>live in line with that teaching: a sage who tries for the truth doesn’t deteriorate. 
+The gods and the Realized One see the fool who lives unjustly in the world. So with yourself in charge, live mindfully; with the world in charge, 
+be alert and practice absorption; with the teaching in charge, 
+live in line with that teaching: a sage who tries for the truth doesn’t deteriorate. 
 Māra’s conquered; the terminator’s overcome: one who strives reaches the end of rebirth. Unaffected, intelligent, knowing the world—that sage is determined by nothing at all.” 
 
 Numbered Discourses 3.41 
@@ -2017,7 +1900,6 @@ Numbered Discourses 3.47
 Characteristics of the Conditioned 
 
 “Mendicants, the conditioned has these three characteristics. What three? Arising is evident, vanishing is evident, and change while persisting is evident. These are the three characteristics of the conditioned.” 
-
 Characteristics of the Unconditioned 
 “The unconditioned has these three characteristics. What three? No arising is evident, no vanishing is evident, and no change while persisting is evident. These are the three characteristics of the unconditioned.” 
 
@@ -2142,7 +2024,8 @@ Cows may be black or white, red or tawny, mottled or uniform, or pigeon-colored.
 But when one is born among them, the bull that’s tamed—a behemoth, powerful, well-paced in pulling forward—they yoke the load just to him, regardless of his color. 
 So it is for humans, wherever they may be born—among aristocrats, brahmins, peasants, menials, or corpse-workers and scavengers—
 one is born among them, tamed, true to their vows. Firm in principle, accomplished in ethical conduct, truthful, conscientious, 
-they’ve given up birth and death. Complete in the spiritual journey, with burden put down, detached, they’ve completed the task <j>and are free of defilements. 
+they’ve given up birth and death. Complete in the spiritual journey, with burden put down, detached, they’ve completed the task 
+and are free of defilements. 
 Gone beyond all things, they’re quenched by not grasping. In that flawless field, a religious donation is abundant. 
 Fools who don’t understand—unlearned simpletons—give their gifts to those outside, and don’t attend the peaceful ones. 
 But those who do attend the peaceful ones—wise, esteemed as attentive—and whose faith in the Holy One has roots planted deep, 
@@ -2168,7 +2051,8 @@ For someone whose ethical conduct doesn’t waver, who is alert, practicing abso
 That attentive one dispels the darkness, master of the three knowledges, conqueror of death. For the welfare of gods and humans, he has given up everything, they say. 
 Accomplished in the three knowledges, living without confusion, bearing the final body, they revere the awakened Gotama. 
 One who knows their past lives, sees heaven and places of loss, and has attained the ending of rebirth, a sage of perfect insight— 
-it’s because of these three knowledges that a brahmin is a master of the three knowledges. That’s who I call a three-knowledge master, and not the other <j>who repeats what they are told. 
+it’s because of these three knowledges that a brahmin is a master of the three knowledges. That’s who I call a three-knowledge master, and not the other 
+who repeats what they are told. 
 
 This, brahmin, is a master of the three knowledges in the training of the Noble One.” 
 “Worthy Gotama, a master of three knowledges according to the brahmins is quite different from a master of the three knowledges in the training of the Noble One. And, worthy Gotama, a master of three knowledges according to the brahmins is not worth a sixteenth part of a master of the three knowledges in the training of the Noble One. 
@@ -2193,7 +2077,8 @@ When their mind has become immersed in samādhi like this—purified, bright, fl
 They understand: ‘Rebirth is ended, the spiritual journey has been completed, what had to be done has been done, there is nothing further for this place.’ This is the third knowledge that they attain. Ignorance is banished and knowledge has arisen; darkness is banished and light has arisen, as happens for a meditator who is diligent, keen, and resolute. 
 One who is perfect in precepts and observances, resolute and serene, whose mind is mastered, unified, serene; 
 who knows their past lives, sees heaven and places of loss, and has attained the end of rebirth, such a sage has perfect insight. 
-Because of these three knowledges a brahmin is a master of the three knowledges. That’s who I call a three-knowledge master, and not the other <j>who repeats what they are told. 
+Because of these three knowledges a brahmin is a master of the three knowledges. That’s who I call a three-knowledge master, and not the other 
+who repeats what they are told. 
 
 This, brahmin, is a master of the three knowledges in the training of the Noble One.” 
 “Worthy Gotama, the master of three knowledges according to the brahmins is quite different from a master of the three knowledges in the training of the Noble One. And, worthy Gotama, a master of three knowledges according to the brahmins is not worth a sixteenth part of a master of the three knowledges in the training of the Noble One. 
@@ -2399,7 +2284,6 @@ When that noble disciple has a mind that’s free of enmity and ill will, uncorr
 ‘If it turns out that bad things don’t happen to people who do bad things, then I still see myself pure on both sides.’ This is the fourth consolation they’ve won. 
 When that noble disciple has a mind that’s free of enmity and ill will, uncorrupted and purified, they’ve won these four consolations in this very life.” 
 “That’s so true, Blessed One! That’s so true, Holy One! When that noble disciple has a mind that’s free of enmity and ill will, uncorrupted and purified, they’ve won these four consolations in this very life. … 
-
 Excellent, sir! Excellent! … We go for refuge to the Buddha, to the teaching, and to the mendicant Saṅgha. From this day forth, may the Buddha remember us as lay followers who have gone for refuge for life.” 
 
 Numbered Discourses 3.66 
@@ -2509,7 +2393,7 @@ Love is a root of the skillful. When a loving person chooses to act by way of bo
 Understanding is a root of the skillful. When an understanding person chooses to act by way of body, speech, or mind, that too is skillful. When an understanding person, not overcome by delusion, doesn’t cause another to suffer under a false pretext—by execution or imprisonment or confiscation or condemnation or banishment—thinking ‘I’m powerful, I want power’, that too is skillful. And so these many skillful things are produced in them, born, sourced, originated, and conditioned by understanding. Such an individual is said to have speech that’s well-timed, true, meaningful, in line with the teaching and training. 
 Why is this? This individual doesn’t cause another to suffer under a false pretext—by execution or imprisonment or confiscation or condemnation or banishment—thinking ‘I’m powerful, I want power’. So when someone makes a valid criticism, they admit it and aren’t scornful. When someone makes a baseless criticism, they make an effort to explain, ‘This is why that’s untrue, this is why that’s false.’ That’s why such an individual is said to have speech that’s well-timed, true, meaningful, in line with the teaching and training. 
 For such an individual, bad unskillful qualities born of greed, hate, and delusion are cut off at the root, made like a palm stump, obliterated, and unable to arise in the future. In this very life they’re happy, free of distress, anguish, and fever, and they’re also extinguished in this very life. 
-Suppose a sal, axlewood, or sandan tree was choked and enveloped by three camel’s foot creepers. Then along comes a person with a spade and basket. They’d cut the creeper out by the roots, dig them up, and pull them out, down to the fibers and stems. Then they’d split the creeper apart, cut up the parts, and chop it into splinters. They’d dry the splinters in the wind and sun, burn them with fire, and reduce them to ashes. Then they’d whisk away the ashes in a strong wind, or glide them down a swift stream. So those camel’s foot creepers would be cut off at the root, made like a palm stump, and obliterated, unable to arise in the future. In the same way, for such an individual, bad unskillful qualities born of greed, hate, and delusion are cut off at the root, made like a palm stump, obliterated, and unable to arise in the future. In this very life they’re happy, free of  distress, anguish, and fever, and they’re also extinguished in this very life. 
+Suppose a sal, axlewood, or sandan tree was choked and enveloped by three camel’s foot creepers. Then along comes a person with a spade and basket. They’d cut the creeper out by the roots, dig them up, and pull them out, down to the fibers and stems. Then they’d split the creeper apart, cut up the parts, and chop it into splinters. They’d dry the splinters in the wind and sun, burn them with fire, and reduce them to ashes. Then they’d whisk away the ashes in a strong wind, or glide them down a swift stream. So those camel’s foot creepers would be cut off at the root, made like a palm stump, and obliterated, unable to arise in the future. In the same way, for such an individual, bad unskillful qualities born of greed, hate, and delusion are cut off at the root, made like a palm stump, obliterated, and unable to arise in the future. In this very life they’re happy, free of distress, anguish, and fever, and they’re also extinguished in this very life. 
 These are the three skillful roots.” 
 
 Numbered Discourses 3.70 
@@ -2554,7 +2438,9 @@ Four hundred years in the human realm is one day and night for the joyful gods. 
 Eight hundred years in the human realm is one day and night for the gods who love to create. Thirty such days make up a month. Twelve such months make up a year. The lifespan of the gods who love to create is eight thousand of these heavenly years. It’s possible that some woman or man who has observed the eight-factored sabbath will—when their body breaks up, after death—be reborn in the company of the gods who love to create. This is what I was referring to when I said: ‘Human kingship is a poor thing compared to the happiness of the gods.’ 
 Sixteen hundred years in the human realm is one day and night for the gods who control what is created by others. Thirty such days make up a month. Twelve such months make up a year. The lifespan of the gods who control what is created by others is sixteen thousand of these heavenly years. It’s possible that some woman or man who has observed the eight-factored sabbath will—when their body breaks up, after death—be reborn in the company of the gods who control what is created by others. This is what I was referring to when I said: ‘Human kingship is a poor thing compared to the happiness of the gods.’ 
 You shouldn’t kill living creatures, or steal, or lie, or drink liquor. Be chaste, refraining from sex, and don’t eat at night, the wrong time. 
-Not wearing garlands or applying fragrance, you should sleep on a low bed, <j>or a mat on the ground. This is the eight-factored sabbath, they say, revealed by the Buddha, <j>who has gone to suffering’s end. 
+Not wearing garlands or applying fragrance, you should sleep on a low bed, 
+or a mat on the ground. This is the eight-factored sabbath, they say, revealed by the Buddha, 
+who has gone to suffering’s end. 
 The moon and sun are both fair to see, radiating as far as they revolve. Those dispellers of darkness, travelers in midair, shine in the firmament, dazzling the quarters. 
 All of the wealth that’s found in this realm—pearls, gems, fine beryl too, mountain gold or lustrous gold, or the native gold called ‘coruscant’—
 they’re not worth a sixteenth part of the sabbath with its eight factors, as starlight cannot rival the moon. 
@@ -2687,7 +2573,9 @@ Then Venerable Ānanda went up to the Buddha, bowed, sat down to one side, and s
 “So what, sir, is that kind of fragrance?” 
 “It’s when, Ānanda, in some village or town, a woman or man has gone for refuge to the Buddha, the teaching, and the Saṅgha. They don’t kill living creatures, steal, commit sexual misconduct, lie, or consume intoxicants of beer, wine, and liquor. They’re ethical, of good character. They live at home with heart rid of the stain of stinginess, freely generous, open-handed, loving to let go, committed to charity, loving to give and to share. 
 Ascetics and brahmins everywhere praise them for these good qualities; even the deities praise them. This is the kind of fragrance that spreads with the wind, and against it, and both. 
-The fragrance of flowers <j>doesn’t spread against the wind, nor sandalwood, pinwheel flowers, or jasmine; but the fragrance of the good <j>spreads against the wind; a true person’s virtue spreads in every direction.” 
+The fragrance of flowers 
+doesn’t spread against the wind, nor sandalwood, pinwheel flowers, or jasmine; but the fragrance of the good 
+spreads against the wind; a true person’s virtue spreads in every direction.” 
 
 Numbered Discourses 3.80 
 8. Ānanda 
@@ -2941,17 +2829,14 @@ Suppose a person was to drop a lump of salt into a mug of water. What do you thi
 “Suppose a person was to drop a lump of salt into the Ganges River. What do you think, mendicants? Would the Ganges River become salty and undrinkable?” 
 “No, sir. Why is that? Because the Ganges River is a vast mass of water.” 
 “This is how it is in the case of an individual who does a trivial bad deed, but it lands them in hell. Meanwhile, another individual does the same trivial bad deed, but experiences it in this life, so that not even a little remains, let alone a lot. … 
-
 Take the case of someone who is thrown in jail for stealing half a dollar, a dollar, or a hundred dollars. While someone else isn’t thrown in jail for stealing half a dollar, a dollar, or a hundred dollars. 
 What sort of person is thrown in jail for stealing half a dollar, a dollar, or a hundred dollars? Someone who is poor, with few possessions and little wealth. That kind of person is thrown in jail for stealing half a dollar, a dollar, or a hundred dollars. 
 What sort of person isn’t thrown in jail for stealing half a dollar, a dollar, or a hundred dollars? Someone who is rich, affluent, and wealthy. That kind of person isn’t thrown in jail for stealing half a dollar, a dollar, or a hundred dollars. 
 This is how it is in the case of an individual who does a trivial bad deed, but they go to hell. Meanwhile, another individual does the same trivial bad deed, but experiences it in this life, so that not even a little remains, let alone a lot. … 
-
 It’s like a sheep dealer or butcher. They can execute, jail, fine, or otherwise punish one person who steals from them, but not another. 
 What sort of person can they punish? Someone who is poor, with few possessions and little wealth. That’s the kind of person they can punish. 
 What sort of person can’t they punish? A ruler or their chief minister who is rich, affluent, and wealthy. That’s the kind of person they can’t punish. In fact, all they can do is raise their cupped palms and ask: ‘Please, good fellow, give me my sheep or pay me for it.’ 
 This is how it is in the case of an individual who does a trivial bad deed, but it lands them in hell. Meanwhile, another individual does the same trivial bad deed, but experiences it in this life, so that not even a little remains, let alone a lot. … 
-
 Mendicants, suppose you say: ‘No matter how this person performs a deed, they experience it the same way.’ This being so, the spiritual life could not be lived, and there’d be no chance of making a complete end of suffering. 
 Suppose you say: ‘No matter how this person performs a deed, they experience the result as it should be experienced.’ This being so, the spiritual life can be lived, and there is a chance of making a complete end of suffering.” 
 
@@ -3070,10 +2955,8 @@ Sources (2nd)
 
 “Mendicants, there are these three sources that give rise to deeds. What three? 
 Desire comes up for things that stimulate desire and greed in the past, future, or present. And how does desire come up for things that stimulate desire and greed in the past, future, or present? In your heart you think about and consider things that stimulate desire and greed in the past, future, or present. When you do this, desire comes up, and you get attached to those things. This lust in the heart is what I call a fetter. That’s how desire comes up for things that stimulate desire and greed in the past, future, or present. 
-
 These are three sources that give rise to deeds. 
 There are these three sources that give rise to deeds. What three? Desire doesn’t come up for things that stimulate desire and greed in the past, future, or present. And how does desire not come up for things that stimulate desire and greed in the past, future, or present? You understand the future result of things that stimulate desire and greed in the past, future, or present. When you know this, you grow disillusioned, your heart becomes dispassionate, and you see it with penetrating wisdom. That’s how desire doesn’t come up for things that stimulate desire and greed in the past, future, or present. 
-
 These are three sources that give rise to deeds.” 
 
 Numbered Discourses 3.113 
@@ -3262,7 +3145,6 @@ At one time the Buddha was staying near Varanasi in the deer park at Isipatana.
 Then the Buddha robed up in the morning and, taking his bowl and robe, entered Varanasi for alms. While the Buddha was walking for alms near the cow-hitching place at the wavy leaf fig, he saw a disgruntled monk who was looking for pleasure in external things, unmindful, without situational awareness or immersion, with straying mind and undisciplined faculties. 
 The Buddha said to him, “Monk, don’t be bitter. If you’re bitter, festering with putrefaction, flies will, without a doubt, plague and infest you.” 
 Hearing this advice of the Buddha, that monk was struck with a sense of urgency. Then, after the meal, on his return from almsround, the Buddha told the mendicants what had happened. … 
-
 When he said this, one of the mendicants said to the Buddha: 
 “Sir, what is this ‘bitterness’? What is ‘putrefaction’? And what are the ‘flies’?” 
 “Desire is bitterness; ill will is the putrefaction; and bad, unskillful thoughts are the flies. If you’re bitter, festering with putrefaction, flies will, without a doubt, plague and infest you. 
@@ -3312,7 +3194,7 @@ A Warrior
 
 “Mendicants, a warrior with three factors is worthy of a king, fit to serve a king, and is reckoned as a factor of kingship. What three? He’s a long-distance shooter, a marksman, one who shatters large objects. A warrior with these three factors is worthy of a king, fit to serve a king, and is reckoned as a factor of kingship. 
 In the same way, a mendicant with three factors is worthy of offerings dedicated to the gods, worthy of hospitality, worthy of a religious donation, worthy of veneration with cupped palms, and is the supreme field of merit for the world. What three? They’re a long-distance shooter, a marksman, and one who shatters large objects. 
-And how is a mendicant a long-distance shooter? It’s when a mendicant truly sees any kind of form at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: <em>all</em> form—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of feeling at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: <em>all</em> feeling—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of perception at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: <em>all</em> perception—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of choices at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: <em>all</em> choices—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of consciousness at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: <em>all</em> consciousness—with right understanding: ‘This is not mine, I am not this, this is not my self.’ That’s how a mendicant is a long-distance shooter. 
+And how is a mendicant a long-distance shooter? It’s when a mendicant truly sees any kind of form at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: all form—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of feeling at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: all feeling—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of perception at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: all perception—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of choices at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: all choices—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of consciousness at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: all consciousness—with right understanding: ‘This is not mine, I am not this, this is not my self.’ That’s how a mendicant is a long-distance shooter. 
 And how is a mendicant a marksman? It’s when a mendicant truly understands: ‘This is suffering’ … ‘This is the origin of suffering’ … ‘This is the cessation of suffering’ … ‘This is the practice that leads to the cessation of suffering’. That’s how a mendicant is a marksman. 
 And how does a mendicant shatter large objects? It’s when a mendicant shatters the great mass of ignorance. That’s how a mendicant shatters large objects. 
 A mendicant with these three qualities is worthy of offerings dedicated to the gods, worthy of hospitality, worthy of a religious donation, worthy of veneration with cupped palms, and is the supreme field of merit for the world.” 
@@ -3459,7 +3341,6 @@ Numbered Discourses 3.150
 Broken (1st) 
 
 “When a foolish, incompetent untrue person has three qualities they keep themselves broken and damaged. They deserve to be blamed and reproved by sensible people, and they brim with much wickedness. What three? Unskillful deeds by way of body, speech, and mind. … 
-
 When an astute, competent true person has three qualities they keep themselves healthy and whole. They don’t deserve to be blamed and criticized by sensible people, and they brim with much merit. What three? Skillful deeds by way of body, speech, and mind. …” 
 
 Numbered Discourses 3.151 
@@ -3556,7 +3437,6 @@ Untitled Discourses on Greed, Etc.
 For the complete understanding of greed … complete ending … giving up … ending … vanishing … fading away … cessation … giving away … letting go … 
 hate … delusion … anger … acrimony … disdain … contempt … jealousy … stinginess … deceitfulness … deviousness … obstinacy … aggression … conceit … arrogance … vanity … negligence … insight … complete understanding … complete ending … giving up … ending … vanishing … fading away … cessation … giving away … For the letting go of negligence, these three things should be developed.” 
 That is what the Buddha said. Satisfied, the mendicants approved what the Buddha said. 
-
 The Book of the Threes is finished.
 
 ==== Book of the Fours ====
@@ -3588,7 +3468,8 @@ Broken (1st)
 When an astute, competent true person has four qualities they keep themselves intact and unscathed. They don’t deserve to be blamed and criticized by sensible people, and they brim with much merit. What four? After examining and scrutinizing, they criticize those deserving of criticism, and they praise those deserving of praise. They don’t arouse faith in things that are dubious, and they do arouse faith in things that are inspiring. When an astute, competent true person has these four qualities they keep themselves healthy and whole. They don’t deserve to be blamed and criticized by sensible people, and they brim with much merit. 
 When you praise someone worthy of criticism, or criticize someone worthy of praise, you choose a losing hand with your own mouth: you’ll never find happiness that way. 
 A losing hand at dice is a trivial thing, if all you lose is your money and all you own, even yourself. What’s a really terrible hand is to hate the holy ones. 
-For a hundred thousand times a hundred million, times five hundred and thirty-six times <j>a thousand times ten million years a slanderer of noble ones goes to hell, having aimed bad words and thoughts at them.” 
+For a hundred thousand times a hundred million, times five hundred and thirty-six times 
+a thousand times ten million years a slanderer of noble ones goes to hell, having aimed bad words and thoughts at them.” 
 
 Numbered Discourses 4.4 
 1. At Wares Village 
@@ -3612,9 +3493,14 @@ And who is the steadfast individual? It’s an individual who, with the ending o
 And who is a brahmin who has crossed over, gone to the far shore, and stands on solid ground? It’s an individual who realizes the undefiled freedom of heart and freedom by wisdom. And they live having realized it with their own insight in this very life due to the ending of defilements. This is called a brahmin who has crossed over, gone to the far shore, and stands on solid ground. 
 These are the four individuals found in the world. 
 All those people with unbridled sensuality, not free of lust, enjoying sensual pleasures in this life: again and again, they return to birth and old age; those who go with the stream are sunk in craving. 
-So the attentive in this life, <j>with mindfulness established, don’t take part in sensual pleasures and bad deeds. In pain they’d give up sensual pleasures: they call that individual <j>‘one who goes against the stream’. 
-Someone who’s given up five corruptions, a perfect trainee, not liable to decline, who’s mastered their mind, <j>with faculties immersed in samādhi, that man is called ‘steadfast’. 
-The sage who has comprehended all things, <j>high and low, cleared them and ended them, so they are no more; they’ve completed the spiritual journey <j>and gone to the end of the world, they’re called ‘one who has gone beyond’.” 
+So the attentive in this life, 
+with mindfulness established, don’t take part in sensual pleasures and bad deeds. In pain they’d give up sensual pleasures: they call that individual 
+‘one who goes against the stream’. 
+Someone who’s given up five corruptions, a perfect trainee, not liable to decline, who’s mastered their mind, 
+with faculties immersed in samādhi, that man is called ‘steadfast’. 
+The sage who has comprehended all things, 
+high and low, cleared them and ended them, so they are no more; they’ve completed the spiritual journey 
+and gone to the end of the world, they’re called ‘one who has gone beyond’.” 
 
 Numbered Discourses 4.6 
 1. At Wares Village 
@@ -3656,7 +3542,9 @@ I see no reason for anyone—whether ascetic, brahmin, god, Māra, or the Divini
 I see no reason for anyone—whether ascetic, brahmin, god, Māra, or the Divinity, or anyone else in the world—to legitimately scold me, saying: ‘Regardless of your goal in teaching the Dhamma, it does not deliver one who applies it to the complete ending of suffering.’ Since I see no such reason, I live secure, fearless, and self-assured. 
 A Realized One possesses these four kinds of self-assurance. With these he claims the bull’s place, roars his lion’s roar in the assemblies, and turns the divine wheel. 
 The various grounds for criticism that ascetics and brahmins rely on vanish on reaching a Realized One, self-assured, gone beyond grounds for criticism. 
-He rolls forth the Wheel of Dhamma <j>as a consummate one, complete, sympathetic for all living creatures. Sentient beings revere him, <j>first among gods and humans, who has gone beyond rebirth.” 
+He rolls forth the Wheel of Dhamma 
+as a consummate one, complete, sympathetic for all living creatures. Sentient beings revere him, 
+first among gods and humans, who has gone beyond rebirth.” 
 
 Numbered Discourses 4.9 
 1. At Wares Village 
@@ -3720,7 +3608,10 @@ They generate enthusiasm, try, make an effort, exert the mind, and strive so tha
 They generate enthusiasm, try, make an effort, exert the mind, and strive so that skillful qualities arise. 
 They generate enthusiasm, try, make an effort, exert the mind, and strive so that skillful qualities that have arisen remain, are not lost, but increase, mature, and are fully developed. 
 These are the four right efforts. 
-By rightly striving, <j>they’ve crushed Māra’s sovereignty; unattached, they’ve gone beyond  <j>the peril of birth and death. Contented and unstirred, they’ve vanquished Māra with his legions; now they’ve gone beyond all Namuci’s forces, <j>they’re happy.” 
+By rightly striving, 
+they’ve crushed Māra’s sovereignty; unattached, they’ve gone beyond 
+the peril of birth and death. Contented and unstirred, they’ve vanquished Māra with his legions; now they’ve gone beyond all Namuci’s forces, 
+they’re happy.” 
 
 Numbered Discourses 4.14 
 2. Walking 
@@ -3784,8 +3675,10 @@ A Meal Assigner
 
 “Mendicants, a meal assigner who has four qualities is placed in hell as if delivered there. What four? They make decisions prejudiced by favoritism, hostility, stupidity, and cowardice. A meal assigner who has these four qualities is placed in hell as if delivered there. 
 A meal designator who has four qualities is placed in heaven as if delivered there. What four? They make decisions unprejudiced by favoritism, hostility, stupidity, and cowardice. A meal assigner who has these four qualities is placed in heaven as if delivered there. 
-All those people with unbridled sensuality, unprincipled, with no respect for principle, led astray by favoritism or hostility, <j>stupidity or cowardice, are called ‘an assembly of the dregs’: 
-that’s what was said by the ascetic who knows. And so those praiseworthy true persons, standing on principle, doing nothing wrong, not led astray by favoritism or hostility, <j>stupidity or cowardice, are called ‘an assembly of the cream’: that’s what was said by the ascetic who knows.” 
+All those people with unbridled sensuality, unprincipled, with no respect for principle, led astray by favoritism or hostility, 
+stupidity or cowardice, are called ‘an assembly of the dregs’: 
+that’s what was said by the ascetic who knows. And so those praiseworthy true persons, standing on principle, doing nothing wrong, not led astray by favoritism or hostility, 
+stupidity or cowardice, are called ‘an assembly of the cream’: that’s what was said by the ascetic who knows.” 
 
 Numbered Discourses 4.21 
 3. At Uruvelā 
@@ -3874,7 +3767,8 @@ Deceivers
 
 “Mendicants, those mendicants who are deceivers and flatterers, pompous and fake, insolent, and scattered: those mendicants are no followers of mine. They’ve left this teaching and training, and they don’t achieve growth, improvement, or maturity in this teaching and training. 
 But those mendicants who are genuine, not flatterers, attentive, amenable, and serene: those mendicants are followers of mine. They haven’t left this teaching and training, and they achieve growth, improvement, or maturity in this teaching and training. 
-Those who are deceivers and flatterers, <j>pompous and fake, insolent and scattered: these don’t grow in the teaching that was taught by the perfected Buddha. 
+Those who are deceivers and flatterers, 
+pompous and fake, insolent and scattered: these don’t grow in the teaching that was taught by the perfected Buddha. 
 But those who are genuine, not flatterers, attentive, amenable, and serene: these do grow in the teaching that was taught by the perfected Buddha.” 
 
 Numbered Discourses 4.27 
@@ -3905,7 +3799,6 @@ Numbered Discourses 4.29
 Footprints of the Dhamma 
 
 “Mendicants, these four footprints of the Dhamma are primordial, long-standing, customary, and traditional. They are uncorrupted, as they have been since the beginning. They’re not being corrupted now nor will they be. Sensible ascetics and brahmins don’t look down on them. What four? Contentment, good will, right mindfulness, and right immersion. 
-
 These four footprints of the Dhamma are primordial, long-standing, customary, and traditional. They are uncorrupted, as they have been since the beginning. They’re not being corrupted now nor will they be. Sensible ascetics and brahmins don’t look down on them. 
 You should live with contentment, and a heart of good will, mindful, with unified mind, serene within.” 
 
@@ -3995,7 +3888,9 @@ Brahmin, I neither agree nor disagree with you, but when someone possesses these
 “It’s incredible, worthy Gotama, it’s amazing! How well said this was by the worthy Gotama! And we will remember the worthy Gotama as someone who possesses these four qualities. For the worthy Gotama practices for the welfare and happiness of the people … The worthy Gotama has achieved mental mastery of the paths of thought. The worthy Gotama gets the four absorptions … when he wants, without trouble or difficulty. The worthy Gotama has realized the undefiled freedom of heart and freedom by wisdom. He lives having realized it with his own insight in this very life due to the ending of defilements.” 
 “Your words are clearly invasive and intrusive, brahmin. Nevertheless, I will answer you. For I do practice for the welfare and happiness of the people … I have achieved mental mastery of the paths of thought. I do get the four absorptions … when I want, without trouble or difficulty. I have realized the undefiled freedom of heart and freedom by wisdom. I live having realized it with my own insight in this very life due to the ending of defilements. 
 He discovered release from the snare of death for all beings, and explained the system of the teaching for the welfare of gods and humans. When they see him or hear him, many people become confident. 
-He is skilled in what is the path <j>and what is not the path, he has completed the task <j>and is free of defilements. The Buddha, bearing his final body, is called ‘a great man, of great wisdom’.” 
+He is skilled in what is the path 
+and what is not the path, he has completed the task 
+and is free of defilements. The Buddha, bearing his final body, is called ‘a great man, of great wisdom’.” 
 
 Numbered Discourses 4.36 
 4. Situations 
@@ -4042,9 +3937,11 @@ And how has a mendicant cast aside idiosyncratic interpretations of the truth? D
 And how has a mendicant totally given up searching? It’s when they’ve given up searching for sensual pleasures, for continued existence, and for a spiritual path. That’s how a mendicant has totally given up searching. 
 And how has a mendicant stilled the physical process? It’s when, with the giving up of pleasure and pain and the disappearance of former happiness and sadness, they enter and remain in the fourth absorption, without pleasure or pain, with pure equanimity and mindfulness. That’s how a mendicant has stilled the physical process. 
 And how is a mendicant withdrawn? It’s when they’ve given up the conceit ‘I am’, cut it off at the root, made it like a palm stump, obliterated it, so it’s unable to arise in the future. That’s how a mendicant is withdrawn. A mendicant has cast aside idiosyncratic interpretations of the truth, has totally given up searching, has stilled the physical process, and is said to be ‘withdrawn’. 
-The search for sensual pleasures, <j>for continued existence, and the search for a spiritual path; the holding tight to the thought, ‘this is the truth’, and the mass of grounds for views—
+The search for sensual pleasures, 
+for continued existence, and the search for a spiritual path; the holding tight to the thought, ‘this is the truth’, and the mass of grounds for views—
 for one detached from all lusts, freed by the ending of craving, that searching has been relinquished, and those grounds for views eradicated. 
-That mendicant is peaceful and mindful, tranquil and undefeated. And when they’re awakened <j>by comprehending conceit, they’re called ‘withdrawn’.” 
+That mendicant is peaceful and mindful, tranquil and undefeated. And when they’re awakened 
+by comprehending conceit, they’re called ‘withdrawn’.” 
 
 Numbered Discourses 4.39 
 4. Situations 
@@ -4067,9 +3964,11 @@ Then Udāyī the brahmin went up to the Buddha, … and asked him, “Does the w
 “Brahmin, I don’t praise all sacrifices. Nor do I criticize all sacrifices. Take the kind of sacrifice where cattle, goats and sheep, chickens and pigs, and various kinds of creatures are slaughtered. I don’t praise that kind of violent sacrifice. 
 But take the kind of sacrifice where cattle, goats and sheep, chickens and pigs, and various kinds of creatures are not slaughtered. I do praise that kind of non-violent sacrifice; for example, a regular gift as a propitious sacrifice. 
 Well-prepared and non-violent, a sacrifice that’s allowable and timely, is attended by disciplined spiritual practitioners. 
-The Buddhas—<j>who have cast off the world’s veil, passing beyond time and rebirth—praise this sacrifice, as they are expert in sacrifice. 
+The Buddhas—
+who have cast off the world’s veil, passing beyond time and rebirth—praise this sacrifice, as they are expert in sacrifice. 
 When you’ve prepared a suitable offering, whether as sacrifice or for ancestors, sacrifice it with confident heart, in the fertile field of spiritual practitioners. 
-When it’s well-gotten, well-offered, <j>and well-sacrificed, to those worthy of a religious donation, a sacrifice is truly abundant, and even the deities are pleased. 
+When it’s well-gotten, well-offered, 
+and well-sacrificed, to those worthy of a religious donation, a sacrifice is truly abundant, and even the deities are pleased. 
 When an intelligent, faithful person, sacrifices like this, with a mind of letting go, that astute one is reborn in a happy, pleasing world.” 
 
 Numbered Discourses 4.41 
@@ -4082,7 +3981,8 @@ And what is the way of developing immersion further that leads to gaining knowle
 And what is the way of developing immersion further that leads to mindfulness and awareness? It’s when a mendicant knows feelings as they arise, as they remain, and as they go away. They know perceptions as they arise, as they remain, and as they go away. They know thoughts as they arise, as they remain, and as they go away. This is the way of developing immersion further that leads to mindfulness and awareness. 
 And what is the way of developing immersion further that leads to the ending of defilements? It’s when a mendicant meditates observing rise and fall in the five grasping aggregates. ‘Such is form, such is the origin of form, such is the disappearance of form. Such is feeling, such is the origin of feeling, such is the disappearance of feeling. Such is perception, such is the origin of perception, such is the disappearance of perception. Such are choices, such is the origin of choices, such is the disappearance of choices. Such is consciousness, such is the origin of consciousness, such is the disappearance of consciousness.’ This is the way of developing immersion further that leads to the ending of defilements. 
 These are the four ways of developing immersion further. And it was in this connection that I said in ‘The Way to the Far Shore’, in ‘The Questions of Puṇṇaka’: 
-‘Having appraised the world high and low, there is nothing in the world that disturbs them. Peaceful, unclouded, untroubled, <j>with no need for hope, they’ve crossed over rebirth and old age, I declare.’” 
+‘Having appraised the world high and low, there is nothing in the world that disturbs them. Peaceful, unclouded, untroubled, 
+with no need for hope, they’ve crossed over rebirth and old age, I declare.’” 
 
 Numbered Discourses 4.42 
 5. With Rohitassa 
@@ -4091,7 +3991,8 @@ Ways of Answering Questions
 “Mendicants, there are these four ways of answering questions. What four? There is a question that should be answered categorically. There is a question that should be answered analytically. There is a question that should be answered with a counter-question. There is a question that should be set aside. 
 These are the four ways of answering questions. 
 One is stated categorically, another analytically, a third with a counter-question, while a fourth is set aside. 
-That sort of mendicant, <j>who knows each of these, in line with good principles, is said to be skilled in the four kinds of questions. 
+That sort of mendicant, 
+who knows each of these, in line with good principles, is said to be skilled in the four kinds of questions. 
 They’re intimidating, hard to defeat, deep, and hard to crush. They’re expert in both what the meaning is and what it isn’t. 
 Shunning what is not the meaning, an astute person grasps the meaning. An attentive one, comprehending the meaning, is said to be astute.” 
 
@@ -4140,7 +4041,8 @@ Very Far Apart
 
 “Mendicants, these four things are very far apart. What four? The firmament and the earth. … The near and the far shore of the ocean. … Where the dazzling sun rises and where it sets. … The teaching of the virtuous and the teaching of the wicked. … These are the four things very far apart. 
 The firmament is far from the earth; they say the other shore of the ocean is far; and where the dazzling sun rises is far from where that beacon sets. But even further apart than that, they say, is the teaching of the virtuous from the wicked. 
-The company of the virtuous is reliable; as long as it remains, it stays the same. But the company of the wicked is fickle, and so the teaching of the virtuous <j>is far from the wicked.” 
+The company of the virtuous is reliable; as long as it remains, it stays the same. But the company of the wicked is fickle, and so the teaching of the virtuous 
+is far from the wicked.” 
 
 Numbered Discourses 4.48 
 5. With Rohitassa 
@@ -4207,7 +4109,8 @@ When a noble disciple has these four kinds of overflowing merit and goodness, it
 It’s like trying to grasp how much water is in the ocean. It’s not easy to say how many gallons, how many hundreds, thousands, hundreds of thousands of gallons there are. It’s simply reckoned as an incalculable, immeasurable, great mass of water. 
 In the same way, when a noble disciple has these four kinds of overflowing merit it’s simply reckoned as an incalculable, immeasurable, great mass of merit. 
 Hosts of people use the rivers, and though the rivers are many, all reach the great deep, the boundless ocean, the cruel sea that’s home to precious gems. 
-In the same way, when a person gives <j>food, drink, and clothes; and they’re a giver of beds, seats, and mats—the streams of merit reach that astute person, as the rivers bring their waters to the sea.” 
+In the same way, when a person gives 
+food, drink, and clothes; and they’re a giver of beds, seats, and mats—the streams of merit reach that astute person, as the rivers bring their waters to the sea.” 
 
 Numbered Discourses 4.52 
 6. Overflowing Merit 
@@ -4288,7 +4191,8 @@ At one time the Buddha was staying in the land of the Koliyans, where they have 
 Then the Buddha robed up in the morning and, taking his bowl and robe, went to the home of Suppavāsā the Koliyan, where he sat down on the seat spread out. Then Suppavāsā served and satisfied the Buddha with her own hands with delicious fresh and cooked foods. When the Buddha had eaten and washed his hand and bowl, she sat down to one side. The Buddha said to her: 
 “Suppavāsā, when a noble disciple gives food, she gives the recipients four things. What four? Long life, beauty, happiness, and strength. Giving long life, she has long life as a god or human. Giving beauty, she has beauty as a god or human. Giving happiness, she has happiness as a god or human. Giving strength, she has strength as a god or human. When a noble disciple gives food, she gives the recipients these four things. 
 When she gives well-prepared food, pure, fine, and full of flavor, that offering—given to the sincere, who have good conduct, and are big-hearted—joins merit to merit. It’s very fruitful, and is praised by those who know the world. 
-Those who recall such sacrifices, live in the world full of inspiration. They’ve driven out the stain of stinginess, <j>root and all, blameless, they go to a heavenly place.” 
+Those who recall such sacrifices, live in the world full of inspiration. They’ve driven out the stain of stinginess, 
+root and all, blameless, they go to a heavenly place.” 
 
 Numbered Discourses 4.58 
 6. Overflowing Merit 
@@ -4296,7 +4200,8 @@ Sudatta
 
 Then the householder Anāthapiṇḍika went up to the Buddha, bowed, and sat down to one side. The Buddha said to him: 
 “Householder, when a noble disciple gives food, they give the recipients four things. What four? Long life, beauty, happiness, and strength. Giving long life, they have long life as a god or human. … Giving beauty … happiness … strength … When a noble disciple gives food, they give the recipients these four things. 
-Carefully giving food at the right time, to those who are disciplined, <j>eating only what others give, you provide them with four things: long life, beauty, happiness, and strength. 
+Carefully giving food at the right time, to those who are disciplined, 
+eating only what others give, you provide them with four things: long life, beauty, happiness, and strength. 
 A person who gives long life, beauty, happiness, and strength, has long life and fame wherever they’re reborn.” 
 
 Numbered Discourses 4.59 
@@ -4337,7 +4242,8 @@ Furthermore, with his legitimate wealth he makes five spirit-offerings: to relat
 Furthermore, with his legitimate wealth he establishes an uplifting religious donation for ascetics and brahmins—those who refrain from intoxication and negligence, are settled in patience and gentleness, and who tame, calm, and extinguish themselves—that’s conducive to heaven, ripens in happiness, and leads to heaven. This is his fourth usage within means on a deserved and fitting cause. 
 These are the four fitting deeds that a noble disciple does with the legitimate wealth he has earned by his efforts and initiative, built up with his own hands, gathered by the sweat of the brow. 
 Whatever wealth is spent on something other than these four fitting deeds is said to not be usage within means on a deserved and fitting cause. But whatever wealth is spent on these four fitting deeds is said to be usage within means on a deserved and fitting cause. 
-‘I’ve enjoyed my wealth, <j>supporting those who depend on me; I’ve overcome losses; I’ve given uplifting religious donations; and made the five spirit-offerings. I have served the ethical and disciplined spiritual practitioners. 
+‘I’ve enjoyed my wealth, 
+supporting those who depend on me; I’ve overcome losses; I’ve given uplifting religious donations; and made the five spirit-offerings. I have served the ethical and disciplined spiritual practitioners. 
 I’ve achieved the goal for which an astute layperson wishes to gain wealth. I don’t regret what I’ve done.’ 
 A mortal man who recollects this stands firm in the teaching of the noble ones. They’re praised in this life, and they depart to rejoice in heaven.” 
 
@@ -4365,7 +4271,8 @@ Living with Divinity
 ‘Elder gods’ is a term for your parents. 
 ‘Worthy of an offering dedicated to the gods’ is a term for your parents. 
 Why is that? Parents are very helpful to their children, they raise them, nurture them, and show them the world. 
-Parents are said to be ‘Divinity’ and ‘first tutors’. They’re worthy of offerings dedicated to the gods <j>from their children, for they love their offspring. 
+Parents are said to be ‘Divinity’ and ‘first tutors’. They’re worthy of offerings dedicated to the gods 
+from their children, for they love their offspring. 
 Therefore an astute person would revere them and honor them with food and drink, clothes and bedding, by anointing and bathing, and by washing their feet. 
 Because they look after their parents like this, they’re praised in this life by the astute, and they depart to rejoice in heaven.” 
 
@@ -4395,7 +4302,8 @@ Greedy
 These are the four individuals found in the world. 
 Full of desire for desirable things, enjoying things that seem pleasant, beings veiled by delusion only tighten their bonds. 
 Born of greed, born of hate, born of delusion: the ignorant do unskillful deeds that afflict and produce pain. 
-If you act out of these qualities, <j>that’s what you become. But men shrouded by ignorance, are blind, with no eyes to see, and they never imagine that this could be so.” 
+If you act out of these qualities, 
+that’s what you become. But men shrouded by ignorance, are blind, with no eyes to see, and they never imagine that this could be so.” 
 
 Numbered Discourses 4.67 
 7. Fitting Deeds 
@@ -4447,19 +4355,19 @@ When cattle cross a river, if the bull goes straight, they all go straight, beca
 So it is for humans: when the one deemed chief does the right thing, what do you expect the rest to do? The whole nation sleeps at ease, when the king is just.” 
 
 Numbered Discourses 4.71 
-8.  Sure Bet 
+8. Sure Bet 
 Effort 
 
 “Mendicants, when a mendicant has four things their practice is a sure bet, and they have laid the groundwork for ending the defilements. What four? It’s when a mendicant is ethical, learned, energetic, and wise. When a mendicant possesses these four things their practice is a sure bet, and they have laid the groundwork for ending the defilements.” 
 
 Numbered Discourses 4.72 
-8.  Sure Bet 
+8. Sure Bet 
 Right View 
 
 “Mendicants, when a mendicant has four things their practice is a sure bet, and they have laid the groundwork for ending the defilements. What four? Thoughts of renunciation, good will, and harmlessness; and right view. When a mendicant possesses these four things their practice is a sure bet, and they have laid the groundwork for ending the defilements.” 
 
 Numbered Discourses 4.73 
-8.  Sure Bet 
+8. Sure Bet 
 A True Person 
 
 “Mendicants, an untrue person can be known by four qualities. What four? 
@@ -4476,19 +4384,19 @@ It’s like a bride on the day or night she’s first brought to her husband’s
 So you should train like this: ‘We will live with hearts like that of a newly wedded bride.’ That’s how you should train.” 
 
 Numbered Discourses 4.74 
-8.  Sure Bet 
+8. Sure Bet 
 Best (1st) 
 
 “Mendicants, these four things are the best. What four? The best ethics, immersion, wisdom, and freedom. These are the four things that are the best.” 
 
 Numbered Discourses 4.75 
-8.  Sure Bet 
+8. Sure Bet 
 Best (2nd) 
 
 “Mendicants, these four things are the best. What four? The best form, feeling, perception, and existence. These are the four things that are the best.” 
 
 Numbered Discourses 4.76 
-8.  Sure Bet 
+8. Sure Bet 
 At Kusinārā 
 
 At one time the Buddha was staying between a pair of sal trees in the sal forest of the Mallas at Upavattana near Kusinārā at the time of his full extinguishment. There the Buddha addressed the mendicants, “Mendicants!” 
@@ -4502,7 +4410,7 @@ Then the Buddha said to the mendicants:
 “Ānanda, you speak from faith. But the Realized One knows that there’s not even a single mendicant in this Saṅgha who has doubt or uncertainty regarding the Buddha, the teaching, the Saṅgha, the path, or the practice. Even the last of these five hundred mendicants is a stream-enterer, not liable to be reborn in the underworld, assured, destined for awakening.” 
 
 Numbered Discourses 4.77 
-8.  Sure Bet 
+8. Sure Bet 
 Unthinkable 
 
 “Mendicants, these four things are unthinkable. They should not be thought about, and anyone who tries to think about them will go mad or get frustrated. What four? 
@@ -4513,7 +4421,7 @@ Speculation about the world …
 These are the four unthinkable things. They should not be thought about, and anyone who tries to think about them will go mad or get frustrated.” 
 
 Numbered Discourses 4.78 
-8.  Sure Bet 
+8. Sure Bet 
 A Religious Donation 
 
 “Mendicants, there are these four ways of purifying a religious donation. What four? There’s a religious donation that’s purified by the giver, not the recipient. There’s a religious donation that’s purified by the recipient, not the giver. There’s a religious donation that’s purified by neither the giver nor the recipient. There’s a religious donation that’s purified by both the giver and the recipient. 
@@ -4524,7 +4432,7 @@ And how is a religious donation purified by both the giver and the recipient? It
 These are the four ways of purifying a religious donation.” 
 
 Numbered Discourses 4.79 
-8.  Sure Bet 
+8. Sure Bet 
 Business 
 
 Then Venerable Sāriputta went up to the Buddha, bowed, sat down to one side, and said to him: 
@@ -4536,7 +4444,7 @@ Take a case where someone goes to an ascetic or brahmin and invites them to ask 
 This is the cause, this is the reason why for different people the same kind of business undertaking might fail, while another doesn’t meet expectations, another meets expectations, and another exceeds expectations.” 
 
 Numbered Discourses 4.80 
-8.  Sure Bet 
+8. Sure Bet 
 Persia 
 
 At one time the Buddha was staying near Kosambī in Ghosita’s monastery. Then Venerable Ānanda went up to the Buddha, bowed, sat down to one side, and said to him: 
@@ -4606,7 +4514,7 @@ And how is an individual a confirmed ascetic? It’s when a mendicant is a pract
 And how is an individual a white lotus ascetic? It’s when a mendicant realizes the undefiled freedom of heart and freedom by wisdom. And they live having realized it with their own insight in this very life due to the ending of defilements. But they don’t have direct meditative experience of the eight liberations. That’s how an individual is a white lotus ascetic. 
 And how is an individual a pink lotus ascetic? It’s when a mendicant realizes the undefiled freedom of heart and freedom by wisdom … in this very life … And they have direct meditative experience of the eight liberations. That’s how an individual is a pink lotus ascetic. 
 And how is an individual a delicate ascetic of ascetics? It’s when a mendicant usually uses only what they’ve been invited to accept—robes, almsfood, lodgings, and medicines and supplies for the sick—rarely using them without invitation. When living with other spiritual practitioners, they usually find themselves treated agreeably by them by way of body, speech, and mind, and rarely disagreeably. And they are usually presented with agreeable things by them, rarely with disagreeable ones. They’re healthy, so the various unpleasant feelings—stemming from disorders of bile, phlegm, wind, or their conjunction; or caused by change in weather, by not taking care of yourself, by exertion, or as the result of past deeds—usually don’t come up. They get the four absorptions—blissful meditations in this life that belong to the higher mind—when they want, without trouble or difficulty. And they realize the undefiled freedom of heart and freedom by wisdom … in this very life … That’s how an individual is a delicate ascetic of ascetics. 
-And if anyone should be rightly called a delicate ascetic of ascetics, it’s me. For I usually use only what I’ve been invited to accept … When living with other mendicants, I am usually treated agreeably by them.  … I’m healthy … I get the four absorptions when I want, without trouble or difficulty. And I’ve realized the undefiled freedom of heart and freedom by wisdom … in this very life … So if anyone should be rightly called a delicate ascetic of ascetics, it’s me. 
+And if anyone should be rightly called a delicate ascetic of ascetics, it’s me. For I usually use only what I’ve been invited to accept … When living with other mendicants, I am usually treated agreeably by them. … I’m healthy … I get the four absorptions when I want, without trouble or difficulty. And I’ve realized the undefiled freedom of heart and freedom by wisdom … in this very life … So if anyone should be rightly called a delicate ascetic of ascetics, it’s me. 
 These are the four individuals found in the world.” 
 
 Numbered Discourses 4.88 
@@ -5344,7 +5252,6 @@ Numbered Discourses 4.147
 Times (2nd) 
 
 “Mendicants, when these four times are rightly developed and reiterated, they gradually lead to the ending of defilements. What four? A time for listening to the teaching, a time for discussing the teaching, a time for serenity, and a time for discernment. 
-
 It’s like when the heavens rain heavily on a mountain top, and the water flows downhill to fill the hollows, crevices, and creeks. As they become full, they fill up the pools. The pools fill up the lakes, the lakes fill up the streams, and the streams fill up the rivers. And as the rivers become full, they fill up the ocean. 
 In the same way, when these four times are rightly developed and reiterated, they gradually lead to the ending of defilements.” 
 
@@ -5604,7 +5511,6 @@ Intention
 
 “Mendicants, as long as there’s a body, the intention that gives rise to bodily action causes pleasure and pain to arise in oneself. As long as there’s a voice, the intention that gives rise to verbal action causes pleasure and pain to arise in oneself. As long as there’s a mind, the intention that gives rise to mental action causes pleasure and pain to arise in oneself. But this is only when dependent on ignorance. 
 By oneself one instigates the choice that gives rise to bodily, verbal, and mental action, conditioned by which that pleasure and pain arise in oneself. Or else others instigate the choice … One instigates the choice after deliberation … Or else one instigates the choice without deliberation … 
-
 Ignorance is included in all these things. But when ignorance fades away and ceases with no residue left behind, that body, that voice, and that mind no longer exist dependent on which that pleasure and pain arise in oneself. That field does not exist, that ground does not exist, that dimension does not exist, that foundation does not exist, dependent on which that pleasure and pain arise in oneself.” 
 “Mendicants, there are four kinds of incarnation. What four? 
 There is incarnation where one’s own intention is effective, not that of others. 
@@ -5747,7 +5653,7 @@ A Warrior
 “Mendicants, a warrior with four factors is worthy of a king, fit to serve a king, and is reckoned a factor of kingship. What four? He’s skilled in the basics, a long-distance shooter, a marksman, one who shatters large objects. A warrior with these four factors is worthy of a king, fit to serve a king, and is reckoned a factor of kingship. 
 In the same way, a mendicant with four qualities is worthy of offerings dedicated to the gods, worthy of hospitality, worthy of a religious donation, worthy of veneration with cupped palms, and is the supreme field of merit for the world. What four? He’s skilled in the basics, a long-distance shooter, a marksman, one who shatters large objects. 
 And how is a mendicant skilled in the basics? It’s when a mendicant is ethical, restrained in the monastic code, conducting themselves well and resorting for alms in suitable places. Seeing danger in the slightest fault, they keep the rules they’ve undertaken. That’s how a mendicant is skilled in the basics. 
-And how is a mendicant a long-distance shooter? It’s when a mendicant truly sees any kind of form at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: <em>all</em> form—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of feeling … perception … choices … consciousness at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: <em>all</em> consciousness—with right understanding: ‘This is not mine, I am not this, this is not my self.’ That’s how a mendicant is a long-distance shooter. 
+And how is a mendicant a long-distance shooter? It’s when a mendicant truly sees any kind of form at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: all form—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of feeling … perception … choices … consciousness at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: all consciousness—with right understanding: ‘This is not mine, I am not this, this is not my self.’ That’s how a mendicant is a long-distance shooter. 
 And how is a mendicant a marksman? It’s when they truly understand: ‘This is suffering’ … ‘This is the origin of suffering’ … ‘This is the cessation of suffering’ … ‘This is the practice that leads to the cessation of suffering’. That’s how a mendicant is a marksman. 
 And how does a mendicant shatter large objects? It’s when a mendicant shatters the great mass of ignorance. That’s how a mendicant shatters large objects. 
 A mendicant with these four qualities … is the supreme field of merit for the world.” 
@@ -5768,7 +5674,6 @@ At one time the Buddha was staying near Rājagaha in the Bamboo Grove, the squir
 “Worthy Gotama, this is my doctrine and view: There’s nothing wrong with talking about what you’ve seen, saying: ‘So I have seen.’ There’s nothing wrong with talking about what you’ve heard, saying: ‘So I have heard.’ There’s nothing wrong with talking about what you’ve thought, saying: ‘So I have thought.’ There’s nothing wrong with talking about what you’ve known, saying: ‘So I have known.’” 
 “Brahmin, I don’t say you should talk about everything you see, hear, think, and know. But I also don’t say you should talk about nothing you see, hear, think, and know. 
 When talking about certain things you’ve seen, heard, thought, or known, unskillful qualities grow while skillful qualities decline. I say that you shouldn’t talk about those things. When talking about other things you’ve seen, heard, thought, or known, unskillful qualities decline while skillful qualities grow. I say that you should talk about those things.” 
-
 Then Vassakāra the brahmin, having approved and agreed with what the Buddha said, rose from his seat and left. 
 
 Numbered Discourses 4.184 
@@ -5946,7 +5851,6 @@ What do you think, Bhaddiya? Does greed come up in a person for their welfare or
 “So, Bhaddiya, when we said: ‘Please, Bhaddiya, don’t go by oral transmission, don’t go by lineage, don’t go by testament, don’t go by canonical authority, don’t rely on logic, don’t rely on inference, don’t go by reasoned train of thought, don’t go by the acceptance of a view after deliberation, don’t go by the appearance of competence, and don’t think “The ascetic is our respected teacher.” But when you know for yourselves: “These things are unskillful, blameworthy, criticized by sensible people, and when you undertake them, they lead to harm and suffering”, then you should give them up.’ That’s what I said, and this is why I said it. 
 Please, Bhaddiya, don’t rely on oral transmission … But when you know for yourselves: ‘These things are skillful, blameless, praised by sensible people, and when you undertake them, they lead to welfare and happiness’, then you should acquire them and keep them. 
 What do you think, Bhaddiya? Does contentment … love … understanding … benevolence come up in a person for their welfare or harm?” 
-
 “Welfare, sir.” 
 “An individual who is benevolent—not overcome by aggression—doesn’t kill living creatures, steal, commit adultery, lie, or encourage others to do the same. Is that for their lasting welfare and happiness?” 
 “Yes, sir.” 
@@ -6021,7 +5925,7 @@ Suppose a man who wanted to cross a river took a sharp axe into a wood. There he
 What do you think, Sāḷha? Is that man capable of crossing the river?” 
 “Yes, sir. Why is that? Because that green sal tree is well worked on the outside, cleared out on the inside, made into a boat, and fixed with oars and rudder. I’d expect that boat to not sink, and the man to safely make it to the far shore.” 
 “In the same way, Sāḷha, those ascetics and brahmins who don’t teach fervent mortification in disgust of sin—not regarding it as essential or sticking to it—are capable of crossing the flood. And those ascetics and brahmins whose behavior by way of body, speech, and mind is pure are also capable of knowing and seeing, of supreme awakening. Suppose there was a warrior who knew lots of fancy archery tricks. It is only with these three factors that he becomes worthy of a king, fit to serve a king, and is reckoned a factor of kingship. What three? He’s a long-distance shooter, a marksman, and one who shatters large objects. 
-Just as a warrior is a long-distance shooter, a noble disciple has right immersion. A noble disciple with right immersion truly sees any kind of form at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: <em>all</em> form—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of feeling … perception … choices … consciousness at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: <em>all</em> consciousness—with right understanding: ‘This is not mine, I am not this, this is not my self.’ 
+Just as a warrior is a long-distance shooter, a noble disciple has right immersion. A noble disciple with right immersion truly sees any kind of form at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: all form—with right understanding: ‘This is not mine, I am not this, this is not my self.’ They truly see any kind of feeling … perception … choices … consciousness at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: all consciousness—with right understanding: ‘This is not mine, I am not this, this is not my self.’ 
 Just as a warrior is a marksman, a noble disciple has right view. A noble disciple with right view truly understands: ‘This is suffering’ … ‘This is the origin of suffering’ … ‘This is the cessation of suffering’ … ‘This is the practice that leads to the cessation of suffering’. 
 Just as a warrior shatters large objects, a noble disciple has right freedom. A noble disciple with right freedom shatters the great mass of ignorance.” 
 
@@ -6752,7 +6656,6 @@ Numbered Discourses 4.304–783
 Insight into Hate, Etc. 
 
 “Of hate … delusion … anger … acrimony … disdain … contempt … jealousy … stinginess … deceit … deviousness … obstinacy … aggression … conceit … arrogance … vanity … negligence … for insight … complete understanding … finishing … giving up … ending … vanishing … fading away … cessation … giving away … letting go … four things should be developed.” 
-
 The Book of the Fours is finished.
 
 ==== Book of the Fives ====
@@ -6806,7 +6709,6 @@ Becoming
 
 “Mendicants, you don’t become unskillful as long as faith is established in skillful qualities. But when faith vanishes and faithlessness takes over, you become unskillful. 
 You don’t become unskillful as long as conscience … prudence … energy … wisdom is established in skillful qualities. 
-
 But when wisdom vanishes and witlessness takes over, you become unskillful.” 
 
 Numbered Discourses 5.7 
@@ -7109,8 +7011,11 @@ Furthermore, when a giver’s body breaks up, after death, they’re reborn in a
 When he said this, General Sīha said to the Buddha, “When it comes to those four fruits of giving that are apparent in the present life, I don’t rely on faith in the Buddha, for I know them too. I’m a giver, a donor, and am dear and beloved to many people. I’m a giver, and good and true persons associate with me. I’m a giver, and I have this good reputation: ‘General Sīha gives, serves, and attends on the Saṅgha.’ I’m a giver, and I enter any kind of assembly bold and self-assured, whether it’s an assembly of aristocrats, brahmins, householders, or ascetics. When it comes to these four fruits of giving that are apparent in the present life, I don’t rely on faith in the Buddha, for I know them too. But when the Buddha says: ‘When a giver’s body breaks up, after death, they’re reborn in a good place, a heavenly realm.’ I don’t know this, so I have to rely on faith in the Buddha.” 
 “That’s so true, Sīha! That’s so true! When a giver’s body breaks up, after death, they’re reborn in a good place, a heavenly realm. 
 Giving, you’re loved and befriended by many people. You get a good reputation, and your fame grows. A generous man enters an assembly bold and self-assured. 
-So an astute person, seeking happiness, <j>would give gifts, having driven out the stain of stinginess. They live long in the Third Heaven, enjoying the company of the gods. 
-Having taken the opportunity to do good, <j>when they pass from here they wander self-radiant in the Garden of Delight. There they delight, rejoice, and enjoy themselves, provided with the five kinds of sensual stimulation. Having practiced the word of the unattached, <j>the unaffected, disciples of the Holy One rejoice in heaven.” 
+So an astute person, seeking happiness, 
+would give gifts, having driven out the stain of stinginess. They live long in the Third Heaven, enjoying the company of the gods. 
+Having taken the opportunity to do good, 
+when they pass from here they wander self-radiant in the Garden of Delight. There they delight, rejoice, and enjoy themselves, provided with the five kinds of sensual stimulation. Having practiced the word of the unattached, 
+the unaffected, disciples of the Holy One rejoice in heaven.” 
 
 Numbered Discourses 5.35 
 4. With Sumanā 
@@ -7164,7 +7069,8 @@ Seeing five reasons, astute people wish for a child. Since we looked after them,
 The family customs will last. They’ll take care of the inheritance. Or else when we have passed away they’ll give an offering on our behalf. 
 Seeing these five reasons astute people wish for a child. And so true persons, grateful and thankful, 
 look after their parents, remembering past deeds. They do for their parents, as their parents did for them in the past. 
-Following their advice, <j>looking after those who raised them, the family customs are not lost. Faithful, accomplished in ethics, such a child is praiseworthy.” 
+Following their advice, 
+looking after those who raised them, the family customs are not lost. Faithful, accomplished in ethics, such a child is praiseworthy.” 
 
 Numbered Discourses 5.40 
 4. With Sumanā 
@@ -7191,7 +7097,8 @@ Furthermore, with his legitimate wealth he establishes an uplifting religious do
 These are the five reasons to get rich. 
 Now if the riches a noble disciple gets for these five reasons run out, he thinks: ‘So, the riches I have obtained for these reasons are running out.’ And so he has no regrets. 
 But if the riches a noble disciple gets for these five reasons increase, he thinks: ‘So, the riches I have obtained for these reasons are increasing.’ And so he has no regrets in both cases. 
-‘I’ve enjoyed my wealth, <j>supporting those who depend on me; I’ve overcome losses; I’ve given uplifting religious donations; and made the five spirit-offerings. I have looked after the ethical and disciplined spiritual practitioners. 
+‘I’ve enjoyed my wealth, 
+supporting those who depend on me; I’ve overcome losses; I’ve given uplifting religious donations; and made the five spirit-offerings. I have looked after the ethical and disciplined spiritual practitioners. 
 I’ve achieved the goal for which an astute layperson wishes to gain wealth. I don’t regret what I’ve done.’ 
 A mortal man who recollects this stands firm in the teaching of the noble ones. They’re praised in this life by the astute, and they depart to rejoice in heaven.” 
 
@@ -7201,7 +7108,8 @@ A True Person
 
 “Mendicants, a true person is born in a family for the benefit, welfare, and happiness of the people. For the benefit, welfare, and happiness of mother and father; children and partners; bondservants, workers, and staff; friends and colleagues; and ascetics and brahmins. 
 It’s like a great rain cloud, which nourishes all the crops for the benefit, welfare, and happiness of the people. In the same way, a true person is born in a family for the benefit, welfare, and happiness of the people. … 
-The gods protect one who is guarded by principle, who uses their wealth for the welfare of the many. One who is learned, <j>with precepts and observances intact, and steady in principle, doesn’t lose their reputation. 
+The gods protect one who is guarded by principle, who uses their wealth for the welfare of the many. One who is learned, 
+with precepts and observances intact, and steady in principle, doesn’t lose their reputation. 
 Firm in principle, accomplished in ethical conduct, truthful, conscientious; like a pendant of Black Plum River gold, who is worthy to criticize them? Even the gods praise them, and by the Divinity, too, they’re praised.” 
 
 Numbered Discourses 5.43 
@@ -7287,7 +7195,8 @@ A learned noble disciple has someone liable to old age who grows old. So they re
 Furthermore, a learned noble disciple has someone liable to sickness … death … ending … perishing. So they reflect on perishing: ‘It’s not just me who has someone liable to perishing who perishes. For as long as sentient beings come and go, pass away and are reborn, they all have someone liable to perishing who perishes. If I were to sorrow and wail and lament, beating my breast and falling into confusion, just because someone liable to perishing perishes, I’d lose my appetite and my physical appearance would deteriorate. My work wouldn’t get done, my enemies would be encouraged, and my friends would be dispirited.’ And so, when someone liable to perishing perishes, they don’t sorrow and wail and lament, beating their breast and falling into confusion. This is called a learned noble disciple who has drawn out sorrow’s poisoned arrow, struck by which unlearned ordinary people only mortify themselves. Sorrowless, free of thorns, that noble disciple only extinguishes themselves. 
 These are the five things that cannot be had by any ascetic or brahmin or god or Māra or divinity or by anyone in the world. 
 Sorrowing and lamenting doesn’t do even a little bit of good. When they know that you’re sad, your enemies are encouraged. 
-When an astute person doesn’t waver <j>in the face of adversity, as they’re able to evaluate what’s beneficial, their enemies suffer, seeing that their normal expression doesn’t change. 
+When an astute person doesn’t waver 
+in the face of adversity, as they’re able to evaluate what’s beneficial, their enemies suffer, seeing that their normal expression doesn’t change. 
 Prayers, recitations, fine sayings, or charity of woven rugs: if by means of any such things you benefit, then by all means keep doing them. 
 But if you understand that ‘this good thing can’t be had by me or by anyone else’, you should accept it without sorrowing, thinking: ‘The deed is powerful. What can I do now?’” 
 
@@ -7327,7 +7236,8 @@ A learned noble disciple has someone liable to old age who grows old. So they re
 Furthermore, a learned noble disciple has someone liable to sickness … death … ending … perishing. So they reflect on perishing: ‘It’s not just me who has someone liable to perishing who perishes. For all sentient beings have someone liable to perishing who perishes, as long as sentient beings come and go, pass away and are reborn. If I were to sorrow and wail and lament, beating my breast and falling into confusion, just because someone liable to perishing perishes, I’d lose my appetite and my physical appearance would deteriorate. My work wouldn’t get done, my enemies would be encouraged, and my friends would be dispirited.’ And so, when someone liable to perishing perishes, they don’t sorrow and wail and lament, beating their breast and falling into confusion. This is called a learned noble disciple who has drawn out sorrow’s poisoned arrow, struck by which unlearned ordinary people only mortify themselves. Sorrowless, free of thorns, that noble disciple only extinguishes themselves. 
 These are the five things that cannot be had by any ascetic or brahmin or god or Māra or divinity or by anyone in the world. 
 Sorrowing and lamenting doesn’t do even a little bit of good. When they know that you’re sad, your enemies are encouraged. 
-When an astute person doesn’t waver <j>in the face of adversity, as they’re able to evaluate what’s beneficial, their enemies suffer, seeing that their normal expression doesn’t change. 
+When an astute person doesn’t waver 
+in the face of adversity, as they’re able to evaluate what’s beneficial, their enemies suffer, seeing that their normal expression doesn’t change. 
 Chants, recitations, fine sayings, or charity of woven rugs: if by means of any such things you benefit, then by all means keep doing them. 
 But if you understand that ‘this good thing can’t be had by me or by anyone else’, you should accept it without sorrowing, thinking: ‘The deed is powerful. What can I do now?’” 
 
@@ -7896,7 +7806,6 @@ At that time the Koliyan named Kakudha—Venerable Mahāmoggallāna’s supporte
 Then the godling Kakudha went up to Venerable Mahāmoggallāna, bowed, stood to one side, and said to him, “Sir, this fixed desire arose in Devadatta: ‘I shall lead the mendicant Saṅgha.’ And as that thought arose, Devadatta lost that psychic power.” 
 That is what the godling Kakudha said. Then he bowed and respectfully circled Mahāmoggallāna, keeping him on his right, before vanishing right there. 
 Then Mahāmoggallāna went up to the Buddha, bowed, sat down to one side, and told him what had happened. 
-
 “But Moggallāna, did you encompass the godling Kakudha’s mind, and know that everything he says is correct and not otherwise?” 
 “Indeed I did, sir.” 
 “Mark these words, Moggallāna! Mark these words! Now that futile man Devadatta will expose himself by his own deeds. 
@@ -8819,7 +8728,8 @@ mottled or uniform, or pigeon-colored. But when one is born among them, the bull
 a behemoth, powerful, well-paced in pulling forward—they yoke the load just to him, regardless of his color. 
 So it is for humans, wherever they may be born—among aristocrats, brahmins, peasants, menials, or corpse-workers and scavengers—
 but when one is born among them, tamed, true to their vows. Firm in principle, accomplished in ethical conduct, truthful, conscientious, 
-they’ve given up birth and death, and have completed the spiritual journey. With burden put down, detached, they’ve completed the task <j>and are free of defilements. 
+they’ve given up birth and death, and have completed the spiritual journey. With burden put down, detached, they’ve completed the task 
+and are free of defilements. 
 Gone beyond all things, they’re quenched by not grasping. In that flawless field, a religious donation is abundant. 
 Fools who don’t understand—unlearned simpletons—give their gifts to those outside, and don’t attend the peaceful ones. 
 But those who do attend the peaceful ones—wise, esteemed as attentive—and whose faith in the Holy One has roots planted deep, 
@@ -9538,7 +9448,6 @@ A person should not be appointed as storeperson … they don’t know if stores 
 … bowl allocator … 
 … supervisor of monastery staff … 
 … supervisor of novices … 
-
 What five? They don’t make decisions prejudiced by favoritism, hostility, stupidity, and cowardice. And they know if a novice has been supervised or not. A supervisor of novices with these five qualities is placed in heaven as if delivered there.” 
 
 Numbered Discourses 5.286 
@@ -9604,7 +9513,6 @@ Untitled Discourses on Greed, Etc.
 “For the complete understanding … finishing … giving up … ending … vanishing … fading away … cessation … giving away … letting go of greed, five things should be developed.” 
 “Of hate … delusion … anger … acrimony … disdain … contempt … jealousy … stinginess … deceit … deviousness … obstinacy … aggression … conceit … arrogance … vanity … negligence … for insight … complete understanding … finishing … giving up … ending … vanishing … fading away … cessation … giving away … letting go … five things should be developed. 
 What five? The powers of faith, energy, mindfulness, immersion, and wisdom. For the letting go of negligence, these five things should be developed.” 
-
 The Book of the Fives is finished.
 
 ==== Book of the Sixes ====
@@ -10020,7 +9928,6 @@ Then, late at night, a glorious deity, lighting up the entire Jeta’s Grove, we
 “Sir, these six things don’t lead to the decline of a mendicant. What six? Respect for the Teacher, for the teaching, for the Saṅgha, for the training, for diligence, and for hospitality. These six things don’t lead to the decline of a mendicant.” 
 That is what that deity said, and the Teacher concurred. Then that deity, knowing that the Teacher concurred, bowed, and respectfully circled the Buddha, keeping him on his right, before vanishing right there. 
 Then, when the night had passed, the Buddha told the mendicants all that had happened, adding: 
-
 “Respect for the Teacher and the teaching, and keen respect for the Saṅgha; a mendicant who respects diligence and hospitality can’t decline, and has drawn near to extinguishment.” 
 
 Numbered Discourses 6.33 
@@ -10194,7 +10101,6 @@ But my uncle Isidatta was not chaste; he lived content with his wife. When he pa
 How on earth are we supposed to understand the teaching taught by the Buddha, when the chaste and the unchaste are both reborn in exactly the same place in the next life?” 
 “You’re right, sister, but that’s how the Buddha declared it.” 
 Then Ānanda, after receiving almsfood at Migasālā’s home, rose from his seat and left. Then after the meal, on his return from almsround, Ānanda went to the Buddha, bowed, sat down to one side, and told him what had happened. 
-
 “Ānanda, who is this laywoman Migasālā, a foolish incompetent aunty, with an aunty’s wit? And who is it that knows how to assess individual persons? These six individuals are found in the world. What six? 
 Take a certain individual who is gentle and pleasant to be with. And spiritual companions enjoy living together with them. And they’ve not listened or learned or penetrated theoretically or found even temporary freedom. When their body breaks up, after death, they depart for a lower place, not a higher. They’re going to a lower place, not a higher. 
 Take another individual who is gentle and pleasant to be with. And spiritual companions enjoy living together with them. And they’ve listened and learned and penetrated theoretically and found temporary freedom. When their body breaks up, after death, they depart for a higher place, not a lower. They’re going to a higher place, not a lower. 
@@ -10305,7 +10211,8 @@ And then, not long after Khema had left, Sumana said to the Buddha:
 “Sir, a mendicant who is perfected—with defilements ended, who has completed the spiritual journey, done what had to be done, laid down the burden, achieved their heart’s goal, utterly ended the fetter of continued existence, and is rightly freed through enlightenment—does not think: ‘There is no one better than me, or equal to me, or worse than me.’” 
 That is what Sumana said, and the Teacher concurred. Then Sumana, knowing that the Teacher concurred, got up from his seat, bowed, and respectfully circled the Buddha, keeping him on his right, before leaving. 
 Then, not long after Khema and Sumana had left, the Buddha addressed the mendicants: “Mendicants, this is how gentlemen declare enlightenment. The goal is spoken of, but the self is not involved. But it seems that there are some futile men here who declare enlightenment as a joke. Later they will fall into distress. 
-They don’t represent themselves as being among superiors, inferiors, or equals. Rebirth is ended, <j>the spiritual journey has been completed. They live freed from fetters.” 
+They don’t represent themselves as being among superiors, inferiors, or equals. Rebirth is ended, 
+the spiritual journey has been completed. They live freed from fetters.” 
 
 Numbered Discourses 6.50 
 5. About Dhammika 
@@ -11105,7 +11012,7 @@ Numbered Discourses 6.119
 12. The Ascetic Life 
 About Tapussa 
 
-“Mendicants, having six qualities the householder Tapussa is certain about the Realized One, sees freedom from death  and lives having realized freedom from death. What six? Experiential confidence in the Buddha, the teaching, and the Saṅgha, and noble ethics, knowledge, and freedom. Having these six qualities the householder Tapussa is certain about the Realized One, sees freedom from death and lives having realized freedom from death.” 
+“Mendicants, having six qualities the householder Tapussa is certain about the Realized One, sees freedom from death and lives having realized freedom from death. What six? Experiential confidence in the Buddha, the teaching, and the Saṅgha, and noble ethics, knowledge, and freedom. Having these six qualities the householder Tapussa is certain about the Realized One, sees freedom from death and lives having realized freedom from death.” 
 
 Numbered Discourses 6.120–139 
 12. The Ascetic Life 
@@ -11144,7 +11051,6 @@ Untitled Discourses on Hate, Etc.
 “For insight into hate … delusion … anger … acrimony … disdain … contempt … jealousy … stinginess … deceitfulness … deviousness … obstinacy … aggression … conceit … arrogance … vanity … 
 For insight into negligence … complete understanding … complete ending … giving up … ending … vanishing … fading away … cessation … giving away … For the letting go of negligence these six things should be developed.” 
 That is what the Buddha said. Satisfied, the mendicants approved what the Buddha said. 
-
 The Book of the Sixes is finished.
 
 ==== Book of the Sevens ====
@@ -11490,7 +11396,6 @@ Then, late at night, a glorious deity, lighting up the entire Jeta’s Grove, we
 “Sir, these seven things don’t lead to the decline of a mendicant. What seven? Respect for the Teacher, for the teaching, for the Saṅgha, for the training, for immersion, for diligence, and for hospitality. These seven things don’t lead to the decline of a mendicant.” 
 That is what that deity said, and the Teacher concurred. Then that deity, knowing that the Teacher concurred, bowed and respectfully circled the Buddha, keeping him on his right, before vanishing right there. 
 Then, when the night had passed, the Buddha told the mendicants all that had happened, adding: 
-
 “Respect for the Teacher and the teaching, and keen respect for the Saṅgha; respect for immersion, being energetic, and keen respect for the training. 
 A mendicant who respects diligence and hospitality can’t decline, and has drawn near to extinguishment.” 
 
@@ -11616,7 +11521,6 @@ Then he went to the monastery for the wanderers of other religions and exchanged
 Now at that time while those wanderers of other religions were sitting together this discussion came up among them, “Reverends, anyone who lives the full and pure spiritual life for twelve years is qualified to be called a ‘graduate mendicant’.” 
 Ānanda neither approved nor rejected that statement of the wanderers of other religions. He rose from his seat, thinking, “I will learn the meaning of this statement from the Buddha himself.” 
 Then Ānanda wandered for alms in Kosambī. After the meal, on his return from almsround, he went to the Buddha, bowed, sat down to one side, and told him what had happened, adding: 
-
 “Sir, in this teaching and training can we describe a mendicant as a ‘graduate’ solely because they have completed a certain number of years?” 
 “No, Ānanda, we cannot. These are the seven qualifications for graduation that I make known after realizing them with my own insight. 
 What seven? It’s when someone is faithful, conscientious, prudent, learned, energetic, mindful, and wise. These are the seven qualifications for graduation that I make known after realizing them with my own insight. A mendicant who possesses these seven qualifications for graduation is qualified to be called a ‘graduate mendicant’. This is so whether they have lived the full and pure spiritual life for twelve years, twenty-four years, thirty-six years, or forty-eight years.” 
@@ -11978,7 +11882,8 @@ like one reunited with a long-lost comrade.
 She’s of good pedigree, virtuous, and devoted. 
 A man’s wife of this sort 
 is called a wife and a comrade. 
-She has no anger <j>when threatened with violence by the rod. 
+She has no anger 
+when threatened with violence by the rod. 
 Without hate or anger, 
 she endures her husband and does what he says. 
 A man’s wife of this sort 
@@ -11989,8 +11894,10 @@ immoral, harsh, and lacking regard for others,
 when their body breaks up they set course for hell. 
 But the kinds of wives here called 
 mother, sister, comrade, and bondservant; 
-steadfast in their own morality, <j>restrained for a long time, 
-when their body breaks up <j>they set course for a good place. 
+steadfast in their own morality, 
+restrained for a long time, 
+when their body breaks up 
+they set course for a good place. 
 
 Sujātā, these are the seven kinds of wife that a man can have. Which one of these are you?” 
 “Sir, from this day forth may the Buddha remember me as a wife like a bondservant.” 
@@ -12019,7 +11926,8 @@ They have no conscience or prudence, nor any respectful speech. One overcome by 
 The deeds that torment a man are far from those that are good. I’ll explain them now; listen to this, for it is the truth. 
 An angry person slays their father; their mother, too, they slay. An angry person slays a saint; a normal person, too, they slay. 
 A man is raised by his mother, who shows him the world. But an angry ordinary person slays even that good woman who gave him life. 
-Like oneself, those sentient beings hold themselves most dear. But when angered, <j>they kill themselves in different ways, distraught in many respects. 
+Like oneself, those sentient beings hold themselves most dear. But when angered, 
+they kill themselves in different ways, distraught in many respects. 
 Some kill themselves with swords, some, distraught, take poison. Some hang themselves with rope, or fling themselves down a mountain gorge. 
 When they commit deeds of baby-killing, and killing themselves, they don’t realize what they do, for anger leads to their downfall. 
 The snare of death in the form of anger lies hidden in the heart. You should cut it out by self-control, by wisdom, energy, and right ideas. 
@@ -12144,7 +12052,6 @@ Then as Venerable Sāriputta was in private retreat this thought came to his min
 Then he thought, “A mendicant should honor and respect and rely on the Teacher … the teaching … the Saṅgha … the training … immersion … diligence … A mendicant should honor and respect and rely on hospitality, to give up the unskillful and develop the skillful.” 
 Then he thought, “These qualities are pure and bright in me. Why don’t I go and tell them to the Buddha? Then these qualities will not only be purified in me, but will be better known as purified. Suppose a man were to acquire a gold ingot, pure and bright. They’d think, ‘My gold ingot is pure and bright. Why don’t I take it to show the smiths? Then it will not only be purified, but will be better known as purified.’ In the same way, these qualities are pure and bright in me. Why don’t I go and tell them to the Buddha? Then these qualities will not only be purified in me, but will be better known as purified.” 
 Then in the late afternoon, Sāriputta came out of retreat and went to the Buddha. He bowed, sat down to one side, and told the Buddha of his thoughts while on retreat. 
-
 “Good, good, Sāriputta! A mendicant should honor and respect and rely on the Teacher, to give up the unskillful and develop the skillful. A mendicant should honor and respect and rely on the teaching … the Saṅgha … the training … immersion … diligence … A mendicant should honor and respect and rely on hospitality, to give up the unskillful and develop the skillful.” 
 When he said this, Venerable Sāriputta said to the Buddha: 
 “Sir, this is how I understand the detailed meaning of the Buddha’s brief statement. It is quite impossible for a mendicant who doesn’t respect the Teacher to respect the teaching. A mendicant who disrespects the Teacher disrespects the teaching. 
@@ -12425,7 +12332,6 @@ Untitled Discourses on Hate, Etc.
 “For insight into hate … delusion … anger … acrimony … disdain … contempt … jealousy … stinginess … deceitfulness … deviousness … obstinacy … aggression … conceit … arrogance … vanity … 
 For insight into negligence … complete understanding … complete ending … giving up … ending … vanishing … fading away … cessation … giving away … For the letting go of negligence these seven things should be developed.” 
 That is what the Buddha said. Satisfied, the mendicants approved what the Buddha said. 
-
 The Book of the Sevens is finished.
 
 ==== Book of the Eights ====
@@ -12439,7 +12345,8 @@ So I have heard. At one time the Buddha was staying near Sāvatthī in Jeta’s 
 “Mendicants, you can expect eight benefits when the heart’s release by love has been cultivated, developed, and practiced, made a vehicle and a basis, kept up, consolidated, and properly implemented. What eight? You sleep at ease. You wake happily. You don’t have bad dreams. Humans love you. Non-humans love you. Deities protect you. You can’t be harmed by fire, poison, or blade. If you don’t penetrate any higher, you’ll be reborn in a realm of divinity. You can expect these eight benefits when the heart’s release by love has been cultivated, developed, and practiced, made a vehicle and a basis, kept up, consolidated, and properly implemented. 
 A mindful one who develops limitless love weakens the fetters, seeing the ending of attachments. 
 Loving just one creature with a hateless heart makes you a true person. Sympathetic for all creatures, a noble one creates abundant merit. 
-The royal potentates conquered this land and traveled around sponsoring sacrifices—horse sacrifice, human sacrifice, the sacrifices of the ‘casting of the yoke-pin’, <j>the ‘royal soma drinking’, and the ‘unimpeded’. 
+The royal potentates conquered this land and traveled around sponsoring sacrifices—horse sacrifice, human sacrifice, the sacrifices of the ‘casting of the yoke-pin’, 
+the ‘royal soma drinking’, and the ‘unimpeded’. 
 These are not worth a sixteenth part of the mind developed with love, as all the constellations of stars aren’t worth a sixteenth part of the moon’s light. 
 Don’t kill or cause others to kill, don’t conquer or encourage others to conquer, with love for all sentient beings, you’ll have no enmity for anyone.” 
 
@@ -12487,7 +12394,8 @@ Worldly Conditions (1st)
 “Mendicants, the eight worldly conditions revolve around the world, and the world revolves around the eight worldly conditions. What eight? Gain and loss, fame and disgrace, blame and praise, pleasure and pain. These eight worldly conditions revolve around the world, and the world revolves around these eight worldly conditions. 
 Gain and loss, fame and disgrace, blame and praise, and pleasure and pain. These qualities among mankind are impermanent, transient, and perishable. 
 An intelligent and mindful person knows these things, seeing that they’re perishable. Desirable things don’t disturb their mind, nor are they repelled by the undesirable. 
-Both favoring and opposing are cleared and disappeared, they are no more. Knowing the stainless, sorrowless state, they who have gone beyond rebirth <j>understand rightly.” 
+Both favoring and opposing are cleared and disappeared, they are no more. Knowing the stainless, sorrowless state, they who have gone beyond rebirth 
+understand rightly.” 
 
 Numbered Discourses 8.6 
 1. Love 
@@ -12504,7 +12412,8 @@ A learned noble disciple encounters gain. They reflect: ‘I’ve encountered th
 So gain and loss, fame and disgrace, blame and praise, and pleasure and pain don’t occupy their mind. They don’t favor gain or oppose loss. They don’t favor fame or oppose disgrace. They don’t favor praise or oppose blame. They don’t favor pleasure or oppose pain. Having given up favoring and opposing, they’re freed from rebirth, old age, and death, from sorrow, lamentation, pain, sadness, and distress. They’re freed from suffering, I say. This is the difference between a learned noble disciple and an unlearned ordinary person. 
 Gain and loss, fame and disgrace, blame and praise, and pleasure and pain. These qualities among mankind are impermanent, transient, and perishable. 
 An intelligent and mindful person knows these things, seeing that they’re perishable. Desirable things don’t disturb their mind, nor are they repelled by the undesirable. 
-Both favoring and opposing are cleared and disappeared, they are no more. Knowing the stainless, sorrowless state, they who have gone beyond rebirth <j>understand rightly.” 
+Both favoring and opposing are cleared and disappeared, they are no more. Knowing the stainless, sorrowless state, they who have gone beyond rebirth 
+understand rightly.” 
 
 Numbered Discourses 8.7 
 1. Love 
@@ -12620,7 +12529,6 @@ Then General Sīha went to the Jain ascetic of the Ñātika clan and said to him
 Then Sīha’s determination to go and see the Buddha died down. 
 For a second time, several prominent Licchavis were sitting together at the town hall, praising the Buddha, his teaching, and the Saṅgha in many ways. And for a second time Sīha thought: “Why don’t I go to see that Blessed One, the perfected one, the fully awakened Buddha!” 
 Then General Sīha went to the Jain Ñātika … 
-
 Then for a second time Sīha’s determination to go and see the Buddha died down. 
 For a third time, several prominent Licchavis were sitting together at the town hall, praising the Buddha, his teaching, and the Saṅgha in many ways. And for a third time Sīha thought, “That Blessed One must without a doubt be a perfected one, a fully awakened Buddha. For several very prominent Licchavis are praising the Buddha, his teaching, and the Saṅgha in many ways. What can these Jains do to me, whether I take leave of them or not? Why don’t I, without taking leave of them, go to see that Blessed One, the perfected one, the fully awakened Buddha!” 
 Then Sīha, with around five hundred chariots, set out from Vesālī in the middle of the day to see the Buddha. He went by carriage as far as the terrain allowed, then descended and went by foot. Then General Sīha went up to the Buddha, bowed, sat down to one side, and said to him: 
@@ -12852,7 +12760,6 @@ Then a certain mendicant robed up in the morning and, taking his bowl and robe, 
 “No, there weren’t any white-clothed lay people present.” 
 “That’s good, sir.” 
 Then that mendicant, after taking almsfood in Hatthaka of Āḷavī’s home, rose from his seat and left. Then after the meal, on his return from almsround, he went to the Buddha, bowed, sat down to one side, and told him of what he had discussed with the householder Hatthaka. The Buddha said: 
-
 “Good, good, mendicant! That gentleman has few wishes. He doesn’t want his own good qualities to be made known to others. Well then, mendicant, you should remember the householder Hatthaka of Āḷavī as someone who has this eighth amazing and incredible quality, that is, fewness of wishes.” 
 
 Numbered Discourses 8.24 
@@ -12936,7 +12843,8 @@ A man shrouded by ignorance, a failure in the true teaching, will long undergo t
 Those who’ve gained the human state when the true teaching has been so well proclaimed, and have completed what the Teacher taught—or will do so, or are doing so now—
 have realized the right time in the world for the supreme spiritual life. You should live guarded, ever mindful, not festering with defilements, 
 among those restrained ones who have practiced the path proclaimed by the Realized One, the Clear-eyed One, and taught by the Kinsman of the Sun. 
-Having cut off all underlying tendencies that follow those drifting in Māra’s dominion, they’re the ones in this world <j>who’ve truly crossed over, having reached the ending of defilements.” 
+Having cut off all underlying tendencies that follow those drifting in Māra’s dominion, they’re the ones in this world 
+who’ve truly crossed over, having reached the ending of defilements.” 
 
 Numbered Discourses 8.30 
 3. Householders 
@@ -13116,7 +13024,9 @@ Four hundred years in the human realm is one day and night for the joyful gods. 
 Eight hundred years in the human realm is one day and night for the gods who love to create. Thirty such days make up a month. Twelve such months make up a year. The lifespan of the gods who love to create is eight thousand of these heavenly years. It’s possible that some woman or man who has observed the eight-factored sabbath will—when their body breaks up, after death—be reborn in the company of the gods who love to create. This is what I was referring to when I said: ‘Human kingship is a poor thing compared to the happiness of the gods.’ 
 Sixteen hundred years in the human realm is one day and night for the gods who control what is created by others. Thirty such days make up a month. Twelve such months make up a year. The lifespan of the gods who control what is created by others is sixteen thousand of these heavenly years. It’s possible that some woman or man who has observed the eight-factored sabbath will—when their body breaks up, after death—be reborn in the company of the gods who control what is created by others. This is what I was referring to when I said: ‘Human kingship is a poor thing compared to the happiness of the gods.’ 
 You shouldn’t kill living creatures, or steal, or lie, or drink liquor. Be chaste, refraining from sex, and don’t eat at night, the wrong time. 
-Not wearing garlands or applying fragrance, you should sleep on a low bed, <j>or a mat on the ground. This is the eight-factored sabbath, they say, revealed by the Buddha, <j>who has gone to suffering’s end. 
+Not wearing garlands or applying fragrance, you should sleep on a low bed, 
+or a mat on the ground. This is the eight-factored sabbath, they say, revealed by the Buddha, 
+who has gone to suffering’s end. 
 The moon and sun are both fair to see, radiating as far as they revolve. Those dispellers of darkness, travelers in midair, shine in the firmament, dazzling the quarters. 
 All of the wealth that’s found in this realm—pearls, gems, fine beryl too, mountain gold or lustrous gold, or the native gold called ‘coruscant’—
 they’re not worth a sixteenth part of the sabbath with its eight factors, as starlight cannot rival the moon. 
@@ -13137,7 +13047,9 @@ Four hundred years in the human realm …
 Eight hundred years in the human realm … 
 Sixteen hundred years in the human realm is one day and night for the gods who control what is created by others. Thirty such days make up a month. Twelve such months make up a year. The lifespan of the gods who control what is created by others is sixteen thousand of these heavenly years. It’s possible that some woman or man who has observed the eight-factored sabbath will—when their body breaks up, after death—be reborn in the company of the gods who control what is created by others. This is what I was referring to when I said: ‘Human kingship is a poor thing compared to the happiness of the gods.’ 
 You shouldn’t kill living creatures, or steal, or lie, or drink liquor. Be chaste, refraining from sex, and don’t eat at night, the wrong time. 
-Not wearing garlands or applying fragrance, you should sleep on a low bed, <j>or a mat on the ground. This is the eight-factored sabbath, they say, revealed by the Buddha, <j>who has gone to suffering’s end. 
+Not wearing garlands or applying fragrance, you should sleep on a low bed, 
+or a mat on the ground. This is the eight-factored sabbath, they say, revealed by the Buddha, 
+who has gone to suffering’s end. 
 The moon and sun are both fair to see, radiating as far as they revolve. Those dispellers of darkness, travelers in midair, shine in the firmament, dazzling the quarters. 
 All of the wealth that’s found in this realm—pearls, gems, fine beryl too, mountain gold or lustrous gold, or the native gold called ‘coruscant’—
 they’re not worth a sixteenth part of the sabbath with its eight factors, as starlight cannot rival the moon. 
@@ -13169,7 +13081,9 @@ Four hundred years in the human realm …
 Eight hundred years in the human realm … 
 Sixteen hundred years in the human realm is one day and night for the gods who control what is created by others. Thirty such days make up a month. Twelve such months make up a year. The life span of the gods who control what is created by others is sixteen thousand of these heavenly years. It’s possible that some woman or man who has observed the eight-factored sabbath will—when their body breaks up, after death—be reborn in the company of the gods who control what is created by others. This is what I was referring to when I said: ‘Human kingship is a poor thing compared to the happiness of the gods.’ 
 You shouldn’t kill living creatures, or steal, or lie, or drink liquor. Be chaste, refraining from sex, and don’t eat at night, the wrong time. 
-Not wearing garlands or applying fragrance, you should sleep on a low bed, <j>or a mat on the ground. This is the eight-factored sabbath, they say, revealed by the Buddha, <j>who has gone to suffering’s end. 
+Not wearing garlands or applying fragrance, you should sleep on a low bed, 
+or a mat on the ground. This is the eight-factored sabbath, they say, revealed by the Buddha, 
+who has gone to suffering’s end. 
 The moon and sun are both fair to see, radiating as far as they revolve. Those dispellers of darkness, travelers in midair, shine in the firmament, dazzling the quarters. 
 All of the wealth that’s found in this realm—pearls, gems, fine beryl too, mountain gold or lustrous gold, or the native gold called ‘coruscant’—
 they’re not worth a sixteenth part of the mind developed with love, as starlight cannot rival the moon. 
@@ -13188,7 +13102,6 @@ Then Venerable Anuruddha thought, “If only these deities would all turn yellow
 “If only these gods would all turn white …” Then those deities, knowing Anuruddha’s thought, all turned white. 
 Then one of those deities sang, one danced, and one snapped her fingers. Suppose there was a quintet made up of skilled musicians who had practiced well and kept excellent rhythm. They’d sound graceful, tantalizing, sensuous, endearing, and intoxicating. In the same way the performance by those deities sounded graceful, tantalizing, sensuous, endearing, and intoxicating. But Venerable Anuruddha averted his senses. 
 Then those deities, thinking “Master Anuruddha isn’t enjoying this,” vanished right there. Then in the late afternoon, Anuruddha came out of retreat and went to the Buddha, bowed, sat down to one side, and told him what had happened, adding: 
-
 “How many qualities do ladies have so that—when their body breaks up, after death—they are reborn in company with the Gods of the Agreeable Host?” 
 “Anuruddha, when they have eight qualities ladies—when their body breaks up, after death—are reborn in company with the Gods of the Agreeable Host. What eight? 
 Take the case of a lady whose mother and father give her to a husband wanting what’s best for her, out of kindness and sympathy. She would get up before him and go to bed after him, and be obliging, behaving nicely and speaking politely. 
@@ -13608,7 +13521,8 @@ Sir, may the Blessed One now be fully extinguished! May the Holy One be fully ex
 Sir, may the Blessed One now be fully extinguished! May the Holy One be fully extinguished! Now is the time for the full extinguishment of the Buddha.” 
 “Relax, Wicked One. The full extinguishment of the Realized One will be soon. Three months from now the Realized One will be fully extinguished.” 
 So at the Cāpāla Shrine the Buddha, mindful and aware, surrendered the life force. When he did so there was a great earthquake, awe-inspiring and hair-raising, and thunder cracked the sky. Then, understanding this matter, on that occasion the Buddha expressed this heartfelt sentiment: 
-“Comparing the incomparable <j>with the creation of prolonged life, the sage surrendered the life force. Happy inside, serene, he shattered self-creation like a suit of armor.” 
+“Comparing the incomparable 
+with the creation of prolonged life, the sage surrendered the life force. Happy inside, serene, he shattered self-creation like a suit of armor.” 
 
 Then Venerable Ānanda thought, “That was a really big earthquake! That was really a very big earthquake; awe-inspiring and hair-raising, and thunder cracked the sky! What’s the cause, what’s the reason for a great earthquake?” 
 Then Venerable Ānanda went up to the Buddha, bowed, sat down to one side, and said to him, “Sir, that was a really big earthquake! That was really a very big earthquake; awe-inspiring and hair-raising, and thunder cracked the sky! What’s the cause, what’s the reason for a great earthquake?” 
@@ -13911,7 +13825,6 @@ Untitled Discourses on Hate, Etc.
 
 “For insight into hate … delusion … anger … acrimony … disdain … contempt … jealousy … stinginess … deceitfulness … deviousness … obstinacy … aggression … conceit … arrogance … vanity … 
 For insight into negligence … complete understanding … complete ending … giving up … ending … vanishing … fading away … cessation … giving away … For the letting go of negligence these eight things should be developed.” 
-
 The Book of the Eights is finished.
 
 ==== Book of the Nines ====
@@ -13968,7 +13881,6 @@ For a third time Meghiya said to the Buddha, “Sir, the Buddha has nothing more
 Then Meghiya got up from his seat, bowed and respectfully circled the Buddha, keeping him on his right. Then he went to that mango grove, and, having plunged deep into it, sat at the root of a certain tree for the day’s meditation. But while Meghiya was meditating in that mango grove he was beset mostly by three kinds of bad, unskillful thoughts, namely, sensual, malicious, and cruel thoughts. 
 Then he thought, “Oh lord, how incredible, how amazing! I’ve gone forth out of faith from the lay life to homelessness, but I’m still harassed by these three kinds of bad, unskillful thoughts: sensual, malicious, and cruel thoughts.” 
 Then Venerable Meghiya went up to the Buddha, bowed, sat down to one side, and told him what had happened. 
-
 “Meghiya, when the heart’s release is not ripe, five things help it ripen. What five? 
 Firstly, a mendicant has good friends, companions, and associates. This is the first thing … 
 Furthermore, a mendicant is ethical, restrained in the monastic code, conducting themselves well and resorting for alms in suitable places. Seeing danger in the slightest fault, they keep the rules they’ve undertaken. This is the second thing … 
@@ -14103,7 +14015,6 @@ Now at that time while those wanderers of other religions were sitting together 
 “Reverends, no one who dies with residue is exempt from hell, the animal realm, or the ghost realm. They’re not exempt from places of loss, bad places, the underworld.” 
 Sāriputta neither approved nor rejected that statement of the wanderers of other religions. He rose from his seat, thinking, “I will learn the meaning of this statement from the Buddha himself.” 
 Then Sāriputta wandered for alms in Sāvatthī. After the meal, on his return from almsround, he went to the Buddha, bowed, sat down to one side, and told him what had happened. 
-
 “Sāriputta, these foolish, incompetent wanderers following other religions: who are they to know whether someone has residue or not? 
 There are these nine individuals who, dying with residue, are exempt from hell, the animal realm, and the ghost realm. They’re exempt from places of loss, bad places, the underworld. What nine? 
 There’s an individual who has fulfilled ethics and immersion, but has limited wisdom. With the ending of the five lower fetters they’re extinguished between one life and the next. This is the first individual … 
@@ -14451,7 +14362,6 @@ It’s like an archer or their apprentice who first practices on a straw man or 
 ‘The second absorption is also a basis for ending the defilements.’ … 
 ‘The third absorption is also a basis for ending the defilements.’ … 
 ‘The fourth absorption is also a basis for ending the defilements.’ … 
-
 ‘The dimension of infinite space is also a basis for ending the defilements.’ That’s what I said, but why did I say it? Take a mendicant who, going totally beyond perceptions of form, with the disappearance of perceptions of impingement, not focusing on perceptions of diversity, aware that ‘space is infinite’, enters and remains in the dimension of infinite space. They contemplate the phenomena there—included in feeling, perception, choices, and consciousness—as impermanent, as suffering, as diseased, as a boil, as a dart, as gloom, as an affliction, as alien, as breaking apart, as empty, as not-self. They turn their mind away from those things, and apply it to freedom from death: ‘This is peaceful; this is sublime—that is, the stilling of all activities, the letting go of all attachments, the ending of craving, fading away, cessation, extinguishment.’ Abiding in that they attain the ending of defilements. If they don’t attain the ending of defilements, with the ending of the five lower fetters they’re reborn spontaneously, because of their passion and love for that meditation. They are extinguished there, and are not liable to return from that world. 
 It’s like an archer or their apprentice who first practices on a straw man or a clay model. At a later time they become a long-distance shooter, a marksman, who shatters large objects. In the same way, take a mendicant who enters and remains in the dimension of infinite space. … ‘The dimension of infinite space is a basis for ending the defilements.’ That’s what I said, and this is why I said it. 
 ‘The dimension of infinite consciousness is a basis for ending the defilements.’ … 
@@ -14533,7 +14443,6 @@ The householder Tapussa went up to Venerable Ānanda, bowed, sat down to one sid
 “Honorable Ānanda, we are laypeople who enjoy sensual pleasures. We like sensual pleasures, we love them and take joy in them. But renunciation seems like an abyss. I have heard that in this teaching and training there are very young mendicants whose minds leap forth, gain confidence, settle down, and become decided in renunciation. They see it as peaceful. Renunciation is the dividing line between the multitude and the mendicants in this teaching and training.” 
 “Householder, we should see the Buddha about this matter. Come, let’s go to the Buddha and inform him about this. As he answers, so we’ll remember it.” 
 “Yes, sir,” replied Tapussa. Then Ānanda together with Tapussa went to the Buddha, bowed, and sat down to one side. Ānanda told him what had happened. 
-
 “That’s so true, Ānanda! That’s so true! Before my awakening—when I was still unawakened but intent on awakening—I too thought, ‘Renunciation is good! Seclusion is good!’ But my mind did not leap forth, gain confidence, settle down, and become decided in renunciation. I didn’t see it as peaceful. Then I thought, ‘What is the cause, what is the reason why my mind does not leap forth, gain confidence, settle down, and become decided in renunciation? Why don’t I see it as peaceful?’ Then I thought, ‘I haven’t seen the drawbacks of sensual pleasures, and so I haven’t cultivated that. I haven’t realized the benefits of renunciation, and so I haven’t developed that. That’s why my mind does not leap forth, gain confidence, settle down, and become decided in renunciation. And it’s why I don’t see it as peaceful.’ Then I thought, ‘Suppose that, seeing the drawbacks of sensual pleasures, I were to cultivate that. And suppose that, realizing the benefits of renunciation, I were to develop that. It’s possible that my mind would leap forth, gain confidence, settle down, and become decided in renunciation. And I would see it as peaceful.’ And so, after some time, I saw the drawbacks of sensual pleasures and cultivated that, and I realized the benefits of renunciation and developed that. Then my mind leapt forth, gained confidence, settled down, and became decided in renunciation. I saw it as peaceful. And so, quite secluded from sensual pleasures, secluded from unskillful qualities, I entered and remained in the first absorption, which has the rapture and bliss born of seclusion, while placing the mind and keeping it connected. While I was in that meditation, perception and focus accompanied by sensual pleasures beset me, and that was an affliction for me. Suppose a happy person were to experience pain; that would be an affliction for them. In the same way, when perception and focus accompanied by sensual pleasures beset me, that was an affliction for me. 
 Then I thought, ‘Why don’t I, as the placing of the mind and keeping it connected are stilled … enter and remain in the second absorption?’ But my mind did not leap forth, gain confidence, settle down, and become decided in not placing the mind. I didn’t see it as peaceful. Then I thought, ‘What is the cause, what is the reason why my mind does not leap forth, gain confidence, settle down, and become decided in not placing the mind? Why don’t I see it as peaceful?’ Then I thought, ‘I haven’t seen the drawbacks of placing the mind, and so I haven’t cultivated that. I haven’t realized the benefits of not placing the mind, and so I haven’t developed that. That’s why my mind does not leap forth, gain confidence, settle down, and become decided in not placing the mind. And it’s why I don’t see it as peaceful.’ Then I thought, ‘Suppose that, seeing the drawbacks of placing the mind, I were to cultivate that. And suppose that, realizing the benefits of not placing the mind, I were to develop that. It’s possible that my mind would leap forth, gain confidence, settle down, and become decided in not placing the mind. And I would see it as peaceful.’ And so, after some time, I saw the drawbacks of placing the mind and cultivated that, and I realized the benefits of not placing the mind and developed that. Then my mind did leap forth, gain confidence, settle down, and become decided in not placing the mind. I saw it as peaceful. And so, as the placing of the mind and keeping it connected were stilled … I entered and remained in the second absorption. While I was in that meditation, perception and focus accompanied by placing the mind beset me, and that was an affliction for me. Suppose a happy person were to experience pain; that would be an affliction for them. In the same way, when perception and focus accompanied by placing the mind and keeping it connected beset me, that was an affliction for me. 
 Then I thought, ‘Why don’t I, with the fading away of rapture, enter and remain in the third absorption, where I will meditate with equanimity, mindful and aware, experiencing for themselves the bliss of which the noble ones declare, “Equanimous and mindful, one meditates in bliss”?’ But my mind did not leap forth, gain confidence, settle down, and become decided in freedom from rapture. I didn’t see it as peaceful. Then I thought, ‘What is the cause, what is the reason why my mind does not leap forth, gain confidence, settle down, and become decided in freedom from rapture? Why don’t I see it as peaceful?’ Then I thought, ‘I haven’t seen the drawbacks of rapture, and so I haven’t cultivated that. I haven’t realized the benefits of freedom from rapture, and so I haven’t developed that. That’s why my mind does not leap forth, gain confidence, settle down, and become decided in freedom from rapture. And it’s why I don’t see it as peaceful.’ Then I thought, ‘Suppose that, seeing the drawbacks of rapture, I were to cultivate that. And suppose that, realizing the benefits of freedom from rapture, I were to develop that. It’s possible that my mind would leap forth, gain confidence, settle down, and become decided in being free from rapture. And I would see it as peaceful.’ And so, after some time, I saw the drawbacks of rapture and cultivated that, and I realized the benefits of freedom from rapture and developed that. Then my mind leapt forth, gained confidence, settled down, and became decided in freedom from rapture. I saw it as peaceful. And so, with the fading away of rapture … I entered and remained in the third absorption. While I was in that meditation, perception and focus accompanied by rapture beset me, and that was an affliction for me. Suppose a happy person were to experience pain; that would be an affliction for them. In the same way, when perception and focus accompanied by rapture beset me, that was an affliction for me. 
@@ -14841,7 +14750,6 @@ Untitled Discourses on Hate, Etc.
 
 “For insight into hate … delusion … anger … acrimony … disdain … contempt … jealousy … stinginess … deceitfulness … deviousness … obstinacy … aggression … conceit … arrogance … vanity … 
 For insight into negligence … complete understanding … complete ending … giving up … ending … vanishing … fading away … ceasing … giving away … For the letting go of negligence … these nine things should be developed.” 
-
 The Book of the Nines is finished.
 
 ==== Book of the Tens ====
@@ -15159,13 +15067,15 @@ With Kāḷī
 
 At one time Venerable Mahākaccāna was staying in the land of the Avantis near Kuraraghara on Steep Mountain. 
 Then the laywoman Kāḷī of Kurughara went up to Venerable Mahākaccāna, bowed, sat down to one side, and said to him, “Sir, this was said by the Buddha in ‘The Maidens’ Questions’: 
-‘I’ve reached the goal, peace of heart. Having conquered the army <j>of the likable and pleasant, alone, practicing absorption, I awakened to bliss. That’s why I don’t get too close to people, and no one gets too close to me.’ 
+‘I’ve reached the goal, peace of heart. Having conquered the army 
+of the likable and pleasant, alone, practicing absorption, I awakened to bliss. That’s why I don’t get too close to people, and no one gets too close to me.’ 
 
 How should we see the detailed meaning of the Buddha’s brief statement?” 
 “Sister, some ascetics and brahmins regard the attainment of the meditation on universal earth to be the ultimate. Thinking ‘this is the goal’, they are reborn. The Buddha directly knew the extent to which the attainment of the meditation on universal earth was the ultimate. Directly knowing this he saw the beginning, the drawback, and the escape. And he saw the knowledge and vision of what is the path and what is not the path. Because he saw the beginning, the drawback, and the escape, and he saw the knowledge and vision of what is the path and what is not the path, he knew that he had reached the goal, peace of heart. 
 Some ascetics and brahmins regard the attainment of the meditation on universal water to be the ultimate. Thinking ‘this is the goal’, they are reborn. … Some ascetics and brahmins regard the attainment of the meditation on universal fire … universal air … universal blue … universal yellow … universal red … universal white … universal space … universal consciousness to be the ultimate. Thinking ‘this is the goal’, they are reborn. The Buddha directly knew the extent to which the attainment of the meditation on universal consciousness was the ultimate. Directly knowing this he saw the beginning, the drawback, and the escape. And he saw the knowledge and vision of what is the path and what is not the path. Because he saw the beginning, the drawback, and the escape, and he saw the knowledge and vision of what is the path and what is not the path, he knew that he had reached the goal, peace of heart. 
 So, sister, that’s how to understand the detailed meaning of what the Buddha said in brief in ‘The Maidens’ Questions’: 
-‘I’ve reached the goal, peace of heart. Having conquered the army <j>of the likable and pleasant, alone, practicing absorption, I awakened to bliss. That’s why I don’t get too close to people, and no one gets too close to me.’” 
+‘I’ve reached the goal, peace of heart. Having conquered the army 
+of the likable and pleasant, alone, practicing absorption, I awakened to bliss. That’s why I don’t get too close to people, and no one gets too close to me.’” 
 
 Numbered Discourses 10.27 
 3. The Great Chapter 
@@ -15177,7 +15087,6 @@ Then they went to the monastery for the wanderers of other religions and exchang
 “Reverends, the ascetic Gotama teaches his disciples like this: ‘Please, mendicants, directly know all things. Meditate having directly known all things.’ We too teach our disciples: ‘Please, reverends, directly know all things. Live having directly known all things.’ What, then, is the difference between the ascetic Gotama’s teaching and instruction and ours?” 
 Those mendicants neither approved nor rejected that statement of the wanderers of other religions. They rose from their seats, thinking, “We will learn the meaning of this statement from the Buddha himself.” 
 Then, after the meal, when they returned from almsround, they went up to the Buddha, bowed, sat down to one side, and told him what had happened. 
-
 “Mendicants, when wanderers of other religions say this, you should say to them: ‘One thing: question, summary recital, and answer. Two … Three … Four … Five … Six … Seven … Eight … Nine … Ten things: question, summary recital, and answer.’ Questioned like this, the wanderers of other religions would be stumped, and, in addition, would get frustrated. Why is that? Because they’re out of their element. I don’t see anyone in this world—with its gods, Māras, and divinities, this population with its ascetics and brahmins, its gods and humans—who could provide a satisfying answer to these questions except the Realized One or his disciple or someone who has heard it from them. 
 ‘One thing: question, summary recital, and answer.’ That’s what I said, but why did I say it? Becoming completely disillusioned, dispassionate, and freed regarding one thing, seeing its limits and fully comprehending its meaning, a mendicant makes an end of suffering in this very life. What one thing? ‘All sentient beings are sustained by food.’ Becoming completely disillusioned, dispassionate, and freed regarding this one thing, seeing its limits and fully comprehending its meaning, a mendicant makes an end of suffering in this very life. ‘One thing: question, summary recital, and answer.’ That’s what I said, and this is why I said it. 
 What two? Name and form. … 
@@ -15588,7 +15497,7 @@ Numbered Discourses 10.59
 6. Your Own Mind 
 Going Forth 
 
-“So you should train like this: ‘Our minds will be consolidated as they were when we went forth, and arisen bad unskillful qualities will not occupy our minds. Our minds will be consolidated in the perceptions of impermanence, not-self, ugliness, and drawbacks. Knowing what is fair and unfair in the world, our minds will be consolidated in that perception. Knowing  existence and nonexistence in the world, our minds will be consolidated in that perception. Knowing the origin and disappearance of the world, our minds will be consolidated in that perception. Our minds will be consolidated in the perceptions of giving up, fading away, and cessation.’ That’s how you should train. 
+“So you should train like this: ‘Our minds will be consolidated as they were when we went forth, and arisen bad unskillful qualities will not occupy our minds. Our minds will be consolidated in the perceptions of impermanence, not-self, ugliness, and drawbacks. Knowing what is fair and unfair in the world, our minds will be consolidated in that perception. Knowing existence and nonexistence in the world, our minds will be consolidated in that perception. Knowing the origin and disappearance of the world, our minds will be consolidated in that perception. Our minds will be consolidated in the perceptions of giving up, fading away, and cessation.’ That’s how you should train. 
 When your minds are consolidated in these ten perceptions, you can expect one of two results: enlightenment in this very life, or if there’s residue left behind, non-return.” 
 
 Numbered Discourses 10.60 
@@ -15806,7 +15715,6 @@ At one time the Buddha was staying near Sāvatthī in Jeta’s Grove, Anāthapi�
 How on earth are we supposed to understand the teaching taught by the Buddha, when the chaste and the unchaste are both reborn in exactly the same place in the next life?” 
 “You’re right, sister, but that’s how the Buddha declared it.” 
 Then Ānanda, after receiving almsfood at Migasālā’s home, rose from his seat and left. Then after the meal, on his return from almsround, Ānanda went to the Buddha, bowed, sat down to one side, and told him what had happened. 
-
 “Ānanda, who is this laywoman Migasālā, a foolish incompetent aunty, with an aunty’s wit? And who is it that knows how to assess individual persons? 
 These ten individuals are found in the world. What ten? Take a certain individual who is unethical. And they don’t truly understand the freedom of heart and freedom by wisdom where that unethical conduct ceases without remainder. And they’ve not listened or learned or penetrated theoretically or found even temporary freedom. When their body breaks up, after death, they depart for a lower place, not a higher. They’re going to a lower place, not a higher. 
 Take a certain individual who is unethical. But they truly understand the freedom of heart and freedom by wisdom where that unethical conduct ceases without remainder. And they’ve listened and learned and penetrated theoretically and found at least temporary freedom. When their body breaks up, after death, they depart for a higher place, not a lower. They’re going to a higher place, not a lower. 
@@ -16064,13 +15972,13 @@ Then Tudu addressed Kokālika in verse:
 “A person is born with an axe in their mouth. A fool cuts themselves with it when they say bad words. 
 When you praise someone worthy of criticism, or criticize someone worthy of praise, you choose a losing hand with your own mouth: you’ll never find happiness that way. 
 A losing hand at dice is a trivial thing, if all you lose is your money and all you own, even yourself. What’s a really terrible hand is to hate the holy ones. 
-For a hundred thousand times a hundred million times five hundred and thirty-six times <j>a thousand times ten million years a slanderer of noble ones goes to hell, having aimed bad words and thoughts at them.” 
+For a hundred thousand times a hundred million times five hundred and thirty-six times 
+a thousand times ten million years a slanderer of noble ones goes to hell, having aimed bad words and thoughts at them.” 
 
 Then the mendicant Kokālika died of that illness. He was reborn in the Pink Lotus hell because of his resentment for Sāriputta and Moggallāna. 
 Then, late at night, the glorious divinity Sahampati, lighting up the entire Jeta’s Grove, went up to the Buddha, bowed, stood to one side, and said to him, “Sir, the mendicant Kokālika has passed away. He was reborn in the Pink Lotus hell because of his resentment for Sāriputta and Moggallāna.” 
 That is what the divinity Sahampati said. Then he bowed and respectfully circled the Buddha, keeping him on his right, before vanishing right there. 
 Then, when the night had passed, the Buddha told the mendicants all that had happened. 
-
 When he said this, one of the mendicants said to the Buddha, “Sir, how long is the lifespan in the Pink Lotus hell?” 
 “It’s long, mendicant. It’s not easy to calculate how many years, how many hundreds or thousands or hundreds of thousands of years it lasts.” 
 “But sir, is it possible to give a simile?” 
@@ -16080,7 +15988,8 @@ That is what the Buddha said. Then the Holy One, the Teacher, went on to say:
 “A person is born with an axe in their mouth. A fool cuts themselves with it when they say bad words. 
 When you praise someone worthy of criticism, or criticize someone worthy of praise, you choose a losing hand with your own mouth: you’ll never find happiness that way. 
 A losing hand at dice is a trivial thing, if all you lose is your money and all you own, even yourself. What’s a really terrible hand is to hate the holy ones. 
-For a hundred thousand times a hundred million, times five hundred and thirty-six times <j>a thousand times ten million years a slanderer of noble ones goes to hell, having aimed bad words and thoughts at them.” 
+For a hundred thousand times a hundred million, times five hundred and thirty-six times 
+a thousand times ten million years a slanderer of noble ones goes to hell, having aimed bad words and thoughts at them.” 
 
 Numbered Discourses 10.90 
 9. Senior Mendicants 
@@ -16199,7 +16108,6 @@ When the greetings and polite conversation were over, he sat down to one side an
 “Then is this right: ‘The cosmos is finite …’ … ‘The cosmos is infinite …’ … ‘The soul and the body are one and the same …’ … ‘The soul is one thing, the body another …’ … ‘A realized one still exists after death …’ … ‘A realized one no longer exists after death …’ … ‘A realized one both still exists and no longer exists after death …’ … ‘A realized one neither still exists nor no longer exists after death. This is the only truth, anything else is futile’?” 
 “This has not been declared by me, Uttiya.” 
 “When asked about all these points, worthy Gotama says that they have not been declared by him. 
-
 So what then has been declared by Worthy Gotama?” 
 “Uttiya, I teach my disciples from my own insight in order to purify sentient beings, to get past sorrow and crying, to make an end of pain and sadness, to end the cycle of suffering, and to realize extinguishment.” 
 “But when the worthy Gotama teaches in this way, is the whole world saved, or half, or a third?” But when he said this, the Buddha kept silent. 
@@ -16227,7 +16135,6 @@ He saw Ānanda coming off in the distance and said to him, “Who’s here, reve
 “Then, sir, do you neither know nor see?” 
 “That’s not so, reverend. I do know and see.” 
 “When asked about all these points, you say that’s not your view. 
-
 Yet when asked whether you neither know nor see, you say, ‘That’s not so, reverend. I do know and see.’ How then should we see the meaning of this statement?” 
 “‘The cosmos is eternal. This is the only truth, anything else is futile:’ that’s a misconception. ‘The cosmos is not eternal. This is the only truth, anything else is futile:’ that’s a misconception. ‘The cosmos is finite …’ … ‘The cosmos is infinite …’ … ‘The soul and the body are one and the same …’ … ‘The soul is one thing, the body another …’ … ‘A realized one still exists after death …’ … ‘A realized one no longer exists after death …’ … ‘A realized one both still exists and no longer exists after death …’ … ‘A realized one neither still exists nor no longer exists after death. This is the only truth, anything else is futile:’ that’s a misconception. 
 I know and see the scope of convictions, the scope of grounds for views, fixation on views, obsession with views, the origin of views, and the uprooting of views. Knowing and seeing thus, why should I say: ‘I neither know nor see?’ I do know and see.” 
@@ -16485,7 +16392,6 @@ Wrong purpose is a bad principle. Right purpose is a good principle. … Wrong s
 Wrong freedom is a bad principle. Right freedom is a good principle. And the many bad, unskillful qualities produced by wrong freedom are bad results. And the many skillful qualities fully developed because of right freedom are good results. 
 The Buddha gave this brief summary recital, then entered his dwelling without explaining the meaning in detail: ‘You should know bad principles and good principles … and practice accordingly.’ And this is how I understand the detailed meaning of this summary recital. If you wish, you may go to the Buddha and ask him about this. You should remember it in line with the Buddha’s answer.” 
 “Yes, reverend,” said those mendicants, approving and agreeing with what Ānanda said. Then they rose from their seats and went to the Buddha, bowed, sat down to one side, and told him what had happened. Then they said: 
-
 “Sir, we went to Ānanda and asked him about this matter. And Ānanda clearly explained the meaning to us in this manner, with these words and phrases.” 
 “Good, good, mendicants! Ānanda is astute, he has great wisdom. If you came to me and asked this question, I would answer it in exactly the same way as Ānanda. That is what it means, and that’s how you should remember it.” 
 
@@ -16885,7 +16791,6 @@ Ill will is a bad principle. Good will is a good principle. And the many bad, un
 Wrong view is a bad principle. Right view is a good principle. And the many bad, unskillful qualities produced by wrong view are bad results. And the many skillful qualities fully developed because of right view are good results. 
 The Buddha gave this brief summary recital, then entered his dwelling without explaining the meaning in detail: ‘You should know bad principles and good principles … and practice accordingly.’ And this is how I understand the detailed meaning of this summary recital. If you wish, you may go to the Buddha and ask him about this. You should remember it in line with the Buddha’s answer.” 
 “Yes, reverend,” said those mendicants, approving and agreeing with what Mahākaccāna said. Then they rose from their seats and went to the Buddha, bowed, sat down to one side, and told him what had happened. Then they said: 
-
 “Sir, we went to Mahākaccāna and asked him about this matter. And Mahākaccāna clearly explained the meaning to us in this manner, with these words and phrases.” 
 “Good, good, mendicants! Mahākaccāna is astute, he has great wisdom. If you came to me and asked this question, I would answer it in exactly the same way as Mahākaccāna. That is what it means, and that’s how you should remember it.” 
 
@@ -17389,7 +17294,7 @@ Numbered Discourses 10.238
 23. Abbreviated Texts Beginning With Greed 
 Untitled Discourse on Greed (2nd) 
 
-“For insight into greed, ten things should be developed. What ten? The perceptions of impermanence, not-self, repulsiveness of food, dissatisfaction with the whole world, a skeleton, a worm-infested corpse, a livid corpse, a festering corpse,  a split open corpse, and a bloated corpse. For insight into greed, these ten things should be developed.” 
+“For insight into greed, ten things should be developed. What ten? The perceptions of impermanence, not-self, repulsiveness of food, dissatisfaction with the whole world, a skeleton, a worm-infested corpse, a livid corpse, a festering corpse, a split open corpse, and a bloated corpse. For insight into greed, these ten things should be developed.” 
 
 Numbered Discourses 10.239 
 23. Abbreviated Texts Beginning With Greed 
@@ -17408,7 +17313,6 @@ Numbered Discourses 10.267–746
 Untitled Discourses on Hate, Etc. 
 
 “Of hate … delusion … anger … acrimony … disdain … contempt … jealousy … stinginess … deceitfulness … deviousness … obstinacy … aggression … conceit … arrogance … vanity … for the complete understanding of negligence … complete ending … giving up … ending … vanishing … fading away … cessation … giving away … letting go of negligence … these ten things should be developed.” 
-
 The Book of the Tens is finished.
 
 ==== Book of the Elevens ====
@@ -17547,7 +17451,6 @@ When a fine thoroughbred meditates like this, the gods together with Indra, the 
 ‘Homage to you, O thoroughbred! Homage to you, supreme among men! We don’t understand the basis of your absorption.’” 
 
 When he said this, Venerable Sandha asked the Buddha, “But sir, how does that fine thoroughbred meditate?” 
-
 “Sandha, for a fine thoroughbred person, the perception of earth has vanished in relation to earth. The perception of water … fire … air has vanished in relation to air. The perception of the dimension of infinite space has vanished in relation to the dimension of infinite space. The perception of the dimension of infinite consciousness … nothingness … neither perception nor non-perception has vanished in relation to the dimension of neither perception nor non-perception. The perception of this world has vanished in relation to this world. The perception of the other world has vanished in relation to the other world. And the perception of what is seen, heard, thought, known, attained, sought, or explored by the mind has vanished. That’s how that fine thoroughbred person doesn’t meditate dependent on earth, water, fire, and air. They don’t meditate dependent on the dimension of infinite space, infinite consciousness, nothingness, or neither perception nor non-perception. They don’t meditate dependent on this world or the other world. They don’t meditate dependent on what is seen, heard, thought, known, attained, sought, or explored by the mind. Yet they do meditate. 
 When a fine thoroughbred person meditates like this, the gods together with Indra, the Divinity, and the Progenitor worship them from afar: 
 ‘Homage to you, O thoroughbred! Homage to you, supreme among men! We don’t understand the basis of your absorption.’” 
@@ -17873,6 +17776,5 @@ Untitled Discourses on Hate, Etc.
 
 “Of hate … delusion … anger … acrimony … disdain … contempt … jealousy … stinginess … deceitfulness … deviousness … obstinacy … aggression … conceit … arrogance … vanity … for insight into negligence … complete understanding … complete ending … giving up … ending … vanishing … fading away … cessation … giving away … For the letting go of negligence, these eleven things should be developed.” 
 That is what the Buddha said. Satisfied, the mendicants approved what the Buddha said. 
-
 The Book of the Elevens is finished. 
 The Numbered Discourses are complete.
