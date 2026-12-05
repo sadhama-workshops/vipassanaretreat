@@ -58,6 +58,8 @@ NEWSLETTER = '''<section class="nl-band" data-nl hidden><div class="wrap nl-in">
 
 def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=None, scripts='', depth=0, canonical=None, extra_head=''):
     up = '../' * depth
+    if title.endswith(' | Vipassana Retreat UK') and len(title) > 62:   # Google cuts titles at about 60 characters: keep the words that match the search
+        title = title[:-len(' | Vipassana Retreat UK')]
     canon = canonical or (DOMAIN + '/' + (path if path != 'index.html' else ''))
     nav = ''.join(f'<a href="{up}{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in NAV)
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
@@ -1021,7 +1023,16 @@ a.addEventListener('ended',()=>{const o=get();o[id]={t:0,done:true};put(o);art.c
 
 def build_seo(arts):
     urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html', 'complete-guide.html'] + [f'articles/{a["slug"]}.html' for a in arts]
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n'
+    # lastmod changes only when a page's visible text changes (tools/lastmod.json keeps a fingerprint per page),
+    # so Google can trust it instead of seeing every page "updated" on every build
+    lmf = ROOT / 'tools' / 'lastmod.json'; lm = json.loads(lmf.read_text()) if lmf.exists() else {}
+    today = datetime.date.today().isoformat()
+    for u in urls:
+        f = OUT / (u or 'index.html'); txt = re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>|\s+', ' ', f.read_text(), flags=re.S) if f.exists() else ''
+        fp = hashlib.md5(txt.encode()).hexdigest()
+        if lm.get(u, {}).get('fp') != fp: lm[u] = {'fp': fp, 'date': today}
+    lmf.write_text(json.dumps(lm, indent=1, sort_keys=True))
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{lm[u]["date"]}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     # knot border 3a between the main sections of the home page (2nd to 6th section)
     kb = (SRC / 'knotband.html').read_text(); ix = OUT / 'index.html'; h = ix.read_text(); parts = h.split('<section class="band')
     if len(parts) > 6 and 'class="kb"' not in h:
@@ -1059,6 +1070,10 @@ if __name__ == '__main__':
         t = f.read_text(encoding='utf-8'); n = clean.sub(r'\1', t)
         if f.suffix == '.html':
             n = rel.sub(_rel, n).replace('href="/retreats/"', 'href="/retreats"').replace('href="/retreats/#', 'href="/retreats#').replace('retreats/#', 'retreats#')
+            # Cloudflare's email obfuscation turns mailto links into /cdn-cgi/l/email-protection URLs, which robots.txt blocks
+            # and Search Console then reports. The address is public anyway, so tell Cloudflare to leave these links alone.
+            if '<!--email_off-->' not in n:
+                n = re.sub(r'(<body[^>]*>)', r'\1<!--email_off-->', n, count=1).replace('</body>', '<!--/email_off--></body>', 1)
         if n != t: f.write_text(n, encoding='utf-8')
     for f in [OUT / 'assets' / 'ananda-data.json']:
         t = f.read_text(encoding='utf-8'); n = jrel.sub(lambda m: f'"{m.group(1)}{m.group(2) or ""}"', t)

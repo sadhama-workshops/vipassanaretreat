@@ -1,0 +1,21 @@
+# Tells Bing, Yandex, Seznam and Naver (IndexNow) about every page after a deploy, so new and changed pages are crawled within hours.
+# Bing's index also feeds ChatGPT search and Copilot. Google does not use IndexNow; it reads the sitemap.
+name: IndexNow ping
+on:
+  push:
+    branches: [main]
+    paths: ['public/**']
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for Cloudflare Pages to publish
+        run: sleep 180
+      - name: Send the sitemap's pages to IndexNow
+        run: |
+          KEY=5a20ce133c0f45a2baccafef14c1e432
+          URLS=$(grep -o '<loc>[^<]*</loc>' public/sitemap.xml | sed 's#<loc>##; s#</loc>##' | python3 -c 'import sys,json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"vipassanaretreat.com\",\"key\":\"$KEY\",\"keyLocation\":\"https://vipassanaretreat.com/$KEY.txt\",\"urlList\":$URLS}" -w '\nHTTP %{http_code}\n'
