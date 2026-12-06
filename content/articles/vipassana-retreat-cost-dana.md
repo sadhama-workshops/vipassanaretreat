@@ -1,7 +1,7 @@
 ---
-title: How Much Does a Vipassana Retreat Cost? Why We Teach for Dāna
+title: How Much Does Vipassana Cost in the UK? Why We Teach for Dāna
 description: Why vipassana is traditionally offered for donation (dāna), what the £149 organisational fee covers on our UK silent retreat, and how to decide what to give.
-keyword: vipassana retreat cost
+keyword: vipassana uk price
 image: fb-meal-together
 date: 2026-11-27
 ---
@@ -17,6 +17,20 @@ For our 7-day Insight Vipassana retreat at Hardwick, the fee is **£149** (a £7
 That's it. It's not a profit. Accommodation upgrades, like a rented tent or a bell tent with a bed, are extra and chosen at booking. Massage with the on-site therapists is optional and paid separately.
 
 We also offer a few **seva tickets** at reduced cost, for people who'd like to help the core team, or who can't afford the full fee but really want to come. You apply for those through the booking page.
+
+## What vipassana costs elsewhere in the UK
+
+Almost every traditional vipassana retreat in the UK offers the teaching for donation. What differs is how food and lodging are paid for:
+
+| Retreat | Length | Teaching | Food and lodging |
+| --- | --- | --- | --- |
+| Goenka courses, [Dhamma Dīpa](https://dhamma.org/en/schedules/schdipa) (Herefordshire) and Dhamma Sukhakārī (Suffolk) | 10 days | Donation | Donation: no fee at all |
+| [Amaravati](https://amaravati.org/retreat-centre/frequently-asked-questions/) retreat centre (Hertfordshire) | Weekends to 10 days | Donation | Donation |
+| [International Meditation Centre](https://internationalmeditationcentre.org/) (Wiltshire) | 10 days | No charge | Suggested donation of £300 |
+| Our Insight Vipassana retreat, Hardwick (Oxfordshire) | 7 days | Donation | £149 fee |
+| Wellness "silent" retreats on booking sites | 2–7 days | Included in price | Usually several hundred pounds or more |
+
+So a genuine vipassana retreat in the UK need not cost much at all. If a retreat charges a high price for the teaching itself, it is worth asking what tradition it comes from. For a wider comparison of styles, read [silent retreats in the UK](/articles/silent-retreat-uk-guide.html).
 
 ## Part two: dāna
 

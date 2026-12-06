@@ -1,5 +1,5 @@
 ---
-title: A Silent Retreat Near London: Vipassana on the Thames in Oxfordshire
+title: Silent Meditation Retreat Near London: Vipassana on the Thames (2027)
 description: Looking for a silent meditation retreat near London? Our 7-day vipassana retreats are at Hardwick Estate in the Chilterns, 40 minutes by train from Paddington.
 keyword: silent retreat near London
 image: fb-marquee-hills
@@ -44,6 +44,26 @@ It's simple living, but lovingly looked after. Not a concrete bed in a monastery
 Beginners and experienced meditators. People who've done a ten-day Goenka course and want to try a different method. People who can't take ten days off work. People who want to practise in nature rather than indoors.
 
 If you're unsure, read [can a beginner do a vipassana retreat?](/articles/vipassana-for-beginners.html)
+
+## Other silent retreats within reach of London
+
+If our dates don't suit you, these are the traditional silent retreats I would point a friend to. All offer the teaching for donation:
+
+- **Amaravati Buddhist Monastery**, Great Gaddesden, Hertfordshire: about an hour from London. Retreats in the Thai Forest tradition, led by monks, nuns and lay teachers. [Retreat centre](https://amaravati.org/retreat-centre/frequently-asked-questions/)
+- **Dhamma Sukhakārī**, near Stowmarket, Suffolk: ten-day courses in the tradition of S.N. Goenka. Places often go to a waiting list. [Course schedule](https://dhamma.org/en/schedules/schuk)
+- **International Meditation Centre**, Heddington, Wiltshire: monthly ten-day courses in the U Ba Khin tradition, with a suggested donation for food and lodging. [IMC UK](https://internationalmeditationcentre.org/)
+
+What makes Hardwick different is the setting and the size of the step: seven days rather than ten, practice outdoors in a meadow, gentle yoga each morning, and personal interviews with the teacher. For a wider comparison, read [silent retreats in the UK](/articles/silent-retreat-uk-guide.html).
+
+## Questions people ask
+
+**Can I get there without a car?** Yes. Take the train from Paddington to Reading or Pangbourne (about 40 minutes), then a short taxi. Many guests share taxis from the station.
+
+**Do I need meditation experience?** No. Most guests are beginners, and the method is taught from the first evening.
+
+**Is it really silent?** Yes, from the first evening until the last morning, except for interviews with the teacher and any practical questions.
+
+**Where do I sleep?** In your own tent or campervan, or a pre-erected tent or bell tent you can rent when you book.
 
 ## Dates for 2027
 

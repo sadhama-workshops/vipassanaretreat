@@ -538,3 +538,8 @@ html.in-app .text{font-size:18px;line-height:1.6}
 .in-app .appcta{display:none!important}
 @media(max-width:600px){.appcta{gap:13px}.appcta img{width:42px;height:42px}}
 .appcta-n{display:inline-block;margin-top:8px}@media(max-width:600px){.appcta-n{display:block}}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:13px;background:var(--paper,#fff);border:1px solid var(--line)}
+.tbl table{border-collapse:collapse;width:100%;min-width:560px;font:15px/1.5 var(--sans)}
+.tbl th,.tbl td{padding:13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}.tbl th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft,#5c4d40)}
+.prose table{display:block;overflow-x:auto}
