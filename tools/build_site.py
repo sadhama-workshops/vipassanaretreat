@@ -290,7 +290,7 @@ def build_home(arts):
 <tr><td>Dhamma Dīpa (Herefordshire), Dhamma Sukhakārī (Suffolk)</td><td>Goenka</td><td>10 days</td><td>Recorded talks; assistant teachers answer questions</td></tr>
 <tr><td>International Meditation Centre (Wiltshire)</td><td>Goenka</td><td>10 days</td><td>Resident teacher</td></tr>
 <tr><td>Amaravati (Hertfordshire)</td><td>Thai Forest monastery</td><td>Weekends to 10 days</td><td>Monks, nuns and lay teachers</td></tr>
-<tr><td><b>Our retreat at Hardwick (Oxfordshire)</b></td><td>Mahasi Insight</td><td>7 days</td><td>Live Dhamma talks and personal interviews with Dmitry</td></tr>
+<tr><td><b>Our retreat at Hardwick (Oxfordshire)</b></td><td>Insight Vipassana</td><td>7 days</td><td>Live Dhamma talks and personal interviews with Dmitry</td></tr>
 </tbody></table></div>
 <p class="small muted" style="margin-top:14px">More detail: <a href="articles/silent-retreat-uk-guide.html">silent retreats in the UK</a>, <a href="articles/goenka-10-day-vs-7-day-insight-retreat.html">Goenka 10-day vs a 7-day insight retreat</a> and <a href="articles/vipassana-retreat-cost-dana.html">what vipassana costs in the UK</a>.</p></div></section>
 <section class="band"><div class="wrap"><h2>Guides for your practice</h2><div class="grid">{"".join(card(a) for a in arts[:6])}</div>
@@ -382,7 +382,7 @@ def build_retreats():
 <p class="small muted">No dogs, please. The retreat is free from alcohol, drugs and intoxicants.</p></section>
 
 <section id="teachers" class="sec"><h2>Your teachers</h2><div class="team">
-<div>{img("dmitry-teaching", ALT["dmitry-teaching"], sizes="200px")}<b>Dmitry Glazkov</b><span>Vipassana teacher in the Mahasi tradition, yoga and Ayurveda. Sits a month-long retreat every year and teaches at Indriya in Thailand. <a href="/teacher/">More</a></span></div>
+<div>{img("dmitry-teaching", ALT["dmitry-teaching"], sizes="200px")}<b>Dmitry Glazkov</b><span>Insight Vipassana teacher, yoga and Ayurveda. Sits a month-long retreat every year and teaches at Indriya in Thailand. <a href="/teacher/">More</a></span></div>
 <div>{img("karen-chef", ALT["karen-chef"], sizes="200px").replace("<img ", "<img style=\"object-position:62% 20%\" ")}<b>Karen Buckland</b><span>Co-founder of Sadhama and plant-based chef with 15+ years of experience, cooking Ayurvedically.</span></div>
 <div>{img("morning-stretch", ALT["morning-stretch"], sizes="200px")}<b>Bara Cechova</b><span>Leads the morning meditative yoga and bodywork.</span></div></div></section>
 
@@ -401,7 +401,7 @@ def build_retreats():
 </div>
 
 <section class="band mist"><div class="wrap"><h2>More silent retreats with Dmitry</h2><div class="grid two" style="align-items:start">
-<div class="date-card"><span class="yr">Thailand · 7 days</span><span class="when">25–31 January 2027</span><p style="margin:0"><b>Insight Vipassana Silent Retreat, Koh Phangan.</b> The same Mahasi Insight practice, at the Indriya Retreat Centre by the sea on Koh Phangan, Thailand. From $350 (deposit $100).</p>{book_btn("Book Thailand", uuid=WT["thai"])}</div>
+<div class="date-card"><span class="yr">Thailand · 7 days</span><span class="when">25–31 January 2027</span><p style="margin:0"><b>Insight Vipassana Silent Retreat, Koh Phangan.</b> The same Insight Vipassana practice, at the Indriya Retreat Centre by the sea on Koh Phangan, Thailand. From $350 (deposit $100).</p>{book_btn("Book Thailand", uuid=WT["thai"])}</div>
 <div class="date-card"><span class="yr">Hardwick · 4 days of gentle silence</span><span class="when">27–30 August 2027</span><p style="margin:0"><b>Practice of Peace.</b> Gentle meditation, yoga, forest bathing, sauna and plenty of time for yourself over the August bank holiday. A soft first step towards a 7 or 10-day vipassana.</p>{book_btn("Book Practice of Peace", uuid=WT["peace"])}</div>
 </div>{SADHAMA_MORE}</div></section>'''
     thai = event_ld('2027-01-25', '2027-01-31', 'Thailand January')
@@ -474,7 +474,7 @@ def build_teacher():
 <p class="lede">Co-founder of Sadhama and the heart of the kitchen.</p><p>Karen is a plant-based chef with more than fifteen years of experience in vegan fine dining and festival catering. She cooks according to Ayurvedic principles, food as medicine, using organic produce grown on the estate. Guests regularly call the food "another level".</p></div></div></section>
 <section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Sit with Dmitry by the Thames in 2027.</p>{book_btn()}</div></section>'''
     ld = [{"@context": "https://schema.org", "@type": "Person", "name": "Dmitry Glazkov", "jobTitle": "Vipassana meditation teacher", "worksFor": ORG, "url": DOMAIN + "/teacher.html", "image": DOMAIN + "/img/sauna-dmitry.jpg"}]
-    page('teacher.html', 'Dmitry Glazkov, Vipassana Teacher | Vipassana Retreat UK', 'Meet Dmitry Glazkov, Insight Vipassana teacher in the Mahasi tradition, who leads silent retreats at Hardwick Estate, Oxfordshire, and in Thailand.', body, 'teacher.html', 'sauna-dmitry', ld)
+    page('teacher.html', 'Dmitry Glazkov, Vipassana Teacher | Vipassana Retreat UK', 'Meet Dmitry Glazkov, Insight Vipassana teacher, who leads silent retreats at Hardwick Estate, Oxfordshire, and in Thailand.', body, 'teacher.html', 'sauna-dmitry', ld)
 
 # ---------- ask ananda ----------
 def build_ananda():
