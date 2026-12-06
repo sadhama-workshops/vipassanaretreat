@@ -290,7 +290,7 @@ def build_home(arts):
 <tr><td>Dhamma Dīpa (Herefordshire), Dhamma Sukhakārī (Suffolk)</td><td>Goenka</td><td>10 days</td><td>Recorded talks; assistant teachers answer questions</td></tr>
 <tr><td>International Meditation Centre (Wiltshire)</td><td>Goenka</td><td>10 days</td><td>Resident teacher</td></tr>
 <tr><td>Amaravati (Hertfordshire)</td><td>Thai Forest monastery</td><td>Weekends to 10 days</td><td>Monks, nuns and lay teachers</td></tr>
-<tr><td><b>Our retreat at Hardwick (Oxfordshire)</b></td><td>Insight Vipassana</td><td>7 days</td><td>Live Dhamma talks and personal interviews with Dmitry</td></tr>
+<tr><td><b>Our retreat at Hardwick (Oxfordshire)</b></td><td>Mahasi Insight Vipassana</td><td>7 days</td><td>Live Dhamma talks and personal interviews with Dmitry</td></tr>
 </tbody></table></div>
 <p class="small muted" style="margin-top:14px">More detail: <a href="articles/silent-retreat-uk-guide.html">silent retreats in the UK</a>, <a href="articles/goenka-10-day-vs-7-day-insight-retreat.html">Goenka 10-day vs a 7-day insight retreat</a> and <a href="articles/vipassana-retreat-cost-dana.html">what vipassana costs in the UK</a>.</p></div></section>
 <section class="band"><div class="wrap"><h2>Guides for your practice</h2><div class="grid">{"".join(card(a) for a in arts[:6])}</div>
