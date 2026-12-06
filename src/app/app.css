@@ -249,3 +249,8 @@ nav.tabs [data-tab="ask"] svg{width:28px;height:28px}
 nav.tabs .tico{position:relative;display:block;line-height:0}
 nav.tabs .ncount{position:absolute;top:-5px;right:-13px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:linear-gradient(90deg,#f79610,#f7310f);color:#fff;font:700 11px/18px var(--sans);text-align:center;box-shadow:0 0 0 2px var(--panel)}
 nav.tabs .ncount[hidden]{display:none}
+/* feedback card in Your practice (same form fields as the website) */
+#app-fb .fb-q{display:block;margin:0 0 13px}#app-fb .fb-q span{display:block;margin:0 0 5px;color:var(--soft);font-size:14px}
+#app-fb textarea,#app-fb input{width:100%;box-sizing:border-box;padding:13px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+#app-fb .fb-stars{display:flex;gap:5px;margin:8px 0 13px}#app-fb .fb-stars button{background:none;border:0;font-size:34px;line-height:1;color:var(--line);cursor:pointer;padding:2px}
+#app-fb .fb-stars button.on{color:#f7931e}

@@ -265,6 +265,11 @@
       <p style="margin-top:13px"><button class="chip" id="bell-try" style="padding:8px 16px">Hear the bell</button></p>
       <p class="small" id="push-note" style="margin-top:13px">${ios && !standalone2 ? 'On iPhone, notifications work once Sadhama is on your home screen (Share → Add to Home Screen).' : 'With the app open, you hear the gong. When it is closed, the bell arrives as a quiet notification.'}</p></section>
     <section class="card"><h2>Downloads for offline</h2><p class="small" style="margin-bottom:8px">Keep talks and texts on this phone for retreats, travel or no signal.</p><div id="dls">…</div></section>
+    <section class="card" id="app-fb"><h2>Help shape the app</h2><p class="small">What do you love, what is missing, any ideas or mistakes? Dmitry reads every message.</p>
+      <div class="fb-stars" role="radiogroup" aria-label="Your rating">${[1,2,3,4,5].map(n => `<button type="button" data-v="${n}" aria-label="${n} out of 5">★</button>`).join('')}</div>
+      <label class="fb-q"><span>Your feedback or idea</span><textarea rows="3" id="afb-t"></textarea></label>
+      <label class="fb-q"><span>Your name or email (optional, if you would like a reply)</span><input type="text" id="afb-w" autocomplete="email"></label>
+      <button class="btn" id="afb-go">Send feedback</button><p class="small fb-msg" id="afb-m" role="status"></p></section>
     <p class="small" style="text-align:center;margin-top:21px"><button class="linkbtn" id="tips-again">Show the "How it works" guides again</button></p></div>`;
     $('me-back').onclick = () => show(store.get('app-prev-tab') || 'today');
     const saveAbout = () => { const a = about(); a.age = $('ab-age').value; a.gender = $('ab-gender').value; a.support = [...el.querySelectorAll('[data-sup][aria-pressed="true"]')].map(b => b.dataset.sup);
@@ -284,6 +289,21 @@
     ['rem-on', 'rem-t', 'bell-on', 'bell-every', 'bell-from', 'bell-to'].forEach(id => $(id).addEventListener('change', save));
     $('bell-try').onclick = () => ringBell(false);
     $('tips-again').onclick = () => { window.SadTip && SadTip.reset(); toast('The guides will show again'); };
+    { // app feedback: same private Google Form as the website's feedback forms
+      let stars = 0; const sb = [...document.querySelectorAll('#app-fb .fb-stars button')];
+      sb.forEach(x => x.onclick = () => { stars = +x.dataset.v; sb.forEach(y => y.classList.toggle('on', +y.dataset.v <= stars)); });
+      $('afb-go').onclick = async () => {
+        const t = $('afb-t').value.trim(), m = $('afb-m');
+        if (!stars && !t) { m.textContent = 'Add a rating or a few words first.'; return; }
+        const d = new FormData();
+        d.append('entry.360835631', 'Sadhama app'); d.append('entry.322985553', stars ? String(stars) : '');
+        d.append('entry.713991253', t); d.append('entry.1050298097', $('afb-w').value.trim()); d.append('entry.1593519344', '/app/' + (location.hash || ''));
+        $('afb-go').disabled = true; m.textContent = 'Sending…';
+        try { await fetch('https://docs.google.com/forms/d/e/1FAIpQLSecX8TV3kWxwfo-U9TARwpDssPWiIiWkHCDZJjEJnc8PGhybQ/formResponse', {method: 'POST', mode: 'no-cors', body: d});
+          $('app-fb').innerHTML = '<h2>Thank you</h2><p>Your feedback has reached us. We read every word.</p>';
+        } catch (e) { $('afb-go').disabled = false; m.textContent = 'That did not send. Please try again, or email info@sadhama.com.'; }
+      };
+    }
     renderDownloads();
     el.scrollTop = 0;
   }

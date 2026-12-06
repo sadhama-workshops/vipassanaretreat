@@ -6,7 +6,8 @@
     welcome: { t: 'Welcome to Sadhama', p: 'A few things worth knowing:', li: [
       '<b>A thought for today</b> changes with your day, your course and what you read.',
       'The <b>wheel</b> at the top opens Your practice: favourites, a daily reminder, the optional bell of mindfulness, and downloads for offline listening.',
-      '<b>Notes</b> keeps everything you save while reading or listening.'] },
+      '<b>Notes</b> keeps everything you save while reading or listening.',
+      'Ideas or a mistake to report? Tell us at the bottom of <b>Your practice</b>.'] },
     player: { t: 'How the reading player works', p: 'Press <b>▶ Listen</b> and the text is read aloud to you.', li: [
       '<b>Tap</b> any paragraph to read from there.',
       '<b>Select words</b> and tap <b>Save to my notes</b>, or tap <b>✎ Save</b> while listening to keep what is being read.',

@@ -62,6 +62,10 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
         title = title[:-len(' | Vipassana Retreat UK')]
     canon = canonical or (DOMAIN + '/' + (path if path != 'index.html' else ''))
     nav = ''.join(f'<a href="{up}{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in NAV)
+    # a quiet "share feedback" band on every page that has no feedback form of its own
+    fbx = '' if 'data-fb=' in body else ('<section class="band fbx-band"><div class="wrap" style="max-width:820px"><details class="fbx"><summary><span class="fbx-k">Help us improve</span>'
+           '<span class="fbx-t">Share feedback, an idea or a mistake you spotted</span></summary>'
+           + feedback_html(title.split(' | ')[0], ['What do you love here, or what is missing?', 'Any ideas that would help your practice, or a mistake you spotted?'], heading='Your feedback') + '</details></div></section>')
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     doc = f'''<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -81,7 +85,7 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 <nav class="nav" id="nav" aria-label="Main">{nav}</nav></div></header>
 <main id="main">{fix_links(body, depth)}</main>
 {NEWSLETTER}
-{KB_FOOT}<footer><div class="wrap"><div class="cols">
+{fbx}{KB_FOOT}<footer><div class="wrap"><div class="cols">
 <div><img src="{up}assets/sadhama-logo-colour-lg.png" width="160" height="99" alt="Sadhama" style="margin-bottom:14px"><p>Silent Insight Vipassana retreats in nature, on the River Thames at Hardwick Estate, Oxfordshire. Run by <a href="https://sadhama.com" rel="noopener">Sadhama</a>.</p></div>
 <div><h4>Retreats</h4><ul><li><a href="{up}retreats.html">2027 dates &amp; booking</a></li><li><a href="{up}articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat?</a></li><li><a href="{up}articles/silent-retreat-near-london.html">Silent retreat near London</a></li><li><a href="https://sadhama.com" rel="noopener">Yoga, sweat lodge &amp; other retreats ↗</a></li><li><a href="https://sadhama.com/online-programmes-2/" rel="noopener">Sadhama online courses ↗</a></li></ul></div>
 <div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}complete-guide.html">Complete Guide to Vipassana (online course)</a></li><li><a href="{up}articles.html">All articles</a></li><li><a href="/app/">The Sadhama app</a></li></ul></div>
@@ -606,9 +610,9 @@ def dana_html(lead='Everything here is free: the meditation timer, the loving-ki
             '<blockquote class="pull"><p>“The highest gift is the Dhamma. Your dāna is for others to also access it, to come and experience what you experienced, and maybe better. You can’t put a price tag on Dhamma, so give what is meaningful to you.”</p><cite>Dmitry, closing talk of the May 2026 retreat</cite></blockquote></div>'
             f'<div class="dana-cta"><a class="btn book" href="{DANA_URL}" target="_blank" rel="noopener">Give dāna</a><span class="small muted">Any amount, securely through PayPal</span></div></div></section>')
 
-def feedback_html(topic, questions):
+def feedback_html(topic, questions, heading='How was it for you?'):
     qs = ''.join(f'<label class="fb-q"><span>{html.escape(q)}</span><textarea rows="2" name="q{i}" data-q="{html.escape(q)}"></textarea></label>' for i, q in enumerate(questions))
-    return (f'<form class="fb" data-fb="{html.escape(topic)}" novalidate><h2>How was it for you?</h2><p class="muted">Your feedback helps us shape what we share next. Answer as much or as little as you like.</p>'
+    return (f'<form class="fb" data-fb="{html.escape(topic)}" novalidate><h2>{heading}</h2><p class="muted">Your feedback helps us shape what we share next. Answer as much or as little as you like.</p>'
             '<div class="fb-stars" role="radiogroup" aria-label="Your rating">' + ''.join(f'<button type="button" data-v="{n}" aria-label="{n} out of 5">★</button>' for n in range(1, 6)) + '</div>'
             f'{qs}<label class="fb-q"><span>Your name or email (optional, if you would like a reply)</span><input type="text" name="who" autocomplete="email"></label>'
             '<button class="btn" type="submit">Send feedback</button><p class="small muted fb-msg" role="status"></p></form>')
