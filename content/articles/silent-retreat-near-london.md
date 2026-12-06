@@ -29,7 +29,7 @@ At Hardwick we meditate in an open marquee in the meadow, beside an old oak. Wal
 ## What the retreat looks like
 
 - **7 days**, with 5 full days of noble silence
-- **Sitting and walking meditation** in the Mahasi noting tradition
+- **Sitting and walking meditation** in the Mahasi Insight tradition
 - **Daily yoga** to prepare the body for sitting
 - **Dhamma talks** and personal interviews with the teacher
 - **Plant-based Ayurvedic meals**, much of it organic and grown on the estate by Tolhurst Organic
@@ -51,7 +51,7 @@ If our dates don't suit you, these are the traditional silent retreats I would p
 
 - **Amaravati Buddhist Monastery**, Great Gaddesden, Hertfordshire: about an hour from London. Retreats in the Thai Forest tradition, led by monks, nuns and lay teachers. [Retreat centre](https://amaravati.org/retreat-centre/frequently-asked-questions/)
 - **Dhamma Sukhakārī**, near Stowmarket, Suffolk: ten-day courses in the tradition of S.N. Goenka. Places often go to a waiting list. [Course schedule](https://dhamma.org/en/schedules/schuk)
-- **International Meditation Centre**, Heddington, Wiltshire: monthly ten-day courses in the U Ba Khin tradition, with a suggested donation for food and lodging. [IMC UK](https://internationalmeditationcentre.org/)
+- **International Meditation Centre**, Heddington, Wiltshire: monthly ten-day courses in the Goenka tradition, with a suggested donation for food and lodging. [IMC UK](https://internationalmeditationcentre.org/)
 
 What makes Hardwick different is the setting and the size of the step: seven days rather than ten, practice outdoors in a meadow, gentle yoga each morning, and personal interviews with the teacher. For a wider comparison, read [silent retreats in the UK](/articles/silent-retreat-uk-guide.html).
 

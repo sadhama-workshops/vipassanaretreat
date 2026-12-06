@@ -16,7 +16,7 @@ I teach silent Insight Vipassana retreats on the Thames in Oxfordshire, and I ha
 
 **2. Monastery retreats.** Theravada monasteries such as [Amaravati](https://amaravati.org/retreat-centre/frequently-asked-questions/) in Hertfordshire run retreats led by monks, nuns and experienced lay teachers, on donations. They are simple, devotional and deeply peaceful. Camping is not possible there.
 
-**3. Insight (vipassana) retreats with a living teacher.** Lay-led retreats where the teacher gives Dhamma talks and meets you personally to check your practice. Our retreats are this kind: the Mahasi noting method, sitting and walking meditation, daily yoga, in a meadow by the river. The International Meditation Centre in Wiltshire (U Ba Khin tradition) also runs monthly ten-day courses, with a suggested donation for food and lodging.
+**3. Insight (vipassana) retreats with a living teacher.** Lay-led retreats where the teacher gives Dhamma talks and meets you personally to check your practice. Our retreats are this kind: Mahasi Insight practice, sitting and walking meditation, daily yoga, in a meadow by the river. The International Meditation Centre in Wiltshire (Goenka tradition) also runs monthly ten-day courses, with a suggested donation for food and lodging.
 
 **4. Wellness and "silent" weekend retreats.** Found on booking sites: silence for part of the day, often with yoga, sound baths, spa treatments or detox food. Lovely as a rest, but usually not a meditation training. If you want to learn to meditate, check how many hours of actual practice there are and who teaches it.
 
