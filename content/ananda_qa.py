@@ -451,8 +451,12 @@ Actions rooted in greed, hatred or delusion bring suffering. Actions rooted in g
 Before you act, ask four questions. Does it help others? Does it help me? Does it harm others? Does it harm me?''',
 refs=[['Penetrative (AN 6.63): listen or read in our library','/library/read.html#anguttara-nikaya-an6'],['Dhammapada, verses 1–2: listen or read in our library','/library/read.html#dhammapada-all']]),
 
-dict(id='healing', q='Is a vipassana retreat healing?', k='healing therapy heal trauma purification cleanse panchakarma mind body',
-a='''I don't call it healing. I call it purification. Ayurvedic panchakarma purifies the body; meditation purifies the mind. Healing often happens along the way, but that isn't the aim. The aim is to see clearly.''',
+dict(id='healing', q='Is a vipassana retreat a healing retreat?', k='healing therapy heal trauma purification cleanse panchakarma mind body',
+a='''I don't call our silent retreats healing. I call them purification.
+
+In Ayurveda, panchakarma purifies the body; yoga and kriyas do too. Meditation is the deepest purification: it cleans the mind of the unwholesome states that power our problems.
+
+Many people do feel healed afterwards, and that's good. But it comes through understanding, seeing the nature of the self clearly, and then a problem that only exists while we identify with it can simply dissolve.''',
 refs=[['What is a vipassana retreat?','/articles/what-is-a-vipassana-retreat.html']]),
 
 dict(id='daily-rhythm', q='How should I arrange my day as a practitioner?', k='daily routine rhythm day schedule morning evening family work balance lay life',
