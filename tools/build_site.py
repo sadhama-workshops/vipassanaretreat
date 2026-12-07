@@ -263,7 +263,7 @@ def build_home(arts):
 <div><h3>Optional extras</h3><ul class="ticks"><li>A pre-erected tent or a canvas bell tent, from essential comfort to deluxe glamping with a proper bed</li><li>Massage and bodywork with our on-site therapists, booked on arrival</li><li>Dāna for the teaching: whatever you feel moved to give</li></ul><p style="margin-top:18px">{book_btn("See dates and book")}</p></div></div></div></section>
 
 <section class="band oak"><div class="wrap"><h2>From people who have sat with us</h2>
-<div class="stats" style="margin-bottom:28px"><div><b>4.9</b><span>average from 167 WeTravel reviews</span></div><div><b>35+</b><span>retreats run by Sadhama</span></div><div><b>1,700+</b><span>participants</span></div></div>
+<div class="stats" style="margin-bottom:28px"><div><b>4.9</b><span>average from 250+ guest reviews</span></div><div><b>35+</b><span>retreats run by Sadhama</span></div><div><b>1,700+</b><span>participants</span></div></div>
 <h3 style="margin:8px 0 14px">What guests mention most</h3>{themes_html(4)}<div style="margin-top:28px">{quotes_html()}</div><p style="margin-top:24px"><a class="btn light" href="/testimonials/">Read all guest reviews</a></p></div></section>
 
 <section class="band"><div class="wrap split">{img("fb-teacher-smile", ALT["fb-teacher-smile"], sizes="(max-width:820px) 100vw, 600px")}<div>
@@ -330,13 +330,13 @@ def themes_html(limit=None):
     rows.sort(reverse=True)
     rows = rows[:limit] if limit else rows
     tiles = ''.join(f'<div class="th"><b>{c}</b><span class="th-t">{html.escape(t)}</span><span class="th-l">reviews mention {html.escape(line)}</span><span class="th-q">“{html.escape(q)}”</span></div>' for c, t, line, q in rows)
-    return f'<div class="themes">{tiles}</div><p class="small muted" style="margin-top:10px">From {n} guest reviews on WeTravel, BookRetreats and Google.</p>'
+    return f'<div class="themes">{tiles}</div><p class="small muted" style="margin-top:10px">From {n} guest reviews on Google, BookRetreats and WeTravel.</p>'
 
 BR_SCORES = [('Teachers', 4.91), ('Location', 4.91), ('Value', 4.89), ('Accuracy', 4.89), ('Food', 4.88), ('Communication', 4.85), ('Accommodation', 4.71)]
 def scores_html():
     return '<div class="scores">' + ''.join(f'<div class="score"><span>{k}</span><span class="bar"><i style="width:{(v/5)*100:.1f}%"></i></span><b>{v:.2f}</b></div>' for k, v in BR_SCORES) + '</div>'
 
-RATINGS = '<div class="ratings"><span><b>★ 4.9</b> 167 WeTravel reviews</span><span><b>★ 4.85</b> 85 BookRetreats reviews</span><span><b>★ 5.0</b> Google</span></div>'
+RATINGS = '<div class="ratings"><span><b>★ 5.0</b> Google</span><span><b>★ 4.85</b> 85 BookRetreats reviews</span><span><b>★ 4.9</b> 167 WeTravel reviews</span></div>'
 
 def build_retreats():
     top = [r for r in REVIEWS if r['cat'] == 'vipassana' and len(r['text']) > 160][:6]
@@ -412,7 +412,7 @@ def build_retreats():
     peace.pop('offers', None)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ + RETREAT_FAQ]}
     ld = [faq_ld] + [event_ld(*d) for d in DATES] + [thai, peace]
-    page('retreats.html', '7-Day Silent Vipassana Retreat UK 2027: Dates & Booking', 'Book a 7-day silent Insight Vipassana retreat at Hardwick Estate, Oxfordshire, in 2027: 31 May, 26 July or 30 August. £149 organisational fee, teaching for dāna. Rated 4.9 by 167 guests.', body, 'retreats.html', 'marquee-dawn', ld)
+    page('retreats.html', '7-Day Silent Vipassana Retreat UK 2027: Dates & Booking', 'Book a 7-day silent Insight Vipassana retreat at Hardwick Estate, Oxfordshire, in 2027: 31 May, 26 July or 30 August. £149 organisational fee, teaching for dāna. Rated 4.9 from 250+ reviews.', body, 'retreats.html', 'marquee-dawn', ld)
 
 RETREAT_FAQ = [
  ('Can I use my phone?', 'Phones are switched off and put away for the whole retreat. Give your family the retreat contact details for emergencies. Most people find this the greatest gift of the week.'),
@@ -429,9 +429,9 @@ def build_testimonials():
 <section class="band mist"><div class="wrap"><h2>What guests mention most</h2><p class="lede" style="margin-bottom:22px">A quick summary, if you would rather not read every review.</p>{themes_html()}</div></section>
 <section class="band"><div class="wrap"><div class="rv-top"><div class="big"><b>4.85</b><span>{stars(5)}</span><span class="muted small">BookRetreats, Insight Vipassana UK</span></div>{scores_html()}</div>
 <div class="chips" role="group" aria-label="Filter reviews">{chips}</div><div class="rv-grid" id="rvs">{"".join(review_card(r, False) for r in REVIEWS)}</div>
-<p class="muted small" style="margin-top:24px">All Vipassana, Practice of Peace and meditation-related reviews rated 4 or 5 stars on WeTravel, BookRetreats and Google, shown with first name and initial.</p>
+<p class="muted small" style="margin-top:24px">All Vipassana, Practice of Peace and meditation-related reviews rated 4 or 5 stars on Google, BookRetreats and WeTravel, shown with first name and initial.</p>
 <div class="cta-box"><p>Ready to experience it yourself? Seven days by the Thames, 2027.</p>{book_btn()}</div></div></section>'''
-    page('testimonials.html', 'Vipassana Retreat Reviews & Testimonials | Vipassana Retreat UK', f'Read {len(REVIEWS)} reviews of our silent Insight Vipassana retreats in Oxfordshire: rated 4.9 from 167 WeTravel reviews and 4.85 on BookRetreats.', body, 'testimonials.html', 'group-panorama',
+    page('testimonials.html', 'Vipassana Retreat Reviews & Testimonials | Vipassana Retreat UK', f'Read {len(REVIEWS)} guest stories from our silent Insight Vipassana retreats in Oxfordshire, from over 250 reviews averaging 4.9 on Google, BookRetreats and WeTravel.', body, 'testimonials.html', 'group-panorama',
          scripts="<script>{const g=document.getElementById('rvs');document.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.toggle('on',x===c));const f=c.dataset.f;g.querySelectorAll('.rv').forEach(r=>r.hidden=!(f==='all'||r.dataset.cat===f));});}</script>")
 
 GALLERY = []  # filled at build time from img/gallery-*.jpg plus the core photos
@@ -820,7 +820,7 @@ f'{img("circle-dmitry", ALT["circle-dmitry"], sizes="(max-width:820px) 100vw, 56
 '<p>“I don\'t offer my personal experience,” he says. “I give tools, so that your own unique personality can see its own inner wisdom.”</p>'
 '<p><a href="teacher.html">More about Dmitry →</a></p></div></div></section>'
 
-f'<section class="band mist"><div class="wrap"><h2>What 280+ retreat guests say about Dmitry\'s teaching</h2><p class="small muted" style="margin:-6px 0 22px">★ 5.0 on Google · 4.9 on WeTravel (167 reviews) · 4.85 on BookRetreats (85 reviews), teachers rated 4.91 / 5. From guests on our silent retreats, where Dmitry teaches the same method.</p>'
+f'<section class="band mist"><div class="wrap"><h2>What 280+ retreat guests say about Dmitry\'s teaching</h2><p class="small muted" style="margin:-6px 0 22px">★ 5.0 on Google · 4.85 on BookRetreats (85 reviews) · 4.9 on WeTravel (167 reviews), teachers rated 4.91 / 5. From guests on our silent retreats, where Dmitry teaches the same method.</p>'
 '<div class="cg-card" style="padding:0;overflow-x:auto;margin-bottom:26px"><table class="cg-table"><thead><tr><th>What guests notice most</th><th>Reviews</th><th>In their words</th></tr></thead><tbody>'
 '<tr><td>Deep knowledge and experience</td><td>25</td><td>“His sense of humour and wisdom really shines through.” Will D.</td></tr>'
 '<tr><td>Patient, supportive guidance</td><td>25</td><td>“Even as a beginner… I felt grounded and never lost.” Estela S.</td></tr>'
