@@ -1,6 +1,7 @@
 ---
 title: Goenka 10-Day Vipassana vs a 7-Day Insight Retreat: Which Is Right for You?
-description: An honest, respectful comparison of the S.N. Goenka 10-day vipassana course and a 7-day Insight Vipassana retreat: technique, schedule, teacher contact, yoga, cost and waiting lists.
+seo_title: Goenka 10-Day Vipassana vs a 7-Day Insight Retreat
+description: An honest comparison of the Goenka 10-day vipassana course and a 7-day Insight Vipassana retreat: technique, schedule, teacher contact, yoga and cost.
 keyword: goenka 10 day vs shorter vipassana retreat
 image: fb-instruction
 date: 2026-11-27

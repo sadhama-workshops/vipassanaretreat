@@ -1,5 +1,6 @@
 ---
 title: Loving-Kindness (Mettā) Meditation: Why We Practise It on a Vipassana Retreat
+seo_title: Loving-Kindness (Mettā) Meditation on a Vipassana Retreat
 description: What mettā (loving-kindness) meditation is, how it complements vipassana, a simple guided practice, and the Buddha's Mettā Sutta from the Sutta Nipāta.
 keyword: loving kindness meditation
 image: fb-group-belltents

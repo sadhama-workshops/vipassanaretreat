@@ -1,5 +1,6 @@
 ---
 title: Walking Meditation: How to Do It, Step by Step (Vipassana Style)
+seo_title: Walking Meditation: How to Do It Step by Step (Vipassana)
 description: How to practise vipassana walking meditation: lifting, moving, placing. Why the Buddha praised it, how to turn, and how to use it against sleepiness.
 keyword: walking meditation how to
 image: fb-sunset-walk

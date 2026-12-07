@@ -1,5 +1,6 @@
 ---
 title: Your First Silent Vipassana Retreat: What to Expect, Day by Day
+seo_title: First Silent Vipassana Retreat: What to Expect, Day by Day
 description: A day-by-day guide to your first silent meditation retreat: arrival, the hard days, the turning point, and leaving. Honest advice from a vipassana teacher.
 keyword: vipassana meditation retreat what to expect
 image: fb-dawn-sit

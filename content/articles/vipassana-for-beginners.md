@@ -1,6 +1,6 @@
 ---
 title: Can a Beginner Do a Vipassana Retreat?
-description: Never meditated? You can still do a silent vipassana retreat, and a clean slate can even help. A teacher answers the common worries: sitting, silence, emotions, sleepiness, and whether you'll "fail".
+description: Never meditated? You can still do a silent vipassana retreat. A teacher answers the common worries: sitting, silence, emotions, sleepiness, failing.
 keyword: vipassana for beginners
 image: fb-meditator-red
 date: 2026-11-27

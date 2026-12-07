@@ -1,5 +1,6 @@
 ---
 title: Silent Meditation Retreat Near London: Vipassana on the Thames (2027)
+seo_title: Silent Meditation Retreat Near London on the Thames, 2027
 description: Looking for a silent meditation retreat near London? Our 7-day vipassana retreats are at Hardwick Estate in the Chilterns, 40 minutes by train from Paddington.
 keyword: silent retreat near London
 image: fb-marquee-hills

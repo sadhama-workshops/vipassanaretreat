@@ -58,7 +58,7 @@ NEWSLETTER = '''<section class="nl-band" data-nl hidden><div class="wrap nl-in">
 
 def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=None, scripts='', depth=0, canonical=None, extra_head=''):
     up = '../' * depth
-    if title.endswith(' | Vipassana Retreat UK') and len(title) > 62:   # Google cuts titles at about 60 characters: keep the words that match the search
+    if title.endswith(' | Vipassana Retreat UK') and len(title) > 60:   # Google cuts titles at about 60 characters: keep the words that match the search
         title = title[:-len(' | Vipassana Retreat UK')]
     canon = canonical or (DOMAIN + '/' + (path if path != 'index.html' else ''))
     nav = ''.join(f'<a href="{up}{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in NAV)
@@ -162,7 +162,7 @@ def build_articles(arts):
                   {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
                   {"@type": "ListItem", "position": 2, "name": "Articles", "item": DOMAIN + "/articles.html"},
                   {"@type": "ListItem", "position": 3, "name": a['title']}]}]
-        page(f'articles/{a["slug"]}.html', a['title'] + ' | Vipassana Retreat UK', a['description'], body, 'articles.html', a['image'], ld, depth=1)
+        page(f'articles/{a["slug"]}.html', a.get('seo_title') or (a['title'] + ' | Vipassana Retreat UK'), a['description'], body, 'articles.html', a['image'], ld, depth=1)
     body = f'''<section class="page-hero">{img("fb-river-sunset", ALT["fb-river-sunset"], eager=True)}<div class="wrap"><h1>Articles on silent retreat and vipassana practice</h1>
 <p>Practical guides from Dmitry's retreat talks: what to expect, how to practise, and how to keep going at home.</p></div></section>
 <section class="band"><div class="wrap"><div class="grid">{"".join(card(a) for a in arts)}</div></div></section>'''
@@ -300,7 +300,7 @@ def build_home(arts):
 <section class="band"><div class="wrap cta-box" style="margin:0 auto;max-width:1100px"><p>Come carrying the noise of life. Leave a little quieter, with a practice to take home.</p>{book_btn()}</div></section>'''
     ld = [FAQ_LD, {"@context": "https://schema.org", "@type": "WebSite", "name": "Vipassana Retreat UK", "url": DOMAIN + "/"},
           ORG | {"@context": "https://schema.org", "sameAs": ["https://sadhama.com", "https://www.instagram.com/sadhamayoga/", PROFILE]}] + [event_ld(*d) for d in DATES]
-    page('index.html', 'Vipassana Retreat UK: Silent Meditation Retreats near London 2027', 'Silent 7-day vipassana meditation retreats in nature on the River Thames, Oxfordshire, 40 minutes from London. 2027 dates, teaching offered for donation. Beginners welcome.', body, '', 'oak-marquee-dawn', ld)
+    page('index.html', 'Vipassana Retreat UK: Silent Meditation Retreats near London', 'Silent 7-day vipassana meditation retreats in nature on the River Thames, Oxfordshire, 40 minutes from London. 2027 dates, teaching offered for donation. Beginners welcome.', body, '', 'oak-marquee-dawn', ld)
 
 # ---------- retreats ----------
 def stars(n):

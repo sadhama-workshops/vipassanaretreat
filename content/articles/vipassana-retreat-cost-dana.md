@@ -1,5 +1,6 @@
 ---
 title: How Much Does Vipassana Cost in the UK? Why We Teach for Dāna
+seo_title: How Much Does Vipassana Cost in the UK? Teaching for Dāna
 description: Why vipassana is traditionally offered for donation (dāna), what the £149 organisational fee covers on our UK silent retreat, and how to decide what to give.
 keyword: vipassana uk price
 image: fb-meal-together
