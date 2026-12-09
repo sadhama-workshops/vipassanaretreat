@@ -19,3 +19,11 @@ Sujato translations (CC0, SuttaCentral bilara-data). library/<book>/*.json for t
 
 ## Meditation timer
 timer.html + assets/timer.js. Gong segments in assets/gong/ (cut from the Spim gong recording: gong1 = one strike, gong3 = three strikes 7 s apart, gong-soft = one quiet strike for intervals; MP3 24 kHz mono 48 kbps CBR) are joined in the browser into one continuous track, so it plays with the screen locked. Add guided recordings to GUIDED in tools/build_site.py (encode with the same settings; set dur = frames x 576 / 24000).
+
+## Article read-aloud (George)
+Every article has a recording in George's voice (Kokoro-82M `bm_george`, Apache-2.0), made at build time, so it plays at once on any phone, sounds the same everywhere and keeps playing with the screen off. Files: public/audio/articles/<slug>.mp3 (24 kHz mono, 48 kbps) and <slug>.json (start and end time of each spoken block). The article page tags each spoken block with data-ai="N" and assets/article-audio.js plays the recording with the library's floating player: tap any paragraph to jump there, ±15 s, paragraph back/forward, speed, lock-screen controls, place remembered.
+After adding or changing an article:
+
+    python3 tools/build_site.py public && python3 tools/build_audio.py public && python3 tools/build_site.py public
+
+(`pip install --break-system-packages kokoro-onnx soundfile`; the model downloads from GitHub the first time; about 1.3x real time on 2 cores, so ~10 minutes per article. Only changed articles are rendered again.) Until its audio is rendered, an article simply shows no Listen button.

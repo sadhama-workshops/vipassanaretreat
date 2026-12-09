@@ -146,7 +146,11 @@
   let epoch = 0;
   const vmsg = () => isKok() ? {voice: voiceSel.value.slice(9)} : {path: npath(voiceSel.value.slice(2))};
   const ask = msg => new Promise((resolve, reject) => { const id = ++reqId; waiters.set(id, {resolve, reject}); getWorker().postMessage({...msg, id, epoch}); });
-  const newEpoch = () => { epoch++; Object.values(workers).forEach(w => w.postMessage({type: 'epoch', n: epoch})); gen.clear(); ready.clear(); batch = null; };
+  // finished paragraphs stay in memory (up to ~120 MB), so going back and tapping one plays it at once instead of making it again
+  const done = new Map(); let doneBytes = 0; const DONE_MAX = 120e6;
+  const keep = (key, b) => { if (done.has(key)) return; done.set(key, b); doneBytes += b.byteLength;
+    for (const [k, v] of done) { if (doneBytes <= DONE_MAX) break; done.delete(k); doneBytes -= v.byteLength; ready.delete(k); } };
+  const newEpoch = () => { epoch++; Object.values(workers).forEach(w => w.postMessage({type: 'epoch', n: epoch})); gen.clear(); ready.clear(); batch = null; for (const k of done.keys()) ready.add(k); };
   const rate = () => parseFloat(rateSel.value) || 1;
   const ckey = i => `${voiceSel.value}|${rate()}|${book.slug}/${chunk.id}|${i}`;
   // how fast this phone makes speech: seconds of work per second of audio (below 1 = faster than it is read)
@@ -158,14 +162,15 @@
     const r = work / dur; speed.v = speed.v == null ? r : speed.v * 0.7 + r * 0.3; speed.n++; };
   const synth = i => {
     const key = ckey(i);
+    if (!gen.has(key) && done.has(key)) { ready.add(key); gen.set(key, Promise.resolve(done.get(key))); }
     if (!gen.has(key)) { const s = segs[i], t0 = performance.now(); const pr = ask({type: 'speak', ...vmsg(), text: s.text, rate: rate(), pause: s.last ? 0.6 : 0.25});
-      pr.then(b => { ready.add(key); try { noteSpeed(t0, b); } catch (e) {} }, () => {}); gen.set(key, pr); }
+      pr.then(b => { keep(key, b); ready.add(key); try { noteSpeed(t0, b); } catch (e) {} }, () => {}); gen.set(key, pr); }
     return gen.get(key);
   };
   const readyAhead = () => { let n = 0; for (let k = si + 1; k < segs.length && ready.has(ckey(k)); k++) n++; return n; };
   const prefetch = () => { const ahead = AHEAD; for (let k = 1; k <= ahead && si + k < segs.length; k++) synth(si + k).catch(() => {}); };
   const dropOld = () => { const pre = `${voiceSel.value}|${rate()}|${book.slug}/${chunk.id}|`;
-    for (const [k, p] of gen) { const i = +k.split('|').pop(); if (!k.startsWith(pre) || i < si - 2 || i > si + AHEAD + 4) { gen.delete(k); ready.delete(k); } } };
+    for (const [k, p] of gen) { const i = +k.split('|').pop(); if (!k.startsWith(pre) || i < si - 2 || i > si + AHEAD + 4) { gen.delete(k); if (!done.has(k)) ready.delete(k); } } };
 
   // join ready paragraphs into one recording, so playback carries on with the screen off (no page code needed between paragraphs)
   let AHEAD = 150, batch = null, curUrl = null, rebatching = false;   // prepare the rest of the chapter while you listen

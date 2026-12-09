@@ -141,14 +141,54 @@ def card(a, depth=0):
 AUTHOR = {"@type": "Person", "name": "Dmitry Glazkov", "url": DOMAIN + "/teacher.html"}
 ORG = {"@type": "Organization", "name": "Sadhama Rewild Retreats", "url": "https://sadhama.com", "email": "info@sadhama.com", "logo": DOMAIN + "/assets/sadhama-logo-colour-lg.png"}
 
+# ---------- read-aloud audio for articles ----------
+# Spoken blocks: the title, then every h2/h3/p/li in the article body that isn't nested in another p or li.
+# Each gets data-ai="N"; tools/build_audio.py renders one George recording per article from the same list.
+AUDIO_DIR = 'audio/articles'
+_TAG = re.compile(r'<(/?)([a-zA-Z0-9]+)([^>]*)>')
+def tag_blocks(body_html):
+    out, texts, stack, cur, pos, n = [], [], [], None, 0, 1
+    for m in _TAG.finditer(body_html):
+        chunk = body_html[pos:m.start()]; out.append(chunk)
+        if cur is not None: cur[1].append(chunk)
+        closing, tag, attrs = m.group(1), m.group(2).lower(), m.group(3)
+        tok = m.group(0)
+        if not closing and tag in ('h2', 'h3', 'p', 'li') and not any(t in ('p', 'li') for t in stack) and cur is None:
+            tok = f'<{tag} data-ai="{n}"{attrs}>'; cur = (tag, [], len(stack)); n += 1
+        if not closing and not attrs.rstrip().endswith('/') and tag not in ('br', 'img', 'hr'): stack.append(tag)
+        elif closing:
+            if stack and stack[-1] == tag: stack.pop()
+            if cur is not None and tag == cur[0] and len(stack) == cur[2]:
+                texts.append(html.unescape(re.sub(r'<[^>]+>', '', ''.join(cur[1]))).strip()); cur = None
+        out.append(tok); pos = m.end()
+    out.append(body_html[pos:])
+    return ''.join(out), texts
+
+def spoken_texts(title, texts):
+    t = [title] + [re.sub(r'\s+', ' ', x) for x in texts]
+    return t
+
+def audio_info(slug, spoken):
+    h = hashlib.sha1(json.dumps(spoken).encode()).hexdigest()[:12]
+    f = OUT / AUDIO_DIR / f'{slug}.json'
+    try: meta = json.loads(f.read_text())
+    except Exception: meta = None
+    return h, (meta if meta and meta.get('hash') == h else None)
+
 def build_articles(arts):
+    manifest = {}
     for i, a in enumerate(arts):
-        body_html = markdown.markdown(a['md'], extensions=['tables'])
+        body_html, texts = tag_blocks(markdown.markdown(a['md'], extensions=['tables']))
+        spoken = spoken_texts(a['title'], texts); ah, ameta = audio_info(a['slug'], spoken)
+        manifest[a['slug']] = {'hash': ah, 'blocks': spoken}
+        listen = (f'<div class="art-listen" id="art-listen" data-audio="/{AUDIO_DIR}/{a["slug"]}.mp3?v={ah}" data-times="/{AUDIO_DIR}/{a["slug"]}.json?v={ah}" data-dur="{ameta["dur"]:.0f}">'
+                  f'<button class="btn ghost" type="button" id="art-play">▶ Listen · {max(1, round(ameta["dur"] / 60))} min</button>'
+                  f'<span class="small muted">Read aloud by George, a natural British voice. Tap any paragraph to hear it.</span></div>') if ameta else ''
         related = [x for x in arts if x['slug'] != a['slug']][i % 4: i % 4 + 3]
         body = f'''<div class="band"><div class="wrap"><div class="article">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/articles/">Articles</a></nav>
-<h1>{html.escape(a["title"])}</h1>
-<p class="meta">By <a href="/teacher/">Dmitry Glazkov</a>, vipassana teacher · {a["mins"]} min read</p>
+<h1 data-ai="0">{html.escape(a["title"])}</h1>
+<p class="meta">By <a href="/teacher/">Dmitry Glazkov</a>, vipassana teacher · {a["mins"]} min read</p>{listen}
 {img(a["image"], ALT.get(a["image"], ""), sizes="(max-width:760px) 100vw, 720px", depth=1, eager=True).replace("<img ", "<img style=\"border-radius:14px;aspect-ratio:16/9;object-fit:cover;width:100%;margin-bottom:28px\" ")}
 <div class="prose">{body_html}</div><div class="endmark" title="Thunder wheel: protection on the path">{THUNDER}</div>
 <div class="cta-box"><p>Practise this with a teacher, in silence, by the river. Seven days at Hardwick, 2027.</p>{book_btn("Book a place")}</div>
@@ -162,7 +202,9 @@ def build_articles(arts):
                   {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
                   {"@type": "ListItem", "position": 2, "name": "Articles", "item": DOMAIN + "/articles.html"},
                   {"@type": "ListItem", "position": 3, "name": a['title']}]}]
-        page(f'articles/{a["slug"]}.html', a.get('seo_title') or (a['title'] + ' | Vipassana Retreat UK'), a['description'], body, 'articles.html', a['image'], ld, depth=1)
+        page(f'articles/{a["slug"]}.html', a.get('seo_title') or (a['title'] + ' | Vipassana Retreat UK'), a['description'], body, 'articles.html', a['image'], ld, depth=1,
+             scripts=(f'<script src="../assets/article-audio.js?v={hashlib.md5((SRC / "article-audio.js").read_bytes()).hexdigest()[:8]}"></script>' if ameta else ''))
+    (ROOT / 'tools' / 'article_blocks.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     body = f'''<section class="page-hero">{img("fb-river-sunset", ALT["fb-river-sunset"], eager=True)}<div class="wrap"><h1>Articles on silent retreat and vipassana practice</h1>
 <p>Practical guides from Dmitry's retreat talks: what to expect, how to practise, and how to keep going at home.</p></div></section>
 <section class="band"><div class="wrap"><div class="grid">{"".join(card(a) for a in arts)}</div></div></section>'''
@@ -1057,7 +1099,7 @@ if __name__ == '__main__':
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
     os.makedirs(os.path.join(OUT, 'brand'), exist_ok=True)
     for f in os.listdir(os.path.join(SRC, 'brand')): shutil.copy(os.path.join(SRC, 'brand', f), os.path.join(OUT, 'brand', f))
-    for f in ('site.css', 'site.js', 'notes.js', 'tips.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js'):
+    for f in ('site.css', 'site.js', 'notes.js', 'tips.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js', 'article-audio.js'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
     (OUT / 'assets' / 'kokoro').mkdir(exist_ok=True); shutil.copy(SRC / 'kokoro' / 'kokoro.web.js', OUT / 'assets' / 'kokoro' / 'kokoro.web.js')
     ttsv = hashlib.md5((SRC / 'tts-worker.js').read_bytes() + (SRC / 'kokoro-worker.js').read_bytes()).hexdigest()[:8]
