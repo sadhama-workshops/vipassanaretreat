@@ -13,6 +13,8 @@ I hear this question more than almost any other. The honest answer may surprise 
 
 But you can stop being bullied by it. You can stop sinking into every thought as if it were you. That's what meditation trains, and it's a real relief.
 
+The kind of meditation I teach is called vipassana, which means "seeing clearly". You watch what's actually happening in your body and mind, moment by moment, without getting lost in it. You don't need any experience to try what follows.
+
 ## Why the mind won't switch off
 
 Look at how we live. A message, a headline, a video, every minute or so. The mind is hungry for that stimulation. We're a bit hooked on it.
@@ -46,14 +48,14 @@ You don't need to hunt for the perfect label. Label it quickly, or simply say *t
 
 ## How to note a thought, step by step
 
-This is the heart of vipassana: note, know, let go.
+This is the heart of vipassana. We use a simple tool called **noting**: you quietly name what's happening, with a soft word in the mind, like a gentle label. Our short formula for it is note, know, let go.
 
 1. **Notice.** You wake up and see you've been somewhere else. Good. That moment of waking up is the practice.
 2. **Note it.** Softly, in the mind: *thinking, thinking.* Or *planning, remembering.* Label it while it's happening, not afterwards. Any language works.
 3. **Know it.** There is thinking. Not *I am* thinking. It's a thought. It's a memory. Just a thing.
-4. **Let go.** Don't finish the thought. Come back to the body: the rising and falling of the belly, a sound, your feet on the floor.
+4. **Let go.** Don't finish the thought. Come back to the body. On retreat we use the rising and falling of the belly: the gentle movement you feel as it swells and settles with each breath. A sound, or your feet on the floor, works too.
 
-That last step surprises people. One man on our Thailand retreat said in the sharing circle that it changed his life. He'd always thought he had to finish a thought before moving on. Discovering he could just drop it was a liberation.
+That last step surprises people. One man on our Thailand retreat said that it changed his life. He told us in the sharing circle, where people talk together once the silence ends. He'd always thought he had to finish a thought before moving on. Discovering he could just drop it was a liberation.
 
 And listen to your tone. Is it "got you again"? Or is it kind? You may drift away a thousand times in one sitting. It doesn't matter. It's like finding a pebble in your shoe. Are you upset you found it? No, it's good. Take it out and keep walking.
 
@@ -67,13 +69,13 @@ In vipassana we lift ourselves out of the content and look at the structure. It'
 
 I like the image of a cloud. A thought comes, stays for a while, and passes. I'm not the cloud. When you're inside the cloud, it feels like it's you, and you're lost. When you see it as a cloud, it moves on by itself.
 
-You don't have to push it away. Pushing away is still taking part, through aversion. Grabbing it is taking part through craving. Just see it. It will go naturally.
+You don't have to push it away. Pushing away is still taking part, just through dislike (the Buddha calls it aversion). Grabbing it is taking part through wanting (craving). Just see it. It will go naturally.
 
 After a few days on retreat, people often laugh at this. They see the mind is a bit of a mad box, pulling out random nonsense to keep them engaged. "Is this me? These random thoughts? No." So treat it a little like a child telling stories. Kindly, but not too seriously.
 
 ## What the Buddha said about thinking
 
-There's a whole discourse on this. In Bhikkhu Sujato's translation its title is simply *How to Stop Thinking*. The Buddha gives five ways to deal with thoughts that keep coming back: turn to something wholesome instead, see their drawbacks, or simply look away, like a person who closes their eyes on an unpleasant sight. At the end he describes someone who has mastered it:
+There's a whole discourse on this. A discourse is one of the Buddha's recorded talks, and this one is in the Middle Discourses, a collection of his teachings. In Bhikkhu Sujato's translation its title is simply *How to Stop Thinking*. The Buddha gives five ways to deal with thoughts that keep coming back: turn to something wholesome instead, see their drawbacks, or simply look away, like a person who closes their eyes on an unpleasant sight. At the end he describes someone who has mastered it:
 
 > *They will think what they want to think, and they won't think what they don't want to think.*
 >
@@ -81,7 +83,7 @@ There's a whole discourse on this. In Bhikkhu Sujato's translation its title is 
 
 That's the aim. Not an empty head, but a mind that's yours to use.
 
-In the discourse just before it, the Buddha says something every overthinker will recognise:
+In the discourse just before it, the Buddha says something every overthinker will recognise. (A "mendicant" is his word for a monk or nun, but it's true for all of us.)
 
 > *Thinking and considering for too long would tire my body. And when the body is tired, the mind is stressed.*
 >
@@ -107,4 +109,4 @@ If you're stuck on something specific, try a question in [Ask Ananda](/ask-anand
 
 Something happens on a silent retreat that's hard to find at home. With no phone and no conversation, the mind's patterns show themselves very clearly. Many people describe a weight off their shoulders. You still do things, but it's a flow. There's no tightness.
 
-You won't leave with an empty head. You'll leave knowing a little better how to stand on the board when the waves come. If you'd like that time, have a look at [our silent retreats](/retreats/).
+You won't leave with an empty head. Like learning to surf, you'll leave knowing a little better how to stand on the board when the waves of thought come. You don't need to have meditated before: we teach everything from the beginning. If you'd like that time, have a look at [our silent retreats](/retreats/).
