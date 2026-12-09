@@ -129,7 +129,7 @@ def load_articles():
         arts.append(meta)
     order = ['what-is-a-vipassana-retreat', 'first-silent-retreat-what-to-expect', 'silent-retreat-near-london', 'vipassana-for-beginners',
              'goenka-10-day-vs-7-day-insight-retreat', 'what-to-bring-silent-retreat', 'vipassana-retreat-cost-dana', 'noting-meditation-rising-falling',
-             'walking-meditation-how-to', 'pain-while-meditating', 'five-hindrances-meditation', 'loving-kindness-metta-meditation', 'keep-practising-after-retreat']
+             'walking-meditation-how-to', 'pain-while-meditating', 'five-hindrances-meditation', 'how-to-stop-overthinking', 'loving-kindness-metta-meditation', 'keep-practising-after-retreat']
     arts.sort(key=lambda a: order.index(a['slug']) if a['slug'] in order else 99)
     return arts
 
