@@ -1,4 +1,6 @@
-# vipassanaretreat.com
+# vipassanaretreat.com + the Sadhama app
+
+**This repo holds both the website and the Sadhama app (src/app → vipassanaretreat.com/app). There is no separate app repo. Start with [CLAUDE.md](CLAUDE.md): the map of every Sadhama asset.**
 
 Silent Insight Vipassana retreats at Hardwick Estate — by Sadhama.
 

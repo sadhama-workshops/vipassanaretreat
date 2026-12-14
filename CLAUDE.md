@@ -1,0 +1,45 @@
+# Sadhama: map of the main assets (read this first)
+
+Owner: Dmitry Glazkov (Sadhama, with Karen). Any Claude chat working on Sadhama's websites or app starts here.
+The same map is kept in Claude's shared account memory as `/areas/sadhama-assets-map.md`. **Update both when anything moves.**
+
+## Where everything lives
+
+| Asset | Where the code or content is | How it goes live |
+| --- | --- | --- |
+| **vipassanaretreat.com** (retreat site, articles, Ask Ananda, library, timer, loving-kindness course) | This repo: github.com/sadhama-workshops/vipassanaretreat (public, GitHub user `sadhama-workshops`) | Push to `main` → Cloudflare Pages deploys `public/` (no build step on Cloudflare; build locally and commit `public/`) |
+| **Sadhama app** (PWA at vipassanaretreat.com/app: Today, Meditate, Courses, Library, Notes, Ask, Your practice, bell) | **This same repo.** There is no separate app repo. Source `src/app/` (app.js, app.css, quotes.json, icons); shell built by `tools/build_app.py` | Same push as the website |
+| **Book reader / audio player** (Dhamma library, used on read.html and inside the app's Library tab) | `src/reader.js` (+ `src/notes.js` highlights to notes, `src/tips.js` "How it works" cards); TTS workers `src/tts-*.js` | Same push |
+| Library texts (Sujato translations, CC0) | `tools/build_library.py` from SuttaCentral bilara-data → `public/library/`, `public/downloads/` | Same push; bump `LIBV` at top of `src/reader.js` |
+| Articles | `content/articles/*.md`; audio by `tools/build_audio.py` (George voice) | Same push |
+| Ask Ananda answers | `content/ananda_qa.py` | Same push |
+| Server functions (accounts, notes sync, push bells, course unlock, Stripe checkout) | `functions/api/*`, `functions/_lib/*` (Cloudflare Pages Functions) | Same push; secrets in Cloudflare dashboard |
+| **sadhama.com** | WordPress.com (classic theme Balasana); use the WordPress connector. Plugins include Redirection. Shared brand CSS imported from vipassanaretreat.com/brand/sadhama.css (`src/brand/`) | Edits through the WordPress connector; show Dmitry before publishing |
+| Online courses | Gurucan today (moving into the app with Stripe) | |
+| Bookings | WeTravel (embed uid 202227; trip uuids in `tools/build_site.py` WT) | |
+| Newsletter | Brevo (connector) | |
+
+## Build and deploy
+
+```
+python3 tools/build_site.py public      # builds the whole site AND the app (calls tools/build_app.py)
+git add -A && git commit -m "…" && git push   # Cloudflare Pages deploys main in ~2 minutes
+gh api repos/sadhama-workshops/vipassanaretreat/commits/<sha>/check-runs   # confirm "Cloudflare Pages: success"
+```
+- Phones keep the old app until the service-worker cache name `sadhama-vNN` in `tools/build_app.py` is bumped. Bump it for any app/CSS/JS change.
+- A branch other than `main` gets its own Cloudflare preview URL and leaves the live site alone.
+- GitHub Actions: `bells.yml` (mindfulness-bell push tick), `indexnow.yml` (pings Bing after deploy), `library-audio.yml`.
+- The shell cannot reach the live sites (proxy). Use WebFetch, or the Mac's built-in browser when the Mac is online.
+
+## Other shared resources
+- Google Drive "Dhamma Brain (Claude)" folder id `1oSsYLsOthAbvOGVSsJP30Oq80oOb5pU8` (talks, interviews, Story_Bank).
+- Feedback forms (every page + app) → Google Sheet `1lDrGylkmp5SKtC-zCxPIL6ZwptF3sHim3rC0xLf4eCQ`, tab "Form responses 1".
+- Search Console: property sc-domain:vipassanaretreat.com (Dmitry's Google account).
+- Scheduled tasks: "Weekly site care: feedback, health check, SEO" (Mondays), "Weekly article for vipassanaretreat.com (draft first)" (Wednesdays).
+- Brand: Dreamers Brush wordmark (as SVG outlines), gradient #f79610→#f7310f, Unity Wheel logo in the app; the websites keep the sun logo. Golden-ratio layouts; rotating motifs turn right.
+
+## House rules
+- British English, dates with ordinals (Monday 14th December).
+- Retreats are called "Insight Vipassana"; name the tradition (Mahasi) only lower down where tradition is the subject.
+- Show visual mock-ups and ask before design changes, new pages, prices or teaching content; fix typos and small errors without asking.
+- Never commit secrets (`.dev.vars` is gitignored). Paid lesson content lives in Cloudflare KV, not in this public repo. No bank details anywhere. Guests quoted by first name and initial only.
