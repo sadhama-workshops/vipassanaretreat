@@ -125,6 +125,53 @@ $('apply').onclick=async()=>{$('apply').disabled=true;let fail=0;
   for(const f of j.files){const x=await post(Object.assign({course:c},f));if(x)log('  ✓ '+f.file+' '+(x.size/1048576).toFixed(1)+' MB'+(x.skipped?' (already there)':''));else{fail++;log('  ✗ '+f.file+' FAILED')}}}
  log('\nDone'+(fail?', with '+fail+' failures: press 2 again to retry them (finished files are skipped).':'.'));$('apply').disabled=false};</script></body></html>"""
 
+CLASSES_PAGE = r"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Yoga classes · Sadhama</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:34px auto;padding:0 21px;color:#2a1d16;background:#efe7d6}
+input,button,select,textarea{font:inherit;padding:8px 13px;border-radius:8px;border:1px solid #b9a98f;background:#fffdf8;color:inherit;box-sizing:border-box}button{background:#6b1f24;color:#fff;border:0;cursor:pointer}button.ghost{background:none;color:#6b1f24;border:1px solid #6b1f24}button:disabled{opacity:.5}
+label{display:block;margin:8px 0}label input,label select,label textarea{width:100%;margin-top:3px}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}.card{background:#fff8ec;border-radius:13px;padding:13px 21px;margin:13px 0}
+.cls{display:flex;gap:13px;align-items:center;border-bottom:1px solid #d6c9b0;padding:8px 0}.cls img{width:55px;height:55px;object-fit:cover;border-radius:8px}.cls div{flex:1}.small{font-size:13px;color:#5c4d40}
+.photos{display:flex;gap:5px;flex-wrap:wrap}.photos img{width:62px;height:62px;object-fit:cover;border-radius:5px;cursor:pointer;border:3px solid transparent}.photos img.on{border-color:#f15a29}#msg{font-weight:600}</style></head><body>
+<h1>Yoga classes</h1><p>Add the single classes people can buy in the app's Courses tab. The video link is kept private: only people who bought the class ever receive it.
+Paste the ADMIN_KEY from Cloudflare once (it stays in this tab only).</p>
+<p><input id="k" type="password" placeholder="ADMIN_KEY" autocomplete="off" style="width:60%"> <button id="load">Open my classes</button></p><p id="msg"></p>
+<div id="ui" hidden>
+<div class="card"><h2 id="ft">Add a class</h2><input type="hidden" id="id">
+<label>Title<input id="title" placeholder="e.g. Yoga for sitting: hips and lower back"></label>
+<label>Video: a YouTube link (set it to Unlisted), or a Vimeo, Bunny Stream or Cloudflare Stream link<input id="video" placeholder="https://youtu.be/..."></label>
+<label class="small">…or upload an MP4 (up to about 95 MB; bigger files: use Bunny Stream or YouTube)<input id="file" type="file" accept="video/mp4"></label>
+<div class="row"><label>Price (£, 0 = free)<input id="price" inputmode="decimal" placeholder="8"></label><label>Length (minutes)<input id="mins" inputmode="numeric" placeholder="35"></label>
+<label>Level<select id="level"><option>All levels</option><option>Beginners</option><option>Intermediate</option><option>Advanced</option></select></label></div>
+<div class="row"><label>Style<input id="style" placeholder="Hatha, Yin, Restorative…" value="Hatha"></label><label>Focus (commas)<input id="focus" placeholder="Hips, lower back, calm"></label><label>Props needed<input id="props" placeholder="Mat, blanket, two blocks"></label></div>
+<label>Description<textarea id="desc" rows="4" placeholder="What the class does and who it is for."></textarea></label>
+<p class="small">Picture (from the retreat albums), or paste a picture link:</p><div class="photos" id="photos"></div><label><input id="photo" placeholder="../img/fb-yoga-marquee-sm.jpg"></label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="draft" style="width:auto"> Draft (hidden from students; visible with /app/?drafts)</label>
+<p><button id="save">Save class</button> <button class="ghost" id="clear">New class</button></p></div>
+<div class="card"><h2>Your classes</h2><div id="list"></div></div>
+<div class="card"><h2>All-classes pass (optional)</h2><p class="small">One payment that opens every class, now and in future. Leave the price at 0 to switch it off.</p>
+<div class="row"><label>Price (£)<input id="pprice" inputmode="decimal" placeholder="49"></label><label style="grid-column:span 2">Name<input id="ptitle" value="All yoga classes"></label></div>
+<label>Small print under the buttons<input id="pnote" placeholder="Every class, including the new ones as they arrive."></label><p><button id="psave">Save pass</button></p></div>
+<p><a href="/app/?drafts#courses">Open the Courses tab, drafts included →</a></p></div>
+<script>const $=i=>document.getElementById(i),msg=t=>$('msg').textContent=t;$('k').value=sessionStorage.getItem('ak')||'';
+const PH=['fb-yoga-misty','fb-yoga-marquee','fb-yoga-stretch','morning-stretch','therapy-shoulders','fb-dawn-sit','fb-morning-sit','fb-meditator-red','forest-meditator','dmitry-in-tree','fb-oak-sunburst','fb-river-dawn','fb-mist-valley','marquee-dawn','fb-golden-sunrise','fb-marquee-sunset','lily-pond-mist','fb-hardwick-meadow'].map(n=>'../img/'+n+'-sm.jpg');
+$('photos').innerHTML=PH.map(p=>`<img src="${p.replace('..','')}" data-p="${p}" alt="">`).join('');$('photos').onclick=e=>{const i=e.target.closest('img');if(i){$('photo').value=i.dataset.p;mark()}};
+const mark=()=>document.querySelectorAll('#photos img').forEach(i=>i.classList.toggle('on',i.dataset.p===$('photo').value));
+const H=()=>{sessionStorage.setItem('ak',$('k').value);return{'X-Admin-Key':$('k').value,'Content-Type':'application/json'}};
+let D={classes:[],pass:null};const F=['id','title','video','price','mins','level','style','focus','props','desc','photo'];
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){$('list').innerHTML=D.classes.map(c=>`<div class="cls"><img src="${esc(c.photo.replace(/^\.\./,''))}" alt=""><div><b>${esc(c.title)}</b>${c.draft?' (draft)':''}<br><span class="small">${c.price||'Free'} · ${c.mins||'?'} min · ${esc(c.level)} · ${esc(c.src||'')}</span></div><button class="ghost" data-e="${c.id}">Edit</button> <button class="ghost" data-d="${c.id}">Delete</button></div>`).join('')||'<p class="small">No classes yet.</p>';
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const c=D.classes.find(x=>x.id===b.dataset.e);F.forEach(f=>$(f).value=f==='price'?(c.amount?c.amount/100:0):f==='video'?'':(c[f]??''));$('draft').checked=!!c.draft;$('ft').textContent='Edit: '+c.title+' (leave the video empty to keep it)';mark();scrollTo(0,0)});
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this class? People who bought it lose it too.'))return;await post({action:'delete',id:b.dataset.d})});
+ if(D.pass){$('pprice').value=D.pass.amount/100;$('ptitle').value=D.pass.title;$('pnote').value=D.pass.note||''}}
+async function post(b){msg('Saving…');const r=await fetch('/api/admin/classes',{method:'POST',headers:H(),body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok){msg('Error: '+(j.error||r.status));return null}D=j;draw();msg('Saved ✓');return j}
+$('load').onclick=async()=>{const r=await fetch('/api/admin/classes',{headers:H()});const j=await r.json().catch(()=>({}));if(!r.ok){msg('Error: '+(j.error||r.status));return}D=j;$('ui').hidden=false;msg(j.bindings.COURSE_MEDIA?'':'Note: the private video storage (COURSE_MEDIA) is not connected, so MP4 upload will not work; links do.');draw()};
+$('clear').onclick=()=>{F.forEach(f=>$(f).value='');$('style').value='Hatha';$('level').value='All levels';$('draft').checked=false;$('file').value='';$('ft').textContent='Add a class';mark()};
+$('save').onclick=async()=>{const c={};F.forEach(f=>c[f]=$(f).value.trim());c.draft=$('draft').checked;const file=$('file').files[0];
+ if(file){c.pendingUpload=true;const j=await post({action:'save',cls:Object.assign({},c,{video:''})});if(!j)return;const saved=j.classes.find(x=>x.title===c.title&&(!c.id||x.id===c.id))||j.classes[0];
+  msg('Uploading the video… keep this tab open.');const u=await fetch('/api/admin/classes?id='+encodeURIComponent(saved.id)+'&name='+encodeURIComponent(file.name.toLowerCase()),{method:'PUT',headers:{'X-Admin-Key':$('k').value},body:file});
+  const uj=await u.json().catch(()=>({}));if(!u.ok){msg('Upload failed: '+(uj.error||u.status)+'. Files over ~95 MB need YouTube or Bunny Stream.');return}c.id=saved.id;c.video=uj.file;delete c.pendingUpload}
+ if(await post({action:'save',cls:c}))$('clear').onclick()};
+$('psave').onclick=()=>post({action:'pass',price:$('pprice').value,title:$('ptitle').value,note:$('pnote').value});</script></body></html>"""
+
 def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     A = OUT / 'app'; A.mkdir(exist_ok=True)
     for f in SRC.iterdir():
@@ -195,8 +242,9 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     (A / 'index.html').write_text(page)
     # admin only: check and apply a course import staged from the Gurucan admin (see functions/api/admin/)
     (A / 'course-import.html').write_text(IMPORT_PAGE)
+    (A / 'classes-admin.html').write_text(CLASSES_PAGE)
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
-    sw = '''const C='sadhama-v17',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
+    sw = '''const C='sadhama-v18',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(refreshOffline))});
 async function refreshOffline(){try{const c=await caches.open('sadhama-offline');for(const r of await c.keys()){if(new URL(r.url).pathname.startsWith('/library/')){const res=await fetch(r.url,{cache:'no-cache'});if(res.ok)await c.put(r,res)}}}catch(e){}}

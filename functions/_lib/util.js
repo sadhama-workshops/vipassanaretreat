@@ -17,8 +17,20 @@ export async function getCourses(env) {
     const ls = c.stages.flatMap(s => s.lessons), free = !c.amount;
     all[c.id] = { title: c.title, draft: !!c.draft, amount: c.amount || 0, currency: 'gbp', lessons: ls.filter(l => !free && !l.free).map(l => l.id), free: ls.filter(l => free || l.free).map(l => l.id) };
   }
+  // single yoga classes (KV "classes", managed on /app/classes-admin.html): each one is sold like a one-lesson course, lesson "c1";
+  // the optional all-classes pass is its own product, PASS, whose unlock key opens every class
+  const cls = await getClasses(env);
+  for (const c of cls.classes) if (!all[c.id]) all[c.id] = { title: c.title, kind: 'class', draft: !!c.draft, amount: c.amount || 0, currency: 'gbp', lessons: c.amount ? ['c1'] : [], free: c.amount ? [] : ['c1'] };
+  if (cls.pass && cls.pass.amount && !cls.pass.off) all[PASS] = { title: cls.pass.title || 'All yoga classes', kind: 'pass', amount: cls.pass.amount, currency: 'gbp', lessons: [], free: [] };
   return all;
 }
+export const PASS = 'class-pass';
+export async function getClasses(env) {
+  const v = env.COURSE_CONTENT ? await env.COURSE_CONTENT.get('classes', { type: 'json', cacheTtl: 60 }).catch(() => null) : null;
+  return { pass: (v && v.pass) || null, classes: (v && v.classes) || [] };
+}
+// may this unlock key open this course's paid lessons? (its own key, or the all-classes pass for a class)
+export const canOpen = (k, cid, c) => !!k && k.kind === 'access' && (k.c === cid || (c.kind === 'class' && k.c === PASS));
 export const MEDIA_RE = /^[a-z0-9-]+\.(mp3|m4a|mp4|pdf|png|jpe?g|webp|gif|m3u8|ts)$/;
 export const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
