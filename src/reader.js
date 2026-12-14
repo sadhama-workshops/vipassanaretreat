@@ -286,11 +286,16 @@
   }
   // which sentence was tapped: the caret under the finger gives the place in the paragraph's text
   const segAt = (e, el) => {
-    const b = +el.dataset.i, first = segs.findIndex(x => x.b >= b); if (first < 0) return -1;
+    let node, off;
     try {
-      let node, off;
       if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(e.clientX, e.clientY); if (c) { node = c.offsetNode; off = c.offset; } }
       else if (document.caretRangeFromPoint) { const c = document.caretRangeFromPoint(e.clientX, e.clientY); if (c) { node = c.startContainer; off = c.startOffset; } }
+    } catch (err) {}
+    return segAtNode(el, node, off);
+  };
+  const segAtNode = (el, node, off) => {
+    const b = +el.dataset.i, first = segs.findIndex(x => x.b >= b); if (first < 0) return -1;
+    try {
       if (!node || !el.contains(node)) return first;
       const r = document.createRange(); r.setStart(el, 0); r.setEnd(node, off);
       const at = r.toString().replace(/\s+/g, ' ').replace(/^\s+/, '').length;
@@ -438,7 +443,7 @@
     if (curUrl) URL.revokeObjectURL(curUrl); curUrl = wavUrl(j.buf);
     switching = Date.now(); audio.loop = false; audio.volume = sleepVol(); audio.dataset.kind = 'speech'; audio.src = curUrl; audio.playbackRate = 1;
     try { await audio.play(); } catch (e) { if (myToken !== token) return; paused = true; setUI(); setStatus('Tap ▶ to carry on listening'); return; }
-    setStatus('Reading aloud · tap any paragraph to jump there');
+    setStatus('Reading aloud · tap any sentence to jump there');
     prefetch(); dropOld();
   }
   if (audio) {
@@ -496,7 +501,7 @@
     u.onend = () => { if (myToken !== token || !playing) return; si++; speakDevice(myToken); };
     u.onerror = e => { if (myToken !== token) return; if (e.error !== 'interrupted' && e.error !== 'canceled') { si++; speakDevice(myToken); } };
     tts.speak(u);
-    setStatus('Reading aloud · tap any paragraph to jump there');
+    setStatus('Reading aloud · tap any sentence to jump there');
   }
 
   async function nextChapter() {
@@ -539,7 +544,7 @@
     if (isRec()) recPlay(false);
     else if (isNat()) { if (audio.dataset.kind === 'speech' && audio.src && !audio.ended && batch) audio.play().catch(() => {}); else { holdSession(); playNatural(token); } }
     else if (tts) { if (tts.paused) tts.resume(); else { tts.cancel(); token++; speakDevice(token); } }
-    setUI(); setStatus('Reading aloud · tap any paragraph to jump there');
+    setUI(); setStatus('Reading aloud · tap any sentence to jump there');
   }
   function stop(silent) {
     if (playing) savePos();
@@ -722,6 +727,20 @@
     window.SadNotes.all().forEach(n => { if (n.key === k && n.b != null && blocks[n.b]) blocks[n.b].classList.add('noted'); }); };
   window.addEventListener('sad-note-saved', e => { const n = e.detail; if (book && chunk && n.key === `${book.slug}/${chunk.id}` && blocks[n.b]) blocks[n.b].classList.add('noted'); });
   // while listening (in the car, on a walk): one tap keeps the paragraph being read, then say a title
+  // "Aa Meaning" or "Save to my notes" on a selection: pause while the sheet is open,
+  // then carry on from the sentence holding the selected words once it is closed
+  let held = null;
+  window.addEventListener('sad-hold', e => {
+    held = null; if (!playing || paused) return;
+    const d = e.detail || {}, n = d.node, nel = n && (n.nodeType === 1 ? n : n.parentElement), el = nel && nel.closest && nel.closest('[data-i]');
+    let i = si; if (el && text.contains(el)) { const k = segAtNode(el, n, d.off || 0); if (k >= 0) i = k; }
+    pause(); held = {i};
+  });
+  window.addEventListener('sad-release', () => {
+    if (!held) return; const i = held.i; held = null; if (!playing || !paused) return;
+    si = Math.max(0, Math.min(segs.length - 1, i)); follow = true; showBack(false); wake(true); restartHere(); setUI();
+    setStatus('Reading aloud · tap any sentence to jump there');
+  });
   const noteBtn = $('mini-note');
   if (noteBtn) noteBtn.onclick = () => {
     if (!window.SadNotes || !segs.length) return;

@@ -30,12 +30,15 @@
   const dpill = document.createElement('button');
   dpill.type = 'button'; dpill.className = 'npill ndpill'; dpill.hidden = true; dpill.innerHTML = '<span aria-hidden="true">Aa</span> Meaning';
   if (document.body) document.body.append(dpill);
+  let holding = false;
+  const hold = p => { holding = true; try { window.dispatchEvent(new CustomEvent('sad-hold', {detail: {node: p.start || p.node, off: p.off || 0}})); } catch (e) {} };
+  const release = () => { if (!holding) return; holding = false; try { window.dispatchEvent(new CustomEvent('sad-release')); } catch (e) {} };
   const isWordish = t => t.length <= 40 && t.split(' ').length <= 4;
   let picked = null;
   const placePill = () => {
     const sel = getSelection(); const t = sel && sel.toString().replace(/\s+/g, ' ').trim();
     if (!t || t.length < 2 || !sel.rangeCount || !inArea(sel.anchorNode)) { pill.hidden = true; dpill.hidden = true; return; }
-    picked = {text: t, node: sel.anchorNode};
+    const rg = sel.getRangeAt(0); picked = {text: t, node: sel.anchorNode, start: rg.startContainer, off: rg.startOffset};
     const r = sel.getRangeAt(0).getBoundingClientRect(), touch = matchMedia('(pointer: coarse)').matches;
     pill.hidden = false;
     // phones show their own copy menu above the text, so ours goes below it
@@ -50,8 +53,8 @@
   addEventListener('scroll', () => { if (!pill.hidden) placePill(); }, {passive: true});
   pill.addEventListener('pointerdown', e => e.preventDefault());   // keep the selection while tapping
   dpill.addEventListener('pointerdown', e => e.preventDefault());
-  dpill.onclick = () => { if (!picked) return; pill.hidden = dpill.hidden = true; lookUp(picked.text); getSelection().removeAllRanges(); };
-  pill.onclick = () => { if (!picked) return; const c = context(picked.node); pill.hidden = dpill.hidden = true; open({text: picked.text, ...c}); getSelection().removeAllRanges(); };
+  dpill.onclick = () => { if (!picked) return; pill.hidden = dpill.hidden = true; hold(picked); lookUp(picked.text); getSelection().removeAllRanges(); };
+  pill.onclick = () => { if (!picked) return; const c = context(picked.node); pill.hidden = dpill.hidden = true; hold(picked); open({text: picked.text, ...c}); getSelection().removeAllRanges(); };
   // desktop: Ctrl/Cmd+Shift+S saves the selection
   document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 's' && !pill.hidden) { e.preventDefault(); pill.click(); } });
 
@@ -131,9 +134,10 @@
       document.body.append(dsheet);
       const sel = dsheet.querySelector('#dlang'); sel.innerHTML = LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
       sel.onchange = () => { try { localStorage.setItem('dict-lang', sel.value); } catch (e) {} translate(dsheet.dataset.word); };
-      dsheet.querySelector('.nx').onclick = () => { dsheet.hidden = true; };
-      dsheet.addEventListener('click', e => { if (e.target === dsheet) dsheet.hidden = true; });
-      document.addEventListener('keydown', e => { if (!dsheet.hidden && e.key === 'Escape') dsheet.hidden = true; });
+      const shut = () => { if (dsheet.hidden) return; dsheet.hidden = true; release(); };
+      dsheet.querySelector('.nx').onclick = shut;
+      dsheet.addEventListener('click', e => { if (e.target === dsheet) shut(); });
+      document.addEventListener('keydown', e => { if (!dsheet.hidden && e.key === 'Escape') shut(); });
     }
     const q = s => dsheet.querySelector(s);
     dsheet.dataset.word = word; q('.dw').textContent = word; q('#dlang').value = getLang();
@@ -210,7 +214,7 @@
       cur.u = Date.now(); if (editing && i >= 0) all[i] = cur; else all.unshift(cur); put(all); toast(editing ? 'Note updated' : 'Saved to your notes');
       try { window.dispatchEvent(new CustomEvent('sad-note-saved', {detail: cur})); } catch (e) {}
     } }
-    sheet.hidden = true; const done = cur && cur.after || afterCb; cur = null; afterCb = null; if (done) done(save);
+    sheet.hidden = true; const done = cur && cur.after || afterCb; cur = null; afterCb = null; if (done) done(save); release();
   }
   // dictation: speak the title, then (hands-free) the reason, then it saves itself
   function listen(field, btn, chain) {

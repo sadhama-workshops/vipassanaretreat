@@ -117,6 +117,14 @@
     const el = e.target.closest('[data-ai]'); if (!el || !times) return;
     follow = true; backTo.hidden = true; const i = +el.dataset.ai; cur = -1; seek(times.start[i]); if (audio.paused) play();
   });
+  // pause while the meaning or notes sheet is open; carry on from that paragraph when it closes
+  let held = null;
+  window.addEventListener('sad-hold', e => {
+    held = null; if (audio.paused || !times) return;
+    const n = e.detail && e.detail.node, el = n && (n.nodeType === 1 ? n : n.parentElement), p = el && el.closest && el.closest('[data-ai]');
+    held = p ? +p.dataset.ai : Math.max(0, blockAt(audio.currentTime)); audio.pause();
+  });
+  window.addEventListener('sad-release', () => { if (held == null) return; const i = held; held = null; follow = true; backTo.hidden = true; cur = -1; seek(times.start[i]); play(); });
   backTo.onclick = () => { follow = true; backTo.hidden = true; const i = cur; cur = -1; mark(i, true); };
   const userScroll = () => { if (!audio.paused && Date.now() - autoScroll > 900) { follow = false; if (cur >= 0) backTo.hidden = false; } };
   addEventListener('wheel', userScroll, {passive: true}); addEventListener('touchmove', userScroll, {passive: true});
