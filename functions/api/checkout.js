@@ -23,3 +23,10 @@ export async function onRequestPost({ request, env }) {
   const s = await stripe(env, 'checkout/sessions', p);
   return json({ url: s.url });
 }
+// GET /api/checkout → is payment set up on this site? (no secrets shown: only whether the key is there, live or test, and whether Stripe accepts it)
+export async function onRequestGet({ env }) {
+  const k = env.STRIPE_SECRET_KEY || '', out = { stripeKey: !!k, mode: /^(sk|rk)_live_/.test(k) ? 'live' : /^(sk|rk)_test_/.test(k) ? 'test' : k ? 'unrecognised' : null, accessSecret: !!env.ACCESS_SECRET };
+  if (k) { try { await stripe(env, 'balance'); out.stripeAccepts = true; } catch (e) { out.stripeAccepts = false; out.stripeSays = String(e.message || e).replace(/sk_\w+/g, 'sk_…').slice(0, 160); } }
+  out.ready = !!(out.stripeAccepts && out.accessSecret);
+  return json(out);
+}
