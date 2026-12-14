@@ -178,7 +178,7 @@
     const own = !c.price || access()[cid];
     if (!own && !l.free) { toast('This lesson opens when you unlock the course.'); return openCourse(cid); }
     let body = l;
-    if (c.price) {        // a paid course's lessons come from the server (the paid ones only with a valid unlock key)
+    if (c.price || !(l.text || l.audio || l.video)) {   // paid and imported courses' lessons come from the server (paid ones only with a valid unlock key)
       try { const r = await fetch(`/api/lesson?course=${cid}&lesson=${lid}`, { headers: access()[cid] ? { Authorization: 'Bearer ' + access()[cid] } : {} }); if (!r.ok) throw 0; body = Object.assign({}, l, await r.json()); }
       catch (e) { body = Object.assign({}, l, { text: 'This lesson could not load just now. Please check your connection and try again.' }); }
     }
