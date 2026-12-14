@@ -642,10 +642,14 @@
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: c.id, gift: gift || undefined, ref: store.get('app-ref-from') || undefined }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.url) { location.href = j.url; return; }
-      throw new Error(j.error || 'not ready');
+      throw new Error(r.status === 503 ? 'setup' : j.error || 'not ready');
     } catch (e) {
-      if (c.fallback) { toast('Opening the course page…'); window.open(c.fallback, '_blank', 'noopener'); }
-      else toast('Payments are not switched on yet.');
+      // never jump away silently: say what happened, and offer the old Gurucan page only as a choice
+      const s = sheet(`<h2>We couldn't open the payment page</h2><p>${e.message === 'setup' ? 'Payments are still being switched on here. Please try again a little later.' : 'Please check your connection and try again.'}</p>
+        <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="b-again">Try again</button>${c.fallback ? '<button class="chip" id="b-fb">Buy on our old course site</button>' : ''}<button class="chip" id="b-help">Help</button></p>`);
+      s.querySelector('#b-again').onclick = () => { s.close(); buy(c, gift); };
+      if (c.fallback) s.querySelector('#b-fb').onclick = () => window.open(c.fallback, '_blank', 'noopener');
+      s.querySelector('#b-help').onclick = () => { s.close(); helpSheet(c); };
     }
   }
   async function restore(c) {
