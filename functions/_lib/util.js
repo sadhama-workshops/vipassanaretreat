@@ -19,7 +19,7 @@ export async function getCourses(env) {
   }
   return all;
 }
-export const MEDIA_RE = /^[a-z0-9-]+\.(mp3|m4a|mp4|pdf|png|jpe?g|webp|gif)$/;
+export const MEDIA_RE = /^[a-z0-9-]+\.(mp3|m4a|mp4|pdf|png|jpe?g|webp|gif|m3u8|ts)$/;
 export const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));

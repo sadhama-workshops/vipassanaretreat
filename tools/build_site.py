@@ -1108,7 +1108,7 @@ if __name__ == '__main__':
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
     os.makedirs(os.path.join(OUT, 'brand'), exist_ok=True)
     for f in os.listdir(os.path.join(SRC, 'brand')): shutil.copy(os.path.join(SRC, 'brand', f), os.path.join(OUT, 'brand', f))
-    for f in ('site.css', 'site.js', 'notes.js', 'tips.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js', 'article-audio.js'):
+    for f in ('site.css', 'site.js', 'notes.js', 'tips.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js', 'article-audio.js', 'hls.light.min.js'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
     (OUT / 'assets' / 'kokoro').mkdir(exist_ok=True); shutil.copy(SRC / 'kokoro' / 'kokoro.web.js', OUT / 'assets' / 'kokoro' / 'kokoro.web.js')
     ttsv = hashlib.md5((SRC / 'tts-worker.js').read_bytes() + (SRC / 'kokoro-worker.js').read_bytes()).hexdigest()[:8]

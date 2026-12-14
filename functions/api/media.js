@@ -14,6 +14,12 @@ export async function onRequestGet({ request, env }) {
     const k = await verify(env, q.get('key'));
     if (!k || k.kind !== 'access' || k.c !== cid) return json({ error: 'locked' }, 403);
   }
+  if (file.endsWith('.m3u8')) {     // an HLS playlist: point its segments back at this endpoint, with the same key
+    const o = await env.COURSE_MEDIA.get(`${cid}/${file}`); if (!o) return json({ error: 'not found' }, 404);
+    const key = q.get('key') ? '&key=' + encodeURIComponent(q.get('key')) : '';
+    const body = (await o.text()).replace(/^([a-z0-9-]+\.ts)$/gm, (_, f) => `/api/media?course=${cid}&lesson=${lid}&file=${f}${key}`);
+    return new Response(body, { headers: { 'Content-Type': 'application/vnd.apple.mpegurl', 'Cache-Control': 'private, max-age=3600' } });
+  }
   const obj = await env.COURSE_MEDIA.get(`${cid}/${file}`, { range: request.headers, onlyIf: request.headers });
   if (!obj) return json({ error: 'not found' }, 404);
   const h = new Headers(); obj.writeHttpMetadata(h); h.set('etag', obj.httpEtag); h.set('Accept-Ranges', 'bytes');

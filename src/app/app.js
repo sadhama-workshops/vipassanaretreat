@@ -190,6 +190,7 @@
     const quiz = (b, n) => `<div class="quiz card" data-quiz="${n}"><p><b>${esc(b.q)}</b></p>${b.imgSrc ? `<img src="${esc(b.imgSrc)}" alt="">` : ''}${b.answers.map((a, i) => `<button class="qa" data-ok="${a.ok ? 1 : 0}">${esc(a.v)}</button>`).join('')}<p class="small qr" hidden></p></div>`;
     const BLOCK = { video: vid, audio: aud, html: b => `<div class="ltext">${b.html || ''}</div>`,
       mp4: b => head(b) + `<video class="vid" controls preload="metadata" playsinline src="${esc(b.src)}"></video>`,
+      hls: b => head(b) + `<video class="vid" controls preload="none" playsinline data-hls="${esc(b.src)}"></video>`,
       img: b => `<img class="limg" src="${esc(b.src)}" alt="${esc(b.alt || '')}">`,
       file: b => `<p><a class="chip" style="display:inline-block;padding:10px 18px" href="${esc(b.src)}" target="_blank" rel="noopener">Download ${esc(b.label || 'file')}</a></p>`,
       link: b => `<p><a class="chip" style="display:inline-block;padding:10px 18px" href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.text || 'Open')}</a></p>`, quiz };
@@ -203,6 +204,7 @@
       ${l.timer ? `<p><a class="chip" style="display:inline-block;padding:10px 18px" data-go="meditate" data-src="../timer.html?guided=${l.timer}&intro=0">Sit with this meditation in the timer</a></p>` : ''}
       <p style="display:flex;gap:13px;flex-wrap:wrap;margin-top:21px"><button class="btn ${done ? 'ghost' : ''}" id="done">${done ? '✓ Completed' : 'Mark as complete'}</button>
       ${L[i + 1] ? `<button class="btn ghost" id="next">Next: ${esc(L[i + 1].title)}</button>` : ''}</p></div>`).replace(/(\/api\/media\?[^"']*?)(?=["'])/g, m => m + (akey && !/key=/.test(m) ? akey : ''));
+    el.querySelectorAll('video[data-hls]').forEach(v => playHls(v));
     el.querySelectorAll('[data-quiz] .qa').forEach(q => q.onclick = () => { const box = q.closest('[data-quiz]'), ok = q.dataset.ok === '1';
       q.classList.add(ok ? 'right' : 'wrong'); const r = box.querySelector('.qr'); r.hidden = false; r.textContent = ok ? 'Yes, that is right.' : 'Not quite. Have another look.'; });
     $('back').onclick = () => openCourse(cid);
@@ -216,6 +218,14 @@
       a.addEventListener('ended', () => { store.set(k, 0); const p = prog(); p[cid] = p[cid] || {}; p[cid][lid] = true; store.set('app-progress', JSON.stringify(p)); toast('Sādhu! Lesson complete.'); });
     });
     el.scrollTop = 0;
+  }
+  // videos moved from Gurucan as HLS streams: Safari plays them natively, other browsers through hls.js (loaded only when needed)
+  let hlsLib = null;
+  function playHls(v) {
+    const src = v.dataset.hls;
+    if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = src; return; }
+    hlsLib = hlsLib || new Promise((ok, no) => { const s = document.createElement('script'); s.src = '../assets/hls.light.min.js'; s.onload = () => ok(window.Hls); s.onerror = no; document.head.appendChild(s); });
+    hlsLib.then(Hls => { if (Hls && Hls.isSupported()) { const h = new Hls(); h.loadSource(src); h.attachMedia(v); } }).catch(() => {});
   }
   // ---------- buying a course (Stripe Checkout via our own small server functions) ----------
   async function buy(c) {
