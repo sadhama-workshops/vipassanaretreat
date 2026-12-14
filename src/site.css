@@ -269,7 +269,7 @@ h1{font-weight:520}
 .orn-div::before,.orn-div::after{content:"";flex:1;height:1px;background:currentColor;opacity:.55}
 .orn-div i{width:26px;height:26px;background:var(--brand);-webkit-mask:url(orn/brush-dot.png) center/contain no-repeat;mask:url(orn/brush-dot.png) center/contain no-repeat}
 /* section headings carry one Sadhama brush stroke */
-.band h2::after,.band h1::after,.article h1::after{content:"";display:block;width:92px;height:11px;margin-top:.32em;background:var(--brand);-webkit-mask:url(orn/brush-line.png) no-repeat left center/100% 100%;mask:url(orn/brush-line.png) no-repeat left center/100% 100%;opacity:.95}
+.band h2::after,.band h1::after,.article h1::after{content:"";display:block;--bw:calc(var(--tw,144px)*.618);width:var(--bw);max-width:100%;height:clamp(5px,calc(var(--bw)*.0778),13px);margin-top:.32em;background:var(--brand);-webkit-mask:url(orn/brush-line.png) no-repeat left center/100% 100%;mask:url(orn/brush-line.png) no-repeat left center/100% 100%;opacity:.95}
 .band h2[style*="center"]::after,[style*="text-align:center"]>h2::after{margin-left:auto;margin-right:auto}
 :where(.card,.lk-l,.mt-done,.cg-price,.cg-card,.fb,.bb-in,.mt-card,.quote,.rv,.th,.why-c,.inc>div,.date-card,.more-sadhama,.lb,.nl-pop) h2::after,.prose h2::after{display:none}
 .band.oak h2::after{background:linear-gradient(100deg,#ffb347,#ff7a3d)}
@@ -476,8 +476,8 @@ html.in-app .text{font-size:18px;line-height:1.6}
 /* in-app harmony: titles 34 with an 89 px brush stroke, text 16/1.618, Fibonacci spacing */
 .in-app .page-hero{padding:34px 0 0!important}
 .in-app .page-hero h1{font-size:34px!important;line-height:1.15!important;margin:0!important}
-.in-app .page-hero h1::after{content:"";display:block;width:89px;height:8px;margin-top:13px;background:linear-gradient(90deg,#f79610,#f7310f);-webkit-mask:url(orn/brush-line.png) no-repeat left center/100% 100%;mask:url(orn/brush-line.png) no-repeat left center/100% 100%}
-.in-app .band h1::after,.in-app .band h2::after{width:89px;height:8px;margin-top:13px;background:linear-gradient(90deg,#f79610,#f7310f)}
+.in-app .page-hero h1::after{content:"";display:block;--bw:calc(var(--tw,144px)*.618);width:var(--bw);max-width:100%;height:clamp(5px,calc(var(--bw)*.0778),13px);margin-top:13px;background:linear-gradient(90deg,#f79610,#f7310f);-webkit-mask:url(orn/brush-line.png) no-repeat left center/100% 100%;mask:url(orn/brush-line.png) no-repeat left center/100% 100%}
+.in-app .band h1::after,.in-app .band h2::after{margin-top:13px;background:linear-gradient(90deg,#f79610,#f7310f)}
 .in-app .page-hero p{font-size:16px!important;line-height:1.618!important;margin:21px 0 0!important}
 .in-app .page-hero+.band{padding-top:34px!important}
 .in-app .band{padding-top:34px;padding-bottom:34px}

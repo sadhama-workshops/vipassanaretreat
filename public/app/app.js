@@ -900,3 +900,18 @@
   const deep = new URLSearchParams(location.search).get('c');   // a shared course or class link
   if (deep && /^[\w-]{2,60}$/.test(deep)) { history.replaceState(null, '', location.pathname + '#courses'); show('courses'); setTimeout(() => openCourse(deep), 50); }
 })();
+
+// Brush stroke under a title: 0.618 of the widest rendered line of that title (golden ratio).
+// CSS reads --tw; without it the stroke falls back to 144 px x 0.618 = 89 px.
+function brushFit(sel){
+  const run=()=>document.querySelectorAll(sel).forEach(h=>{
+    if(!h.offsetParent) return;
+    const r=document.createRange(); r.selectNodeContents(h); let w=0;
+    for(const b of r.getClientRects()) w=Math.max(w,b.width);
+    if(w){ const v=Math.round(w)+'px'; if(h.style.getPropertyValue('--tw')!==v) h.style.setProperty('--tw',v); }
+  });
+  let q=0; const later=()=>{ if(!q) q=requestAnimationFrame(()=>{q=0;run();}); };
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','class']});
+  addEventListener('resize',later); if(document.fonts) document.fonts.ready.then(later); later();
+}
+brushFit('.sec-t, .lv h1, .pad > h1');
