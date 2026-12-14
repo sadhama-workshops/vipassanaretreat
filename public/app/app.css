@@ -331,3 +331,16 @@ details.stg summary::-webkit-details-marker{display:none}details.stg summary .st
 
 /* appearance: Sadhama is light (linen, robes, sun). Dark only when chosen in Your practice → Appearance */
 :root.th-auto{color-scheme:light dark}:root.th-dark{color-scheme:dark}
+/* the whole course on one sheet (after the free lessons, or from a locked lesson) */
+.ihero{height:144px;margin:-34px -21px 21px;border-radius:21px 21px 0 0;display:flex;align-items:flex-end;padding:13px 21px;background-size:cover!important;background-position:center 61.8%!important;position:relative}
+.ihero::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,transparent 38.2%,rgba(29,20,15,.72))}.ihero span{position:relative;color:#fff;font:600 21px/1.2 var(--serif);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.istats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px}.istats span{background:var(--bg);border-radius:13px;padding:5px 13px;font:14px var(--sans);color:var(--soft)}.istats b{color:var(--ink);font-weight:600}
+.ipics{display:grid;grid-template-columns:1.618fr 1fr 1fr;gap:5px;margin-top:8px}.ipics img{width:100%;height:89px;object-fit:cover;border-radius:8px}
+.ih{font:600 22px var(--serif);margin:0 0 8px}
+.ist{border-top:1px solid var(--line);padding:8px 0}.ist summary{display:flex;justify-content:space-between;gap:13px;cursor:pointer;list-style:none}.ist summary span{font:13px var(--sans);color:var(--soft)}
+.ist ol{list-style:none;margin:8px 0 0;padding:0}.ist li{display:flex;gap:8px;font:15px/1.4 var(--sans);padding:3px 0}.ist li span{width:21px;flex:none;text-align:center;font-size:13px}.ist li em{color:var(--soft);font-size:13px;font-style:normal;margin-left:auto;padding-left:8px}
+.ist li.lock{color:var(--soft)}.ist li.done span{color:var(--sun)}.ist li.free span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold)}.ist li.more{color:var(--soft);font-style:italic;padding-left:29px}
+.iteach{display:flex;gap:13px;align-items:center;margin:21px 0 0;padding:13px;background:var(--bg);border-radius:13px}.iteach img{width:55px;height:55px;border-radius:50%;object-fit:cover;flex:none}.iteach p{margin:0;font:14px/1.5 var(--sans)}.iteach b{display:block;font:600 17px var(--serif)}
+.iq{margin:0 0 8px;font:500 17px/1.4 var(--serif)}.iq span{font:13px var(--sans);color:var(--soft)}
+.ibuy{position:sticky;bottom:-34px;margin:21px -21px -34px;padding:13px 21px calc(13px + var(--safe-b));background:var(--panel);border-top:1px solid var(--line);display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+.midsell{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--panel));margin:0 0 21px}.card.midsell h2{font:600 22px/1.3 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 5px;display:block}.card.midsell h2::before,.card.midsell h2::after{display:none}
