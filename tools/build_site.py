@@ -115,6 +115,7 @@ ALT = {'oak-marquee-dawn': 'Meditators in a white marquee beneath an old oak at 
        'group-panorama': 'A large retreat group in a half circle beside the marquee on the last morning',
        'riverside-talk': 'Teacher and guests sitting in a circle on the bank of the River Thames',
        'sauna-dmitry': 'Dmitry relaxing in the riverside wooden sauna',
+       'dmitry-in-tree': 'Dmitry Glazkov meditating inside an ancient tree',
        'dmitry-portrait': 'Dmitry Glazkov, Sadhama\'s Insight Vipassana teacher, smiling at Hardwick House',
        'forest-meditator': 'A man meditating alone at the foot of a tall beech tree in the woods',
        'karen-chef': 'Karen Buckland, Sadhama co-founder and chef, finishing plates of food at Hardwick House'}
@@ -480,7 +481,7 @@ def build_testimonials():
 GALLERY = []  # filled at build time from img/gallery-*.jpg plus the core photos
 def build_gallery():
     names = sorted(p.stem for p in (OUT / 'img').glob('*.jpg') if not p.stem.endswith('-sm'))
-    skip = {'group-meadow'}  # near-identical to group-hills
+    skip = {'group-meadow', 'dmitry-in-tree'}  # near-identical to group-hills; tree photo is for the teacher page only
     pics = list(dict.fromkeys([n for n in names if n.startswith('fb-')] + [n for n in ALT if n in names]))
     pics = [n for n in pics if n not in skip]
     tl = [f'<a class="tile" href="img/{n}.jpg">{img(n, ALT.get(n, "Insight Vipassana retreat at Hardwick Estate"), sizes="(max-width:600px) 50vw, 300px")}</a>' for n in pics]
@@ -512,7 +513,7 @@ def build_teacher():
 <p>In the Dhamma, he says, he is more of a friend than a guru: someone a few steps ahead, helping you with yours.</p></div>
 {img("dmitry-portrait-lamp", ALT["dmitry-portrait"], sizes="(max-width:820px) 100vw, 560px").replace("<img ", "<img style=\"aspect-ratio:2156/1725;object-fit:contain;height:auto\" ")}</div></section>
 <section class="band path"><div class="wrap split"><div class="prose" style="font-size:19px"><h2>The path to the Dhamma</h2><p>As a teenager in Siberia, Dmitry read philosophy and wrote poetry. Even then he sensed that the answer to human struggle must be very close, “as close as your nose”: the breath.</p><p>That intuition led him to study the breath across traditions, Taoist, yogic, Christian and Gnostic, then to train properly in Kundalini and Hatha yoga and prāṇāyāma. On the ghats of Varanasi, watching a storm on the far bank of the Ganga while his own side lay perfectly still, something turned within him.</p><blockquote class="pull">“What I have received is much more than I gave.”<cite> Dmitry</cite></blockquote><p>Two ten-day silent retreats drew him from fiery Kundalini practice to the cool clarity of vipassana. Since then he has sat at least one 21-day or month-long retreat every year, many with Anthony Markwell at Indriya in Thailand, and his deepest insight came on one of them.</p><p>He stepped away from business to give his life to the Dhamma, and in 2019 founded Sadhama with Karen, beginning with three days of meditation inside a hollow oak at Hardwick.</p><p><a class="btn ghost" href="https://sadhama.com/dmitry/" rel="noopener">Read Dmitry's full journey on sadhama.com</a></p></div>
-{img("dmitry-teaching", ALT["dmitry-teaching"], sizes="(max-width:820px) 100vw, 480px").replace("<img ", "<img style=\"aspect-ratio:1/1.618\" ")}</div></section>
+{img("dmitry-in-tree", ALT["dmitry-in-tree"], sizes="(max-width:820px) 100vw, 480px").replace("<img ", "<img style=\"aspect-ratio:2400/1572;object-fit:contain;height:auto;align-self:center\" ")}</div></section>
 <section class="band mist"><div class="wrap split">{img("karen-chef", ALT["karen-chef"], sizes="(max-width:820px) 100vw, 600px")}<div><h2>Karen Buckland</h2>
 <p class="lede">Co-founder of Sadhama and the heart of the kitchen.</p><p>Karen is a plant-based chef with more than fifteen years of experience in vegan fine dining and festival catering. She cooks according to Ayurvedic principles, food as medicine, using organic produce grown on the estate. Guests regularly call the food "another level".</p></div></div></section>
 <section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Sit with Dmitry by the Thames in 2027.</p>{book_btn()}</div></section>'''
