@@ -566,6 +566,7 @@
     const lbl = playing && !paused ? '❚❚ Pause' : '▶ Listen';
     playBtn.textContent = lbl; const mp = $('mini-play'); if (mp) { mp.textContent = playing && !paused ? '❚❚' : '▶'; mp.setAttribute('aria-label', playing && !paused ? 'Pause' : 'Play'); }
     document.body.classList.toggle('listening', playing);
+    if (!playing) closeSet();
     if (book && chunk) updateMedia();
   };
   playBtn.onclick = () => { hideResume(); if (playing && !paused) pause(); else if (playing) resume(); else start(); };
@@ -613,6 +614,15 @@
 
   // floating mini player
   const mini = $('mini');
+  // while listening the toolbar folds away; ⚙ on the mini player opens it as a small sheet just above it
+  const toolsEl = document.querySelector('.tools'), setBtn = $('mini-set');
+  function closeSet() { const t = document.querySelector('.tools'), b = document.getElementById('mini-set'); if (t) t.classList.remove('open'); if (b) { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); } }
+  if (toolsEl && setBtn) {
+    setBtn.onclick = e => { e.stopPropagation(); const on = !toolsEl.classList.contains('open'); if (!on) return closeSet();
+      toolsEl.style.setProperty('--mh', (mini ? mini.offsetHeight : 150) + 'px'); toolsEl.classList.add('open'); setBtn.classList.add('on'); setBtn.setAttribute('aria-expanded', 'true'); };
+    document.addEventListener('click', e => { if (toolsEl.classList.contains('open') && !toolsEl.contains(e.target) && !setBtn.contains(e.target)) closeSet(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSet(); });
+  }
   const showMini = on => { if (mini) { mini.hidden = !on; document.body.classList.toggle('has-mini', on); } };
   if (mini) {
     $('mini-play').onclick = () => { hideResume(); if (playing && !paused) pause(); else if (playing) resume(); else start(); };

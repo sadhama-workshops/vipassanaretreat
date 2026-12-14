@@ -620,6 +620,9 @@ def build_library():
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:84px;z-index:60;background:#2a1a0e;color:#fff;border-radius:22px;padding:10px 18px;font:14px var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 30px)}
 .backto{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 150px);z-index:55;border:0;border-radius:20px;padding:9px 16px;background:#fff;color:#7d3326;font:600 14px var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
 body.has-mini{padding-bottom:170px}
+.listening .tools{display:none}.listening .text section{scroll-margin-top:84px}
+.listening .tools.open{display:flex;position:fixed;left:50%;transform:translateX(-50%);top:auto;bottom:calc(var(--mh,150px) + max(14px,env(safe-area-inset-bottom)) + 10px);z-index:51;width:min(640px,calc(100% - 20px));margin:0;padding:13px 15px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(42,26,14,.2)}
+.listening .tools.open #play,.listening .tools.open #stop{display:none}
 @media(max-width:480px){.mini2 .mini-btns button{width:42px;height:42px}.mini2 .mini-main{width:50px;height:50px}}</style>'''
     rbody = '''<section class="band" style="padding-top:28px"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/library/">Library</a> › <span id="crumb">Reader</span></nav>
@@ -640,7 +643,7 @@ body.has-mini{padding-bottom:170px}
 <div class="mini mini2" id="mini" hidden role="region" aria-label="Now playing"><div class="mini-dl" id="mini-dl" hidden><i></i><span></span></div>
 <div class="mini-bar" id="mini-bar" role="slider" aria-label="Position in chapter" title="Tap to jump"><i></i></div>
 <div class="mini-row"><div class="mini-info"><strong id="mini-title">Dhamma library</strong><span id="mini-status"></span><span id="mini-prog" class="mini-prog"></span></div>
-<div class="mini-chips"><button id="mini-speed" class="chipbtn" type="button" aria-label="Reading speed">.9×</button><button id="mini-sleep" class="chipbtn" type="button" aria-label="Sleep timer">☾</button><button id="mini-note" class="chipbtn mini-note" type="button" aria-label="Save what is being read to my notes" title="Save this to my notes">✎ Save</button></div></div>
+<div class="mini-chips"><button id="mini-speed" class="chipbtn" type="button" aria-label="Reading speed">.9×</button><button id="mini-sleep" class="chipbtn" type="button" aria-label="Sleep timer">☾</button><button id="mini-set" class="chipbtn" type="button" aria-label="Voice and text settings" aria-expanded="false" title="Voice, speed and text size">⚙</button><button id="mini-note" class="chipbtn mini-note" type="button" aria-label="Save what is being read to my notes" title="Save this to my notes">✎ Save</button></div></div>
 <div class="mini-btns"><button id="mini-prev" type="button" aria-label="Previous text">⏮</button><button id="mini-back" type="button" aria-label="Back one paragraph">↺</button><button id="mini-play" class="mini-main" type="button" aria-label="Pause">❚❚</button><button id="mini-fwd" type="button" aria-label="Forward one paragraph">↻</button><button id="mini-next" type="button" aria-label="Next text">⏭</button><button id="mini-stop" type="button" aria-label="Stop">■</button></div></div>'''
     page('read.html', 'Read the Suttas Online | Vipassana Retreat UK', 'Read and listen to the Buddha\'s discourses online in Bhikkhu Sujato\'s public-domain translation.', rbody, 'library.html', 'lily-pond-mist', scripts=f'<script src="assets/reader.js?v={hashlib.md5(open(ROOT / "src" / "reader.js", "rb").read()).hexdigest()[:8]}"></script>', extra_head=reader_head)
 
