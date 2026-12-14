@@ -46,7 +46,11 @@ export async function whoIs(env, request, email) {
   const dev = (h.get('X-Device') || '').replace(/[^a-z0-9]/gi, '').slice(0, 24);
   return { key: email && EMAIL_RE.test(email) ? 'e:' + String(email).trim().toLowerCase() : dev ? 'd:' + dev : '', dev };
 }
+// never lets a dashboard write break what the student is doing (a purchase, a lesson): on any storage error it just returns null
 export async function crmUpdate(env, key, fn, dev) {
+  try { return await crmUpdateRaw(env, key, fn, dev); } catch (e) { console.log('crm', key, e && e.message); return null; }
+}
+async function crmUpdateRaw(env, key, fn, dev) {
   if (!env.COURSE_CONTENT || !key) return null;
   const K = env.COURSE_CONTENT, k = 'crm/' + key;
   const r = (await K.get(k, 'json')) || { id: key, email: key.startsWith('e:') ? key.slice(2) : '', first: Date.now(), courses: {}, prog: {}, ev: [], devs: [] };

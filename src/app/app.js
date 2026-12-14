@@ -664,11 +664,21 @@
     toast(r && r.ok ? 'If we find your purchase, the link is on its way. Please check your email.' : 'That did not work just now. Please try again later.');
   }
   async function finishUnlock() {   // back from Stripe or from the email link
-    const q = new URLSearchParams(location.search), sid = q.get('session_id'), key = q.get('key'), cid = q.get('course');
+    const q = new URLSearchParams(location.search), key = q.get('key'), cid = q.get('course');
+    // a payment is remembered until its key is safely on this device, so a dropped connection or a closed tab is retried next time
+    const pend = jget('app-pending-pay', []), sid = q.get('session_id') || (key ? null : pend[0]);
+    if (q.get('session_id') && !pend.includes(sid)) store.set('app-pending-pay', JSON.stringify([sid, ...pend].slice(0, 5)));
     if (!sid && !key) return;
+    let why = '';
     try {
-      const r = await fetch(sid ? `/api/unlock?session_id=${encodeURIComponent(sid)}` : `/api/unlock?key=${encodeURIComponent(key)}`);
-      const j = await r.json(); if (!r.ok || !(j.token || j.gift)) throw 0;
+      let r, j = {};
+      for (let i = 0; i < 3; i++) {   // Stripe can take a moment to mark a payment as paid
+        r = await fetch(sid ? `/api/unlock?session_id=${encodeURIComponent(sid)}` : `/api/unlock?key=${encodeURIComponent(key)}`).catch(() => null);
+        j = r ? await r.json().catch(() => ({})) : {}; if (r && r.ok) break; why = j.error || (r ? 'HTTP ' + r.status : 'no connection');
+        if (r && (r.status === 403 || r.status === 404)) { if (sid) store.set('app-pending-pay', JSON.stringify(jget('app-pending-pay', []).filter(x => x !== sid))); break; } await new Promise(z => setTimeout(z, 1500 * (i + 1)));
+      }
+      if (!r || !r.ok || !(j.token || j.gift)) throw 0;
+      if (sid) store.set('app-pending-pay', JSON.stringify(jget('app-pending-pay', []).filter(x => x !== sid)));
       if (j.gift) { history.replaceState(null, '', location.pathname + '#courses'); show('courses'); const c = await findCourse(j.course), t = c ? c.title : 'the course';
         const s = sheet(`<h2>Your gift is ready</h2><p>Thank you! ${j.sent ? `We've emailed ${esc(j.name || j.to)} a link to open ${esc(t)}.` : `Send this link to ${esc(j.name || 'your friend')}: it opens ${esc(t)} for them, theirs for life.`}</p>
           <p class="small" style="word-break:break-all;background:var(--bg);padding:8px 13px;border-radius:8px">${esc(j.link)}</p><button class="btn" id="gs">${j.sent ? 'Share the link too' : 'Send the link'}</button>`);
@@ -680,7 +690,14 @@
         if (c && c.kind !== 'class') { const n = nextUp(c); const s = sheet(`<h2>Welcome to ${esc(c.title)}</h2><p>It's yours for life, on every device. A few minutes a day carries you further than a long session once a week.</p>
           <p style="display:flex;gap:8px;flex-wrap:wrap">${n ? '<button class="btn" id="w-go">Begin</button>' : ''}<button class="chip" id="w-plan">Plan my practice</button></p><p class="small">Purchases are kept on this device. On another phone, tap "Already bought it?" and we'll email you a link.</p>`);
           if (n) s.querySelector('#w-go').onclick = () => { s.close(); openLesson(c.id, n.id); }; s.querySelector('#w-plan').onclick = () => { s.close(); planPractice(c); }; } }
-    } catch (e) { toast('We could not confirm the purchase yet. Please try "Already bought it?"'); }
+    } catch (e) {
+      if (!q.get('session_id') && !key) return;   // a quiet retry of an earlier payment: try again next time
+      history.replaceState(null, '', location.pathname + '#courses');
+      const s = sheet(`<h2>Your payment is safe</h2><p>We couldn't unlock the course on this device just yet${why ? ` (${esc(why)})` : ''}. Please try again in a moment; if it still won't open, tell us and we'll unlock it for you by hand.</p>
+        <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="u-again">Try again</button><button class="chip" id="u-help">Tell us</button></p>`);
+      s.querySelector('#u-again').onclick = () => { s.close(); if (sid && !q.get('session_id')) finishUnlock(); else location.reload(); };
+      s.querySelector('#u-help').onclick = async () => { s.close(); helpSheet(cid ? await findCourse(cid) : null); };
+    }
   }
 
 
