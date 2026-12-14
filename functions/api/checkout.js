@@ -1,16 +1,25 @@
-// POST /api/checkout {course} → a Stripe Checkout page for that course
+// POST /api/checkout {course, gift?: {to, name, from, msg}, ref?} → a Stripe Checkout page for that course, class or the all-classes pass.
+// A gift is paid by the buyer; after payment /api/unlock turns it into a link for the friend (and emails it when an address was given).
+// ref = the referral code of the friend who invited this person ("Practise together"), kept on the payment for Karen and Dmitry.
 import { getCourses, json, stripe } from '../_lib/util.js';
+const clip = (s, n) => String(s || '').replace(/[\r\n]+/g, ' ').trim().slice(0, n);
 export async function onRequestPost({ request, env }) {
   if (!env.STRIPE_SECRET_KEY || !env.ACCESS_SECRET) return json({ error: 'not configured' }, 503);
-  const { course } = await request.json().catch(() => ({}));
+  const { course, gift, ref } = await request.json().catch(() => ({}));
   const c = (await getCourses(env))[course]; if (!c || !c.amount || c.draft) return json({ error: 'unknown course' }, 404);
-  const origin = new URL(request.url).origin;
-  const s = await stripe(env, 'checkout/sessions', {
+  const origin = new URL(request.url).origin, g = gift && typeof gift === 'object';
+  const to = g && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(gift.to || '') ? clip(gift.to, 120) : '';
+  const p = {
     mode: 'payment', 'line_items[0][quantity]': '1',
     'line_items[0][price_data][currency]': c.currency, 'line_items[0][price_data][unit_amount]': String(c.amount),
-    'line_items[0][price_data][product_data][name]': c.title,
+    'line_items[0][price_data][product_data][name]': g ? `Gift: ${c.title}` : c.title,
+    'line_items[0][price_data][product_data][description]': c.kind === 'class' ? 'A yoga class with Dmitry, yours for life on every device.' : c.kind === 'pass' ? 'Every Sadhama yoga class, including new ones as they arrive.' : 'Lifetime access on every device, in the Sadhama app.',
     'metadata[course]': course, customer_creation: 'always', allow_promotion_codes: 'true', billing_address_collection: 'auto',
-    success_url: `${origin}/app/?session_id={CHECKOUT_SESSION_ID}#courses`, cancel_url: `${origin}/app/#courses`,
-  });
+    'custom_text[submit][message]': g ? 'Your friend receives a personal link to open the gift in the Sadhama app.' : 'Lifetime access. If it isn\'t right for you, write within 7 days for a full refund.',
+    success_url: `${origin}/app/?session_id={CHECKOUT_SESSION_ID}${g ? '&gift=1' : ''}#courses`, cancel_url: `${origin}/app/?cancelled=${encodeURIComponent(course)}#courses`,
+  };
+  if (g) Object.assign(p, { 'metadata[gift]': '1', 'metadata[gift_to]': to, 'metadata[gift_name]': clip(gift.name, 80), 'metadata[gift_from]': clip(gift.from, 80), 'metadata[gift_msg]': clip(gift.msg, 480) });
+  if (ref && /^[a-z0-9]{4,16}$/.test(ref)) p['metadata[ref]'] = ref;
+  const s = await stripe(env, 'checkout/sessions', p);
   return json({ url: s.url });
 }

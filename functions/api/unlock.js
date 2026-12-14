@@ -1,5 +1,7 @@
-// GET /api/unlock?session_id=… (back from Stripe) or ?key=… (from the email link) → a key that unlocks the course on this device
-import { json, sign, verify, stripe } from '../_lib/util.js';
+// GET /api/unlock?session_id=… (back from Stripe) or ?key=… (from an email or gift link) → a key that unlocks the course on this device.
+// A paid gift returns, instead, the friend's link (valid a year) and emails it to them when the buyer gave their address.
+import { getCourses, json, sign, verify, stripe } from '../_lib/util.js';
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export async function onRequestGet({ request, env }) {
   const q = new URL(request.url).searchParams;
   if (!env.ACCESS_SECRET) return json({ error: 'not configured' }, 503);
@@ -9,6 +11,21 @@ export async function onRequestGet({ request, env }) {
     const s = await stripe(env, `checkout/sessions/${encodeURIComponent(q.get('session_id'))}`).catch(() => null);
     if (!s || s.payment_status !== 'paid') return json({ error: 'not paid' }, 402);
     course = s.metadata?.course; email = s.customer_details?.email || '';
+    if (s.metadata?.gift === '1') {
+      const m = s.metadata, to = m.gift_to || '', title = ((await getCourses(env))[course] || {}).title || 'a Sadhama course';
+      const key = await sign(env, { kind: 'link', c: course, e: to || `gift:${s.id}`, exp: Date.now() + 365 * 864e5 });
+      const link = `${new URL(request.url).origin}/app/?key=${encodeURIComponent(key)}#courses`;
+      let sent = false;
+      if (to && env.COURSE_CONTENT && await env.COURSE_CONTENT.get(`gift-sent/${s.id}`)) sent = true;
+      else if (to && env.BREVO_API_KEY && env.COURSE_CONTENT) {
+        const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sender: { name: 'Sadhama', email: env.SENDER_EMAIL || 'info@sadhama.com' }, to: [{ email: to, name: m.gift_name || undefined }],
+            subject: `${m.gift_from || 'A friend'} has given you ${title}`,
+            htmlContent: `<p>Dear ${esc(m.gift_name || 'friend')},</p><p>${esc(m.gift_from || 'A friend')} has given you <b>${esc(title)}</b> in the Sadhama app.</p>${m.gift_msg ? `<blockquote style="border-left:3px solid #f15a29;margin:0;padding:8px 13px;font-style:italic">${esc(m.gift_msg)}</blockquote>` : ''}<p><a href="${link}" style="display:inline-block;background:#f15a29;color:#fff;padding:12px 21px;border-radius:34px;text-decoration:none">Open my gift</a></p><p>Open the link on the phone or computer where you'd like to practise. It's yours for life.</p><p>With loving kindness,<br>Karen and Dmitry, Sadhama</p>` }) }).catch(() => null);
+        sent = !!(r && r.ok); if (sent) await env.COURSE_CONTENT.put(`gift-sent/${s.id}`, '1', { expirationTtl: 864e5 * 30 });
+      }
+      return json({ course, gift: true, link, to, name: m.gift_name || '', sent });
+    }
   } else {
     const k = await verify(env, q.get('key')); if (!k || k.kind !== 'link') return json({ error: 'invalid link' }, 403);
     course = k.c; email = k.e;

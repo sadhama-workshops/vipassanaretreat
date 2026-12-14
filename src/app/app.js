@@ -134,9 +134,9 @@
   }
   // single yoga classes: each is a one-lesson "course" (lesson c1) so buying, unlocking and playing work exactly like a course
   const DEMO = [
-    { id: 'demo-morning', title: 'Morning flow by the Thames', mins: 20, level: 'All levels', style: 'Hatha flow', focus: 'Wake up, spine, breath', props: 'Mat', photo: '../img/fb-yoga-misty-sm.jpg', price: '£6' },
-    { id: 'demo-hips', title: 'Yoga for sitting: hips and lower back', mins: 35, level: 'Beginners', style: 'Yoga for meditation', focus: 'Hips, lower back, knees', props: 'Mat, blanket, cushion', photo: '../img/fb-yoga-stretch-sm.jpg', price: '£8' },
-    { id: 'demo-evening', title: 'Evening wind-down and yoga nidra', mins: 45, level: 'All levels', style: 'Restorative', focus: 'Sleep, calm, nervous system', props: 'Mat, blanket, bolster', photo: '../img/fb-yoga-marquee-sm.jpg', price: '£8' },
+    { id: 'demo-morning', title: 'Morning flow by the Thames', mins: 20, level: 'All levels', style: 'Hatha flow', focus: 'Wake up, spine, breath', props: 'Mat', photo: '../img/fb-yoga-misty-sm.jpg', price: '£10' },
+    { id: 'demo-hips', title: 'Yoga for sitting: hips and lower back', mins: 35, level: 'Beginners', style: 'Yoga for meditation', focus: 'Hips, lower back, knees', props: 'Mat, blanket, cushion', photo: '../img/fb-yoga-stretch-sm.jpg', price: '£10' },
+    { id: 'demo-evening', title: 'Evening wind-down and yoga nidra', mins: 45, level: 'All levels', style: 'Restorative', focus: 'Sleep, calm, nervous system', props: 'Mat, blanket, bolster', photo: '../img/fb-yoga-marquee-sm.jpg', price: '£10' },
     { id: 'demo-strong', title: 'Strong standing sequence', mins: 60, level: 'Intermediate', style: 'Vinyasa', focus: 'Legs, core, balance', props: 'Mat, two blocks', photo: '../img/morning-stretch-sm.jpg', price: '£10' }]
     .map(c => Object.assign(c, { demo: true, desc: 'An example class, to show how single classes will look. Add your own on the classes page.' }));
   async function classes() {
@@ -144,7 +144,7 @@
     let v = jget('app-classes', { pass: null, classes: [] });
     try { const r = await fetch('/api/classes'); if (r.ok) { v = await r.json(); store.set('app-classes', JSON.stringify(v)); } } catch (e) {}
     const list = (v.classes || []).filter(c => !c.draft || drafts);
-    CLASSES = { pass: v.pass, classes: list.length || !drafts ? list : DEMO };
+    CLASSES = { pass: v.pass, bonus: v.bonus || null, classes: list.length || !drafts ? list : DEMO };
     return CLASSES;
   }
   const asCourse = k => ({ id: k.id, kind: 'class', demo: k.demo, title: k.title, sub: `${k.mins ? k.mins + ' min · ' : ''}${k.level || ''}`, desc: k.desc || '', price: k.price || '', photo: k.photo,
@@ -156,8 +156,10 @@
   const nextUp = c => { const p = prog()[c.id] || {}, L = allLessons(c); return L.find(l => !p[l.id] && (owns(c) || l.free)) || null; };
   const minsOf = l => { const d = String(l.dur || ''); const h = d.match(/(\d+)\s*h/), m = d.match(/(\d+)\s*min/), s = d.match(/(\d+)\s*sec/); return (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0) + (s ? +s[1] / 60 : 0); };
   const fmtMins = m => m >= 60 ? `${Math.floor(m / 60)} h${Math.round(m % 60) ? ' ' + Math.round(m % 60) + ' min' : ''}` : `${Math.round(m)} min`;
-  const TOPIC = c => /yoga|asana|salute|kundalini|pranayama|breath/i.test(c.title + ' ' + (c.sub || '')) ? 'yoga'
-    : /ayurved|dosha|vata|pitta|kapha|food|whole self|guna|serenity/i.test(c.title + ' ' + (c.sub || '')) ? 'ayurveda' : 'meditation';
+  const TOPIC = c => /ayurved|dosha|vata|pitta|kapha|whole self|guna|serenity|radiance|vitality|endurance/i.test(c.title) ? 'ayurveda'
+    : /vipassana|meditat|mett|loving|insight|dhamma|retreat which/i.test(c.title) ? 'meditation'
+    : /yoga|asana|salute|kundalini|pranayama|breath/i.test(c.title + ' ' + (c.sub || '')) ? 'yoga'
+    : /ayurved|dosha|food/i.test(c.sub || '') ? 'ayurveda' : 'meditation';
   // pictures from the retreats at Hardwick (the Facebook albums, already on the site) and the sadhama.com gallery
   const PHOTOS = { meditation: ['fb-dawn-sit', 'fb-meditator-red', 'fb-sitting-marquee', 'fb-wrapped-sit', 'fb-shawl-meditator', 'dmitry-in-tree', 'forest-meditator', 'fb-dhamma-talk'],
     yoga: ['fb-yoga-misty', 'fb-yoga-marquee', 'fb-yoga-stretch', 'morning-stretch', 'therapy-shoulders'], ayurveda: ['fb-meal-together', 'karen-chef', 'fb-meal-laughter', 'lily-pond-mist'] };
@@ -217,8 +219,9 @@
         <div id="klist">${classList(K)}</div>` : ''}
       <h2 class="sec-t" style="font-size:22px;margin-top:34px">Read and reflect</h2><p class="sec-p">Short articles from Dmitry's teaching.</p>
       <div class="card" id="arts"></div>
-      <section class="card merch"><h2>Wear the practice</h2><p class="small" style="margin:0 0 13px">Sadhama clothing, drawn from the paintings in our sauna: the guardian tigers, the flame meditator and the Unity Wheel. Coming soon.</p>
-        <div class="mrow">${MERCH.map(([f, t]) => `<figure><img src="${f}.webp" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div></section>
+      <section class="card merch"><h2>Wear the practice</h2><p class="small" style="margin:0 0 13px">Sadhama clothing, drawn from the paintings in our sauna: the guardian tigers, the flame meditator and the Unity Wheel. Reserve yours now and pay nothing today: we order from our makers once we see what you'd love.</p>
+        <div class="mrow">${MERCH.map(([f, t]) => `<figure data-m="${f}"><img src="${f}.webp" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div><button class="btn" id="preorder" style="margin-top:13px">Preorder</button></section>
+      <section class="card"><h2>Help</h2><p class="small" style="margin:0 0 13px">Something not working? The help assistant finds the fix, or sends your message to us.</p><button class="chip" id="help-home">Get help</button></section>
       <h2 class="sec-t" style="font-size:22px;margin-top:21px">More from Sadhama</h2>
       <div class="other">${OTHER.map(o => `<a href="${o.u}" target="_blank" rel="noopener"><b>${o.t}</b><span>${o.s}</span></a>`).join('')}</div></div>`;
     const bind = () => { el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => openCourse(b.dataset.c)); el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => openClass(b.dataset.k)); };
@@ -228,8 +231,10 @@
     el.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { cf = b.dataset.cf; el.querySelectorAll('[data-cf]').forEach(x => { x.classList.toggle('main', x === b); x.setAttribute('aria-pressed', x === b); }); $('clist').innerHTML = courseList(cs); bind(); });
     el.querySelectorAll('[data-kd]').forEach(b => b.onclick = () => { kf.dur = b.dataset.kd; el.querySelectorAll('[data-kd]').forEach(x => x.classList.toggle('main', x === b)); $('klist').innerHTML = classList(K); bind(); });
     el.querySelectorAll('[data-kl]').forEach(b => b.onclick = () => { kf.level = b.dataset.kl; el.querySelectorAll('[data-kl]').forEach(x => x.classList.toggle('main', x === b)); $('klist').innerHTML = classList(K); bind(); });
+    $('preorder').onclick = () => preorderSheet(); el.querySelectorAll('[data-m]').forEach(f => f.onclick = () => preorderSheet(f.dataset.m)); $('help-home').onclick = () => helpSheet();
     if ($('pass-link')) $('pass-link').onclick = e => { e.preventDefault(); buy({ id: PASS }); };
     const arts = cs.articles || (await (await fetch('articles.json')).json());
+    if (!$('arts')) return;   // the person already moved on to a course
     $('arts').innerHTML = arts.map(a => `<button class="lesson" data-art="${a.slug}"><span class="n">${ICON.leaf}</span><span><b>${esc(a.title)}</b><span>${esc(a.desc)}</span></span></button>`).join('');
     $('arts').querySelectorAll('[data-art]').forEach(b => b.onclick = () => openArticle(b.dataset.art, b.querySelector('b').textContent));
     el.scrollTop = 0;
@@ -254,19 +259,30 @@
     el.innerHTML = `<div class="chero3" style="${coverCss(c)}"><button class="back onimg" id="back">← All courses</button></div><div class="pad" style="padding-top:13px">
       <p class="eyebrow">${{ meditation: 'Meditation', yoga: 'Yoga', ayurveda: 'Ayurveda' }[TOPIC(c)]} course${c.draft ? ' · draft' : ''}</p><h1 class="sec-t">${esc(c.title)}</h1>
       <p class="facts">${L.length} lessons${total ? ' · ' + fmtMins(total) : ''} · ${c.stages.length} part${c.stages.length === 1 ? '' : 's'}${c.price ? (own ? ' · yours for life' : ' · ' + esc(c.price)) : ' · free'}</p>
+      ${c.price && !own && !c.draft ? `<section class="card pitch"><p style="margin:0 0 13px;font:500 21px/1.4 var(--serif)">${esc(c.pitch || c.sub || '')}</p>${kindCount(c).length ? `<p class="small" style="margin:0 0 13px">Inside: ${kindCount(c).join(' · ')}.</p>` : ''}
+        <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0">${L.some(l => l.free) ? `<button class="btn" id="try">Try ${L.filter(l => l.free).length} lessons free</button>` : ''}<button class="btn ${L.some(l => l.free) ? 'ghost' : ''}" id="buy2">Unlock for ${esc(c.price)}</button></p><p class="pline" style="margin:13px 0 0">${PROOF.line}</p></section>` : ''}
       <section class="card cprog">${mala(c)}<p class="small" style="margin:8px 0 13px">${nDone(c)} of ${L.length} lessons complete${done ? '. Sādhu!' : ''}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">${nx ? `<button class="btn" id="go-next">${nDone(c) ? 'Continue: ' : 'Start: '}${esc(nx.title.length > 34 ? nx.title.slice(0, 33) + '…' : nx.title)}</button>` : done ? '<button class="btn" id="cert">Your certificate</button>' : ''}
-        <button class="chip" id="plan">Plan my practice</button><button class="chip" id="share">Share</button></div></section>
-      ${c.price && !own && !c.draft ? `<div class="card unlock"><h2>Unlock the full course</h2><p style="margin:0 0 13px">${esc(c.pitch || 'One payment, lifetime access, on every device.')}</p>
-        ${kindCount(c).length ? `<p class="small" style="margin:0 0 13px">Inside: ${kindCount(c).join(' · ')}.</p>` : ''}
-        <button class="btn" id="buy">Unlock for ${c.price}</button> <button class="back" id="restore" style="margin-left:8px">Already bought it?</button>
-        <p class="small" style="margin:13px 0 0">${esc(c.guarantee || '')}</p></div>` : ''}
+        <button class="chip" id="plan">Plan my practice</button><button class="chip" id="invite">Practise with a friend</button>${c.price ? '<button class="chip" id="gift">Give as a gift</button>' : ''}<button class="chip" id="share">Share</button><button class="chip" id="help">Help</button></div></section>
+      ${done && !jget('app-asked', {})['end:' + id] ? `<section class="card"><h2>How was it?</h2><p class="small" style="margin:0 0 13px">Tell us whether the course gave you what you hoped for, and what we could do better.</p><button class="btn" id="endq">Two-minute feedback</button></section>` : ''}
+      ${nDone(c) >= Math.min(3, L.length) && !jget('app-asked', {})['review:' + id] ? `<section class="card"><h2>Share your experience</h2><p class="small" style="margin:0 0 13px">A few words, or a short video, help others find the practice.<span id="bonusline"></span></p><button class="chip main" id="rev" style="padding:8px 16px">Write a review</button></section>` : ''}
+      ${c.price && !own && !c.draft ? `<p class="small" style="margin:-5px 0 21px">${esc(c.guarantee || 'If it isn\'t right for you, write within 7 days for a full refund.')} <button class="back" id="restore" style="display:inline;margin:0 0 0 5px">Already bought it?</button></p>` : ''}
       ${c.descHtml ? `<div class="sec-p ltext">${c.descHtml}</div>` : `<p class="sec-p">${esc(c.desc || '')}</p>`}
       ${c.stages.map((s, si) => { const dn = s.lessons.filter(l => p[l.id]).length; return `<details class="stg" ${si === cur || (cur < 0 && si === 0) || c.stages.length < 3 ? 'open' : ''}><summary><span class="stage">${esc(s.title)}</span><span class="small">${dn}/${s.lessons.length}</span></summary>${s.lessons.map((l, i) => {
         const locked = !own && !l.free, fav = isFav(`lesson:${id}/${l.id}`); return `<button class="lesson ${p[l.id] ? 'done' : ''} ${locked ? 'locked' : ''} ${nx === l ? 'nextl' : ''}" data-l="${l.id}"><span class="n">${p[l.id] ? '✓' : locked ? '🔒' : (l.n || i + 1)}</span><span><b>${esc(l.title)}${fav ? ' <em class="hf">♥</em>' : ''}</b><span>${nx === l ? 'Up next · ' : ''}${esc(l.kind || '')}${l.dur ? ' · ' + l.dur : ''}${l.free && !own ? ' · free preview' : ''}</span></span></button>`; }).join('')}</details>`; }).join('')}
-      ${TEACHER}</div>`;
+      ${TOPIC(c) === 'ayurveda' ? menusCard(c) : ''}
+      ${!c.price ? danaCard() : ''}
+      ${TEACHER}${TOPIC(c) === 'ayurveda' ? KAREN : ''}
+      ${c.price && !own && !c.draft ? `${proofCard()}<section class="card faq"><h2>Questions</h2>${FAQ(c).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+        <div class="buybar"><span><b>${esc(c.price)}</b><span>Lifetime access · 7-day refund</span></span><button class="btn" id="buy3">Unlock</button></div>` : ''}</div>`;
     $('back').onclick = renderCourses;
     el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => openLesson(id, b.dataset.l));
+    bindMenus();
+    ['buy2', 'buy3'].forEach(k => { if ($(k)) $(k).onclick = () => buy(c); });
+    if ($('try')) $('try').onclick = () => openLesson(id, (L.find(l => l.free && !p[l.id]) || L.find(l => l.free)).id);
+    $('invite').onclick = () => inviteSheet(c); if ($('gift')) $('gift').onclick = () => giftSheet(c); $('help').onclick = () => helpSheet(c);
+    if ($('endq')) $('endq').onclick = () => endSheet(c);
+    if ($('rev')) { $('rev').onclick = () => reviewSheet(c); classes().then(K => { const b = $('bonusline'); if (b && K.bonus) b.textContent = ` As a thank-you, you'll receive ${K.bonus.title}.`; }); }
     if ($('go-next')) $('go-next').onclick = () => openLesson(id, nx.id);
     if ($('cert')) $('cert').onclick = () => certificate(c);
     $('plan').onclick = () => planPractice(c);
@@ -286,8 +302,11 @@
       ${own && !k.demo ? `<p><button class="btn" id="play">▶ Start the class</button> <button class="chip" id="plan">Add to my calendar</button></p>`
         : `<div class="card unlock"><h2>${k.demo ? 'How buying a class will look' : 'Keep this class'}</h2><p style="margin:0 0 13px">One payment, yours for life, on every device. Practise it as often as you like.</p>
         <button class="btn" id="buy" ${k.demo ? 'disabled' : ''}>Buy this class for ${esc(k.price)}</button> ${K.pass ? `<button class="btn ghost" id="buypass" ${k.demo ? 'disabled' : ''}>Every class: ${esc(K.pass.price)}</button>` : ''}
+        ${K.pass ? `<p class="small" style="margin:13px 0 0">The pass opens all ${K.classes.filter(x => !x.demo).length || 'the'} classes now and every new one as it arrives.</p>` : ''}
+        <p style="margin:8px 0 0"><button class="back" id="kgift" ${k.demo ? 'disabled' : ''}>Give this class as a gift</button></p>
         ${K.pass && K.pass.note ? `<p class="small" style="margin:13px 0 0">${esc(K.pass.note)}</p>` : ''}<p style="margin:13px 0 0"><button class="back" id="restore">Already bought it?</button></p></div>`}
-      <div class="sec-p">${(k.desc || '').split(/\n\n+/).map(t => `<p>${esc(t)}</p>`).join('')}</div>${TEACHER}</div>`;
+      <div class="sec-p">${(k.desc || '').split(/\n\n+/).map(t => `<p>${esc(t)}</p>`).join('')}</div>${!k.price ? danaCard() : ''}${TEACHER}${k.price && !own ? proofCard() : ''}</div>`;
+    if ($('kgift')) $('kgift').onclick = () => giftSheet(c);
     $('back').onclick = renderCourses;
     if ($('play')) $('play').onclick = () => openLesson(id, 'c1');
     if ($('plan')) $('plan').onclick = () => planPractice(c);
@@ -339,11 +358,165 @@
       <p class="small" style="margin:0">This is to celebrate that</p><input id="cname" class="cname" placeholder="Your name" value="${esc(store.get('app-name') || '')}" aria-label="Your name">
       <p class="small" style="margin:0">has completed, with patience and effort,</p><h2 class="ctitle">${esc(c.title)}</h2>${band}
       <p class="small" style="margin:0">${allLessons(c).length} lessons · ${when}</p><p class="csign">Dmitry Glazkov<span>Teacher, Sadhama · Hardwick</span></p></div>
-      <p style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:13px"><button class="btn" id="cprint">Save or print</button><button class="chip" id="cshare">Share the joy</button></p>`);
+      <p style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:13px"><button class="btn" id="cprint">Save or print</button><button class="chip" id="cshare">Share the joy</button><button class="chip" id="crev">Share your experience</button></p>`);
+    s.querySelector('#crev').onclick = () => { s.close(); jget('app-asked', {})['end:' + c.id] ? reviewSheet(c) : endSheet(c); };
     s.classList.add('certsheet');
     s.querySelector('#cname').oninput = e => store.set('app-name', e.target.value);
     s.querySelector('#cprint').onclick = () => { document.body.classList.add('printing-cert'); window.print(); setTimeout(() => document.body.classList.remove('printing-cert'), 500); };
     s.querySelector('#cshare').onclick = () => shareLink('Sādhu!', `${location.origin}/app/?c=${c.id}#courses`, `I have just completed "${c.title}" with Sadhama.`);
+  }
+  // ---------- growing together: gifts, invitations, reviews, feedback, dāna, help, merch preorders ----------
+  const DANA_URL = 'https://www.paypal.com/ncp/payment/8DJ7EV2FSQ4JC';
+  const PROOF = { line: '★ 4.9 from over 250 guest reviews of our retreats', src: 'Google, BookRetreats and WeTravel',
+    quotes: [['The authenticity is obvious.', 'John M.'], ['This is the real deal.', 'Bob S.'], ['It\'s rare to find down-to-earth teachers in the spiritual world, but Sadhama are both down to earth and authentic.', 'Anna L.'], ['Karen and Dmitry have crafted a magical experience at Hardwick Estate.', 'Lucy P.']] };
+  const proofCard = () => `<section class="card proof"><p class="pline">${PROOF.line}</p><p class="small" style="margin:0 0 13px">on ${PROOF.src}</p>${PROOF.quotes.slice(0, 3).map(([t, n]) => `<blockquote>“${esc(t)}”<span>${esc(n)}</span></blockquote>`).join('')}</section>`;
+  const myRef = () => { let r = store.get('app-ref'); if (!r) { r = Math.random().toString(36).slice(2, 10); store.set('app-ref', r); } return r; };
+  { const rf = new URLSearchParams(location.search).get('ref'); if (rf && /^[a-z0-9]{4,16}$/.test(rf) && rf !== store.get('app-ref')) store.set('app-ref-from', rf); }
+  // everything students send goes to our own storage, and a copy to the private feedback sheet Karen and Dmitry already read
+  async function send(kind, data, c) {
+    const key = c && keyFor(c);
+    const r = await fetch('/api/feedback', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, key ? { Authorization: 'Bearer ' + key } : {}), body: JSON.stringify(Object.assign({ kind }, data)) }).catch(() => null);
+    try { const d = new FormData(); d.append('entry.360835631', `Sadhama app · ${kind}${data.course ? ' · ' + data.course : ''}`); d.append('entry.322985553', data.stars ? String(data.stars) : '');
+      d.append('entry.713991253', [data.reasons && data.reasons.join(', '), data.met, data.text, data.design && `${data.design} ${data.size} ×${data.qty}`, data.topic].filter(Boolean).join(' · '));
+      d.append('entry.1050298097', [data.better, data.name, data.email, data.video, data.note].filter(Boolean).join(' · ')); d.append('entry.1593519344', '/app/#courses');
+      fetch('https://docs.google.com/forms/d/e/1FAIpQLSecX8TV3kWxwfo-U9TARwpDssPWiIiWkHCDZJjEJnc8PGhybQ/formResponse', { method: 'POST', mode: 'no-cors', body: d }).catch(() => {}); } catch (e) {}
+    return r && r.ok ? r.json().catch(() => ({ ok: true })) : null;
+  }
+  function giftSheet(c) {
+    const s = sheet(`<h2>Give as a gift</h2><p class="small">You pay now; your friend receives a personal link that opens ${esc(c.title)} in the Sadhama app, theirs for life.</p>
+      <label class="fl">Your friend's first name<input id="g-name" autocomplete="off"></label><label class="fl">Their email (we'll send the gift for you; leave empty to send the link yourself)<input id="g-to" type="email" autocomplete="off"></label>
+      <label class="fl">From<input id="g-from" value="${esc(store.get('app-name') || '')}"></label><label class="fl">A few words for them (optional)<textarea id="g-msg" rows="3" maxlength="480"></textarea></label>
+      <button class="btn" id="g-go">Continue to payment · ${esc(c.price)}</button>`);
+    s.querySelector('#g-go').onclick = () => { const v = id => s.querySelector(id).value.trim(); if (v('#g-from')) store.set('app-name', v('#g-from'));
+      buy(c, { name: v('#g-name'), to: v('#g-to'), from: v('#g-from'), msg: v('#g-msg') }); };
+  }
+  function inviteSheet(c) {
+    const url = `${location.origin}/app/?c=${c.id}&ref=${myRef()}#courses`;
+    const s = sheet(`<h2>Practise together</h2><p>A friend on the same path makes it so much easier to keep going. Invite someone to take “${esc(c.title)}” alongside you: you can share what you notice after each lesson and keep each other on the cushion.</p>
+      <p class="small">${c.price ? 'The first lessons are free for them to try.' : 'It is free for them too.'}</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="i-share">Send an invitation</button>${c.price ? '<button class="chip" id="i-gift">Or give it as a gift</button>' : ''}</p>`);
+    s.querySelector('#i-share').onclick = () => shareLink(c.title, url, `I'm taking "${c.title}" with Sadhama. Would you like to practise it with me?`);
+    if (s.querySelector('#i-gift')) s.querySelector('#i-gift').onclick = () => { s.close(); giftSheet(c); };
+  }
+  const REASONS = ['Calm and less stress', 'Deepen my meditation', 'Body, pain or health', 'Preparing for a retreat', 'After a retreat with you', 'Teaching others', 'Curiosity'];
+  const joinCard = c => `<section class="card join" id="join"><button class="sx" id="join-x" aria-label="Not now">×</button><h2>What brings you here?</h2><p class="small" style="margin:0 0 8px">Optional, and only for Karen and Dmitry: it helps us shape the course around you.</p>
+    <div class="chips2">${REASONS.map(r => `<button class="chip" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div><textarea id="join-t" rows="2" placeholder="Anything you'd like us to know" style="margin-top:8px"></textarea>
+    <p style="margin:8px 0 0"><button class="chip main" id="join-go" style="padding:8px 16px">Send</button></p></section>`;
+  function bindJoin(c) {
+    const j = $('join'); if (!j) return; const done = () => { const a = jget('app-asked', {}); a['join:' + c.id] = 1; store.set('app-asked', JSON.stringify(a)); j.remove(); };
+    j.querySelectorAll('[data-r]').forEach(b => b.onclick = () => b.classList.toggle('main'));
+    $('join-x').onclick = done;
+    $('join-go').onclick = () => { send('join', { course: c.id, reasons: [...j.querySelectorAll('[data-r].main')].map(b => b.dataset.r), text: $('join-t').value.trim() }); toast('Thank you. We read every word.'); done(); };
+  }
+  function endSheet(c) {
+    const s = sheet(`<h2>How was ${esc(c.title)}?</h2><p class="small">Two minutes, and it shapes the next students' course.</p>
+      <p style="margin:13px 0 5px"><b>Did it give you what you hoped for?</b></p><div class="chips2" id="e-met">${['Yes, and more', 'Yes', 'Partly', 'Not really'].map(m => `<button class="chip" data-m="${m}">${m}</button>`).join('')}</div>
+      <label class="fl">What helped you most?<textarea id="e-t" rows="2"></textarea></label><label class="fl">What could we do better?<textarea id="e-b" rows="2"></textarea></label>
+      <button class="btn" id="e-go">Send</button>`);
+    let met = ''; s.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { met = b.dataset.m; s.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('main', x === b)); });
+    s.querySelector('#e-go').onclick = () => { send('end', { course: c.id, met, text: s.querySelector('#e-t').value.trim(), better: s.querySelector('#e-b').value.trim() });
+      const a = jget('app-asked', {}); a['end:' + c.id] = 1; store.set('app-asked', JSON.stringify(a)); s.close(); toast('Thank you. Sādhu!'); setTimeout(() => reviewSheet(c), 500); };
+  }
+  async function reviewSheet(c) {
+    const K = await classes(), bonus = K.bonus;
+    const s = sheet(`<h2>Share your experience</h2><p class="small">Your words help others find the practice.${bonus ? ` As a thank-you, we'll give you <b>${esc(bonus.title)}</b>.` : ''}</p>
+      <div class="stars" id="r-s">${[1, 2, 3, 4, 5].map(n => `<button data-v="${n}" aria-label="${n} stars">★</button>`).join('')}</div>
+      <label class="fl">Your experience<textarea id="r-t" rows="4" placeholder="What changed for you?"></textarea></label>
+      <label class="fl">Your name, as we may show it (first name and initial)<input id="r-n" placeholder="e.g. Anna L."></label>
+      <label class="fl">A short video, if you'd like (a YouTube, Google Drive, Instagram or Dropbox link)<input id="r-v" type="url" placeholder="https://"></label>
+      <label class="sw" style="margin:8px 0 13px"><input type="checkbox" id="r-q" checked><span>You may quote me on the Sadhama website and app</span></label>
+      <button class="btn" id="r-go">Send my review</button><p class="small" id="r-m"></p>`);
+    let st = 5; const paint = () => s.querySelectorAll('#r-s button').forEach(b => b.classList.toggle('on', +b.dataset.v <= st)); paint();
+    s.querySelectorAll('#r-s button').forEach(b => b.onclick = () => { st = +b.dataset.v; paint(); });
+    s.querySelector('#r-go').onclick = async () => {
+      const t = s.querySelector('#r-t').value.trim(), m = s.querySelector('#r-m'); if (t.length < 40) { m.textContent = 'A few more words, please (at least a sentence or two).'; return; }
+      s.querySelector('#r-go').disabled = true; m.textContent = 'Sending…';
+      const j = await send('review', { course: c.id, stars: st, text: t, name: s.querySelector('#r-n').value.trim(), video: s.querySelector('#r-v').value.trim(), quote: s.querySelector('#r-q').checked }, c);
+      const a = jget('app-asked', {}); a['review:' + c.id] = 1; store.set('app-asked', JSON.stringify(a));
+      if (j && j.token) { const ac = access(); ac[j.bonus] = j.token; store.set('app-access', JSON.stringify(ac)); CLASSES = null; s.close(); toast(`Thank you! ${bonus ? bonus.title : 'Your bonus'} is yours.`); return openCourse(j.bonus); }
+      s.close(); toast(j ? 'Thank you! Your words mean a great deal to us.' : 'That did not send. Please try again.'); if (j && c.kind !== 'class' && $('rev')) $('rev').closest('.card').remove();
+    };
+  }
+  // dāna for the free courses, in Dmitry's own words (from his talks, as Ask Ananda answers them)
+  const danaCard = () => `<section class="card dana"><h2>Offered freely, as dāna</h2>
+    <p class="dq">“Generosity is giving away a chunk of selfishness. ‘It's mine.’ And then a piece of it, given to the whole. A beautiful state of mind. Dāna is the gateway to prosperity. The universe doesn't know the ratio. You give with a full heart, something meaningful for you, and it can come back a hundred times.”</p>
+    <p class="small" style="margin:0 0 13px">Dmitry, from his retreat talks. This course is free so that no one is turned away. If it has helped you, a gift of any size keeps the teaching free for the next person, and is itself a practice.</p>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><a class="btn" href="${DANA_URL}" target="_blank" rel="noopener">Give dāna</a><a class="chip" href="#" data-go="library" data-src="../read.html#anguttara-nikaya-an5">The Buddha on the benefits of giving</a></p></section>`;
+  // the help assistant: matches the question to known fixes, checks this device, and sends the details to us if it is still stuck
+  const HELP = [
+    { k: 'audio sound play talk recording silent hear volume', t: 'A talk or recording won\'t play', a: 'Check the phone is not on silent (the side switch on iPhone) and the volume is up. Tap play once and wait a few seconds on a slow connection. If it still won\'t play, tap "Refresh the app" below.' },
+    { k: 'video youtube black loading play', t: 'A video won\'t play', a: 'Videos stream from YouTube or our own server, so they need a connection. Try Wi-Fi, then tap "Refresh the app". On some work networks YouTube is blocked.' },
+    { k: 'bought paid purchase locked unlock lost new phone device restore access', t: 'I bought it, but it is locked', a: 'Purchases are kept on the device you bought on. On a new phone or browser, open the course and tap "Already bought it?", or use "Restore a purchase" below: we email you a link that unlocks it here.' },
+    { k: 'gift friend link received', t: 'I was given a gift', a: 'Open the link from the gift email on the phone or computer where you\'d like to practise. It unlocks the course there. The link works for a year.' },
+    { k: 'offline download plane retreat signal save', t: 'Using it offline', a: 'Open Your practice (the wheel at the top), then Downloads for offline, and save the course audio or books before you travel.' },
+    { k: 'progress lost reset complete marked', t: 'My progress disappeared', a: 'Progress is kept on this device and in this browser. Private browsing, clearing website data or another browser start afresh. Your purchases can be restored by email.' },
+    { k: 'install home screen app store icon', t: 'Putting the app on my home screen', a: 'On iPhone: tap Share, then "Add to Home Screen". On Android: the browser menu, then "Install app". It then opens like an app and works offline.' },
+    { k: 'refund money back guarantee cancel', t: 'Refunds', a: 'If a course isn\'t right for you, write to us within 7 days of buying for a full refund: send a message below.' },
+    { k: 'notification reminder bell daily', t: 'Reminders and the bell', a: 'Switch them on in Your practice. On iPhone, notifications need the app added to your home screen first.' },
+    { k: 'payment card stripe declined checkout', t: 'Payment did not go through', a: 'Payments are handled by Stripe. Try another card or Apple Pay or Google Pay. If you were charged but the course is locked, use "Restore a purchase" below.' },
+  ];
+  function helpSheet(c) {
+    const words = q => q.toLowerCase().split(/\W+/).filter(w => w.length > 2);
+    const s = sheet(`<h2>Help</h2><p class="small">Tell us what is happening, and the help assistant will find the fix. Teaching questions go to Ask Ananda.</p>
+      <input id="h-q" class="hq" placeholder="e.g. the talk won't play" aria-label="What is happening?"><div id="h-a"></div>
+      <details class="hd"><summary>Check this device</summary><div id="h-diag" class="small"></div></details>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 0"><button class="chip" id="h-restore">Restore a purchase</button><button class="chip" id="h-refresh">Refresh the app</button><button class="chip" id="h-ask">Ask Ananda a teaching question</button></p>
+      <details class="hd"><summary>Still stuck? Send us a message</summary><label class="fl">Your email, so we can reply<input id="h-e" type="email"></label><label class="fl">What happened?<textarea id="h-t" rows="3"></textarea></label><button class="btn" id="h-go">Send to Karen and Dmitry</button></details>`);
+    const list = q => { const w = words(q); return (w.length ? HELP.map(h => ({ h, n: w.filter(x => h.k.includes(x) || h.t.toLowerCase().includes(x)).length })).filter(x => x.n).sort((a, b) => b.n - a.n).map(x => x.h) : HELP).slice(0, w.length ? 3 : 10); };
+    const draw = () => { const L = list(s.querySelector('#h-q').value); s.querySelector('#h-a').innerHTML = L.length ? L.map(h => `<details class="ha" ${L.length < 3 ? 'open' : ''}><summary>${esc(h.t)}</summary><p>${esc(h.a)}</p></details>`).join('') : '<p class="small">No ready answer for that yet. Send us a message below and we will help.</p>'; };
+    s.querySelector('#h-q').oninput = draw; draw();
+    const diag = [`Online: ${navigator.onLine ? 'yes' : 'no'}`, `Installed as an app: ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'yes' : 'no'}`,
+      `Unlocked here: ${Object.keys(access()).join(', ') || 'nothing yet'}`, `Browser: ${navigator.userAgent.slice(0, 140)}`, `Course: ${c ? c.id : '-'}`];
+    s.querySelector('#h-diag').innerHTML = diag.map(esc).join('<br>');
+    s.querySelector('#h-restore').onclick = () => { s.close(); restore(c || { id: '', title: 'your course' }); };
+    s.querySelector('#h-refresh').onclick = async () => { try { for (const k of await caches.keys()) if (!/offline|prefs/.test(k)) await caches.delete(k); const r = await navigator.serviceWorker.getRegistration(); if (r) await r.update(); } catch (e) {} location.reload(); };
+    s.querySelector('#h-ask').onclick = () => { s.close(); show('ask', `../ask-ananda.html${s.querySelector('#h-q').value ? '?q=' + encodeURIComponent(s.querySelector('#h-q').value) : ''}`); };
+    s.querySelector('#h-go').onclick = async () => { const t = s.querySelector('#h-t').value.trim(); if (!t) return toast('Tell us what happened first');
+      const j = await send('support', { course: c ? c.id : '', email: s.querySelector('#h-e').value.trim(), text: t, topic: s.querySelector('#h-q').value.trim(), diag: diag.join(' | ') });
+      s.close(); toast(j ? 'Sent. We will reply as soon as we can.' : 'That did not send. Please email info@sadhama.com.'); };
+  }
+  const MERCH_INFO = { 'merch-tiger-tee': 'Natural hemp tee', 'merch-guardians-hoodie': 'Charcoal hoodie', 'merch-twin-longsleeve': 'Natural hemp long sleeve', 'merch-wheel-hoodie': 'Indigo hoodie' };
+  function preorderSheet(pick) {
+    const s = sheet(`<h2>Preorder Sadhama clothing</h2><p class="small">Reserve yours now and pay nothing today. We'll order from our makers once we see how many people would like each design, then email you the price and delivery date to confirm.</p>
+      <div class="mpick">${MERCH.map(([f, t]) => `<button class="mp ${f === pick ? 'on' : ''}" data-f="${f}"><img src="${f}.webp" alt=""><b>${t}</b><span>${MERCH_INFO[f]}</span></button>`).join('')}</div>
+      <div class="chips2" id="m-size" style="margin:13px 0">${['XS', 'S', 'M', 'L', 'XL', 'XXL'].map(z => `<button class="chip ${z === 'M' ? 'main' : ''}" data-z="${z}">${z}</button>`).join('')}</div>
+      <label class="fl">How many<select id="m-q">${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></label>
+      <label class="fl">Your name<input id="m-n" value="${esc(store.get('app-name') || '')}"></label><label class="fl">Your email<input id="m-e" type="email" autocomplete="email"></label>
+      <label class="fl">Anything else (another size, colour or design you'd love)<input id="m-note"></label><button class="btn" id="m-go">Reserve mine</button><p class="small" id="m-m"></p>`);
+    let f = pick || MERCH[0][0], z = 'M';
+    s.querySelectorAll('.mp').forEach(b => b.onclick = () => { f = b.dataset.f; s.querySelectorAll('.mp').forEach(x => x.classList.toggle('on', x === b)); });
+    s.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { z = b.dataset.z; s.querySelectorAll('[data-z]').forEach(x => x.classList.toggle('main', x === b)); });
+    s.querySelector('#m-go').onclick = async () => { const e = s.querySelector('#m-e').value.trim(), m = s.querySelector('#m-m'); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { m.textContent = 'Please add your email, so we can confirm with you.'; return; }
+      const name = s.querySelector('#m-n').value.trim(); if (name) store.set('app-name', name);
+      const d = { design: MERCH.find(x => x[0] === f)[1], size: z, qty: +s.querySelector('#m-q').value, name, email: e, note: s.querySelector('#m-note').value.trim() };
+      const j = await send('preorder', d); if (!j) { m.textContent = 'That did not send. Please try again.'; return; }
+      store.set('app-preorders', JSON.stringify([...jget('app-preorders', []), Object.assign({ at: Date.now() }, d)])); s.close(); toast('Reserved. Thank you! We will email you before anything is charged.'); };
+  }
+  // Karen, and the Ayurveda kitchen: every diet, eating and menu lesson of an Ayurveda course in one place, by dosha
+  const KAREN = `<section class="card teacher"><img src="../img/karen-chef-sm.jpg" alt="Karen" loading="lazy"><div><h2>Karen Buckland</h2><p style="margin:0">Karen runs Sadhama with Dmitry and cooks the plant-based Ayurvedic food on every retreat. Guests call her kitchen the heart of the place.</p></div></section>`;
+  const DIET = /eating|diet|meal|menu|recipe|food|water as medicine|drinking|herbs/i;
+  function menusCard(c) {
+    const L = allLessons(c).filter(l => DIET.test(l.title)); if (!L.length) return '';
+    const d = store.get('app-dosha') || 'all', dosh = t => /vata/i.test(t) ? 'vata' : /pitta/i.test(t) ? 'pitta' : /kapha/i.test(t) ? 'kapha' : 'all';
+    const has = new Set(L.map(l => dosh(l.title)));
+    return `<section class="card menus" id="menus"><h2>Diet and menus for your dosha</h2><p class="small" style="margin:0 0 13px">Karen's kitchen: what to eat and drink for your nature, gathered from this course. Not sure of your dosha? <a href="https://sadhama.com/online-programmes-2/" target="_blank" rel="noopener">Take the two-minute quiz</a>.</p>
+      ${has.size > 1 ? `<div class="chips2" style="margin-bottom:8px">${[['all', 'All'], ['vata', 'Vata · air'], ['pitta', 'Pitta · fire'], ['kapha', 'Kapha · earth and water']].filter(([k]) => k === 'all' || has.has(k)).map(([k, l]) => `<button class="chip ${d === k ? 'main' : ''}" data-dosha="${k}">${l}</button>`).join('')}</div>` : ''}
+      ${L.map(l => `<button class="lesson" data-l="${l.id}" data-d="${dosh(l.title)}" ${d !== 'all' && dosh(l.title) !== 'all' && dosh(l.title) !== d ? 'hidden' : ''}><span class="n">${ICON.leaf || '•'}</span><span><b>${esc(l.title)}</b><span>${esc(l.kind || 'Lesson')}${l.free ? ' · free' : ''}</span></span></button>`).join('')}</section>`;
+  }
+  function bindMenus() {
+    document.querySelectorAll('#menus [data-dosha]').forEach(b => b.onclick = () => { const d = b.dataset.dosha; store.set('app-dosha', d);
+      document.querySelectorAll('#menus [data-dosha]').forEach(x => x.classList.toggle('main', x === b));
+      document.querySelectorAll('#menus [data-d]').forEach(x => x.hidden = d !== 'all' && x.dataset.d !== 'all' && x.dataset.d !== d); });
+  }
+  const FAQ = c => [['How long do I have access?', 'For life, on every device. Your progress is kept on each device.'], ['Can I try it first?', `Yes: ${allLessons(c).filter(l => l.free).length || 'the first'} lessons are free. Start them now, no sign-up.`],
+    ['What if it isn\'t right for me?', 'Write to us within 7 days and we refund you in full.'], ['Can I give it to someone?', 'Yes: tap "Give as a gift". Your friend receives their own link.'],
+    ['I bought it on our old course site.', 'Use "Help" and send us a message with the email you used: we will unlock it here for you.']];
+  // a locked lesson or the end of the free preview: a gentle, clear way to continue, not a dead end
+  function unlockSheet(c, note) {
+    const s = sheet(`<h2>${esc(note || 'Continue the course')}</h2><p>${esc(c.pitch || 'One payment, lifetime access, on every device.')}</p>${kindCount(c).length ? `<p class="small">Inside: ${kindCount(c).join(' · ')}.</p>` : ''}
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="u-buy">Unlock for ${esc(c.price)}</button><button class="chip" id="u-gift">Give as a gift</button></p>
+      <p class="small">${esc(c.guarantee || 'If it isn\'t right for you, write within 7 days for a full refund.')}</p><p class="pline" style="margin:13px 0 0">${PROOF.line}</p>`);
+    s.querySelector('#u-buy').onclick = () => buy(c); s.querySelector('#u-gift').onclick = () => { s.close(); giftSheet(c); };
   }
   // ---------- a lesson ----------
   const REFLECT = l => /yoga|asana|class/i.test(`${l.title} ${l.kind}`) ? 'How does your body feel now? Where is there more ease?'
@@ -355,7 +528,7 @@
     const c = await findCourse(cid); if (!c) return;
     const L = allLessons(c), i = L.findIndex(l => l.id === lid), l = L[i]; if (!l) return openCourse(cid);
     const own = owns(c), key = keyFor(c);
-    if (!own && !l.free) { toast(c.kind === 'class' ? 'This class opens once it is yours.' : 'This lesson opens when you unlock the course.'); return openCourse(cid); }
+    if (!own && !l.free) { if (c.kind === 'class') { toast('This class opens once it is yours.'); return openCourse(cid); } await openCourse(cid); return unlockSheet(c, 'This lesson is part of the full course'); }
     let body = l;
     if (c.price || c.kind === 'class' || !(l.text || l.audio || l.video || l.blocks)) {        // paid lessons, classes and imported courses come from the server (the paid ones only with a valid unlock key)
       try { const r = await fetch(`/api/lesson?course=${cid}&lesson=${lid}`, { headers: key ? { Authorization: 'Bearer ' + key } : {} }); if (!r.ok) throw 0; body = Object.assign({}, l, await r.json()); }
@@ -386,11 +559,21 @@
       ${l.timer ? `<p><a class="chip" style="display:inline-block;padding:10px 18px" data-go="meditate" data-src="../timer.html?guided=${l.timer}&intro=0">Sit with this meditation in the timer</a></p>` : ''}
       <p style="display:flex;gap:13px;flex-wrap:wrap;margin-top:21px"><button class="btn ${done ? 'ghost' : ''}" id="done">${done ? '✓ Completed' : 'Mark as complete'}</button>
       ${nxt ? `<button class="btn ghost" id="next">${nxtOpen ? 'Next' : '🔒 Next'}: ${esc(nxt.title)}</button>` : ''}</p>
+      <div class="card upnext" id="upnext" hidden></div>
+      ${!own && l.free && !L.slice(i + 1).some(x => x.free) ? `<section class="card unlock"><h2>You've reached the end of the free lessons</h2><p style="margin:0 0 13px">${esc(c.pitch || 'One payment, lifetime access, on every device.')}</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button class="btn" id="l-buy">Continue the course · ${esc(c.price)}</button><button class="chip" id="l-gift">Give as a gift</button></p><p class="small" style="margin:13px 0 0">${esc(c.guarantee || '')}</p></section>` : ''}
+      ${!c.price && (prog()[cid] || {})[lid] && i % 3 === 2 ? danaCard() : ''}
+      ${nDone(c) >= 4 && L.length > 5 && !jget('app-asked', {})['invite:' + cid] ? `<section class="card"><button class="sx" id="inv-x" aria-label="Not now">×</button><h2>Practise together</h2><p class="small" style="margin:0 0 13px">You're ${nDone(c)} lessons in. A friend on the same path makes it easier to keep going: invite someone to take the course alongside you.</p><button class="chip main" id="inv" style="padding:8px 16px">Invite a friend</button></section>` : ''}
       <section class="card refl"><h2>Your reflection</h2><p class="small" style="margin:0 0 8px">${esc(REFLECT(l))}</p>
         <textarea id="refl" rows="3" placeholder="A few words, just for you">${esc(refl ? refl.text : '')}</textarea>
         <p style="margin:8px 0 0;display:flex;gap:8px;align-items:center"><button class="chip main" id="refl-save" style="padding:8px 16px">Keep in my notes</button><span class="small" id="refl-msg">${refl ? 'Kept in your notes.' : ''}</span></p></section>
-      <div class="card upnext" id="upnext" hidden></div></div>`).replace(/(\/api\/media\?[^"']*?)(?=["'])/g, m => m + (akey && !/key=/.test(m) ? akey : ''));
+      <form class="askl" id="askl"><input id="askl-q" placeholder="A question about this lesson? Ask Ananda" aria-label="Ask Ananda a question about this lesson"><button class="chip main">Ask</button></form>
+      <p class="small" style="text-align:center;margin:21px 0 0">Trouble playing? <a href="#" id="l-help">Get help</a></p></div>`).replace(/(\/api\/media\?[^"']*?)(?=["'])/g, m => m + (akey && !/key=/.test(m) ? akey : ''));
     el.querySelectorAll('video[data-hls]').forEach(v => playHls(v));
+    if (i === 0 || !jget('app-asked', {})['join:' + cid]) { if (!jget('app-asked', {})['join:' + cid] && L.length > 1) { el.querySelector('.lpos').insertAdjacentHTML('afterend', joinCard(c)); bindJoin(c); } }
+    if ($('l-buy')) $('l-buy').onclick = () => buy(c); if ($('l-gift')) $('l-gift').onclick = () => giftSheet(c);
+    if ($('inv')) { $('inv').onclick = () => inviteSheet(c); $('inv-x').onclick = () => { const a = jget('app-asked', {}); a['invite:' + cid] = 1; store.set('app-asked', JSON.stringify(a)); $('inv').closest('.card').remove(); }; }
+    $('askl').onsubmit = e => { e.preventDefault(); const q = $('askl-q').value.trim(); if (q) show('ask', `../ask-ananda.html?q=${encodeURIComponent(q)}`); };
+    $('l-help').onclick = e => { e.preventDefault(); helpSheet(c); };
     el.querySelectorAll('[data-quiz] .qa').forEach(q => q.onclick = () => { const box = q.closest('[data-quiz]'), ok = q.dataset.ok === '1';
       q.classList.add(ok ? 'right' : 'wrong'); const r = box.querySelector('.qr'); r.hidden = false; r.textContent = ok ? 'Yes, that is right.' : 'Not quite. Have another look.'; });
     $('back').onclick = () => openCourse(cid);
@@ -446,9 +629,10 @@
     hlsLib.then(Hls => { if (Hls && Hls.isSupported()) { const h = new Hls(); h.loadSource(src); h.attachMedia(v); } }).catch(() => {});
   }
   // ---------- buying a course (Stripe Checkout via our own small server functions) ----------
-  async function buy(c) {
+  async function buy(c, gift) {
+    if (c.demo) return toast('This is an example class.');
     try {
-      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: c.id }) });
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: c.id, gift: gift || undefined, ref: store.get('app-ref-from') || undefined }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.url) { location.href = j.url; return; }
       throw new Error(j.error || 'not ready');
@@ -468,11 +652,18 @@
     if (!sid && !key) return;
     try {
       const r = await fetch(sid ? `/api/unlock?session_id=${encodeURIComponent(sid)}` : `/api/unlock?key=${encodeURIComponent(key)}`);
-      const j = await r.json(); if (!r.ok || !j.token) throw 0;
+      const j = await r.json(); if (!r.ok || !(j.token || j.gift)) throw 0;
+      if (j.gift) { history.replaceState(null, '', location.pathname + '#courses'); show('courses'); const c = await findCourse(j.course), t = c ? c.title : 'the course';
+        const s = sheet(`<h2>Your gift is ready</h2><p>Thank you! ${j.sent ? `We've emailed ${esc(j.name || j.to)} a link to open ${esc(t)}.` : `Send this link to ${esc(j.name || 'your friend')}: it opens ${esc(t)} for them, theirs for life.`}</p>
+          <p class="small" style="word-break:break-all;background:var(--bg);padding:8px 13px;border-radius:8px">${esc(j.link)}</p><button class="btn" id="gs">${j.sent ? 'Share the link too' : 'Send the link'}</button>`);
+        s.querySelector('#gs').onclick = () => shareLink(`A gift for you: ${t}`, j.link, `I've given you "${t}" in the Sadhama app.`); return; }
       const a = access(); a[j.course] = j.token; store.set('app-access', JSON.stringify(a));
       history.replaceState(null, '', location.pathname + '#courses'); CLASSES = null;
       if (j.course === PASS) { toast('Thank you! Every yoga class is yours.'); show('courses'); setTimeout(() => { const k = $('classes'); if (k) k.scrollIntoView(); }, 600); }
-      else { const c = await findCourse(j.course); toast(c && c.kind === 'class' ? 'Thank you! The class is yours.' : 'Thank you! The course is yours.'); openCourse(j.course); }
+      else { const c = await findCourse(j.course); toast(c && c.kind === 'class' ? 'Thank you! The class is yours.' : 'Thank you! The course is yours.'); await openCourse(j.course);
+        if (c && c.kind !== 'class') { const n = nextUp(c); const s = sheet(`<h2>Welcome to ${esc(c.title)}</h2><p>It's yours for life, on every device. A few minutes a day carries you further than a long session once a week.</p>
+          <p style="display:flex;gap:8px;flex-wrap:wrap">${n ? '<button class="btn" id="w-go">Begin</button>' : ''}<button class="chip" id="w-plan">Plan my practice</button></p><p class="small">Purchases are kept on this device. On another phone, tap "Already bought it?" and we'll email you a link.</p>`);
+          if (n) s.querySelector('#w-go').onclick = () => { s.close(); openLesson(c.id, n.id); }; s.querySelector('#w-plan').onclick = () => { s.close(); planPractice(c); }; } }
     } catch (e) { toast('We could not confirm the purchase yet. Please try "Already bought it?"'); }
   }
 
@@ -699,6 +890,13 @@
   show(start === 'courses' ? 'courses' : start);
   addEventListener('hashchange', () => { const h = location.hash.slice(1).split('/')[0]; if (['bell', 'meditate', 'me', 'notes'].includes(h)) show(h); });
   finishUnlock();
+  const cancelled = new URLSearchParams(location.search).get('cancelled');
+  if (cancelled && /^[\w-]{2,60}$/.test(cancelled)) { history.replaceState(null, '', location.pathname + '#courses'); show('courses');
+    setTimeout(async () => { const c = await findCourse(cancelled); if (!c) return; await openCourse(c.id); const L = allLessons(c);
+      const s = sheet(`<h2>Still deciding?</h2><p>That's alright. Take your time with it.</p><ul class="small"><li>${L.some(l => l.free) ? `The first ${L.filter(l => l.free).length} lessons are free to try, no sign-up.` : 'You can read everything inside on this page.'}</li><li>It's yours for life, on every device.</li><li>If it isn't right for you, write within 7 days for a full refund.</li></ul>
+        <p style="display:flex;gap:8px;flex-wrap:wrap">${L.some(l => l.free) ? '<button class="btn" id="sd-try">Try a free lesson</button>' : ''}<button class="chip" id="sd-buy">Unlock now</button><button class="chip" id="sd-help">I had a problem paying</button></p>`);
+      if (s.querySelector('#sd-try')) s.querySelector('#sd-try').onclick = () => { s.close(); openLesson(c.id, L.find(l => l.free).id); };
+      s.querySelector('#sd-buy').onclick = () => buy(c); s.querySelector('#sd-help').onclick = () => { s.close(); helpSheet(c); }; }, 80); }
   const deep = new URLSearchParams(location.search).get('c');   // a shared course or class link
   if (deep && /^[\w-]{2,60}$/.test(deep)) { history.replaceState(null, '', location.pathname + '#courses'); show('courses'); setTimeout(() => openCourse(deep), 50); }
 })();

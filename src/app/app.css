@@ -309,3 +309,22 @@ details.stg summary::-webkit-details-marker{display:none}details.stg summary .st
 .csign{font:italic 500 22px var(--serif);margin:21px 0 0}.csign span{display:block;font:12px var(--sans);font-style:normal;color:#5c4d40;letter-spacing:.06em}
 @media print{body.printing-cert>*:not(.certsheet){display:none!important}body.printing-cert .certsheet{position:static;background:none}body.printing-cert .sbox{box-shadow:none;max-height:none;border-radius:0}
   body.printing-cert .sbox>p,body.printing-cert .sx{display:none}body.printing-cert .cname{border:0}}
+/* ---------- round 2: funnel, gifts, reviews, dāna, help, preorders ---------- */
+.fl{display:block;margin:13px 0 0;font:600 14px var(--sans);color:var(--soft)}.fl input,.fl textarea,.fl select,.hq{display:block;width:100%;margin-top:5px;font:16px/1.4 var(--sans);padding:10px 13px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sbox .btn{margin-top:13px}.sbox ul{padding-left:1.2em}
+.pitch{border-color:var(--saffron);background:color-mix(in srgb,var(--saffron) 10%,var(--panel))}
+.pline{font:600 15px var(--sans);color:var(--maroon);margin:0}
+.proof blockquote{margin:0 0 13px;padding:0 0 0 13px;border-left:3px solid var(--saffron);font:500 19px/1.4 var(--serif)}.proof blockquote span{display:block;font:13px var(--sans);color:var(--soft);margin-top:3px}
+.faq details{border-top:1px solid var(--line);padding:8px 0}.faq summary{cursor:pointer;font-weight:600}.faq details p{margin:5px 0 0;color:var(--soft)}
+.buybar{position:sticky;bottom:0;margin:21px -21px -34px;padding:13px 21px calc(13px + var(--safe-b));background:color-mix(in srgb,var(--panel) 96%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:13px;z-index:5}
+.buybar b{display:block;font:600 22px var(--serif)}.buybar span span{font:13px var(--sans);color:var(--soft)}.buybar .btn{margin:0}
+.dana{background:color-mix(in srgb,var(--saffron) 10%,var(--panel));border-color:var(--saffron)}.dana .dq{font:italic 500 19px/1.45 var(--serif);margin:0 0 8px}
+.join{border-color:var(--sun)}.join .sx,.card>.sx{position:absolute;right:8px;top:5px;border:0;background:none;font:24px/1 var(--sans);color:var(--soft);cursor:pointer;padding:8px}.join textarea{width:100%;font:15px var(--sans);padding:8px 13px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.stars{display:flex;gap:5px;margin:8px 0}.stars button{border:0;background:none;font:30px/1 var(--sans);color:var(--line);cursor:pointer;padding:0 3px}.stars button.on{color:var(--saffron)}
+.mpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.mp{border:2px solid var(--line);background:var(--bg);border-radius:13px;padding:5px 5px 8px;text-align:left;cursor:pointer}
+.mp.on{border-color:var(--sun)}.mp img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:8px}.mp b{display:block;font:600 14px/1.25 var(--sans);margin:5px 3px 0}.mp span{display:block;font:12px var(--sans);color:var(--soft);margin:0 3px}
+.merch figure{cursor:pointer}
+.hd{margin:13px 0 0;border-top:1px solid var(--line);padding-top:8px}.hd summary,.ha summary{cursor:pointer;font-weight:600;color:var(--maroon)}
+.ha{border:1px solid var(--line);border-radius:8px;padding:8px 13px;margin:8px 0;background:var(--bg)}.ha p{margin:5px 0 0}
+.askl{display:flex;gap:8px;margin:21px 0 0}.askl input{flex:1;font:16px var(--sans);padding:10px 13px;border-radius:34px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.menus .lesson .n svg{width:20px;height:20px}
