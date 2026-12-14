@@ -5,6 +5,18 @@
 //   BREVO_API_KEY      for the "Already bought it?" email (optional)
 import COURSES from './courses.json';
 export { COURSES };
+// Courses built into the site (courses.json) plus courses imported from Gurucan, whose catalogue lives in KV ("catalog").
+// Each: {title, amount (pence, 0 = free), currency, lessons: [paid lesson ids], free: [free lesson ids]}
+export async function getCourses(env) {
+  const all = Object.assign({}, COURSES);
+  const cat = env.COURSE_CONTENT ? await env.COURSE_CONTENT.get('catalog', { type: 'json', cacheTtl: 60 }).catch(() => null) : null;
+  for (const c of (cat && cat.courses) || []) if (!all[c.id]) {
+    const ls = c.stages.flatMap(s => s.lessons), free = !c.amount;
+    all[c.id] = { title: c.title, draft: !!c.draft, amount: c.amount || 0, currency: 'gbp', lessons: ls.filter(l => !free && !l.free).map(l => l.id), free: ls.filter(l => free || l.free).map(l => l.id) };
+  }
+  return all;
+}
+export const MEDIA_RE = /^[a-z0-9-]+\.(mp3|m4a|mp4|pdf|png|jpe?g|webp|gif)$/;
 export const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));

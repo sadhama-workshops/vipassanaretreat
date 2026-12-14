@@ -1,7 +1,7 @@
 // POST /api/restore {course, email} → if that email bought the course, email a link that unlocks it on this device
-import { COURSES, json, sign, stripe } from '../_lib/util.js';
+import { getCourses, json, sign, stripe } from '../_lib/util.js';
 export async function onRequestPost({ request, env }) {
-  const { course, email } = await request.json().catch(() => ({}));
+  const { course, email } = await request.json().catch(() => ({})), COURSES = await getCourses(env);
   if (!COURSES[course] || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email || '')) return json({ ok: true });
   if (!env.STRIPE_SECRET_KEY || !env.ACCESS_SECRET || !env.BREVO_API_KEY) return json({ error: 'not configured' }, 503);
   const list = await stripe(env, 'checkout/sessions', { 'customer_details[email]': email, limit: '50', status: 'complete' }, 'GET').catch(() => ({ data: [] }));

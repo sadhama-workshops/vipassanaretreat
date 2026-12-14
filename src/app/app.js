@@ -113,7 +113,18 @@
   let COURSES = null;
   const prog = () => jget('app-progress', {});
   const access = () => jget('app-access', {});
-  async function courses() { if (!COURSES) COURSES = await (await fetch('courses.json')).json(); return COURSES; }
+  // built-in courses (courses.json) plus the ones imported from Gurucan (/api/catalog, kept for offline use); drafts only with ?drafts
+  const drafts = /[?&]drafts\b/.test(location.search) || store.get('app-drafts') === '1';
+  if (/[?&]drafts\b/.test(location.search)) store.set('app-drafts', '1');
+  async function courses() {
+    if (COURSES) return COURSES;
+    const base = await (await fetch('courses.json')).json();
+    let more = jget('app-catalog', []);
+    try { const r = await fetch('/api/catalog'); if (r.ok) { more = await r.json(); store.set('app-catalog', JSON.stringify(more)); } } catch (e) {}
+    COURSES = base.concat(more.filter(c => !base.some(b => b.id === c.id) && (!c.draft || drafts))
+      .map(c => Object.assign({}, c, { stages: c.stages.map(s => Object.assign({}, s, { lessons: s.lessons.filter(l => !l.hidden) })).filter(s => s.lessons.length) })));
+    return COURSES;
+  }
   const allLessons = c => c.stages.flatMap(s => s.lessons);
   const pct = c => { const p = prog()[c.id] || {}, L = allLessons(c); return L.length ? Math.round(L.filter(l => p[l.id]).length * 100 / L.length) : 0; };
   const OTHER = [
@@ -126,7 +137,7 @@
   async function renderCourses() {
     const cs = await courses(), el = $('v-courses');
     el.innerHTML = `<div class="pad"><h1 class="sec-t">Courses</h1><p class="sec-p">Learn step by step, at your own pace. Your progress stays on this device.</p>
-      ${cs.map(c => `<button class="course" data-c="${c.id}"><div class="cover" style="${c.cover ? `background:${c.cover};color:${c.ink || '#6b1f24'}` : ''}">${ICON[c.icon] || ICON.lotus}<span class="tag">${c.price ? (access()[c.id] ? 'Yours' : c.price) : 'Free'}</span></div>
+      ${cs.map(c => `<button class="course" data-c="${c.id}"><div class="cover" style="${c.coverFile ? `background:#6b1f24 url('/api/media?course=${c.id}&file=${c.coverFile}') center/cover` : c.cover ? `background:${c.cover};color:${c.ink || '#6b1f24'}` : ''}">${c.coverFile ? '' : ICON[c.icon] || ICON.lotus}<span class="tag">${c.draft ? 'Draft' : c.price ? (access()[c.id] ? 'Yours' : c.price) : 'Free'}</span></div>
         <div class="meta"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span>${pct(c) ? `<div class="bar"><i style="width:${pct(c)}%"></i></div>` : ''}</div></button>`).join('')}
       <h2 class="sec-t" style="font-size:22px;margin-top:21px">Read and reflect</h2><p class="sec-p">Short articles from Dmitry's teaching.</p>
       <div class="card" id="arts"></div>
@@ -147,8 +158,8 @@
     const c = (await courses()).find(x => x.id === id), p = prog()[id] || {}, own = !c.price || access()[id];
     const el = $('v-courses');
     el.innerHTML = `<div class="pad"><button class="back" id="back">← All courses</button>
-      <h1 class="sec-t">${esc(c.title)}</h1><p class="sec-p">${esc(c.desc)}</p>
-      ${c.price && !own ? `<div class="card unlock"><h2>Unlock the full course</h2><p style="margin:0 0 13px">${esc(c.pitch)}</p>
+      ${c.coverFile ? `<img class="chero" src="/api/media?course=${c.id}&file=${c.coverFile}" alt="">` : ''}<h1 class="sec-t">${esc(c.title)}</h1>${c.descHtml ? `<div class="sec-p ltext">${c.descHtml}</div>` : `<p class="sec-p">${esc(c.desc)}</p>`}
+      ${c.price && !own && !c.draft ? `<div class="card unlock"><h2>Unlock the full course</h2><p style="margin:0 0 13px">${esc(c.pitch)}</p>
         <button class="btn" id="buy">Unlock for ${c.price}</button> <button class="back" id="restore" style="margin-left:8px">Already bought it?</button>
         <p class="small" style="margin:13px 0 0">${esc(c.guarantee || '')}</p></div>` : ''}
       ${c.stages.map(s => `<p class="stage">${esc(s.title)}</p>${s.lessons.map((l, i) => {
@@ -173,23 +184,32 @@
     }
     store.set('app-lastlesson', JSON.stringify({ course: cid, lesson: lid, title: l.title, courseTitle: c.title }));
     const el = $('v-courses'), done = (prog()[cid] || {})[lid];
-    const msrc = a => a.src + (a.src.startsWith('/api/media') && access()[cid] ? '&key=' + encodeURIComponent(access()[cid]) : '');
-    const aud = a => `<p class="small" style="margin:13px 0 0"><b>${esc(a.label)}</b>${a.dur ? ' · ' + a.dur : ''}</p><audio controls preload="none" src="${esc(msrc(a))}" data-title="${esc(l.title)}"></audio>`;
+    const aud = a => `${a.label ? `<p class="small" style="margin:13px 0 0"><b>${esc(a.label)}</b>${a.dur ? ' · ' + a.dur : ''}</p>` : ''}<audio controls preload="none" src="${esc(a.src)}" data-title="${esc(l.title)}"></audio>`;
     const vid = b => `<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.yt)}?rel=0&modestbranding=1" title="${esc(l.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-    if (body.blocks) body = Object.assign({}, body, { video: '', audio: [], text: '', html: body.blocks.map(b => b.t === 'video' ? vid(b) : b.t === 'audio' ? aud(b) : `<div class="ltext">${b.html || ''}</div>`).join('') });
+    const head = b => (b.title ? `<h3 class="bt">${esc(b.title)}</h3>` : '') + (b.desc ? `<p class="small">${esc(b.desc)}</p>` : '');
+    const quiz = (b, n) => `<div class="quiz card" data-quiz="${n}"><p><b>${esc(b.q)}</b></p>${b.imgSrc ? `<img src="${esc(b.imgSrc)}" alt="">` : ''}${b.answers.map((a, i) => `<button class="qa" data-ok="${a.ok ? 1 : 0}">${esc(a.v)}</button>`).join('')}<p class="small qr" hidden></p></div>`;
+    const BLOCK = { video: vid, audio: aud, html: b => `<div class="ltext">${b.html || ''}</div>`,
+      mp4: b => head(b) + `<video class="vid" controls preload="metadata" playsinline src="${esc(b.src)}"></video>`,
+      img: b => `<img class="limg" src="${esc(b.src)}" alt="${esc(b.alt || '')}">`,
+      file: b => `<p><a class="chip" style="display:inline-block;padding:10px 18px" href="${esc(b.src)}" target="_blank" rel="noopener">Download ${esc(b.label || 'file')}</a></p>`,
+      link: b => `<p><a class="chip" style="display:inline-block;padding:10px 18px" href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.text || 'Open')}</a></p>`, quiz };
+    if (body.blocks) body = Object.assign({}, body, { video: '', audio: [], text: '', html: body.blocks.map((b, n) => (BLOCK[b.t] || (() => ''))(b, n)).join('') });
     const media = (body.video ? `<iframe class="vid" src="${esc(body.video)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>` : '')
       + (body.audio || []).map(aud).join('') + (body.html || '');
-    el.innerHTML = `<div class="pad lv"><button class="back" id="back">← ${esc(c.title)}</button>
+    const akey = access()[cid] ? '&amp;key=' + encodeURIComponent(access()[cid]) : '';
+    el.innerHTML = (`<div class="pad lv"><button class="back" id="back">← ${esc(c.title)}</button>
       <p class="kind">${esc(l.kind || '')}${l.from ? ' · from ' + esc(l.from) : ''}</p><h1>${esc(l.title)}</h1>${media}
       <div style="font-size:18px">${(body.text || '').split(/\n\n+/).map(p => `<p>${p}</p>`).join('')}</div>
       ${l.timer ? `<p><a class="chip" style="display:inline-block;padding:10px 18px" data-go="meditate" data-src="../timer.html?guided=${l.timer}&intro=0">Sit with this meditation in the timer</a></p>` : ''}
       <p style="display:flex;gap:13px;flex-wrap:wrap;margin-top:21px"><button class="btn ${done ? 'ghost' : ''}" id="done">${done ? '✓ Completed' : 'Mark as complete'}</button>
-      ${L[i + 1] ? `<button class="btn ghost" id="next">Next: ${esc(L[i + 1].title)}</button>` : ''}</p></div>`;
+      ${L[i + 1] ? `<button class="btn ghost" id="next">Next: ${esc(L[i + 1].title)}</button>` : ''}</p></div>`).replace(/(\/api\/media\?[^"']*?)(?=["'])/g, m => m + (akey && !/key=/.test(m) ? akey : ''));
+    el.querySelectorAll('[data-quiz] .qa').forEach(q => q.onclick = () => { const box = q.closest('[data-quiz]'), ok = q.dataset.ok === '1';
+      q.classList.add(ok ? 'right' : 'wrong'); const r = box.querySelector('.qr'); r.hidden = false; r.textContent = ok ? 'Yes, that is right.' : 'Not quite. Have another look.'; });
     $('back').onclick = () => openCourse(cid);
     $('done').onclick = () => { const p = prog(); p[cid] = p[cid] || {}; p[cid][lid] = !p[cid][lid]; store.set('app-progress', JSON.stringify(p)); if (p[cid][lid]) toast('Sādhu! Lesson complete.'); openLesson(cid, lid); };
     if ($('next')) $('next').onclick = () => openLesson(cid, L[i + 1].id);
     el.querySelectorAll('audio').forEach(a => {   // remember where you stopped; mark complete when it ends
-      const k = `app-pos-${cid}-${lid}-${a.src.split('/').pop().split('&key=')[0]}`;
+      const k = `app-pos-${cid}-${lid}-${a.src.split('/').pop().split('&key=')[0]}`;   // without the unlock key
       a.addEventListener('play', () => { const t = +store.get(k); if (t > 5 && a.currentTime < 1) try { a.currentTime = t; } catch (e) {}
         if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: l.title, artist: 'Dmitry Glazkov · Sadhama', album: c.title, artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {} });
       let t0 = 0; a.addEventListener('timeupdate', () => { if (Date.now() - t0 > 4000) { t0 = Date.now(); store.set(k, a.currentTime); } });

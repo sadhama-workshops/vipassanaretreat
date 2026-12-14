@@ -104,6 +104,27 @@ def verses(lib):
             if 3 <= len(lines) <= 8 and good and not bad: out.append({'t': t, 'ch': ch, 'id': sid})
     return out
 
+IMPORT_PAGE = r"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Course import · Sadhama</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:34px auto;padding:0 21px;color:#2a1d16;background:#efe7d6}
+input,button{font:inherit;padding:8px 13px;border-radius:8px;border:1px solid #b9a98f}button{background:#6b1f24;color:#fff;border:0;cursor:pointer}button:disabled{opacity:.5}
+pre{white-space:pre-wrap;background:#fff8ec;padding:13px;border-radius:8px;font-size:13px}label{display:block;margin:5px 0}</style></head><body>
+<h1>Course import</h1><p>Moves the courses staged from Gurucan into the app: lessons into KV, then audio, videos, pictures and PDFs into R2.
+Paste the ADMIN_KEY from Cloudflare (it stays in this tab only).</p>
+<p><input id="k" type="password" placeholder="ADMIN_KEY" autocomplete="off" style="width:60%"> <button id="check">1. Check what is staged</button></p>
+<div id="list"></div><p><button id="apply" disabled>2. Import the ticked courses</button></p><pre id="out"></pre>
+<script>const $=i=>document.getElementById(i),out=$('out'),log=t=>{out.textContent+=t+'\n';out.scrollIntoView({block:'end'})};$('k').value=sessionStorage.getItem('ak')||'';
+const H=()=>{sessionStorage.setItem('ak',$('k').value);return{'X-Admin-Key':$('k').value,'Content-Type':'application/json'}};
+const post=async b=>{for(let t=0;t<3;t++){try{const r=await fetch('/api/admin/apply',{method:'POST',headers:H(),body:JSON.stringify(b)});const j=await r.json();if(r.ok)return j;log('  … '+(j.error||r.status)+(t<2?', trying again':''))}catch(e){log('  … '+e.message)}}return null};
+$('check').onclick=async()=>{out.textContent='';const r=await fetch('/api/admin/apply',{headers:H()});const j=await r.json();
+ if(!r.ok){log('Error: '+(j.error||r.status));return}log('Storage connected: '+JSON.stringify(j.bindings));
+ $('list').innerHTML=j.staged.map(c=>`<label><input type="checkbox" checked value="${c.id}"> <b>${c.title}</b> · ${c.price} · ${c.lessons} lessons · ${c.files} files</label>`).join('')||'<p>Nothing staged.</p>';
+ j.staged.forEach(c=>{log(c.title+' ('+c.id+')');c.sample.forEach(x=>log('  '+x))});$('apply').disabled=!j.staged.length};
+$('apply').onclick=async()=>{$('apply').disabled=true;let fail=0;
+ for(const cb of document.querySelectorAll('#list input:checked')){const c=cb.value;log('\n'+c+': writing lessons…');const j=await post({course:c});if(!j){fail++;continue}
+  log('  '+j.lessons+' lessons written. Copying '+j.files.length+' files…');
+  for(const f of j.files){const x=await post(Object.assign({course:c},f));if(x)log('  ✓ '+f.file+' '+(x.size/1048576).toFixed(1)+' MB'+(x.skipped?' (already there)':''));else{fail++;log('  ✗ '+f.file+' FAILED')}}}
+ log('\nDone'+(fail?', with '+fail+' failures: press 2 again to retry them (finished files are skipped).':'.'));$('apply').disabled=false};</script></body></html>"""
+
 def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     A = OUT / 'app'; A.mkdir(exist_ok=True)
     for f in SRC.iterdir():
@@ -173,22 +194,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <script>window.APP_ICONS={json.dumps({k: I[k] for k in ('lotus', 'stupa', 'leaf', 'kolovrat', 'sun', 'wheel', 'solar', 'knot', 'emblem', 'b_thunder')})};</script><script src="../assets/notes.js?v={v}"></script><script src="../assets/tips.js?v={v}"></script><script src="app.js?v={v}"></script></body></html>'''
     (A / 'index.html').write_text(page)
     # admin only: check and apply a course import staged from the Gurucan admin (see functions/api/admin/)
-    (A / 'course-import.html').write_text('''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Course import · Sadhama</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:34px auto;padding:0 21px;color:#2a1d16;background:#efe7d6}
-input,button{font:inherit;padding:8px 13px;border-radius:8px;border:1px solid #b9a98f}button{background:#6b1f24;color:#fff;border:0;cursor:pointer}pre{white-space:pre-wrap;background:#fff8ec;padding:13px;border-radius:8px;font-size:13px}</style></head><body>
-<h1>Course import</h1><p>Moves a course staged from Gurucan into the app. Paste the ADMIN_KEY from Cloudflare (it stays in this tab only).</p>
-<p><input id="k" type="password" placeholder="ADMIN_KEY" autocomplete="off" style="width:60%"> <select id="c"><option>complete-guide</option></select></p>
-<p><button id="check">1. Check what is staged</button> <button id="apply" disabled>2. Import lessons and audio</button></p><pre id="out"></pre>
-<script>const $=i=>document.getElementById(i),out=$('out'),log=t=>{out.textContent+=t+'\\n'};$('k').value=sessionStorage.getItem('ak')||'';
-const H=()=>{sessionStorage.setItem('ak',$('k').value);return{'X-Admin-Key':$('k').value,'Content-Type':'application/json'}};
-$('check').onclick=async()=>{out.textContent='';const r=await fetch('/api/admin/apply?course='+$('c').value,{headers:H()});const j=await r.json();
- if(!r.ok){log('Error: '+(j.error||r.status));return}log('Staged '+new Date(j.at).toLocaleString('en-GB')+' · '+j.lessons.length+' lessons · bindings '+JSON.stringify(j.bindings));
- j.lessons.forEach(l=>log(l.id+': '+l.blocks.join(', ')));$('apply').disabled=false};
-$('apply').onclick=async()=>{$('apply').disabled=true;const c=$('c').value;let r=await fetch('/api/admin/apply',{method:'POST',headers:H(),body:JSON.stringify({course:c})});let j=await r.json();
- if(!r.ok){log('Error: '+(j.error||r.status));return}log('\\nWrote '+j.lessons+' lessons. Copying '+j.files.length+' audio files…');
- for(const f of j.files){for(let t=0;t<3;t++){r=await fetch('/api/admin/apply',{method:'POST',headers:H(),body:JSON.stringify(Object.assign({course:c},f))});const x=await r.json().catch(()=>({}));
-  if(r.ok){log('✓ '+f.file+' '+(x.size/1048576).toFixed(1)+' MB'+(x.skipped?' (already there)':''));break}log('… '+f.file+': '+(x.error||r.status)+(t<2?', trying again':' — FAILED'))}}
- log('\\nDone.')};</script></body></html>''')
+    (A / 'course-import.html').write_text(IMPORT_PAGE)
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
     sw = '''const C='sadhama-v16',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});

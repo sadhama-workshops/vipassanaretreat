@@ -1,12 +1,14 @@
 // GET /api/media?course=…&lesson=…&file=…[&key=<unlock key>] → a lesson's audio from the private R2 bucket (COURSE_MEDIA),
 // with Range support so players can seek. Free lessons need no key; paid ones need the course's unlock key
 // (sent as ?key=, because an <audio> element cannot send an Authorization header).
-import { COURSES, json, verify } from '../_lib/util.js';
+import { getCourses, json, verify, MEDIA_RE } from '../_lib/util.js';
 export async function onRequestGet({ request, env }) {
-  const q = new URL(request.url).searchParams, cid = q.get('course'), lid = q.get('lesson'), file = q.get('file') || '', c = COURSES[cid];
+  const q = new URL(request.url).searchParams, cid = q.get('course'), lid = q.get('lesson'), file = q.get('file') || '', c = (await getCourses(env))[cid];
   if (!c || !env.COURSE_MEDIA) return json({ error: 'not found' }, 404);
-  if (!/^[a-z0-9-]+\.(mp3|m4a|mp4|pdf)$/.test(file) || !file.startsWith(lid + '-')) return json({ error: 'not found' }, 404);
-  const free = (c.free || []).includes(lid);
+  if (!MEDIA_RE.test(file)) return json({ error: 'not found' }, 404);
+  const cover = file.startsWith('cover.');      // course covers are public
+  if (!cover && !file.startsWith(lid + '-')) return json({ error: 'not found' }, 404);
+  const free = cover || (c.free || []).includes(lid);
   if (!free) {
     if (!c.lessons.includes(lid)) return json({ error: 'not found' }, 404);
     const k = await verify(env, q.get('key'));
