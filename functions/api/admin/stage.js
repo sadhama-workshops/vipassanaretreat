@@ -16,7 +16,10 @@ export async function onRequestPost({ request, env }) {
   if (!built && !d.meta) return cors(json({ error: 'a new course needs meta' }, 400));
   if (Object.keys(d.lessons).some(id => !known.has(id))) return cors(json({ error: 'unknown lesson' }, 400));
   await env.COURSE_CONTENT.put(`staging/${d.course}`, JSON.stringify({ at: Date.now(), meta: built ? null : d.meta, lessons: d.lessons }));
-  const list = new Set((await env.COURSE_CONTENT.get('staging-list', 'json')) || []); list.add(d.course);
-  await env.COURSE_CONTENT.put('staging-list', JSON.stringify([...list]));
+  // KV takes one write a second per key: retry the shared list instead of failing (a failure would also lose the CORS headers)
+  for (let t = 0; t < 4; t++) {
+    try { const list = new Set((await env.COURSE_CONTENT.get('staging-list', 'json')) || []); list.add(d.course); await env.COURSE_CONTENT.put('staging-list', JSON.stringify([...list])); break; }
+    catch (e) { if (t === 3) return cors(json({ error: 'busy, try again' }, 503)); await new Promise(r => setTimeout(r, 1200)); }
+  }
   return cors(json({ ok: true, lessons: Object.keys(d.lessons).length }));
 }
