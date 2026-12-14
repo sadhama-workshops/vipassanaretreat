@@ -10,6 +10,11 @@
 
   let CAT = [], book = null, toc = [], chunk = null;
   let blocks = [], segs = [], si = 0, playing = false, paused = false;
+  // Recorded chapters: George's voice made in advance (tools/build_library_audio.py), so it starts at once and jumps anywhere.
+  // REC lists what is recorded; rec holds the current chapter's timings {dur, start[], end[], url} (one entry per spoken block).
+  const GEORGE = 'n:kokoro-bm_george';
+  let REC = {}, rec = null, recWanted = null;
+  const isRec = () => !!rec && voiceSel.value === GEORGE;
 
   // ---------- font size ----------
   let fs = parseInt(store.get('rv-fs') || '20', 10);
@@ -41,7 +46,7 @@
   const canNatural = typeof WebAssembly === 'object' && 'Worker' in window && 'caches' in window && !!audio;
   const tts = 'speechSynthesis' in window ? window.speechSynthesis : null;
   let interim = false, kokHave = null;   // interim: this phone's voice reads while George downloads
-  const isNat = () => voiceSel.value.startsWith('n:') && !interim;
+  const isNat = () => voiceSel.value.startsWith('n:') && (!interim || isRec());
 
   const ACC = {'en-GB':'British','en-US':'American','en-AU':'Australian','en-IE':'Irish','en-IN':'Indian','en-ZA':'South African','en-NZ':'New Zealand','en-CA':'Canadian'};
   const quality = v => { const n = v.name; let q = 0;
@@ -54,10 +59,12 @@
   const devLabel = v => v.name.replace(/^(Microsoft|Google|Apple)\s+/i, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/ - English.*$/i, '').replace(/Online|Natural/gi, '').trim() + ` (${ACC[v.lang.replace('_', '-')] || v.lang})`;
 
   const fillVoices = () => {
-    const saved = store.get('rv-voice3') || (canNatural ? (store.get('rv-kok-slow') ? 'n:en_GB-alan-medium' : 'n:kokoro-bm_george') : '');
+    const saved = store.get('rv-voice3') || (rec ? GEORGE : canNatural ? (store.get('rv-kok-slow') ? 'n:en_GB-alan-medium' : GEORGE) : '');
     let h = '';
+    const label = (id, nm, acc, d) => rec && id === 'kokoro-bm_george' ? 'George · recorded, instant' : `${nm} · ${acc}, ${d}`;
     if (canNatural) h += '<optgroup label="Natural voices · work with the screen off">' +
-      NATURAL.map(([id, nm, acc, d]) => `<option value="n:${id}">${nm} · ${acc}, ${d}</option>`).join('') + '</optgroup>';
+      NATURAL.map(([id, nm, acc, d]) => `<option value="n:${id}">${label(id, nm, acc, d)}</option>`).join('') + '</optgroup>';
+    else if (rec) h += `<optgroup label="Recorded · works with the screen off"><option value="${GEORGE}">George · recorded, instant</option></optgroup>`;
     const dv = devVoices();
     if (dv.length) h += '<optgroup label="This device’s voices · instant, no download">' + dv.map(v => `<option value="d:${esc(v.name)}">${esc(devLabel(v))}</option>`).join('') + '</optgroup>';
     if (!h) { voiceSel.innerHTML = '<option value="d:">Default voice</option>'; return; }
@@ -67,13 +74,15 @@
   };
   const showNote = () => {
     if (!note) return;
-    note.innerHTML = isNat()
+    note.innerHTML = isRec()
+      ? "George's recording of this chapter plays straight away, with nothing to download, sounds the same on every phone and carries on with the screen off. Tap any paragraph to jump there. Prefer another voice? Choose it under Voice and this phone reads aloud instead."
+      : isNat()
       ? 'Natural voices download once and then live in this browser. George, Lewis, Daniel and Emma are the most lifelike (about 90 MB, best on newer phones); the others are lighter (about 60 MB). Listening carries on with the screen off, and the lock screen gives you play, pause, next and previous. Your place is remembered.'
       : 'Device voices start instantly, but on most phones they stop when the screen turns off. Choose a natural voice to listen with the screen off.';
   };
   fillVoices();
   if (tts) { tts.onvoiceschanged = fillVoices; setTimeout(fillVoices, 800); }
-  voiceSel.onchange = () => { store.set('rv-voice3', voiceSel.value); interim = false; askHave().then(h => { if (!h) { startGeorgeDownload(); } }); showNote(); if (playing) restartHere(); };
+  voiceSel.onchange = () => { store.set('rv-voice3', voiceSel.value); interim = false; if (!isRec()) askHave().then(h => { if (!h) { startGeorgeDownload(); } }); showNote(); if (playing) restartHere(); else progress(); };
 
   // ---------- natural engine (worker) ----------
   let dl = null, lastProgress = 0;
@@ -111,7 +120,7 @@
   const askHave = () => { if (!voiceSel.value.startsWith('n:kokoro-')) return Promise.resolve(true);
     return ask({type: 'have'}).then(m => (kokHave = !!m.have)).catch(() => (kokHave = false)); };
   const startGeorgeDownload = () => { getWorker('k').postMessage({type: 'download', id: 0}); };
-  setTimeout(() => askHave().then(h => { if (!h) { getWorker('k').postMessage({type: 'have', id: -1}); } }), 300);
+  const checkGeorge = () => { if (canNatural && !isRec()) askHave().then(h => { if (!h) { getWorker('k').postMessage({type: 'have', id: -1}); } }); };
   window.addEventListener('online', () => { if (workers.k) workers.k.postMessage({type: 'resume'}); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && workers.k) workers.k.postMessage({type: 'resume'}); });
   const voiceName = () => { const o = voiceSel.selectedOptions[0]; return o ? o.textContent.split(' · ')[0] : 'the voice'; };
@@ -238,6 +247,12 @@
     blocks = [...text.querySelectorAll('h1, h2, p, li:not(.division):not(.subdivision)')].filter(el => el.textContent.trim() && !el.closest('header ul') && !el.parentElement.closest('p, li'));
     blocks.forEach((el, i) => el.dataset.i = i);
     buildSegs();
+    rec = null; const rm = (REC[book.slug] || {})[id];
+    if (rm) { try { const t = await (await fetch(`library/${book.slug}/${id}.audio.json?h=${rm.h}`)).json();
+      if (t && t.url && t.start && t.start.length === blocks.length) rec = t; else console.warn('recording does not match this text; reading on the device'); } catch (e) {} }
+    if (rec && store.get('rv-kok-slow')) {   // George was too slow on this phone before; the recording needs no work from it
+      store.set('rv-kok-slow', ''); if (!store.get('rv-voice3') || store.get('rv-voice3') === 'n:en_GB-alan-medium') store.set('rv-voice3', GEORGE); }
+    fillVoices(); showNote();
     const saved = blockIdx ?? (jget('rv-blk') || {})[`${book.slug}/${id}`];
     const lp = jget('rv-last');
     si = 0;
@@ -246,7 +261,7 @@
       if (blockIdx == null && lp && lp.slug === book.slug && lp.chunk === id && lp.n === segs.length && segs[lp.s] && segs[lp.s].b === saved) si = lp.s;
       mark(false); blocks[segs[si].b]?.scrollIntoView({block: 'center'}); }
     else window.scrollTo({top: 0});
-    setStatus(chunk.suttas.length === 1 ? "One text in this chapter" : `${chunk.suttas.length} texts in this chapter`);
+    setStatus((chunk.suttas.length === 1 ? "One text in this chapter" : `${chunk.suttas.length} texts in this chapter`) + (rec ? ` · recorded, ${fmtDur(rec.dur)}` : ''));
     setTimeout(markNoted, 0);
   }
 
@@ -288,6 +303,41 @@
   };
 
   // ---------- playback ----------
+  const fmtDur = sec => { const m = Math.max(1, Math.round(sec / 60)); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+  // ---- recorded chapters ----
+  const recBlockAt = t => { const st = rec.start; let lo = 0, hi = st.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (st[mid] <= t + 0.05) lo = mid; else hi = mid - 1; } return lo; };
+  // the sleep timer is built into the address (a media fragment), so the player itself stops in time even if the phone freezes the page
+  const recSrc = () => { const u = new URL(rec.url, location.href).href; if (!sleep || !sleep.at) return u;
+    const from = recWanted != null ? recWanted : audio.currentTime || 0; return `${u}#t=${from.toFixed(2)},${(from + sleepLeft() * rate()).toFixed(2)}`; };
+  function recSeek(t) {
+    t = Math.max(0, Math.min(t, rec.dur - 0.05));
+    if (audio.readyState >= 1 && audio.dataset.kind === 'rec') { try { audio.currentTime = t; recWanted = null; } catch (e) { recWanted = t; } } else recWanted = t;
+  }
+  // seek: start from the current paragraph; force: load the address again (the sleep timer or speed changed)
+  function recPlay(seek = true, force = false) {
+    interim = false; if (tts) tts.cancel(); token++;
+    if (seek && segs[si]) recWanted = rec.start[segs[si].b];
+    const base = new URL(rec.url, location.href).href, cur = audio.src || '', same = audio.dataset.kind === 'rec' && cur.split('#')[0] === base;
+    if (force || !same || cur.includes('#') !== !!(sleep && sleep.at) || audio.ended) {
+      if (recWanted == null && same) recWanted = audio.currentTime;
+      switching = Date.now(); audio.loop = false; audio.dataset.kind = 'rec'; audio.src = recSrc(); }
+    else if (recWanted != null) recSeek(recWanted);
+    try { audio.preservesPitch = true; } catch (e) {}
+    audio.defaultPlaybackRate = rate(); audio.playbackRate = rate(); audio.volume = sleepVol();
+    mark(); savePos(); updateMedia();
+    audio.play().then(() => { if (isRec()) setStatus('Read by George · tap any paragraph to jump there'); },
+      e => { if (e && e.name === 'AbortError') return; if (playing && isRec()) { paused = true; setUI(); setStatus('Tap ▶ to carry on listening'); } });
+  }
+  // back/forward one paragraph (in a recording: back goes to the start of this paragraph first, like a podcast app)
+  function stepPara(d) {
+    if (!isRec() || !playing || audio.dataset.kind !== 'rec') { jumpToSeg(si + d); return; }
+    const t = recWanted != null ? recWanted : audio.currentTime, b = recBlockAt(t);
+    const nb = Math.max(0, Math.min(blocks.length - 1, d < 0 && t - rec.start[b] > 2.5 ? b : b + d));
+    const i = segs.findIndex(s => s.b >= nb); if (i >= 0) jumpToSeg(i);
+  }
+  const posState = () => { if (!isRec() || !('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+    try { navigator.mediaSession.setPositionState({duration: rec.dur, playbackRate: audio.playbackRate || 1, position: Math.min(rec.dur, recWanted != null ? recWanted : audio.currentTime || 0)}); } catch (e) {} };
   const mark = (scroll = true) => {
     text.querySelectorAll('.reading').forEach(x => x.classList.remove('reading'));
     const el = segs[si] && blocks[segs[si].b];
@@ -313,7 +363,9 @@
       navigator.mediaSession.metadata = new MediaMetadata({ title: title || book.title, artist: `${book.title} · ${chunk.label}`, album: 'Vipassana Retreat UK · Dhamma library',
         artwork: [{src: 'assets/cover-library.jpg', sizes: '512x512', type: 'image/jpeg'}] });
       navigator.mediaSession.playbackState = playing && !paused ? 'playing' : 'paused';
+      navigator.mediaSession.setActionHandler('seekto', isRec() ? d => { recSeek(d.seekTime); if (paused) resume(); } : null);
     } catch (e) {}
+    posState();
   }
 
   let switching = 0, underruns = 0, startSi = 0, lastProg = 0;
@@ -377,6 +429,24 @@
     audio.addEventListener('play', () => { if (playing && isNat() && paused) { paused = false; setUI(); } });
   }
 
+  if (audio) {
+    audio.addEventListener('loadedmetadata', () => { if (audio.dataset.kind !== 'rec') return; audio.playbackRate = rate();
+      if (recWanted != null) { try { audio.currentTime = recWanted; } catch (e) {} recWanted = null; } });
+    audio.addEventListener('timeupdate', () => {
+      if (audio.dataset.kind !== 'rec' || !isRec() || !playing || recWanted != null || audio.seeking) return;
+      const b = recBlockAt(audio.currentTime);
+      if (!segs[si] || b !== segs[si].b) { const i = segs.findIndex(s => s.b === b); if (i >= 0) { si = i; if (!document.hidden) mark(); savePos(); updateMedia(); } }
+      if (Date.now() - lastProg > 1000) { lastProg = Date.now(); try { progress(); posState(); } catch (e) {} }
+    });
+    audio.addEventListener('ended', () => { if (audio.dataset.kind !== 'rec' || !playing || paused || !isRec()) return; si = segs.length; nextChapter(); });
+    audio.addEventListener('pause', () => { if (Date.now() - switching < 800 || audio.dataset.kind !== 'rec' || !isRec()) return;
+      if (playing && !audio.ended && !paused) { paused = true; token++; savePos(); wake(false); setUI();
+        if (sleep && sleep.at && sleepLeft() <= 5) { audio.volume = 1; setSleep(null); setStatus('Sleep timer: paused. Your place is saved.'); } } });
+    audio.addEventListener('error', () => { if (audio.dataset.kind !== 'rec' || !rec) return;
+      console.warn('recording could not load'); const was = playing && !paused; rec = null; fillVoices(); showNote();
+      setStatus('The recording could not load, so this phone is reading instead.'); if (was) restartHere(); });
+  }
+
   function fallbackToDevice(err) {
     console.warn('natural voice failed', err);
     if (isKok()) { stop(true); voiceSel.value = 'n:en_GB-alan-medium'; showNote(); setStatus('George could not load on this device, so Alan is reading instead.'); start(); return; }
@@ -414,11 +484,13 @@
   }
   const chapterToast = t => { setStatus(t); const el = $('toast'); if (!el) return; el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 5000); };
 
-  function run() { if (isNat()) playNatural(token); else speakDevice(token); setUI(); }
+  function run() { if (isRec()) recPlay(true); else if (isNat()) playNatural(token); else speakDevice(token); setUI(); }
 
   function start() {
     if (!segs.length) return;
     hideChip();
+    if (sleep && sleep.at && sleepLeft() <= 0) setSleep(null);
+    if (isRec()) { playing = true; paused = false; startSi = si; wake(true); recPlay(true); showMini(true); setUI(); return; }
     if (voiceSel.value.startsWith('n:kokoro-') && kokHave === false && !interim) {
       startGeorgeDownload();
       if (devVoices().length) interim = true;        // read now with this phone's voice; George takes over when ready
@@ -435,7 +507,9 @@
   }
   function resume() {
     if (!playing) { start(); return; } if (!paused) return; paused = false; token++; underruns = 0; startSi = si; wake(true);
-    if (isNat()) { if (audio.dataset.kind === 'speech' && audio.src && !audio.ended && batch) audio.play().catch(() => {}); else { holdSession(); playNatural(token); } }
+    if (sleep && sleep.at && sleepLeft() <= 0) setSleep(null);
+    if (isRec()) recPlay(false);
+    else if (isNat()) { if (audio.dataset.kind === 'speech' && audio.src && !audio.ended && batch) audio.play().catch(() => {}); else { holdSession(); playNatural(token); } }
     else if (tts) { if (tts.paused) tts.resume(); else { tts.cancel(); token++; speakDevice(token); } }
     setUI(); setStatus('Reading aloud · tap any paragraph to jump there');
   }
@@ -448,7 +522,7 @@
     setUI(); if (!silent) { showMini(false); setStatus('Stopped · your place is saved'); }
     try { navigator.mediaSession.playbackState = 'none'; } catch (e) {}
   }
-  function restartHere() { newEpoch(); token++; startSi = si; if (tts) tts.cancel(); if (audio) { switching = Date.now(); audio.pause(); } paused = false; if (isNat() && playing) holdSession(); run(); }
+  function restartHere() { if (isRec()) { paused = false; if (playing) recPlay(true); return; } newEpoch(); token++; startSi = si; if (tts) tts.cancel(); if (audio) { switching = Date.now(); audio.pause(); } paused = false; if (isNat() && playing) holdSession(); run(); }
   function jumpToSeg(i) { si = Math.max(0, Math.min(segs.length - 1, i)); if (playing) restartHere(); else { mark(); savePos(); } }
   function jumpToBlock(b) { const i = segs.findIndex(s => s.b >= b); if (i >= 0) jumpToSeg(i); }
 
@@ -458,7 +532,7 @@
     const i = segs.findIndex((s, k) => k > si && sectionOf(blocks[s.b]) !== cur);
     if (cur && i >= 0) jumpToSeg(i);
     else if (!cur && si + 1 < segs.length) jumpToSeg(si + 1);
-    else { if (playing) { token++; if (audio) audio.pause(); if (tts) tts.cancel(); nextChapter(); } }
+    else { if (playing) { token++; switching = Date.now(); if (audio) audio.pause(); if (tts) tts.cancel(); nextChapter(); } }
   }
   function prevText() {
     const cur = sectionOf(blocks[segs[si]?.b]);
@@ -496,7 +570,9 @@
   };
   playBtn.onclick = () => { hideResume(); if (playing && !paused) pause(); else if (playing) resume(); else start(); };
   stopBtn.onclick = () => stop();
-  rateSel.onchange = () => { store.set('rv-rate', rateSel.value); if (playing) restartHere(); };
+  rateSel.onchange = () => { store.set('rv-rate', rateSel.value);
+    if (isRec()) { audio.defaultPlaybackRate = rate(); audio.playbackRate = rate(); progress(); if (sleep && sleep.at && playing && !paused) recPlay(false, true); return; }
+    if (playing) restartHere(); };
   if (store.get('rv-rate')) rateSel.value = store.get('rv-rate');
   // tap a paragraph: while listening it jumps there; otherwise a "Read from here" button appears. Double-tap starts straight away.
   const chip = $('fromhere'); let chipFor = -1;
@@ -520,7 +596,12 @@
   if (sample) sample.onclick = async () => {
     const line = 'Just as the ocean has one taste, the taste of salt, so this teaching has one taste, the taste of freedom.';
     if (playing) stop(true);
-    if (isNat()) {
+    if (isRec()) {   // a few seconds of the recording, from this paragraph
+      const t = rec.start[(segs[si] || {b: 0}).b] || 0; audio.loop = false; audio.dataset.kind = 'sample'; audio.src = rec.url;
+      audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = t; } catch (e) {} }, {once: true});
+      audio.playbackRate = rate(); audio.play().catch(() => {}); clearTimeout(sample._t);
+      sample._t = setTimeout(() => { if (audio.dataset.kind === 'sample') audio.pause(); }, 9000);
+    } else if (isNat()) {
       sample.disabled = true; const old = status.textContent;
       try { audio.loop = false; audio.dataset.kind = 'sample'; audio.src = silentUrl; audio.play().catch(() => {});
         const url = wavUrl(await ask({type: 'speak', ...vmsg(), text: line, rate: rate()}));
@@ -539,8 +620,8 @@
     $('mini-next').onclick = () => nextText();
     $('mini-stop').onclick = () => stop();
     const back = $('mini-back'), fwd = $('mini-fwd');
-    if (back) back.onclick = () => jumpToSeg(si - 1);
-    if (fwd) fwd.onclick = () => jumpToSeg(si + 1);
+    if (back) back.onclick = () => stepPara(-1);
+    if (fwd) fwd.onclick = () => stepPara(1);
     const sp = $('mini-speed'), SPEEDS = ['.75', '.9', '1', '1.15', '1.3', '1.5'];
     const showSpeed = () => { if (sp) sp.textContent = (+rateSel.value).toString().replace(/^0/, '') + '×'; };
     if (sp) sp.onclick = () => { const k = (SPEEDS.indexOf(rateSel.value) + 1) % SPEEDS.length; rateSel.value = SPEEDS[k]; rateSel.onchange(); showSpeed(); };
@@ -548,33 +629,39 @@
     const sl = $('mini-sleep'), SLEEPS = [null, 15, 30, 45, 60, 'chapter'];
     if (sl) sl.onclick = () => { const cur = sleep ? (sleep.chapter ? 'chapter' : sleep.min) : null; setSleep(SLEEPS[(SLEEPS.indexOf(cur) + 1) % SLEEPS.length]); };
     const bar = $('mini-bar');
-    if (bar) bar.onclick = e => { const r = bar.getBoundingClientRect(); jumpToSeg(Math.round((e.clientX - r.left) / r.width * (segs.length - 1))); };
+    if (bar) bar.onclick = e => { const r = bar.getBoundingClientRect();
+      if (isRec() && playing && audio.dataset.kind === 'rec') { recSeek((e.clientX - r.left) / r.width * rec.dur); if (paused) resume(); return; }
+      jumpToSeg(Math.round((e.clientX - r.left) / r.width * (segs.length - 1))); };
   }
   // sleep timer: fades out gently, and caps the prepared recording so it also works with the screen off
   let sleep = null;
   function setSleep(v) {
     sleep = v == null ? null : v === 'chapter' ? {chapter: true} : {min: v, at: Date.now() + v * 60000};
     const sl = $('mini-sleep'); if (sl) { sl.textContent = !sleep ? '☾' : sleep.chapter ? '☾ ch' : `☾ ${v}`; sl.classList.toggle('on', !!sleep); }
+    if (isRec() && playing && !paused && audio.dataset.kind === 'rec') recPlay(false, true);
     setStatus(!sleep ? 'Sleep timer off' : sleep.chapter ? 'Sleep timer: stops at the end of this chapter' : `Sleep timer: stops in ${v} minutes`);
   }
   const sleepLeft = () => sleep && sleep.at ? (sleep.at - Date.now()) / 1000 : Infinity;
   setInterval(() => {
     if (!sleep || !sleep.at || !playing || paused) return;
     const left = sleepLeft();
-    if (left <= 0) { audio.volume = 1; setSleep(null); pause(); setStatus('Sleep timer: paused. Your place is saved.'); }
+    if (left <= 0) { pause(); audio.volume = 1; setSleep(null); setStatus('Sleep timer: paused. Your place is saved.'); }
     else if (left < 10 && isNat()) audio.volume = Math.max(0.05, left / 10);
   }, 1000);
   // keyboard: space play/pause, ←/→ paragraph, shift+←/→ text
   document.addEventListener('keydown', e => {
     if (e.target.closest('input, select, textarea, button') || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === ' ' || e.key === 'k') { e.preventDefault(); if (playing && !paused) pause(); else if (playing) resume(); else { hideResume(); start(); } }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); e.shiftKey ? nextText() : jumpToSeg(si + 1); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); e.shiftKey ? prevText() : jumpToSeg(si - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); e.shiftKey ? nextText() : stepPara(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); e.shiftKey ? prevText() : stepPara(-1); }
   });
   // progress through the chapter and time left
   const WPM = 150;
   function progress() {
     const bar = $('mini-bar'); if (!segs.length) return;
+    if (isRec()) { const t = recWanted != null ? recWanted : audio.dataset.kind === 'rec' ? audio.currentTime : (rec.start[(segs[si] || {b: 0}).b] || 0);
+      if (bar) bar.firstChild.style.width = Math.min(100, t / rec.dur * 100).toFixed(1) + '%';
+      const pt = $('mini-prog'); if (pt) pt.textContent = `${si + 1} of ${segs.length} · ${fmtDur((rec.dur - t) / rate())} left · recorded`; return; }
     const f = segs.length > 1 ? si / (segs.length - 1) : 0; if (bar) bar.firstChild.style.width = (f * 100).toFixed(1) + '%';
     let words = 0; for (let k = si; k < segs.length; k++) words += segs[k].text.split(/\s+/).length;
     const min = Math.max(1, Math.round(words / (WPM * rate())));
@@ -635,17 +722,19 @@
     audio.play().catch(() => {}); if (old) setTimeout(() => URL.revokeObjectURL(old), 2000);
     if (my !== token) return;
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { savePos(); if (playing && isNat()) { rebatch(); prefetch(); } } else if (playing) { mark(); if (!paused) wake(true); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { savePos(); if (playing && isNat() && !isRec()) { rebatch(); prefetch(); } } else if (playing) { mark(); if (!paused) wake(true); } });
   window.addEventListener('pagehide', () => { if (playing && isNat()) rebatch(); });
   window.addEventListener('pagehide', savePos);
 
+  const recList = fetch('assets/library-audio.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   fetch('library/catalog.json?v=' + LIBV).then(r => r.json()).then(async c => {
-    CAT = c;
+    CAT = c; REC = await recList;
     let [b, rest, sid] = parseHash();
     const last = jget('rv-last');
     if (!b && last) { b = CAT.find(x => x.slug === last.slug); rest = last.chunk; }
     if (!b) b = CAT.find(x => x.slug === 'dhammapada');
     await openBook(b, rest);
+    setTimeout(checkGeorge, 300);
     const goSid = id => { const el = id && document.getElementById(id); if (el) setTimeout(() => el.scrollIntoView({block: 'start'}), 60); return !!el; };
     if (goSid(sid)) { /* deep link to one sutta */ } else
     if (last && last.slug === book.slug && last.chunk === chunk.id && last.b > 0) offerResume(last);
