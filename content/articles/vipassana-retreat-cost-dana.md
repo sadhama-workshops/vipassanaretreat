@@ -7,9 +7,11 @@ image: fb-meal-together
 date: 2026-11-27
 ---
 
-One of the first questions people ask: how much does it cost?
+One of the first questions people ask: how much does vipassana cost?
 
-Our answer comes in two parts, and the second part is up to you.
+The short answer: at the traditional vipassana centres in the UK, the teaching itself is free, offered for donation. On our 7-day silent retreat at Hardwick the teaching is also offered for dāna, with a £149 organisational fee for food, camping and the running of the retreat.
+
+The full answer comes in two parts, and the second part is up to you.
 
 ## Part one: the organisational fee
 

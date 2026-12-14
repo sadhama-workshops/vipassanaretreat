@@ -208,7 +208,7 @@
       $('bookTitle').textContent = `${b.title}: ${b.en}`;
       $('bookSub').textContent = b.blurb;
       $('crumb').textContent = b.title;
-      document.title = `${b.title} (${b.en}): Read & Listen | Vipassana Retreat UK`;
+      { const t = `${b.title} (${b.en}): Read & Listen`; document.title = (t + ' | Vipassana Retreat UK').length <= 60 ? t + ' | Vipassana Retreat UK' : t; }
       chapterSel.innerHTML = toc.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
       $('dl').innerHTML = `Download ${b.epub ? `<a href="downloads/${b.slug}.epub" download>EPUB</a> · ` : ''}<a href="downloads/${b.slug}.txt" download>Text</a>`;
     }

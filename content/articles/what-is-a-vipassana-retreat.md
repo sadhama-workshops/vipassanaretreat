@@ -24,7 +24,7 @@ The Pāḷi word for meditation, *bhāvanā*, means cultivation. Just as the gym
 
 There are really two kinds of retreat. In one, the body comes to the retreat but the mind stays at home, planning and remembering. In the other, the mind comes too. That second kind is what the whole day is designed for.
 
-## What you actually do all day
+## What do you actually do at a vipassana retreat?
 
 We teach in the tradition of **Mahasi Sayadaw**, the noting method practised by monks and nuns in Burma and Thailand.
 

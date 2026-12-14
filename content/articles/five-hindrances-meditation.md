@@ -1,7 +1,7 @@
 ---
 title: The Five Hindrances: Why Your Mind Won't Settle, and What to Do
 seo_title: The Five Hindrances in Meditation, and What to Do
-description: Desire, aversion, sleepiness, restlessness and doubt: the five hindrances explained with the Buddha's simile of the bowl of water, and practical noting tips for each.
+description: Desire, aversion, sleepiness, restlessness and doubt: the five hindrances, the Buddha's simile of the bowl of water, and noting tips for each.
 keyword: five hindrances meditation
 image: fb-mist-valley
 date: 2026-11-27

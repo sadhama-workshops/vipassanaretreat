@@ -342,7 +342,7 @@ def build_home(arts):
 <section class="band"><div class="wrap cta-box" style="margin:0 auto;max-width:1100px"><p>Come carrying the noise of life. Leave a little quieter, with a practice to take home.</p>{book_btn()}</div></section>'''
     ld = [FAQ_LD, {"@context": "https://schema.org", "@type": "WebSite", "name": "Vipassana Retreat UK", "url": DOMAIN + "/"},
           ORG | {"@context": "https://schema.org", "sameAs": ["https://sadhama.com", "https://www.instagram.com/sadhamayoga/", PROFILE]}] + [event_ld(*d) for d in DATES]
-    page('index.html', 'Vipassana Retreat UK: Silent Meditation Retreats near London', 'Silent 7-day vipassana meditation retreats in nature on the River Thames, Oxfordshire, 40 minutes from London. 2027 dates, teaching offered for donation. Beginners welcome.', body, '', 'oak-marquee-dawn', ld)
+    page('index.html', 'Vipassana Retreat UK: Silent Meditation Retreats near London', 'Silent 7-day vipassana meditation retreats on the River Thames in Oxfordshire, 40 minutes from London. 2027 dates, teaching for donation. Beginners welcome.', body, '', 'oak-marquee-dawn', ld)
 
 # ---------- retreats ----------
 def stars(n):
@@ -454,7 +454,7 @@ def build_retreats():
     peace.pop('offers', None)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ + RETREAT_FAQ]}
     ld = [faq_ld] + [event_ld(*d) for d in DATES] + [thai, peace]
-    page('retreats.html', '7-Day Silent Vipassana Retreat UK 2027: Dates & Booking', 'Book a 7-day silent Insight Vipassana retreat at Hardwick Estate, Oxfordshire, in 2027: 31 May, 26 July or 30 August. £149 organisational fee, teaching for dāna. Rated 4.9 from 250+ reviews.', body, 'retreats.html', 'marquee-dawn', ld)
+    page('retreats.html', '7-Day Silent Vipassana Retreat UK 2027: Dates & Booking', '7-day silent vipassana retreats at Hardwick Estate, Oxfordshire: 31st May, 26th July, 30th August 2027. £149 fee, teaching for dāna. 250+ reviews averaging 4.9.', body, 'retreats.html', 'marquee-dawn', ld)
 
 RETREAT_FAQ = [
  ('Can I use my phone?', 'Phones are switched off and put away for the whole retreat. Give your family the retreat contact details for emergencies. Most people find this the greatest gift of the week.'),
@@ -497,7 +497,7 @@ const show=k=>{i=(k+t.length)%t.length;im.src=t[i].getAttribute('href');im.alt=t
 t.forEach((a,k)=>a.addEventListener('click',e=>{e.preventDefault();show(k);}));
 lb.querySelector('.lb-x').onclick=()=>lb.hidden=true;lb.querySelector('.lb-p').onclick=()=>show(i-1);lb.querySelector('.lb-n').onclick=()=>show(i+1);
 lb.addEventListener('click',e=>{if(e.target===lb)lb.hidden=true;});document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});}</script>"""
-    page('gallery.html', 'Photo Gallery: Silent Vipassana Retreat on the Thames | Vipassana Retreat UK', 'Photos from our silent Insight Vipassana retreats at Hardwick Estate, Oxfordshire: dawn meditation in the meadow, the old oak, the river and the retreat community.', body, 'gallery.html', 'oak-marquee-dawn', scripts=js)
+    page('gallery.html', 'Photo Gallery: Silent Vipassana Retreat on the Thames | Vipassana Retreat UK', 'Photos from our silent Insight Vipassana retreats at Hardwick Estate, Oxfordshire: meditation in the meadow, the old oak, the river and the retreat community.', body, 'gallery.html', 'oak-marquee-dawn', scripts=js)
 
 
 # ---------- teacher ----------
@@ -545,7 +545,7 @@ def build_ananda():
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){.msg .bubble{font-size:17px}}</style>'''
     body += '<section class="band"><div class="wrap" style="max-width:820px">' + feedback_html('Ask Ananda', ['Did Ananda answer your question?', 'What would you like Ananda to know about?']) + '</div></section>' + dana_html()
-    page('ask-ananda.html', 'Ask Ananda: Vipassana & Dhamma Questions Answered | Vipassana Retreat UK', 'Ask Ananda, a Dhamma assistant answering meditation questions from vipassana teacher Dmitry Glazkov\'s retreat talks: sleepiness, pain, noting, emotions, retreats.', body, 'ask-ananda.html', 'riverside-talk', scripts='<script src="assets/ananda.js"></script>', extra_head=head)
+    page('ask-ananda.html', 'Ask Ananda: Vipassana & Dhamma Questions Answered | Vipassana Retreat UK', 'Ask Ananda, a Dhamma assistant answering meditation questions from vipassana teacher Dmitry Glazkov\'s retreat talks: sleepiness, pain, noting, emotions.', body, 'ask-ananda.html', 'riverside-talk', scripts='<script src="assets/ananda.js"></script>', extra_head=head)
 
 # ---------- library ----------
 def build_library():
@@ -640,8 +640,7 @@ SADHAMA_MORE = ('<div class="more-sadhama"><h3>More from Sadhama</h3><p>Looking 
   '<a href="https://sadhama.com/practiceofpeace/" rel="noopener">Practice of Peace</a>, four days of gentle silence and self-care; '
   '<a href="https://sadhama.com/naturalflow/" rel="noopener">Natural Flow</a> and <a href="https://sadhama.com/reset-and-restore-monthly-wellbeing-club/" rel="noopener">Reset &amp; Restore</a> gatherings in nature; '
   'the <a href="https://sadhama.com/sweatandserenity/" rel="noopener">Sweat &amp; Serenity</a> sweat lodge retreat; '
-  '<a href="https://sadhama.com/ayurveda-retreat-rejuvenate-your-yoga-practice/" rel="noopener">yoga and Ayurveda retreats</a>; '
-  'retreats abroad, from Thailand to an <a href="https://sadhama.com/ultimate-ayurvedic-detox-a-journey-of-healing-and-renewal-in-kerala/" rel="noopener">Ayurvedic cleanse in Kerala</a>; '
+  'retreats abroad, from Thailand to an <a href="https://sadhama.com/new-year-cleanse-kerala/" rel="noopener">Ayurvedic cleanse in Kerala</a>; '
   'and a range of <a href="https://sadhama.com/online-programmes-2/" rel="noopener">online courses</a>. '
   '<a href="https://sadhama.com" rel="noopener">Visit sadhama.com →</a></p></div>')
 
@@ -929,7 +928,7 @@ f.addEventListener('submit',e=>{e.preventDefault();ask(q.value);q.value=''});})(
            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "P7D"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in GUIDE_FAQ]}]
     page(GUIDE_PAGE, 'The Complete Guide to Vipassana Meditation: Online Course | Vipassana Retreat UK',
-         'Learn insight (vipassana) meditation at home with Dmitry Glazkov: 12+ hours of retreat Dhamma talks, guided meditations and 4 yoga sets. First 4 lessons free, then £88.',
+         'Learn insight (vipassana) meditation at home with Dmitry Glazkov: 12+ hours of retreat Dhamma talks, guided meditations, 4 yoga sets. First 4 lessons free.',
          body, GUIDE_PAGE, 'dmitry-teaching', ld, scripts=js, extra_head=GUIDE_HEAD)
 
 # ---------- meditation timer ----------
@@ -1012,7 +1011,7 @@ f'<div class="mt-row"><span class="mt-lbl">Settle in first</span><div class="mt-
            "applicationCategory": "HealthApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
            "description": "Free online meditation timer with a deep Burmese gong, interval gongs, silent or guided loving-kindness sessions. Works with the screen off.", "publisher": ORG}]
     page('timer.html', 'Free Meditation Timer with Burmese Gong | Vipassana Retreat UK',
-         'A free online meditation timer with a deep Burmese gong: choose your time, add soft interval gongs, or sit with a guided loving-kindness meditation. Works with your phone locked.',
+         'A free online meditation timer with a deep Burmese gong: choose your time, add interval gongs or a guided loving-kindness sit. Works with your phone locked.',
          body, 'timer.html', 'fb-golden-sunrise', ld, scripts=f'<script>window.MT_GUIDED={json.dumps(GUIDED)};</script><script src="assets/timer.js?v=2"></script>', extra_head=TIMER_HEAD)
 
 # ---------- loving-kindness course ----------
@@ -1072,7 +1071,7 @@ a.addEventListener('ended',()=>{const o=get();o[id]={t:0,done:true};put(o);art.c
            "provider": ORG, "inLanguage": "en", "isAccessibleForFree": True, "url": DOMAIN + "/loving-kindness.html",
            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT3H"}}]
     page('loving-kindness.html', 'Free Loving-Kindness (Mettā) Meditation Course | Vipassana Retreat UK',
-         'Six free audio sessions on loving-kindness with vipassana teacher Dmitry Glazkov, recorded live on retreat: evening talks, guided mettā meditations and short teachings.',
+         'Six free loving-kindness audio sessions with vipassana teacher Dmitry Glazkov, recorded live on retreat: evening talks, guided mettā and short teachings.',
          body, '', 'fb-marquee-sunset', ld, scripts=js, extra_head=COURSE_HEAD)
 
 def build_seo(arts):
