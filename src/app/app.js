@@ -206,14 +206,17 @@
     const list = K.classes.filter(k => durOk(k) && (kf.level === 'any' || k.level === kf.level));
     return list.length ? `<div class="kgrid">${list.map(classCard).join('')}</div>` : '<p class="small">No class fits those filters yet.</p>';
   }
+  // only the newest screen may draw: a slow list must never cover a course opened after it (e.g. after a purchase)
+  let VSEQ = 0;
   async function renderCourses() {
-    const [cs, K] = await Promise.all([courses(), classes()]), el = $('v-courses');
+    const my = ++VSEQ;
+    const [cs, K] = await Promise.all([courses(), classes()]), el = $('v-courses'); if (my !== VSEQ) return;
     const cl = jget('app-lastlesson', null), cc = cl && cs.find(c => c.id === cl.course), nx = cc && nextUp(cc);
     const levels = [...new Set(K.classes.map(k => k.level).filter(Boolean))];
     el.innerHTML = `<div class="chero2" style="background-image:linear-gradient(180deg,rgba(29,20,15,.35),rgba(29,20,15,.78)),url('../img/fb-marquee-sunset-sm.jpg')"><div class="pad" style="padding-bottom:21px">
         ${drafts ? '<p class="small" style="margin:0 0 8px"><span class="tag" style="position:static;display:inline-block">Preview</span> Drafts are showing on this device. <a href="?drafts=0#courses" style="color:var(--gold)">Hide drafts</a></p>' : ''}<p class="eyebrow">Sadhama online</p><h1>Courses and classes</h1><p>Learn at your own pace, with the teachings, recordings and practices from our retreats at Hardwick.</p></div></div>
       <div class="pad">
-      ${cc ? `<section class="card cnext"><h2>Up next</h2><div class="nx">${ring(pct(cc))}<span><b>${esc(nx ? nx.title : 'Course complete')}</b><span>${esc(cc.title)} · ${nDone(cc)} of ${allLessons(cc).length} lessons</span></span></div>
+      ${cc ? `<section class="card cnext"><h2>Up next</h2><div class="unx">${ring(pct(cc))}<span><b>${esc(nx ? nx.title : 'Course complete')}</b><span>${esc(cc.title)} · ${nDone(cc)} of ${allLessons(cc).length} lessons</span></span></div>
         <button class="btn" id="cnext-go" style="margin-top:13px">${nx ? (nDone(cc) ? 'Continue' : 'Start') : 'See your certificate'}</button></section>` : ''}
       <section class="card"><h2>Your week</h2>${rhythm()}</section>
       <h2 class="sec-t" style="font-size:26px;margin-top:21px">Courses</h2>
@@ -258,7 +261,8 @@
   const TEACHER = `<section class="card teacher"><img src="../img/dmitry-portrait-sm.jpg" alt="Dmitry" loading="lazy"><div><h2>Your teacher</h2><p style="margin:0"><b>Dmitry Glazkov</b> leads the Insight Vipassana and yoga retreats at Hardwick, by the Thames, with Karen.</p>
     <a class="small" href="../retreats.html" target="_blank" rel="noopener">Sit with us on retreat →</a></div></section>`;
   async function openCourse(id) {
-    const c = await findCourse(id); if (!c) return renderCourses();
+    const my = ++VSEQ;
+    const c = await findCourse(id); if (my !== VSEQ) return; if (!c) return renderCourses();
     if (c.kind === 'class') return openClass(id);
     const p = prog()[id] || {}, own = owns(c), nx = nextUp(c), done = pct(c) === 100, L = allLessons(c);
     { const T = jget('app-tracked', {}), day = new Date().toISOString().slice(0, 10); if (T[id] !== day) { T[id] = day; store.set('app-tracked', JSON.stringify(T)); track('open', { course: id, total: L.length }, c); } }
@@ -300,7 +304,8 @@
     el.scrollTop = 0;
   }
   async function openClass(id) {
-    const K = await classes(), k = K.classes.find(x => x.id === id); if (!k) return renderCourses();
+    const my = ++VSEQ;
+    const K = await classes(), k = K.classes.find(x => x.id === id); if (my !== VSEQ) return; if (!k) return renderCourses();
     const c = asCourse(k), own = owns(c), el = $('v-courses');
     el.innerHTML = `<div class="chero3" style="background:#6b1f24 url('${esc(k.photo)}') center/cover"><button class="back onimg" id="back">← Courses</button></div><div class="pad" style="padding-top:13px">
       <p class="eyebrow">${esc(k.style || 'Yoga')} class${k.demo ? ' · example' : ''}</p><h1 class="sec-t">${esc(k.title)}</h1>
@@ -531,8 +536,8 @@
     : /meditat|guided|sit/i.test(l.title) ? 'What did you notice in this sit? The breath, the body, the mind?'
     : /talk|q&a|dhamma/i.test(l.title) ? 'What one sentence from this talk will you take into your day?' : 'What will you take with you from this lesson?';
   async function openLesson(cid, lid) {
-    show('courses', 'lesson');
-    const c = await findCourse(cid); if (!c) return;
+    show('courses', 'lesson'); const my = ++VSEQ;
+    const c = await findCourse(cid); if (my !== VSEQ || !c) return;
     const L = allLessons(c), i = L.findIndex(l => l.id === lid), l = L[i]; if (!l) return openCourse(cid);
     const own = owns(c), key = keyFor(c);
     if (!own && !l.free) { if (c.kind === 'class') { toast('This class opens once it is yours.'); return openCourse(cid); } await openCourse(cid); return unlockSheet(c, 'This lesson is part of the full course'); }
@@ -712,6 +717,8 @@
       <div class="abt"><label>Age<select id="ab-age"><option value="">Prefer not to say</option>${[['under30', 'Under 30'], ['30to50', '30 to 50'], ['50to70', '50 to 70'], ['70plus', '70 or over']].map(([v, l]) => `<option value="${v}" ${ab.age === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label>I am<select id="ab-gender"><option value="">Prefer not to say</option><option value="woman" ${ab.gender === 'woman' ? 'selected' : ''}>A woman</option><option value="man" ${ab.gender === 'man' ? 'selected' : ''}>A man</option></select></label></div>
       <p class="small" style="margin:13px 0 8px">I'd welcome support with:</p><div class="chips2">${Object.entries(SUPPORT).map(([k, [l]]) => `<button class="chip ${(ab.support || []).includes(k) ? 'main' : ''}" data-sup="${k}" aria-pressed="${(ab.support || []).includes(k)}">${l}</button>`).join('')}</div></section>
+    <section class="card"><h2>Appearance</h2><p>Sadhama is light, in the colours of linen and monks' robes. You can choose a dark screen for evening practice.</p>
+      <div class="chips2" id="theme">${[['light', 'Light'], ['auto', 'Match my device'], ['dark', 'Dark']].map(([v, l]) => `<button class="chip ${(store.get('app-theme') || 'light') === v ? 'main' : ''}" data-th="${v}">${l}</button>`).join('')}</div></section>
     <section class="card"><h2>Daily reminder</h2><p>A gentle note each day: "Time to sit". Off unless you switch it on.</p>
       <label class="sw"><input type="checkbox" id="rem-on" ${p.reminder.on ? 'checked' : ''}><span>Remind me every day at</span><input type="time" id="rem-t" value="${p.reminder.time}"></label></section>
     <section class="card"><h2>Bell of mindfulness · optional</h2><p>In monasteries a bell rings through the day; everyone pauses and takes three mindful breaths. If you would like this too, switch it on and choose when. It stays silent unless you do.</p>
@@ -728,6 +735,9 @@
       <button class="btn" id="afb-go">Send feedback</button><p class="small fb-msg" id="afb-m" role="status"></p></section>
     <p class="small" style="text-align:center;margin-top:21px"><button class="linkbtn" id="tips-again">Show the "How it works" guides again</button></p></div>`;
     $('me-back').onclick = () => show(store.get('app-prev-tab') || 'today');
+    $('theme').querySelectorAll('[data-th]').forEach(b => b.onclick = () => { const v = b.dataset.th; store.set('app-theme', v);
+      document.documentElement.classList.remove('th-auto', 'th-dark'); if (v !== 'light') document.documentElement.classList.add('th-' + v);
+      $('theme').querySelectorAll('[data-th]').forEach(x => x.classList.toggle('main', x === b)); });
     const saveAbout = () => { const a = about(); a.age = $('ab-age').value; a.gender = $('ab-gender').value; a.support = [...el.querySelectorAll('[data-sup][aria-pressed="true"]')].map(b => b.dataset.sup);
       store.set('app-about', JSON.stringify(a)); store.set('app-qpick', '{}'); };
     $('ab-age').onchange = saveAbout; $('ab-gender').onchange = saveAbout;

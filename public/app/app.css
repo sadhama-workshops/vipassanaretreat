@@ -13,7 +13,7 @@
 @font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
 @font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#efe7d6,#1d140f);--panel:light-dark(#f8f3e8,#2a1f18);--ink:light-dark(#231a14,#f1e8d8);--soft:light-dark(#5c4d40,#c9b9a4);
 --sun:light-dark(#d9481c,#f0703f);--maroon:light-dark(#6b1f24,#d98a8f);--saffron:light-dark(#e3a72f,#e9b955);--line:light-dark(#d6c9b0,#4a3a2e);
 --on-sun:#fff8ef;--deep:#6b1f24;--gold:#e3b75a;
@@ -264,10 +264,10 @@ nav.tabs .ncount[hidden]{display:none}
 .eyebrow{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:0 0 5px}
 .chero2{background:#6b1f24 center/cover no-repeat;text-shadow:0 1px 13px rgba(0,0,0,.5);color:#fff8ef;min-height:233px;display:flex;align-items:flex-end}
 .chero2 .pad{width:100%}.chero2 h1{font:600 34px/1.1 var(--serif);margin:0 0 8px;color:#fff}.chero2 p{margin:0;font:16px/1.5 var(--sans);max-width:34em;text-shadow:0 1px 8px rgba(0,0,0,.4)}.chero2 .eyebrow{color:var(--gold)}
-.chero3{aspect-ratio:1.618;max-height:377px;background-size:cover;background-position:center;position:relative}
+.chero3{width:100%;height:min(61.8vw,377px);background-size:cover;background-position:center;position:relative}
 .back.onimg{position:absolute;top:13px;left:13px;margin:0;background:color-mix(in srgb,var(--bg) 88%,transparent);padding:8px 13px;border-radius:34px;color:var(--maroon)}
 .facts{font:14px var(--sans);color:var(--soft);margin:5px 0 13px}.course .facts{display:block;margin:5px 0 0}
-.cnext .nx{display:flex;gap:13px;align-items:center}.cnext .nx b{display:block;font:600 18px/1.3 var(--serif)}.cnext .nx span span{font:13px var(--sans);color:var(--soft)}
+.cnext .unx{display:flex;gap:13px;align-items:center}.cnext .unx>span{flex:1;min-width:0}.cnext .unx b{display:block;font:600 18px/1.3 var(--serif)}.cnext .unx span span{display:block;font:13px var(--sans);color:var(--soft)}
 .ring{flex:none;color:var(--ink)}
 .rhythm{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font:600 13px var(--sans);color:var(--soft)}
 .rhythm span{display:flex;flex-direction:column;align-items:center;gap:5px}.rhythm i{width:21px;height:21px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg)}
@@ -328,3 +328,6 @@ details.stg summary::-webkit-details-marker{display:none}details.stg summary .st
 .ha{border:1px solid var(--line);border-radius:8px;padding:8px 13px;margin:8px 0;background:var(--bg)}.ha p{margin:5px 0 0}
 .askl{display:flex;gap:8px;margin:21px 0 0}.askl input{flex:1;font:16px var(--sans);padding:8px 13px;border-radius:34px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .menus .lesson .n svg{width:21px;height:21px}
+
+/* appearance: Sadhama is light (linen, robes, sun). Dark only when chosen in Your practice → Appearance */
+:root.th-auto{color-scheme:light dark}:root.th-dark{color-scheme:dark}
