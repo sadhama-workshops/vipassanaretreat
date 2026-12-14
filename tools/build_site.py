@@ -115,6 +115,8 @@ ALT = {'oak-marquee-dawn': 'Meditators in a white marquee beneath an old oak at 
        'group-panorama': 'A large retreat group in a half circle beside the marquee on the last morning',
        'riverside-talk': 'Teacher and guests sitting in a circle on the bank of the River Thames',
        'sauna-dmitry': 'Dmitry relaxing in the riverside wooden sauna',
+       'dmitry-in-tree': 'Dmitry Glazkov meditating inside an ancient tree',
+       'dmitry-portrait': 'Dmitry Glazkov, Sadhama\'s Insight Vipassana teacher, smiling at Hardwick House',
        'forest-meditator': 'A man meditating alone at the foot of a tall beech tree in the woods',
        'karen-chef': 'Karen Buckland, Sadhama co-founder and chef, finishing plates of food at Hardwick House'}
 ALT.update(json.loads((CONTENT / 'fb_alts.json').read_text()))
@@ -479,7 +481,7 @@ def build_testimonials():
 GALLERY = []  # filled at build time from img/gallery-*.jpg plus the core photos
 def build_gallery():
     names = sorted(p.stem for p in (OUT / 'img').glob('*.jpg') if not p.stem.endswith('-sm'))
-    skip = {'group-meadow'}  # near-identical to group-hills
+    skip = {'group-meadow', 'dmitry-in-tree'}  # near-identical to group-hills; tree photo is for the teacher page only
     pics = list(dict.fromkeys([n for n in names if n.startswith('fb-')] + [n for n in ALT if n in names]))
     pics = [n for n in pics if n not in skip]
     tl = [f'<a class="tile" href="img/{n}.jpg">{img(n, ALT.get(n, "Insight Vipassana retreat at Hardwick Estate"), sizes="(max-width:600px) 50vw, 300px")}</a>' for n in pics]
@@ -505,18 +507,18 @@ def build_teacher():
     body = f'''<section class="page-hero">{img("group-hills", ALT["group-hills"], eager=True)}<div class="wrap"><h1>Dmitry Glazkov, vipassana teacher</h1><p>“I don't offer my personal experience; I give tools so that your unique personality can see its own inner wisdom.”</p></div></section>
 <section class="band"><div class="wrap split"><div class="prose" style="font-size:19px">
 <p>Dmitry teaches Insight Vipassana in the tradition of Mahasi Sayadaw, alongside yoga and Ayurveda. He has practised for more than sixteen years and taught for over eleven, and every year he sits a month-long or 21-day intensive retreat himself.</p>
-<p>For years he assisted a Buddhist monk teacher at the Indriya Retreat Centre on Koh Phangan, Thailand, and now teaches retreats there. In England he founded <a href="https://sadhama.com" rel="noopener">Sadhama</a> with his wife, Karen Buckland, on the community-led Hardwick Estate in South Oxfordshire. Together they have run more than 35 retreats for over 1,700 participants.</p>
+<p>For several years he taught yoga on the vipassana retreats of Anthony Markwell, a former Buddhist monk and the founder of the Indriya Retreat Centre on Koh Phangan, Thailand, and he now leads his own retreats there. In England he founded <a href="https://sadhama.com" rel="noopener">Sadhama</a> with his wife, Karen Buckland, on the community-led Hardwick Estate in South Oxfordshire. Together they have run more than 35 retreats for over 1,700 participants.</p>
 <p>Born in the Tian Shan mountains on the Kazakhstan–China border, Dmitry studied in Russia and Prague, walked 2,000 km to Santiago, and trained in Kundalini and Hatha yoga and in Ayurveda before giving his life to the Dhamma. For five years he taught yoga and meditation to people experiencing homelessness with Crisis Skylight.</p>
 <p>Guests describe his teaching as humour and wisdom together: clear, grounded, compassionate, and lived. He loves the original suttas. As he says, “If you don't study the diamond itself, how are you going to know what diamond is?”</p>
 <p>In the Dhamma, he says, he is more of a friend than a guru: someone a few steps ahead, helping you with yours.</p></div>
-{img("sauna-dmitry", ALT["sauna-dmitry"], sizes="(max-width:820px) 100vw, 560px").replace("<img ", "<img style=\"aspect-ratio:3/4\" ")}</div></section>
+{img("dmitry-portrait-lamp", ALT["dmitry-portrait"], sizes="(max-width:820px) 100vw, 560px").replace("<img ", "<img style=\"aspect-ratio:2156/1725;object-fit:contain;height:auto\" ")}</div></section>
 <section class="band path"><div class="wrap split"><div class="prose" style="font-size:19px"><h2>The path to the Dhamma</h2><p>As a teenager in Siberia, Dmitry read philosophy and wrote poetry. Even then he sensed that the answer to human struggle must be very close, “as close as your nose”: the breath.</p><p>That intuition led him to study the breath across traditions, Taoist, yogic, Christian and Gnostic, then to train properly in Kundalini and Hatha yoga and prāṇāyāma. On the ghats of Varanasi, watching a storm on the far bank of the Ganga while his own side lay perfectly still, something turned within him.</p><blockquote class="pull">“What I have received is much more than I gave.”<cite> Dmitry</cite></blockquote><p>Two ten-day silent retreats drew him from fiery Kundalini practice to the cool clarity of vipassana. Since then he has sat at least one 21-day or month-long retreat every year, many with Anthony Markwell at Indriya in Thailand, and his deepest insight came on one of them.</p><p>He stepped away from business to give his life to the Dhamma, and in 2019 founded Sadhama with Karen, beginning with three days of meditation inside a hollow oak at Hardwick.</p><p><a class="btn ghost" href="https://sadhama.com/dmitry/" rel="noopener">Read Dmitry's full journey on sadhama.com</a></p></div>
-{img("dmitry-teaching", ALT["dmitry-teaching"], sizes="(max-width:820px) 100vw, 480px").replace("<img ", "<img style=\"aspect-ratio:1/1.618\" ")}</div></section>
+{img("dmitry-in-tree", ALT["dmitry-in-tree"], sizes="(max-width:820px) 100vw, 480px").replace("<img ", "<img style=\"aspect-ratio:2400/1572;object-fit:contain;height:auto;align-self:center\" ")}</div></section>
 <section class="band mist"><div class="wrap split">{img("karen-chef", ALT["karen-chef"], sizes="(max-width:820px) 100vw, 600px")}<div><h2>Karen Buckland</h2>
 <p class="lede">Co-founder of Sadhama and the heart of the kitchen.</p><p>Karen is a plant-based chef with more than fifteen years of experience in vegan fine dining and festival catering. She cooks according to Ayurvedic principles, food as medicine, using organic produce grown on the estate. Guests regularly call the food "another level".</p></div></div></section>
 <section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Sit with Dmitry by the Thames in 2027.</p>{book_btn()}</div></section>'''
-    ld = [{"@context": "https://schema.org", "@type": "Person", "name": "Dmitry Glazkov", "jobTitle": "Vipassana meditation teacher", "worksFor": ORG, "url": DOMAIN + "/teacher.html", "image": DOMAIN + "/img/sauna-dmitry.jpg"}]
-    page('teacher.html', 'Dmitry Glazkov, Vipassana Teacher | Vipassana Retreat UK', 'Meet Dmitry Glazkov, Insight Vipassana teacher, who leads silent retreats at Hardwick Estate, Oxfordshire, and in Thailand.', body, 'teacher.html', 'sauna-dmitry', ld)
+    ld = [{"@context": "https://schema.org", "@type": "Person", "name": "Dmitry Glazkov", "jobTitle": "Vipassana meditation teacher", "worksFor": ORG, "url": DOMAIN + "/teacher.html", "image": DOMAIN + "/img/dmitry-portrait.jpg"}]
+    page('teacher.html', 'Dmitry Glazkov, Vipassana Teacher | Vipassana Retreat UK', 'Meet Dmitry Glazkov, Insight Vipassana teacher, who leads silent retreats at Hardwick Estate, Oxfordshire, and in Thailand.', body, 'teacher.html', 'dmitry-portrait', ld)
 
 # ---------- ask ananda ----------
 def build_ananda():

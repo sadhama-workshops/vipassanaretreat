@@ -36,6 +36,7 @@ gh api repos/sadhama-workshops/vipassanaretreat/commits/<sha>/check-runs   # con
 
 ## Other shared resources
 - Google Drive "Dhamma Brain (Claude)" folder id `1oSsYLsOthAbvOGVSsJP30Oq80oOb5pU8` (talks, interviews, Story_Bank).
+- Library audio MP3s: Cloudflare R2 bucket `sadhama-audio` (Standard class, free tier), public at https://pub-d4867397aee640b6bb48e1fb601f97c1.r2.dev, CORS for vipassanaretreat.com. GitHub secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL are set; `library-audio.yml` records on dispatch and every Sunday.
 - Feedback forms (every page + app) → Google Sheet `1lDrGylkmp5SKtC-zCxPIL6ZwptF3sHim3rC0xLf4eCQ`, tab "Form responses 1".
 - Search Console: property sc-domain:vipassanaretreat.com (Dmitry's Google account).
 - Scheduled tasks: "Weekly site care: feedback, health check, SEO" (Mondays), "Weekly article for vipassanaretreat.com (draft first)" (Wednesdays).
