@@ -254,3 +254,16 @@ nav.tabs .ncount[hidden]{display:none}
 #app-fb textarea,#app-fb input{width:100%;box-sizing:border-box;padding:13px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
 #app-fb .fb-stars{display:flex;gap:5px;margin:8px 0 13px}#app-fb .fb-stars button{background:none;border:0;font-size:34px;line-height:1;color:var(--line);cursor:pointer;padding:2px}
 #app-fb .fb-stars button.on{color:#f7931e}
+
+.ndpill{background:var(--paper);color:var(--oak);border:1.5px solid var(--oak)}.ndpill span{font:600 14px var(--serif)}
+.ndict .nhead b{font:600 26px var(--serif)}
+.ndict .dlab{font:600 12.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sun);margin:16px 0 5px}
+.ndict .dpali,.ndict .den,.ndict .dtr{border-top:1px solid var(--line);padding-bottom:13px}.ndict .dpali{border-top:0}
+.ndict .dpdef,.ndict .dendef{font:17px/1.6 var(--serif);margin:0}.ndict .dpdef a{font:600 14px var(--sans);white-space:nowrap}
+.ndict ol{margin:0;padding-left:1.3em;font:17px/1.6 var(--serif)}.ndict ol i{font:italic 14px var(--sans);color:var(--soft);margin-right:4px}
+.ndict .dmuted{color:var(--soft);font:15px var(--sans);margin:0}
+.ndict .drow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-bottom:4px}
+.ndict select{font:15px var(--sans);min-height:44px;border:1.5px solid var(--line);border-radius:999px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.ndict .dtrout{font:17px/1.5 var(--serif)}.ndict .dtrout a{font:600 14px var(--sans);margin-left:8px;white-space:nowrap}
+.ndict .dsrc{font:12.5px var(--sans);color:var(--soft);margin:18px 0 0}
+.ndpill[hidden],.ndict [hidden]{display:none!important}

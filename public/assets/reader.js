@@ -276,12 +276,28 @@
       .normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
   };
   const spoken = el => (el.innerText || el.textContent).replace(/\s+/g, ' ').trim();
-  const split = s => s.length < 200 ? [s] : (s.match(/[^.!?;:]+[.!?;:]*["’”]?\s*/g) || [s]).reduce((a, x) => { if (a.length && (a[a.length - 1] + x).length < 200) a[a.length - 1] += x; else a.push(x); return a; }, []);
+  // one segment per sentence, so a tap can start from the very sentence; very short ones join the next
+  const split = s => (s.match(/[^.!?;:]+[.!?;:]*["’”']?\s*/g) || [s]).reduce((a, x) => { if (a.length && (a[a.length - 1].trim().length < 50 || x.trim().length < 12) && (a[a.length - 1] + x).length < 260) a[a.length - 1] += x; else a.push(x); return a; }, []);
   function buildSegs() {
     segs = [];
-    blocks.forEach((el, b) => { const parts = split(spoken(el)).map(t => t.trim()).filter(t => /[a-z0-9]/i.test(t));
-      parts.forEach((t, k) => segs.push({b, text: t, last: k === parts.length - 1})); });
+    blocks.forEach((el, b) => { const all = spoken(el); let pos = 0;
+      const parts = split(all).map(t => t.trim()).filter(t => /[a-z0-9]/i.test(t));
+      parts.forEach((t, k) => { const at = all.indexOf(t, pos); if (at >= 0) pos = at + t.length; segs.push({b, o: at < 0 ? pos : at, text: t, last: k === parts.length - 1}); }); });
   }
+  // which sentence was tapped: the caret under the finger gives the place in the paragraph's text
+  const segAt = (e, el) => {
+    const b = +el.dataset.i, first = segs.findIndex(x => x.b >= b); if (first < 0) return -1;
+    try {
+      let node, off;
+      if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(e.clientX, e.clientY); if (c) { node = c.offsetNode; off = c.offset; } }
+      else if (document.caretRangeFromPoint) { const c = document.caretRangeFromPoint(e.clientX, e.clientY); if (c) { node = c.startContainer; off = c.startOffset; } }
+      if (!node || !el.contains(node)) return first;
+      const r = document.createRange(); r.setStart(el, 0); r.setEnd(node, off);
+      const at = r.toString().replace(/\s+/g, ' ').replace(/^\s+/, '').length;
+      let i = first; while (i + 1 < segs.length && segs[i + 1].b === b && segs[i + 1].o <= at) i++;
+      return i;
+    } catch (err) { return first; }
+  };
 
   suttasEl.addEventListener('click', e => {
     const a = e.target.closest('a[data-sid]'); if (!a) return; e.preventDefault();
@@ -315,9 +331,20 @@
     if (audio.readyState >= 1 && audio.dataset.kind === 'rec') { try { audio.currentTime = t; recWanted = null; } catch (e) { recWanted = t; } } else recWanted = t;
   }
   // seek: start from the current paragraph; force: load the address again (the sleep timer or speed changed)
+  let recTarget = null, recTries = 0;
+  const recCheck = (target, my) => setTimeout(() => {
+    if (my !== token || !playing || paused || !isRec() || audio.dataset.kind !== 'rec' || recTarget !== target) return;
+    const t = audio.currentTime;
+    if (t >= target - 1 && t <= target + 8) { recTarget = null; recTries = 0; return; }
+    if (recTries++ < 2) { recWanted = target; switching = Date.now(); audio.src = new URL(rec.url, location.href).href + '#t=' + target.toFixed(2);
+      audio.play().catch(() => {}); recCheck(target, my); return; }
+    // this phone will not jump inside the recording: read from here with the live voice instead
+    recTarget = null; recTries = 0; console.warn('recording would not seek'); rec = null; fillVoices(); showNote();
+    setStatus('Reading from here with the live voice'); restartHere();
+  }, 1500);
   function recPlay(seek = true, force = false) {
     interim = false; if (tts) tts.cancel(); token++;
-    if (seek && segs[si]) recWanted = rec.start[segs[si].b];
+    if (seek && segs[si]) { recWanted = rec.start[segs[si].b]; recTarget = recWanted; recTries = 0; recCheck(recTarget, token); }
     const base = new URL(rec.url, location.href).href, cur = audio.src || '', same = audio.dataset.kind === 'rec' && cur.split('#')[0] === base;
     if (force || !same || cur.includes('#') !== !!(sleep && sleep.at) || audio.ended) {
       if (recWanted == null && same) recWanted = audio.currentTime;
@@ -434,6 +461,7 @@
       if (recWanted != null) { try { audio.currentTime = recWanted; } catch (e) {} recWanted = null; } });
     audio.addEventListener('timeupdate', () => {
       if (audio.dataset.kind !== 'rec' || !isRec() || !playing || recWanted != null || audio.seeking) return;
+      if (recTarget != null && Math.abs(audio.currentTime - recTarget) > 8) return;
       const b = recBlockAt(audio.currentTime);
       if (!segs[si] || b !== segs[si].b) { const i = segs.findIndex(s => s.b === b); if (i >= 0) { si = i; if (!document.hidden) mark(); savePos(); updateMedia(); } }
       if (Date.now() - lastProg > 1000) { lastProg = Date.now(); try { progress(); posState(); } catch (e) {} }
@@ -581,15 +609,15 @@
   text.addEventListener('click', e => {
     if (e.target.closest('a') || String(getSelection()).trim()) return;
     const el = e.target.closest('[data-i]'); if (!el) return;
-    if (playing && !paused) { follow = true; showBack(false); jumpToBlock(+el.dataset.i); return; }
-    const i = segs.findIndex(x => x.b >= +el.dataset.i); if (i < 0) return;
+    const i = segAt(e, el); if (i < 0) return;
+    if (playing && !paused) { follow = true; showBack(false); jumpToSeg(i); return; }
     si = i; mark(false); savePos();
     if (playing && paused) { hideChip(); restartHere(); return; }
     if (chip) { chipFor = i; chip.hidden = false; const r = el.getBoundingClientRect(), host = text.getBoundingClientRect();
       chip.style.top = (el.offsetTop + Math.min(r.height, 40) - 6) + 'px'; chip.style.left = Math.max(0, Math.min(host.width - 170, e.clientX - host.left - 70)) + 'px'; }
   });
   text.addEventListener('dblclick', e => { const el = e.target.closest('[data-i]'); if (!el || e.target.closest('a')) return;
-    getSelection()?.removeAllRanges?.(); const i = segs.findIndex(x => x.b >= +el.dataset.i); if (i < 0) return;
+    getSelection()?.removeAllRanges?.(); const i = segAt(e, el); if (i < 0) return;
     hideChip(); si = i; follow = true; showBack(false); if (playing) restartHere(); else { hideResume(); start(); } });
   if (chip) chip.onclick = () => { if (chipFor >= 0) si = chipFor; hideChip(); follow = true; hideResume(); start(); };
 

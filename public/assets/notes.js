@@ -26,24 +26,145 @@
   const pill = document.createElement('button');
   pill.type = 'button'; pill.className = 'npill'; pill.hidden = true; pill.innerHTML = '<span aria-hidden="true">✎</span> Save to my notes';
   if (document.body) document.body.append(pill);
+  // a word or two selected: offer its meaning as well
+  const dpill = document.createElement('button');
+  dpill.type = 'button'; dpill.className = 'npill ndpill'; dpill.hidden = true; dpill.innerHTML = '<span aria-hidden="true">Aa</span> Meaning';
+  if (document.body) document.body.append(dpill);
+  const isWordish = t => t.length <= 40 && t.split(' ').length <= 4;
   let picked = null;
   const placePill = () => {
     const sel = getSelection(); const t = sel && sel.toString().replace(/\s+/g, ' ').trim();
-    if (!t || t.length < 3 || !sel.rangeCount || !inArea(sel.anchorNode)) { pill.hidden = true; return; }
+    if (!t || t.length < 2 || !sel.rangeCount || !inArea(sel.anchorNode)) { pill.hidden = true; dpill.hidden = true; return; }
     picked = {text: t, node: sel.anchorNode};
     const r = sel.getRangeAt(0).getBoundingClientRect(), touch = matchMedia('(pointer: coarse)').matches;
     pill.hidden = false;
     // phones show their own copy menu above the text, so ours goes below it
     const top = touch ? r.bottom + 14 : r.top - 48;
     pill.style.top = Math.max(8, Math.min(innerHeight - 60, top < 8 ? r.bottom + 10 : top)) + 'px';
-    pill.style.left = Math.max(8, Math.min(innerWidth - pill.offsetWidth - 8, r.left + r.width / 2 - pill.offsetWidth / 2)) + 'px';
+    dpill.hidden = !isWordish(t); dpill.style.top = pill.style.top;
+    const w = pill.offsetWidth + (dpill.hidden ? 0 : dpill.offsetWidth + 8);
+    const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+    if (dpill.hidden) pill.style.left = left + 'px'; else { dpill.style.left = left + 'px'; pill.style.left = (left + dpill.offsetWidth + 8) + 'px'; }
   };
   let st; document.addEventListener('selectionchange', () => { clearTimeout(st); st = setTimeout(placePill, 220); });
   addEventListener('scroll', () => { if (!pill.hidden) placePill(); }, {passive: true});
   pill.addEventListener('pointerdown', e => e.preventDefault());   // keep the selection while tapping
-  pill.onclick = () => { if (!picked) return; const c = context(picked.node); pill.hidden = true; open({text: picked.text, ...c}); getSelection().removeAllRanges(); };
+  dpill.addEventListener('pointerdown', e => e.preventDefault());
+  dpill.onclick = () => { if (!picked) return; pill.hidden = dpill.hidden = true; lookUp(picked.text); getSelection().removeAllRanges(); };
+  pill.onclick = () => { if (!picked) return; const c = context(picked.node); pill.hidden = dpill.hidden = true; open({text: picked.text, ...c}); getSelection().removeAllRanges(); };
   // desktop: Ctrl/Cmd+Shift+S saves the selection
   document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 's' && !pill.hidden) { e.preventDefault(); pill.click(); } });
+
+
+  // ---------- dictionary: meaning of a selected word, Pāli terms explained, and a translation into your language ----------
+  const PALI = {
+    dhamma: 'The Buddha’s teaching; also the truth it points to, and (in the plural) mental objects or phenomena.',
+    dukkha: 'Suffering, stress, unsatisfactoriness: the first noble truth.',
+    sangha: 'The community of monks and nuns; in a wider sense, all who have realised the path.',
+    sutta: 'A discourse of the Buddha or one of his great disciples.',
+    metta: 'Loving-kindness: the wish that beings be well and happy.',
+    karuna: 'Compassion: the wish that beings be free from suffering.',
+    mudita: 'Appreciative joy: gladness at the happiness and success of others.',
+    upekkha: 'Equanimity: balance of mind that is neither drawn in nor pushed away.',
+    anicca: 'Impermanence: everything conditioned arises and passes away.',
+    anatta: 'Not-self: nothing in experience is a lasting self or belongs to one.',
+    kamma: 'Intentional action, of body, speech and mind, which shapes future experience.',
+    nibbana: 'Extinguishing of greed, hatred and delusion; the end of suffering and the goal of the path.',
+    samadhi: 'Collectedness or concentration: the mind steady and unified on its object.',
+    sati: 'Mindfulness: clear, present awareness of what is happening.',
+    samatha: 'Calm or serenity meditation, which stills the mind.',
+    vipassana: 'Insight: seeing directly the impermanent, unsatisfactory and not-self nature of experience.',
+    jhana: 'Absorption: a deep state of meditative concentration.',
+    bhikkhu: 'A fully ordained Buddhist monk (literally “one who lives on alms”); Sujato translates it “mendicant”.',
+    bhikkhuni: 'A fully ordained Buddhist nun.',
+    tathagata: 'A title the Buddha uses for himself: “one who has thus come” or “thus gone”.',
+    dana: 'Generosity, giving; also the gift itself.',
+    sila: 'Ethical conduct, virtue: the foundation of the path.',
+    panna: 'Wisdom: understanding things as they really are.',
+    piti: 'Rapture, joyful interest that arises with deepening concentration.',
+    sukha: 'Happiness, ease, pleasure.',
+    nimitta: 'A sign or mental image, especially one that arises in concentration.',
+    kilesa: 'Defilement: greed, hatred, delusion and the states that come from them.',
+    tanha: 'Craving, literally “thirst”: the cause of suffering, the second noble truth.',
+    avijja: 'Ignorance: not seeing the four noble truths.',
+    vedana: 'Feeling tone: pleasant, unpleasant or neutral.',
+    sankhara: 'Choices or volitional formations; in a wider sense, all conditioned things.',
+    khandha: 'Aggregate: the five groups that make up experience (form, feeling, perception, choices, consciousness).',
+    arahant: 'A perfected one, fully awakened, free from all defilements.',
+    paticcasamuppada: 'Dependent origination: how suffering arises through a chain of conditions, and how it ceases.',
+    satipatthana: 'The four foundations (establishments) of mindfulness: body, feelings, mind and phenomena.',
+    anapanasati: 'Mindfulness of breathing.',
+    brahmavihara: 'The four divine abidings: loving-kindness, compassion, appreciative joy and equanimity.',
+    parami: 'Perfection: a quality developed over many lives on the way to awakening, such as generosity or patience.',
+    bodhisatta: 'A being on the way to becoming a Buddha; the Buddha before his awakening.',
+    sadhu: '“It is good!”: said to show appreciation and agreement.',
+    uposatha: 'The observance day at the new and full moon, when lay people keep extra precepts.',
+    vinaya: 'The monastic code of discipline.',
+    abhidhamma: 'The “higher teaching”: systematic analysis of mind and matter, the third basket of the canon.',
+    nikaya: 'A collection of discourses, such as the Majjhima Nikāya (Middle Discourses).',
+    nivarana: 'Hindrance: sensual desire, ill will, dullness and drowsiness, restlessness and remorse, and doubt.',
+    bojjhanga: 'Factor of awakening: mindfulness, investigation, energy, rapture, tranquillity, concentration, equanimity.',
+    magga: 'Path, especially the noble eightfold path.',
+    sotapanna: 'Stream-enterer: one who has reached the first stage of awakening.',
+    deva: 'A god or deity, a being in a heavenly realm.',
+    mara: 'The tempter, who personifies death and the forces that keep beings bound.',
+    brahmin: 'A member of the priestly caste of ancient India.',
+    ascetic: 'In the suttas, a wandering renunciant (samaṇa) outside the brahmin tradition.',
+    mendicant: 'Sujato’s translation of bhikkhu: a monk who lives on alms.',
+    realised: 'In Sujato’s translation, “the Realised One” is the Tathāgata, the Buddha.',
+  };
+  const plain = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, '');
+  const paliOf = w => { const k = plain(w); return PALI[k] || PALI[k.replace(/s$/, '')] || PALI[k.replace(/(a|o|e|i|u|am|ena|assa|aya|ani)$/, '')] || null; };
+  const LANGS = [['', 'English only'], ['ru', 'Russian'], ['uk', 'Ukrainian'], ['pl', 'Polish'], ['lt', 'Lithuanian'], ['cs', 'Czech'], ['de', 'German'], ['fr', 'French'], ['es', 'Spanish'], ['it', 'Italian'], ['pt', 'Portuguese'], ['nl', 'Dutch'], ['el', 'Greek'], ['tr', 'Turkish'], ['ar', 'Arabic'], ['he', 'Hebrew'], ['hi', 'Hindi'], ['ml', 'Malayalam'], ['si', 'Sinhala'], ['my', 'Burmese'], ['th', 'Thai'], ['vi', 'Vietnamese'], ['zh-CN', 'Chinese'], ['ja', 'Japanese'], ['ko', 'Korean']];
+  const getLang = () => { try { const v = localStorage.getItem('dict-lang'); if (v != null) return v; } catch (e) {}
+    const n = (navigator.language || '').toLowerCase(); const hit = LANGS.find(([c]) => c && n.startsWith(c.toLowerCase().split('-')[0])); return hit ? hit[0] : ''; };
+  let dsheet;
+  function lookUp(raw) {
+    const word = raw.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').trim(); if (!word) return;
+    if (!dsheet) {
+      dsheet = document.createElement('div'); dsheet.className = 'nsheet ndict'; dsheet.hidden = true; dsheet.setAttribute('role', 'dialog'); dsheet.setAttribute('aria-label', 'Meaning');
+      dsheet.innerHTML = `<div class="nbox"><div class="nhead"><b class="dw"></b><button type="button" class="nx" aria-label="Close">×</button></div>
+        <div class="dpali" hidden><p class="dlab">In the suttas</p><p class="dpdef"></p></div>
+        <div class="den"><p class="dlab">Meaning</p><div class="dendef"><p class="dmuted">Looking it up…</p></div></div>
+        <div class="dtr"><label class="dlab" for="dlang">In my language</label><div class="drow"><select id="dlang"></select><span class="dtrout" aria-live="polite"></span></div></div>
+        <p class="dsrc"></p></div>`;
+      document.body.append(dsheet);
+      const sel = dsheet.querySelector('#dlang'); sel.innerHTML = LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
+      sel.onchange = () => { try { localStorage.setItem('dict-lang', sel.value); } catch (e) {} translate(dsheet.dataset.word); };
+      dsheet.querySelector('.nx').onclick = () => { dsheet.hidden = true; };
+      dsheet.addEventListener('click', e => { if (e.target === dsheet) dsheet.hidden = true; });
+      document.addEventListener('keydown', e => { if (!dsheet.hidden && e.key === 'Escape') dsheet.hidden = true; });
+    }
+    const q = s => dsheet.querySelector(s);
+    dsheet.dataset.word = word; q('.dw').textContent = word; q('#dlang').value = getLang();
+    const p = paliOf(word), looksPali = /[āīūṭḍṇṅñṃṁḷ]/i.test(word);
+    q('.dpali').hidden = !p && !looksPali;
+    q('.dpdef').innerHTML = p ? esc(p) : '';
+    if (p || looksPali) q('.dpdef').insertAdjacentHTML('beforeend', ` <a href="https://suttacentral.net/define/${encodeURIComponent(plain(word))}" target="_blank" rel="noopener">More in the Pāli dictionary ↗</a>`);
+    const multi = word.includes(' ');
+    q('.dendef').innerHTML = multi ? '<p class="dmuted">Select a single word for its dictionary meaning.</p>' : '<p class="dmuted">Looking it up…</p>';
+    q('.dsrc').textContent = 'Meanings from the Free Dictionary; translations by MyMemory.';
+    dsheet.hidden = false;
+    if (!multi) fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word.toLowerCase()))
+      .then(r => r.ok ? r.json() : null).then(j => {
+        if (dsheet.dataset.word !== word) return;
+        const out = []; (Array.isArray(j) ? j : []).forEach(e => (e.meanings || []).forEach(m => (m.definitions || []).slice(0, 2).forEach(d => { if (out.length < 4) out.push([m.partOfSpeech, d.definition]); })));
+        q('.dendef').innerHTML = out.length ? '<ol>' + out.map(([pos, d]) => `<li><i>${esc(pos || '')}</i> ${esc(d)}</li>`).join('') + '</ol>'
+          : `<p class="dmuted">${p || looksPali ? 'This is a Pāli word, so it is not in the English dictionary.' : 'No dictionary meaning found for this word.'}</p>`;
+      }).catch(() => { if (dsheet.dataset.word === word) q('.dendef').innerHTML = '<p class="dmuted">The dictionary needs an internet connection.</p>'; });
+    translate(word);
+  }
+  function translate(word) {
+    const out = dsheet.querySelector('.dtrout'), lang = dsheet.querySelector('#dlang').value;
+    if (!lang) { out.textContent = 'Choose a language to see a translation.'; return; }
+    out.textContent = 'Translating…';
+    fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|${lang}`).then(r => r.json()).then(j => {
+      if (dsheet.dataset.word !== word || dsheet.querySelector('#dlang').value !== lang) return;
+      const t = j && j.responseData && j.responseData.translatedText;
+      out.innerHTML = t ? `<b>${esc(t)}</b>` : 'No translation found.';
+      out.insertAdjacentHTML('beforeend', ` <a href="https://translate.google.com/?sl=en&tl=${lang}&text=${encodeURIComponent(word)}&op=translate" target="_blank" rel="noopener">Google Translate ↗</a>`);
+    }).catch(() => { out.textContent = 'Translation needs an internet connection.'; });
+  }
 
   // ---------- the sheet: title, why, dictation ----------
   let sheet;
