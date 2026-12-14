@@ -54,7 +54,14 @@ jobs:
           U: ${{ vars.R2_PUBLIC_URL || secrets.R2_PUBLIC_URL }}
         run: |
           if [ -n "$A" ] && [ -n "$K" ] && [ -n "$S" ] && [ -n "$B" ] && [ -n "$U" ]; then
-            echo "on=1" >> "$GITHUB_OUTPUT"; echo "R2 is set up: recordings go to $U"
+            K=$(printf %s "$K" | tr -d '[:space:]'); S=$(printf %s "$S" | tr -d '[:space:]')
+            if [ ${#K} -ne 32 ] || [ ${#S} -ne 64 ]; then
+              echo "::error::R2 keys look wrong: R2_ACCESS_KEY_ID has ${#K} characters (should be 32) and R2_SECRET_ACCESS_KEY has ${#S} (should be 64). Copy them again from Cloudflare › R2 › Manage API tokens."; exit 1; fi
+            # prove the keys can write to the bucket before hours of recording
+            printf ok > .r2check
+            AWS_ACCESS_KEY_ID="$K" AWS_SECRET_ACCESS_KEY="$S" AWS_DEFAULT_REGION=auto aws s3 cp .r2check "s3://$B/.r2check" --endpoint-url "https://$A.r2.cloudflarestorage.com" --only-show-errors \
+              || { echo "::error::Cloudflare R2 refused the keys or the bucket name. Check R2_ACCOUNT_ID, R2_BUCKET and both keys."; exit 1; }
+            echo "on=1" >> "$GITHUB_OUTPUT"; echo "R2 is set up and writable: recordings go to $U"
           else
             echo "on=0" >> "$GITHUB_OUTPUT"
             echo "::warning::R2 secrets are not set yet (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL), so only the Dhammapada is recorded, into the site itself."
