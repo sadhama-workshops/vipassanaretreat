@@ -19,6 +19,9 @@ The same map is kept in Claude's shared account memory as `/areas/sadhama-assets
 | Bookings | WeTravel (embed uid 202227; trip uuids in `tools/build_site.py` WT) | |
 | Newsletter | Brevo (connector) | |
 
+## Working from any chat
+- Attach this repo yourself (add_repo `sadhama-workshops/vipassanaretreat`, access **push**) and commit directly. **Never hand work to another chat as a .patch file**: chats can't see each other's files. For a change Dmitry should review first, push a branch (e.g. `reader-fix`) and give him its Cloudflare preview link; merge to `main` when he approves.
+
 ## Build and deploy
 
 ```
