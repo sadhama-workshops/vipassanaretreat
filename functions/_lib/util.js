@@ -3,6 +3,9 @@
 //   STRIPE_SECRET_KEY  your Stripe secret key (sk_live_… or sk_test_…)
 //   ACCESS_SECRET      any long random text; signs the unlock keys
 //   BREVO_API_KEY      for the "Already bought it?" email (optional)
+//   ADMIN_KEY          any long random text; lets /app/course-import.html move courses in from Gurucan
+// and these bindings (Settings → Bindings, Production and Preview): KV namespace sadhama-courses as COURSE_CONTENT,
+// private R2 bucket sadhama-courses as COURSE_MEDIA.
 import COURSES from './courses.json';
 export { COURSES };
 // Courses built into the site (courses.json) plus courses imported from Gurucan, whose catalogue lives in KV ("catalog").
