@@ -1,0 +1,16 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Course import · Sadhama</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:34px auto;padding:0 21px;color:#2a1d16;background:#efe7d6}
+input,button{font:inherit;padding:8px 13px;border-radius:8px;border:1px solid #b9a98f}button{background:#6b1f24;color:#fff;border:0;cursor:pointer}pre{white-space:pre-wrap;background:#fff8ec;padding:13px;border-radius:8px;font-size:13px}</style></head><body><!--email_off-->
+<h1>Course import</h1><p>Moves a course staged from Gurucan into the app. Paste the ADMIN_KEY from Cloudflare (it stays in this tab only).</p>
+<p><input id="k" type="password" placeholder="ADMIN_KEY" autocomplete="off" style="width:60%"> <select id="c"><option>complete-guide</option></select></p>
+<p><button id="check">1. Check what is staged</button> <button id="apply" disabled>2. Import lessons and audio</button></p><pre id="out"></pre>
+<script>const $=i=>document.getElementById(i),out=$('out'),log=t=>{out.textContent+=t+'\n'};$('k').value=sessionStorage.getItem('ak')||'';
+const H=()=>{sessionStorage.setItem('ak',$('k').value);return{'X-Admin-Key':$('k').value,'Content-Type':'application/json'}};
+$('check').onclick=async()=>{out.textContent='';const r=await fetch('/api/admin/apply?course='+$('c').value,{headers:H()});const j=await r.json();
+ if(!r.ok){log('Error: '+(j.error||r.status));return}log('Staged '+new Date(j.at).toLocaleString('en-GB')+' · '+j.lessons.length+' lessons · bindings '+JSON.stringify(j.bindings));
+ j.lessons.forEach(l=>log(l.id+': '+l.blocks.join(', ')));$('apply').disabled=false};
+$('apply').onclick=async()=>{$('apply').disabled=true;const c=$('c').value;let r=await fetch('/api/admin/apply',{method:'POST',headers:H(),body:JSON.stringify({course:c})});let j=await r.json();
+ if(!r.ok){log('Error: '+(j.error||r.status));return}log('\nWrote '+j.lessons+' lessons. Copying '+j.files.length+' audio files…');
+ for(const f of j.files){for(let t=0;t<3;t++){r=await fetch('/api/admin/apply',{method:'POST',headers:H(),body:JSON.stringify(Object.assign({course:c},f))});const x=await r.json().catch(()=>({}));
+  if(r.ok){log('✓ '+f.file+' '+(x.size/1048576).toFixed(1)+' MB'+(x.skipped?' (already there)':''));break}log('… '+f.file+': '+(x.error||r.status)+(t<2?', trying again':' — FAILED'))}}
+ log('\nDone.')};</script><!--/email_off--></body></html>

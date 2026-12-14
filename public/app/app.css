@@ -254,3 +254,5 @@ nav.tabs .ncount[hidden]{display:none}
 #app-fb textarea,#app-fb input{width:100%;box-sizing:border-box;padding:13px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
 #app-fb .fb-stars{display:flex;gap:5px;margin:8px 0 13px}#app-fb .fb-stars button{background:none;border:0;font-size:34px;line-height:1;color:var(--line);cursor:pointer;padding:2px}
 #app-fb .fb-stars button.on{color:#f7931e}
+/* course lesson text moved from Gurucan */
+.lv .ltext{font:18px/1.618 var(--sans)}.lv .ltext h2,.lv .ltext h3,.lv .ltext h4{font:600 24px/1.25 var(--serif);margin:34px 0 8px}.lv .ltext ul,.lv .ltext ol{padding-left:1.3em}.lv .ltext li{margin:5px 0}

@@ -167,14 +167,18 @@
     const own = !c.price || access()[cid];
     if (!own && !l.free) { toast('This lesson opens when you unlock the course.'); return openCourse(cid); }
     let body = l;
-    if (c.price && !l.free) {        // paid lessons come from the server, only with a valid unlock key
-      try { const r = await fetch(`/api/lesson?course=${cid}&lesson=${lid}`, { headers: { Authorization: 'Bearer ' + access()[cid] } }); if (!r.ok) throw 0; body = Object.assign({}, l, await r.json()); }
+    if (c.price) {        // a paid course's lessons come from the server (the paid ones only with a valid unlock key)
+      try { const r = await fetch(`/api/lesson?course=${cid}&lesson=${lid}`, { headers: access()[cid] ? { Authorization: 'Bearer ' + access()[cid] } : {} }); if (!r.ok) throw 0; body = Object.assign({}, l, await r.json()); }
       catch (e) { body = Object.assign({}, l, { text: 'This lesson could not load just now. Please check your connection and try again.' }); }
     }
     store.set('app-lastlesson', JSON.stringify({ course: cid, lesson: lid, title: l.title, courseTitle: c.title }));
     const el = $('v-courses'), done = (prog()[cid] || {})[lid];
+    const msrc = a => a.src + (a.src.startsWith('/api/media') && access()[cid] ? '&key=' + encodeURIComponent(access()[cid]) : '');
+    const aud = a => `<p class="small" style="margin:13px 0 0"><b>${esc(a.label)}</b>${a.dur ? ' · ' + a.dur : ''}</p><audio controls preload="none" src="${esc(msrc(a))}" data-title="${esc(l.title)}"></audio>`;
+    const vid = b => `<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.yt)}?rel=0&modestbranding=1" title="${esc(l.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    if (body.blocks) body = Object.assign({}, body, { video: '', audio: [], text: '', html: body.blocks.map(b => b.t === 'video' ? vid(b) : b.t === 'audio' ? aud(b) : `<div class="ltext">${b.html || ''}</div>`).join('') });
     const media = (body.video ? `<iframe class="vid" src="${esc(body.video)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>` : '')
-      + (body.audio || []).map(a => `<p class="small" style="margin:13px 0 0"><b>${esc(a.label)}</b>${a.dur ? ' · ' + a.dur : ''}</p><audio controls preload="none" src="${esc(a.src)}" data-title="${esc(l.title)}"></audio>`).join('');
+      + (body.audio || []).map(aud).join('') + (body.html || '');
     el.innerHTML = `<div class="pad lv"><button class="back" id="back">← ${esc(c.title)}</button>
       <p class="kind">${esc(l.kind || '')}${l.from ? ' · from ' + esc(l.from) : ''}</p><h1>${esc(l.title)}</h1>${media}
       <div style="font-size:18px">${(body.text || '').split(/\n\n+/).map(p => `<p>${p}</p>`).join('')}</div>
@@ -185,7 +189,7 @@
     $('done').onclick = () => { const p = prog(); p[cid] = p[cid] || {}; p[cid][lid] = !p[cid][lid]; store.set('app-progress', JSON.stringify(p)); if (p[cid][lid]) toast('Sādhu! Lesson complete.'); openLesson(cid, lid); };
     if ($('next')) $('next').onclick = () => openLesson(cid, L[i + 1].id);
     el.querySelectorAll('audio').forEach(a => {   // remember where you stopped; mark complete when it ends
-      const k = `app-pos-${cid}-${lid}-${a.src.split('/').pop()}`;
+      const k = `app-pos-${cid}-${lid}-${a.src.split('/').pop().split('&key=')[0]}`;
       a.addEventListener('play', () => { const t = +store.get(k); if (t > 5 && a.currentTime < 1) try { a.currentTime = t; } catch (e) {}
         if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: l.title, artist: 'Dmitry Glazkov · Sadhama', album: c.title, artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {} });
       let t0 = 0; a.addEventListener('timeupdate', () => { if (Date.now() - t0 > 4000) { t0 = Date.now(); store.set(k, a.currentTime); } });

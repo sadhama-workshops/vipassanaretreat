@@ -26,6 +26,45 @@ def lesson_links(t):
     t = re.sub(r'href="read\.html#([^"]+)"', r'href="#" data-go="library" data-src="../read.html#\1"', t)
     return re.sub(r'href="timer\.html\?([^"]+)"', r'href="#" data-go="meditate" data-src="../timer.html?\1"', t)
 
+V, A, VT, R = 'Video', 'Audio', 'Video and reading', 'Reading'
+GUIDE_LESSONS = [
+    ('Start here · free', [
+        ('cg01', 'Introduction to the Practice of Insight Meditation', VT),
+        ('cg02', 'Karma of Prosperity and Loving-Kindness Meditation', VT),
+        ('cg03', 'Loving-Kindness (Mettā) Guided Meditation 1', A),
+        ('cg04', 'Yoga Strategy: the Method of the Six Priorities', VT)]),
+    ('Foundations', [
+        ('cg05', 'Insight Vipassana Day 1: Dhamma Talk 1', A),
+        ('cg06', 'Setting Up the Workflow', VT),
+        ('cg07', 'Practice Instructions', VT),
+        ('cg08', 'Guided Meditation 1', V),
+        ('cg09', 'Yoga Practice Guidelines, Health Contraindications and Restrictions', R),
+        ('cg10', 'Yoga for Meditation: 1st Practice', V),
+        ('cg11', 'Insight Vipassana Day 2: Evening Q&A', A),
+        ('cg12', 'Embracing Loving-Kindness: Mettā Meditation 2', A)]),
+    ('Going deeper', [
+        ('cg13', 'Obstacles of Meditation are Hindrances of Life', VT),
+        ('cg14', 'Guided Meditation 2', VT),
+        ('cg15', 'Yoga for Meditation: 2nd Practice', VT),
+        ('cg16', 'Insight Vipassana Day 2: Dhamma Talk 2, Mindfulness and Meditation', A),
+        ('cg17', 'Embracing Loving-Kindness: Mettā Meditation 3', A),
+        ('cg18', 'Yoga for Meditation: 3rd Practice', V),
+        ('cg19', 'Insight Vipassana Day 2: Dhamma Talk 3', A),
+        ('cg20', 'Insight Vipassana Day 3: Dhamma Talk 4', A),
+        ('cg21', 'Insight Vipassana Day 4: Dhamma Talk 7', A)]),
+    ('Advancing your practice', [
+        ('cg22', 'Guided Meditation Introducing the 4th Object', VT),
+        ('cg23', 'Insight Vipassana Day 3: Dhamma Talk 5', A),
+        ('cg24', 'Advancing Your Yoga Skills for Meditation: Yoga Set 4', VT),
+        ('cg25', 'Insight Vipassana Day 4: Dhamma Talk 6', A),
+        ('cg26', 'Advancing Your Meditation: Introducing the 5th Object', VT),
+        ('cg27', 'Insight Vipassana Day 5: Dhamma Talk 8', A),
+        ('cg28', 'Insight Vipassana Day 5: Dhamma Talk 9', A),
+        ('cg29', 'Insight Vipassana Day 6: Dhamma Talk 10', A),
+        ('cg30', 'Insight Vipassana Day 6: Dhamma Talk 11', A),
+        ('cg31', 'Insight Vipassana Day 7: Dhamma Talk 12', A)]),
+]
+
 def courses(COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO):
     fm = lambda d: f"{round(d / 60)} min" if d >= 90 else f"{round(d)} sec"
     lk = {'id': 'loving-kindness', 'title': 'A short course in loving-kindness', 'icon': 'lotus', 'cover': '#d9a13b', 'ink': '#6b1f24',
@@ -37,17 +76,11 @@ def courses(COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO):
                'dur': fm(sum(d for _, _, d in L['audio'])),
                'audio': [{'label': lbl, 'src': f'../assets/guided/{f}.mp3', 'dur': fm(d)} for f, lbl, d in L['audio']]} for L in COURSE]}]}
     gid = 'complete-guide'
+    # The real lesson list, in the same order as on Gurucan (course 663a0b8af24b5f00112e9c85). Only titles live here:
+    # every lesson's video, audio and text is in Cloudflare KV (COURSE_CONTENT) and its audio in R2 (COURSE_MEDIA).
     stages = []
-    for k, (tag, title, blurb, items) in enumerate(GUIDE_STAGES):
-        ls = []
-        for i, (t, d) in enumerate(items):
-            free = tag == 'Free'
-            l = {'id': f'g{k}-{i}', 'title': t, 'kind': d, 'free': free}
-            if free:
-                l['text'] = html.escape(d) + ('\n\nThis free lesson is being moved into the app. Meanwhile you can watch it on the course page.' if i else '')
-                if i == 0: l['video'] = f'https://www.youtube-nocookie.com/embed/{GUIDE_VIDEO}?rel=0'
-            ls.append(l)
-        stages.append({'title': f'{title}', 'lessons': ls})
+    for k, (title, items) in enumerate(GUIDE_LESSONS):
+        stages.append({'title': title, 'lessons': [{'id': lid, 'title': t, 'kind': kind, 'free': k == 0} for lid, t, kind in items]})
     guide = {'id': gid, 'title': 'The Complete Guide to Vipassana Meditation', 'icon': 'wheel', 'price': '£88', 'fallback': GUIDE_URL,
              'cover': '#6b1f24', 'ink': '#e3b75a',
              'sub': 'Dmitry\'s full course: video lessons, retreat talks, mettā and yoga for meditators',
@@ -80,7 +113,8 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     json.dump(cs, open(A / 'courses.json', 'w'), ensure_ascii=False)
     # what the server functions need to sell a course (no lesson content here: the repository is public)
     srv = {c['id']: {'title': c['title'], 'amount': int(float(c['price'].strip('£')) * 100), 'currency': 'gbp',
-                     'lessons': [l['id'] for st in c['stages'] for l in st['lessons'] if not l.get('free')]} for c in cs if c.get('price')}
+                     'lessons': [l['id'] for st in c['stages'] for l in st['lessons'] if not l.get('free')],
+                     'free': [l['id'] for st in c['stages'] for l in st['lessons'] if l.get('free')]} for c in cs if c.get('price')}
     (ROOT / 'functions' / '_lib').mkdir(parents=True, exist_ok=True)
     json.dump(srv, open(ROOT / 'functions' / '_lib' / 'courses.json', 'w'), ensure_ascii=False, indent=1)
     json.dump([{'slug': a['slug'], 'title': a['title'], 'desc': a.get('description', '')[:140]} for a in arts], open(A / 'articles.json', 'w'), ensure_ascii=False)
@@ -138,8 +172,25 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <div class="toast" id="toast" hidden role="status"></div>
 <script>window.APP_ICONS={json.dumps({k: I[k] for k in ('lotus', 'stupa', 'leaf', 'kolovrat', 'sun', 'wheel', 'solar', 'knot', 'emblem', 'b_thunder')})};</script><script src="../assets/notes.js?v={v}"></script><script src="../assets/tips.js?v={v}"></script><script src="app.js?v={v}"></script></body></html>'''
     (A / 'index.html').write_text(page)
+    # admin only: check and apply a course import staged from the Gurucan admin (see functions/api/admin/)
+    (A / 'course-import.html').write_text('''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Course import · Sadhama</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:34px auto;padding:0 21px;color:#2a1d16;background:#efe7d6}
+input,button{font:inherit;padding:8px 13px;border-radius:8px;border:1px solid #b9a98f}button{background:#6b1f24;color:#fff;border:0;cursor:pointer}pre{white-space:pre-wrap;background:#fff8ec;padding:13px;border-radius:8px;font-size:13px}</style></head><body>
+<h1>Course import</h1><p>Moves a course staged from Gurucan into the app. Paste the ADMIN_KEY from Cloudflare (it stays in this tab only).</p>
+<p><input id="k" type="password" placeholder="ADMIN_KEY" autocomplete="off" style="width:60%"> <select id="c"><option>complete-guide</option></select></p>
+<p><button id="check">1. Check what is staged</button> <button id="apply" disabled>2. Import lessons and audio</button></p><pre id="out"></pre>
+<script>const $=i=>document.getElementById(i),out=$('out'),log=t=>{out.textContent+=t+'\\n'};$('k').value=sessionStorage.getItem('ak')||'';
+const H=()=>{sessionStorage.setItem('ak',$('k').value);return{'X-Admin-Key':$('k').value,'Content-Type':'application/json'}};
+$('check').onclick=async()=>{out.textContent='';const r=await fetch('/api/admin/apply?course='+$('c').value,{headers:H()});const j=await r.json();
+ if(!r.ok){log('Error: '+(j.error||r.status));return}log('Staged '+new Date(j.at).toLocaleString('en-GB')+' · '+j.lessons.length+' lessons · bindings '+JSON.stringify(j.bindings));
+ j.lessons.forEach(l=>log(l.id+': '+l.blocks.join(', ')));$('apply').disabled=false};
+$('apply').onclick=async()=>{$('apply').disabled=true;const c=$('c').value;let r=await fetch('/api/admin/apply',{method:'POST',headers:H(),body:JSON.stringify({course:c})});let j=await r.json();
+ if(!r.ok){log('Error: '+(j.error||r.status));return}log('\\nWrote '+j.lessons+' lessons. Copying '+j.files.length+' audio files…');
+ for(const f of j.files){for(let t=0;t<3;t++){r=await fetch('/api/admin/apply',{method:'POST',headers:H(),body:JSON.stringify(Object.assign({course:c},f))});const x=await r.json().catch(()=>({}));
+  if(r.ok){log('✓ '+f.file+' '+(x.size/1048576).toFixed(1)+' MB'+(x.skipped?' (already there)':''));break}log('… '+f.file+': '+(x.error||r.status)+(t<2?', trying again':' — FAILED'))}}
+ log('\\nDone.')};</script></body></html>''')
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
-    sw = '''const C='sadhama-v15',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
+    sw = '''const C='sadhama-v16',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(refreshOffline))});
 async function refreshOffline(){try{const c=await caches.open('sadhama-offline');for(const r of await c.keys()){if(new URL(r.url).pathname.startsWith('/library/')){const res=await fetch(r.url,{cache:'no-cache'});if(res.ok)await c.put(r,res)}}}catch(e){}}

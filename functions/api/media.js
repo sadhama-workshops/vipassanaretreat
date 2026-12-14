@@ -1,0 +1,27 @@
+// GET /api/media?course=…&lesson=…&file=…[&key=<unlock key>] → a lesson's audio from the private R2 bucket (COURSE_MEDIA),
+// with Range support so players can seek. Free lessons need no key; paid ones need the course's unlock key
+// (sent as ?key=, because an <audio> element cannot send an Authorization header).
+import { COURSES, json, verify } from '../_lib/util.js';
+export async function onRequestGet({ request, env }) {
+  const q = new URL(request.url).searchParams, cid = q.get('course'), lid = q.get('lesson'), file = q.get('file') || '', c = COURSES[cid];
+  if (!c || !env.COURSE_MEDIA) return json({ error: 'not found' }, 404);
+  if (!/^[a-z0-9-]+\.(mp3|m4a|mp4|pdf)$/.test(file) || !file.startsWith(lid + '-')) return json({ error: 'not found' }, 404);
+  const free = (c.free || []).includes(lid);
+  if (!free) {
+    if (!c.lessons.includes(lid)) return json({ error: 'not found' }, 404);
+    const k = await verify(env, q.get('key'));
+    if (!k || k.kind !== 'access' || k.c !== cid) return json({ error: 'locked' }, 403);
+  }
+  const obj = await env.COURSE_MEDIA.get(`${cid}/${file}`, { range: request.headers, onlyIf: request.headers });
+  if (!obj) return json({ error: 'not found' }, 404);
+  const h = new Headers(); obj.writeHttpMetadata(h); h.set('etag', obj.httpEtag); h.set('Accept-Ranges', 'bytes');
+  h.set('Cache-Control', free ? 'public, max-age=86400' : 'private, max-age=86400');
+  if (!('body' in obj)) return new Response(null, { status: 304, headers: h });
+  if (obj.range && request.headers.get('Range')) {
+    const off = obj.range.offset ?? (obj.size - obj.range.suffix), len = obj.range.length ?? (obj.size - off);
+    h.set('Content-Range', `bytes ${off}-${off + len - 1}/${obj.size}`); h.set('Content-Length', String(len));
+    return new Response(obj.body, { status: 206, headers: h });
+  }
+  h.set('Content-Length', String(obj.size));
+  return new Response(obj.body, { headers: h });
+}
