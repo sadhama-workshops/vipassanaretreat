@@ -1,6 +1,6 @@
 // GET /api/unlock?session_id=… (back from Stripe) or ?key=… (from an email or gift link) → a key that unlocks the course on this device.
 // A paid gift returns, instead, the friend's link (valid a year) and emails it to them when the buyer gave their address.
-import { getCourses, json, sign, verify, stripe } from '../_lib/util.js';
+import { getCourses, json, sign, verify, stripe, crmUpdate, EMAIL_RE } from '../_lib/util.js';
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export async function onRequestGet({ request, env }) {
   const q = new URL(request.url).searchParams;
@@ -11,6 +11,16 @@ export async function onRequestGet({ request, env }) {
     const s = await stripe(env, `checkout/sessions/${encodeURIComponent(q.get('session_id'))}`).catch(() => null);
     if (!s || s.payment_status !== 'paid') return json({ error: 'not paid' }, 402);
     course = s.metadata?.course; email = s.customer_details?.email || '';
+    // the dashboard: who bought what, once per Stripe session
+    if (email && env.COURSE_CONTENT && !(await env.COURSE_CONTENT.get(`crm-paid/${s.id}`))) {
+      const m = s.metadata || {}, gift = m.gift === '1';
+      await crmUpdate(env, 'e:' + email.toLowerCase(), r => { if (s.customer_details?.name && !r.name) r.name = s.customer_details.name.slice(0, 80);
+        if (!gift) r.courses[course] = { via: 'stripe', at: Date.now(), amount: s.amount_total || 0, session: s.id };
+        r.ev.push({ at: Date.now(), t: gift ? 'bought-gift' : 'bought', course, amount: s.amount_total || 0, to: gift ? (m.gift_to || m.gift_name || '') : undefined, ref: m.ref || undefined }); });
+      if (gift && EMAIL_RE.test(m.gift_to || '')) await crmUpdate(env, 'e:' + m.gift_to.toLowerCase(), r => { if (m.gift_name && !r.name) r.name = m.gift_name.slice(0, 80);
+        r.courses[course] = { via: 'gift', at: Date.now(), amount: 0, note: `From ${m.gift_from || email}` }; r.ev.push({ at: Date.now(), t: 'given', course, how: 'gift', note: `Paid gift from ${m.gift_from || email}` }); });
+      await env.COURSE_CONTENT.put(`crm-paid/${s.id}`, '1', { expirationTtl: 864e5 * 90 });
+    }
     if (s.metadata?.gift === '1') {
       const m = s.metadata, to = m.gift_to || '', title = ((await getCourses(env))[course] || {}).title || 'a Sadhama course';
       const key = await sign(env, { kind: 'link', c: course, e: to || `gift:${s.id}`, exp: Date.now() + 365 * 864e5 });

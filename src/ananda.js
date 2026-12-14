@@ -38,6 +38,10 @@
   const ask = q => {
     q = q.trim(); if (!q) return;
     addMsg('You', `<p>${esc(q)}</p>`, 'me');
+    // kept for Karen and Dmitry (the course dashboard), so the teachings can answer what people really ask
+    try { let d = localStorage.getItem('app-dev'); if (!d) { d = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem('app-dev', d); }
+      const h = { 'Content-Type': 'application/json', 'X-Device': d }; const s = JSON.parse(localStorage.getItem('sad-session') || 'null'); if (s && s.s) h['X-Session'] = s.s;
+      fetch('/api/track', { method: 'POST', keepalive: true, headers: h, body: JSON.stringify({ ev: 'ask', q, page: location.pathname + location.search.slice(0, 40) }) }).catch(() => {}); } catch (e) {}
     const t = addMsg('Ananda', '<span class="typing" aria-label="Ananda is answering"><span></span><span></span><span></span></span>', 'bot');
     setTimeout(() => { t.querySelector('.bubble').innerHTML = DATA.length ? answer(q) : '<p>Sorry, the teachings could not load. Please refresh the page.</p>'; }, reduce ? 0 : 650);
   };

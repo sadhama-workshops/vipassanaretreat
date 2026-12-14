@@ -121,8 +121,15 @@
   const keyFor = c => c && (access()[c.id] || (c.kind === 'class' ? access()[PASS] : null));
   const owns = c => !c.price || !!keyFor(c);
   // built-in courses (courses.json) plus the ones imported from Gurucan (/api/catalog, kept for offline use); drafts only with ?drafts
-  const drafts = /[?&]drafts\b/.test(location.search) || store.get('app-drafts') === '1';
-  if (/[?&]drafts\b/.test(location.search)) store.set('app-drafts', '1');
+  // ?drafts shows the courses that are still being finished (and keeps showing them on this device); ?drafts=0 hides them again
+  if (/[?&]drafts=0\b/.test(location.search)) store.set('app-drafts', '0'); else if (/[?&]drafts\b/.test(location.search)) store.set('app-drafts', '1');
+  const drafts = store.get('app-drafts') === '1';
+  // the dashboard follows each student's journey: an anonymous id for this device, and the signed-in account when there is one
+  const devId = () => { let d = store.get('app-dev'); if (!d) { d = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); store.set('app-dev', d); } return d; };
+  const whoHeaders = c => { const h = { 'Content-Type': 'application/json', 'X-Device': devId() }, key = c && keyFor(c);
+    try { const s = JSON.parse(store.get('sad-session') || 'null'); if (s && s.s) h['X-Session'] = s.s; } catch (e) {}
+    if (key) h.Authorization = 'Bearer ' + key; return h; };
+  const track = (ev, data, c) => { try { fetch('/api/track', { method: 'POST', keepalive: true, headers: whoHeaders(c), body: JSON.stringify(Object.assign({ ev }, data)) }).catch(() => {}); } catch (e) {} };
   async function courses() {
     if (COURSES) return COURSES;
     const base = await (await fetch('courses.json')).json();
@@ -204,7 +211,7 @@
     const cl = jget('app-lastlesson', null), cc = cl && cs.find(c => c.id === cl.course), nx = cc && nextUp(cc);
     const levels = [...new Set(K.classes.map(k => k.level).filter(Boolean))];
     el.innerHTML = `<div class="chero2" style="background-image:linear-gradient(180deg,rgba(29,20,15,.35),rgba(29,20,15,.78)),url('../img/fb-marquee-sunset-sm.jpg')"><div class="pad" style="padding-bottom:21px">
-        <p class="eyebrow">Sadhama online</p><h1>Courses and classes</h1><p>Learn at your own pace, with the teachings, recordings and practices from our retreats at Hardwick.</p></div></div>
+        ${drafts ? '<p class="small" style="margin:0 0 8px"><span class="tag" style="position:static;display:inline-block">Preview</span> Drafts are showing on this device. <a href="?drafts=0#courses" style="color:var(--gold)">Hide drafts</a></p>' : ''}<p class="eyebrow">Sadhama online</p><h1>Courses and classes</h1><p>Learn at your own pace, with the teachings, recordings and practices from our retreats at Hardwick.</p></div></div>
       <div class="pad">
       ${cc ? `<section class="card cnext"><h2>Up next</h2><div class="nx">${ring(pct(cc))}<span><b>${esc(nx ? nx.title : 'Course complete')}</b><span>${esc(cc.title)} · ${nDone(cc)} of ${allLessons(cc).length} lessons</span></span></div>
         <button class="btn" id="cnext-go" style="margin-top:13px">${nx ? (nDone(cc) ? 'Continue' : 'Start') : 'See your certificate'}</button></section>` : ''}
@@ -254,6 +261,7 @@
     const c = await findCourse(id); if (!c) return renderCourses();
     if (c.kind === 'class') return openClass(id);
     const p = prog()[id] || {}, own = owns(c), nx = nextUp(c), done = pct(c) === 100, L = allLessons(c);
+    { const T = jget('app-tracked', {}), day = new Date().toISOString().slice(0, 10); if (T[id] !== day) { T[id] = day; store.set('app-tracked', JSON.stringify(T)); track('open', { course: id, total: L.length }, c); } }
     const total = L.reduce((a, l) => a + minsOf(l), 0), cur = nx ? c.stages.findIndex(s => s.lessons.includes(nx)) : -1;
     const el = $('v-courses');
     el.innerHTML = `<div class="chero3" style="${coverCss(c)}"><button class="back onimg" id="back">← All courses</button></div><div class="pad" style="padding-top:13px">
@@ -374,8 +382,7 @@
   { const rf = new URLSearchParams(location.search).get('ref'); if (rf && /^[a-z0-9]{4,16}$/.test(rf) && rf !== store.get('app-ref')) store.set('app-ref-from', rf); }
   // everything students send goes to our own storage, and a copy to the private feedback sheet Karen and Dmitry already read
   async function send(kind, data, c) {
-    const key = c && keyFor(c);
-    const r = await fetch('/api/feedback', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, key ? { Authorization: 'Bearer ' + key } : {}), body: JSON.stringify(Object.assign({ kind }, data)) }).catch(() => null);
+    const r = await fetch('/api/feedback', { method: 'POST', headers: whoHeaders(c), body: JSON.stringify(Object.assign({ kind }, data)) }).catch(() => null);
     try { const d = new FormData(); d.append('entry.360835631', `Sadhama app · ${kind}${data.course ? ' · ' + data.course : ''}`); d.append('entry.322985553', data.stars ? String(data.stars) : '');
       d.append('entry.713991253', [data.reasons && data.reasons.join(', '), data.met, data.text, data.design && `${data.design} ${data.size} ×${data.qty}`, data.topic].filter(Boolean).join(' · '));
       d.append('entry.1050298097', [data.better, data.name, data.email, data.video, data.note].filter(Boolean).join(' · ')); d.append('entry.1593519344', '/app/#courses');
@@ -578,7 +585,7 @@
       q.classList.add(ok ? 'right' : 'wrong'); const r = box.querySelector('.qr'); r.hidden = false; r.textContent = ok ? 'Yes, that is right.' : 'Not quite. Have another look.'; });
     $('back').onclick = () => openCourse(cid);
     const complete = on => { const p = prog(); p[cid] = p[cid] || {}; const was = p[cid][lid]; p[cid][lid] = on; store.set('app-progress', JSON.stringify(p));
-      if (on && !was) { logLesson(cid, lid); if (pct(c) === 100 && L.length > 1) { toast('Sādhu! You have completed the whole course.'); setTimeout(() => certificate(c), 600); } else toast('Sādhu! Lesson complete.'); } };
+      if (on && !was) { logLesson(cid, lid); track('progress', { course: cid, lesson: lid, done: L.filter(x => (prog()[cid] || {})[x.id]).length, total: L.length }, c); if (pct(c) === 100 && L.length > 1) { toast('Sādhu! You have completed the whole course.'); setTimeout(() => certificate(c), 600); } else toast('Sādhu! Lesson complete.'); } };
     $('done').onclick = () => { complete(!(prog()[cid] || {})[lid]); openLesson(cid, lid); };
     if ($('next')) $('next').onclick = () => openLesson(cid, nxt.id);
     $('lfav').onclick = () => { const on = toggleFav({ id: favId, type: c.kind === 'class' ? 'Class' : 'Lesson', title: l.title, sub: c.title, lesson: [cid, lid] }); $('lfav').setAttribute('aria-pressed', String(on)); };

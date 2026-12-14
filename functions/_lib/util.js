@@ -13,9 +13,10 @@ export { COURSES };
 export async function getCourses(env) {
   const all = Object.assign({}, COURSES);
   const cat = env.COURSE_CONTENT ? await env.COURSE_CONTENT.get('catalog', { type: 'json', cacheTtl: 60 }).catch(() => null) : null;
+  const dr = await draftMap(env);
   for (const c of (cat && cat.courses) || []) if (!all[c.id]) {
     const ls = c.stages.flatMap(s => s.lessons), free = !c.amount;
-    all[c.id] = { title: c.title, draft: !!c.draft, amount: c.amount || 0, currency: 'gbp', lessons: ls.filter(l => !free && !l.free).map(l => l.id), free: ls.filter(l => free || l.free).map(l => l.id) };
+    all[c.id] = { title: c.title, draft: isDraft(c, dr), amount: c.amount || 0, currency: 'gbp', lessons: ls.filter(l => !free && !l.free).map(l => l.id), free: ls.filter(l => free || l.free).map(l => l.id) };
   }
   // single yoga classes (KV "classes", managed on /app/classes-admin.html): each one is sold like a one-lesson course, lesson "c1";
   // the optional all-classes pass is its own product, PASS, whose unlock key opens every class
@@ -25,6 +26,58 @@ export async function getCourses(env) {
   return all;
 }
 export const PASS = 'class-pass';
+// Draft or live: the admin dashboard keeps its choices in KV "settings".draft {id: true|false}, so a fresh Gurucan import never undoes them.
+// Until the first choice is saved there, these courses (Dima, 14th December 2026: they still need finishing) are drafts.
+export const DRAFT_DEFAULT = { 'whole-self': true, 'whole-self-pitta': true, 'breath-of-your-nature': true, 'breath-kapha': true, 'breath-pitta': true, 'breath-vata': true, 'serenity-pitta': true };
+export async function draftMap(env) {
+  const set = env.COURSE_CONTENT ? await env.COURSE_CONTENT.get('settings', { type: 'json', cacheTtl: 60 }).catch(() => null) : null;
+  return (set && set.draft) || DRAFT_DEFAULT;
+}
+export const isDraft = (c, dr) => c.id in dr ? !!dr[c.id] : !!c.draft;
+export const isAdmin = (request, env) => { const k = request.headers.get('X-Admin-Key') || ''; return !!env.ADMIN_KEY && k.length === env.ADMIN_KEY.length && k === env.ADMIN_KEY; };
+export const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+// ---------- students (the dashboard's CRM): one KV record per person, "crm/e:<email>", or "crm/d:<device>" until we know who they are ----------
+// Filled by purchases (unlock), gifts and grants, lesson progress and Ask Ananda questions (/api/track), and messages (/api/feedback).
+export async function whoIs(env, request, email) {
+  const h = request.headers;
+  if (!email) { const s = await verify(env, h.get('X-Session') || ''); if (s && s.kind === 'user') email = s.e; }
+  if (!email) { const k = await verify(env, (h.get('Authorization') || '').replace(/^Bearer\s+/, '')); if (k && k.kind === 'access' && EMAIL_RE.test(k.e || '')) email = k.e; }
+  const dev = (h.get('X-Device') || '').replace(/[^a-z0-9]/gi, '').slice(0, 24);
+  return { key: email && EMAIL_RE.test(email) ? 'e:' + String(email).trim().toLowerCase() : dev ? 'd:' + dev : '', dev };
+}
+export async function crmUpdate(env, key, fn, dev) {
+  if (!env.COURSE_CONTENT || !key) return null;
+  const K = env.COURSE_CONTENT, k = 'crm/' + key;
+  const r = (await K.get(k, 'json')) || { id: key, email: key.startsWith('e:') ? key.slice(2) : '', first: Date.now(), courses: {}, prog: {}, ev: [], devs: [] };
+  if (dev && key.startsWith('e:') && !r.devs.includes(dev)) {   // this device was anonymous before: bring its history in
+    r.devs.push(dev); const old = await K.get('crm/d:' + dev, 'json');
+    if (old) { Object.assign(r.prog, old.prog); r.ev = (old.ev || []).concat(r.ev).sort((a, b) => a.at - b.at); r.first = Math.min(r.first, old.first || r.first); await K.delete('crm/d:' + dev); await K.put('crm-alias/d:' + dev, key); }
+  }
+  fn(r); r.last = Date.now(); r.ev = r.ev.slice(-300); r.devs = r.devs.slice(-10);
+  const done = Object.values(r.prog).reduce((n, p) => n + (p.done || 0), 0);
+  await K.put(k, JSON.stringify(r), { metadata: { email: r.email, name: (r.name || '').slice(0, 60), last: r.last, first: r.first, courses: Object.keys(r.courses).slice(0, 20), done, msgs: r.ev.filter(e => e.t !== 'lesson').length } });
+  return r;
+}
+export const crmEvent = (env, who, e, patch) => crmUpdate(env, who.key, r => { r.ev.push(Object.assign({ at: Date.now() }, e)); if (patch) patch(r); }, who.dev);
+// give a course: by the dashboard (cash, arrangement, team, Gurucan buyer) or as a paid gift. A link valid for a year; emailed when asked and Brevo is set up.
+export async function grantCourse(env, origin, d) {
+  const all = await getCourses(env), c = all[d.course], to = String(d.email || '').trim().toLowerCase();
+  if (!c || !EMAIL_RE.test(to) || !env.ACCESS_SECRET) return { error: 'Choose a course and give a valid email' };
+  const key = await sign(env, { kind: 'link', c: d.course, e: to, exp: Date.now() + 365 * 864e5 }), link = `${origin}/app/?key=${encodeURIComponent(key)}#courses`;
+  let sent = false;
+  if (env.BREVO_API_KEY && d.send) {
+    const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sender: { name: 'Sadhama', email: env.SENDER_EMAIL || 'info@sadhama.com' }, to: [{ email: to, name: d.name || undefined }], subject: `Your access to ${c.title}`,
+        htmlContent: `<p>Dear ${escH(d.name || 'friend')},</p><p><b>${escH(c.title)}</b> is waiting for you in the Sadhama app.</p>${d.msg ? `<p>${escH(d.msg)}</p>` : ''}<p><a href="${link}" style="display:inline-block;background:#f15a29;color:#fff;padding:13px 21px;border-radius:34px;text-decoration:none">Open my course</a></p><p>Open the link on the phone or computer where you'd like to practise. It works for a year; after that, use "Already bought it?" in the app.</p><p>With loving kindness,<br>Karen and Dmitry</p>` }) }).catch(() => null);
+    sent = !!(r && r.ok);
+  }
+  await crmUpdate(env, 'e:' + to, r => { if (d.name && !r.name) r.name = String(d.name).slice(0, 80);
+    r.courses[d.course] = { via: d.how || 'grant', at: Date.now(), amount: Math.round((+d.amount || 0) * 100), note: String(d.note || '').slice(0, 500), by: d.by || 'dashboard' };
+    r.ev.push({ at: Date.now(), t: 'given', course: d.course, how: d.how || 'grant', note: String(d.note || '').slice(0, 200), sent }); });
+  return { link, sent };
+}
+const escH = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export async function getClasses(env) {
   const v = env.COURSE_CONTENT ? await env.COURSE_CONTENT.get('classes', { type: 'json', cacheTtl: 60 }).catch(() => null) : null;
   return { pass: (v && v.pass) || null, classes: (v && v.classes) || [] };
