@@ -1,0 +1,173 @@
+# Records the Dhamma library in George's voice (tools/build_library_audio.py), on GitHub's free runners.
+# Each job records a group of chapters (well inside the 6-hour limit) and sends the MP3s to Cloudflare R2; the last job
+# commits the timing files (public/library/<book>/<chunk>.audio.json) in one commit, so the site knows what is recorded.
+# Only chapters whose text changed are recorded again. Until the R2 secrets exist, only the Dhammapada is recorded,
+# and its MP3 is kept in the site itself (public/audio/library/).
+name: Library audio (George)
+
+on:
+  workflow_dispatch:
+    inputs:
+      books:
+        description: 'Books to record: "all", or slugs separated by commas (e.g. dhammapada,majjhima-nikaya)'
+        default: all
+      force:
+        description: Record again even where the text has not changed
+        type: boolean
+        default: false
+  schedule:
+    - cron: '23 2 * * 0'   # Sundays: picks up anything new or unfinished
+
+permissions:
+  contents: write
+
+concurrency:
+  group: library-audio
+  cancel-in-progress: false
+
+env:
+  KOKORO_DIR: ${{ github.workspace }}/.kokoro
+  AWS_DEFAULT_REGION: auto
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+      r2: ${{ steps.r2.outputs.on }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q beautifulsoup4
+      - id: r2
+        name: Is Cloudflare R2 set up?
+        env:
+          A: ${{ secrets.R2_ACCOUNT_ID }}
+          K: ${{ secrets.R2_ACCESS_KEY_ID }}
+          S: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          B: ${{ secrets.R2_BUCKET }}
+          U: ${{ vars.R2_PUBLIC_URL || secrets.R2_PUBLIC_URL }}
+        run: |
+          if [ -n "$A" ] && [ -n "$K" ] && [ -n "$S" ] && [ -n "$B" ] && [ -n "$U" ]; then
+            echo "on=1" >> "$GITHUB_OUTPUT"; echo "R2 is set up: recordings go to $U"
+          else
+            echo "on=0" >> "$GITHUB_OUTPUT"
+            echo "::warning::R2 secrets are not set yet (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL), so only the Dhammapada is recorded, into the site itself."
+          fi
+      - id: plan
+        name: Which chapters need recording
+        env:
+          BOOKS: ${{ inputs.books || 'all' }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+          REPO_ONLY: ${{ steps.r2.outputs.on != '1' && '--repo-only' || '' }}
+        run: |
+          python3 tools/build_library_audio.py plan --books "$BOOKS" --max-hours 4.5 $FORCE $REPO_ONLY > matrix.json
+          python3 -c "import json; [print(j['name'], '·', j['est_render_h'], 'h ·', j['chunks'][:120]) for j in json.load(open('matrix.json'))]"
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+          echo "count=$(python3 -c 'import json; print(len(json.load(open("matrix.json"))))')" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Kokoro and ffmpeg
+        run: |
+          pip install -q kokoro-onnx soundfile beautifulsoup4
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/cache@v4
+        with:
+          path: .kokoro
+          key: kokoro-model-v1.0
+      - name: Record
+        env:
+          BOOK: ${{ matrix.book }}
+          CHUNKS: ${{ matrix.chunks }}
+          BASE: ${{ needs.plan.outputs.r2 == '1' && (vars.R2_PUBLIC_URL || secrets.R2_PUBLIC_URL) || '' }}
+        run: python3 tools/build_library_audio.py render --book "$BOOK" --chunks "$CHUNKS" --out out --base "$BASE" --budget-min 300
+      - name: Upload to R2
+        if: needs.plan.outputs.r2 == '1' && hashFiles('out/r2/**') != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          aws s3 cp out/r2/ "s3://$R2_BUCKET/" --recursive --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
+            --content-type audio/mpeg --cache-control "public, max-age=31536000, immutable" --only-show-errors
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ matrix.id }}
+          path: |
+            out/site
+            out/parts
+          if-no-files-found: ignore
+          retention-days: 7
+
+  commit:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: audio-*
+          merge-multiple: true
+          path: incoming
+      - name: Join the parts of long chapters
+        if: hashFiles('incoming/parts/**') != ''
+        env:
+          BASE: ${{ needs.plan.outputs.r2 == '1' && (vars.R2_PUBLIC_URL || secrets.R2_PUBLIC_URL) || '' }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 tools/build_library_audio.py merge --in incoming --out joined --base "$BASE"
+          if [ -n "$BASE" ] && [ -d joined/r2 ]; then
+            aws s3 cp joined/r2/ "s3://$R2_BUCKET/" --recursive --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
+              --content-type audio/mpeg --cache-control "public, max-age=31536000, immutable" --only-show-errors
+          fi
+      - name: Commit the timings (one commit; retried on top of the latest main if someone pushed meanwhile)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          apply() {
+            [ -d incoming/site ] && cp -r incoming/site/. public/
+            [ -d joined/site ] && cp -r joined/site/. public/
+            python3 tools/build_library_audio.py manifest
+            git add -A public/library public/assets/library-audio.json
+            [ -d public/audio/library ] && git add -A public/audio/library
+            true
+          }
+          for i in 1 2 3 4 5 6; do
+            apply
+            if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+            n=$(git diff --cached --name-only | grep -c '\.audio\.json$' || true)
+            git commit -q -m "Library audio: $n chapters recorded in George's voice" -m "Recorded by the library-audio workflow (run ${{ github.run_id }})."
+            if git push origin HEAD:main; then exit 0; fi
+            echo "push was refused (main moved on); trying again on top of it"
+            sleep $((i * 15))
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          exit 1
