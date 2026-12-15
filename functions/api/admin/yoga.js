@@ -4,7 +4,7 @@
 //   POST /api/admin/yoga {cover: {id, jpg: <base64>}}   → a cover picture made from the video, kept in R2 "<class id>/cover.jpg"
 // A class made this way keeps "from": {course, lesson}: its video stays where it is in R2, and /api/media serves it to the class's buyers.
 import { json, isAdmin, getClasses } from '../../_lib/util.js';
-const PRACTICE = /asana|yoga set|yoga practice|pranayama|surya|sun salutation|breath cocktail|kriya|bandha|stretch|nadi|shitali|bhastrika|kapalabhati|yogic breath|rock yoga|warm up|salute|hatha|flow/i;
+const PRACTICE = /asana|yoga set|yoga practice|pranayama|surya|sun salutation|breath cocktail|kriya|bandha|stretch|nadi|shitali|bhastrika|kapalabhati|yogic breath|rock yoga|warm up|salute|hatha|\bflow\b|yoga for (meditation|navel)|wake up/i;
 const NOT = /explained|introduction|intro into|key'?s to unlock|\(hidden\)|match the|teaching|mantrayama|anapanasati/i;
 const strip = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const videoOf = blocks => { for (const b of blocks || []) { if (b.yt) return { t: 'yt', yt: b.yt }; if (b.file && /\.(mp4|m3u8)$/.test(b.file)) return { t: b.file.endsWith('.m3u8') ? 'hls' : 'mp4', file: b.file }; } return null; };
