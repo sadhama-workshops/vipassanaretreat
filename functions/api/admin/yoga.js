@@ -41,6 +41,12 @@ export async function onRequestPost({ request, env }) {
     if (c) { c.photo = `/api/media?course=${c.id}&lesson=c1&file=cover.jpg&v=${Date.now().toString(36)}`; if (d.cover.mins) c.mins = Math.round(d.cover.mins); await K.put('classes', JSON.stringify(v)); }
     return json({ ok: true, photo: c && c.photo });
   }
+  if (d.widePhotos) {  // swap the 4:3 YouTube thumbnail (black bands) for the wide one
+    const v = (await K.get('classes', 'json')) || { classes: [] }; let n = 0;
+    for (const c of v.classes) { const m = /i\.ytimg\.com\/vi\/([\w-]+)\/hqdefault/.exec(c.photo || ''); if (m) { const p = await ytPhoto(m[1]); if (p !== c.photo) { c.photo = p; n++; } } }
+    if (n) await K.put('classes', JSON.stringify(v));
+    return json({ ok: true, updated: n });
+  }
   if (d.mins && typeof d.mins === 'object') {  // {mins: {<class id>: minutes}}: lengths read from YouTube in the dashboard
     const v = (await K.get('classes', 'json')) || { classes: [] }; let n = 0;
     for (const c of v.classes) { const m = Math.round(+d.mins[c.id] || 0); if (m > 0 && m < 600) { c.mins = m; n++; } }
@@ -56,7 +62,7 @@ export async function onRequestPost({ request, env }) {
       await K.put(`${a.id}/c1`, JSON.stringify({ blocks: saved.blocks }));
       const v0 = videoOf(saved.blocks), rec = { id: a.id, title: String(a.title || '').slice(0, 120), desc: String(a.desc || '').slice(0, 600), mins: +a.mins || 0, level: a.level || 'All levels', style: a.style || 'Yoga',
         focus: a.focus || '', props: a.props || 'Mat', price: '£10', amount: 1000, draft: false, added: Date.now(), from: { course: a.course, lesson: a.lesson },
-        photo: v0 && v0.yt ? `https://i.ytimg.com/vi/${v0.yt}/hqdefault.jpg` : (v.classes.find(x => x.id === a.id) || {}).photo || '', src: v0 ? (v0.yt ? 'YouTube ' + v0.yt : `${a.course}/${v0.file}`) : '' };
+        photo: v0 && v0.yt ? await ytPhoto(v0.yt) : (v.classes.find(x => x.id === a.id) || {}).photo || '', src: v0 ? (v0.yt ? 'YouTube ' + v0.yt : `${a.course}/${v0.file}`) : '' };
       const i = v.classes.findIndex(x => x.id === a.id); if (i >= 0) v.classes[i] = Object.assign(v.classes[i], rec, { added: v.classes[i].added }); else v.classes.push(rec);
       out.push({ id: a.id, video: v0 });
     }
@@ -65,4 +71,11 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, added: out });
   }
   return json({ error: 'unknown' }, 400);
+}
+
+// the widest YouTube picture that exists: full HD if the video has one, else 640 x 360 (both 16:9, no black bands)
+async function ytPhoto(id) {
+  const max = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  try { const r = await fetch(max, { method: 'HEAD' }); if (r.ok) return max; } catch (e) {}
+  return `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 }
