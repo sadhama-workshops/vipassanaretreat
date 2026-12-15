@@ -294,9 +294,9 @@ if __name__ == '__main__':
     if cmd == 'plan':
         print(json.dumps(plan(arg('--books', 'all'), float(arg('--max-hours', '4')), '--force' in sys.argv, '--repo-only' in sys.argv)))
     elif cmd == 'render':
-        render(arg('--book'), [c for c in arg('--chunks', '').split(',') if c], Path(arg('--out', 'out')), arg('--base', '') or '', float(arg('--budget-min', '320')))
+        render(arg('--book'), [c for c in arg('--chunks', '').split(',') if c], Path(arg('--out', 'out')), (arg('--base', '') or '').strip(), float(arg('--budget-min', '320')))
     elif cmd == 'merge':
-        merge(Path(arg('--in', 'incoming')), Path(arg('--out', 'out')), arg('--base', '') or '')
+        merge(Path(arg('--in', 'incoming')), Path(arg('--out', 'out')), (arg('--base', '') or '').strip())
     elif cmd == 'manifest':
         manifest()
     elif cmd == 'blocks':
