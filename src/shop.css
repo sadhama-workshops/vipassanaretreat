@@ -32,8 +32,8 @@
 .sx-card{display:flex;flex-direction:column;background:var(--sx-paper);border-radius:var(--sx-r);overflow:hidden;box-shadow:var(--sx-shadow);transition:transform .2s,box-shadow .2s}
 .sx-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(40,30,15,.06),0 13px 34px rgba(40,30,15,.12)}
 .sx-open{display:block;border:0;padding:0;background:none;cursor:pointer;width:100%}
-.sx-img{position:relative;aspect-ratio:1.618;background:#6b1f24 center/cover no-repeat}
-/* whole pictures: never cropped (covers carry their own titles); a blur of the same picture fills the rest of the frame */
+.sx-img{position:relative;aspect-ratio:16/9;background:#6b1f24 center/cover no-repeat}
+/* frames are 16:9, the shape of the course covers and YouTube frames. Whole pictures: never cropped (covers carry their own titles); a blur of the same picture fills the rest of the frame */
 .sx-fit{position:relative;overflow:hidden;background:#3a2a24}
 .sx-fit::before{content:"";position:absolute;inset:-34px;background:var(--bg) center/cover no-repeat;filter:blur(21px) saturate(1.1) brightness(.85)}
 .sx-fit img{position:relative;display:block;width:100%;height:100%;object-fit:contain;margin:0;max-width:none}

@@ -9,7 +9,7 @@
   const API = (ROOTS[0].dataset.api || (me && me.src ? new URL(me.src).origin : location.origin)).replace(/\/$/, '');
   if (!document.querySelector('link[data-sx-css]')) {
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.sxCss = '1';
-    l.href = (me && me.src ? me.src.replace(/shop\.js(\?.*)?$/, 'shop.css') : API + '/assets/shop.css') + '?v=1'; document.head.appendChild(l);
+    l.href = (me && me.src ? me.src.replace(/shop\.js(\?.*)?$/, 'shop.css') : API + '/assets/shop.css') + '?v=2'; document.head.appendChild(l);
   }
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const abs = u => !u ? '' : /^https?:/.test(u) ? u : API + '/' + u.replace(/^(\.\.\/)+/, '').replace(/^\//, '');
