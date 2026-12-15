@@ -120,6 +120,11 @@ ALT = {'oak-marquee-dawn': 'Meditators in a white marquee beneath an old oak at 
        'forest-meditator': 'A man meditating alone at the foot of a tall beech tree in the woods',
        'karen-chef': 'Karen Buckland, Sadhama co-founder and chef, finishing plates of food at Hardwick House'}
 ALT.update(json.loads((CONTENT / 'fb_alts.json').read_text()))
+# from Dima's best retreat photos ("guardian selection" on his Mac, 15th December 2026)
+ALT.update({'stupa-pose': 'Dmitry leading yoga in stupa pose in the meadow at Hardwick, hands joined above the head',
+            'hollow-oak-sit': 'Retreat group meditating in the long grass beneath the great hollow oak at Hardwick',
+            'meadow-salute': 'Smiling yogis raising their arms to the sky in the summer meadow',
+            'circle-dmitry-hero': 'Dmitry smiling in a closing circle of retreat guests, arms around each other in the meadow'})
 
 # ---------- articles ----------
 def load_articles():
@@ -504,7 +509,7 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.hidden=true;});document.addE
 
 # ---------- teacher ----------
 def build_teacher():
-    body = f'''<section class="page-hero">{img("group-hills", ALT["group-hills"], eager=True)}<div class="wrap"><h1>Dmitry Glazkov, vipassana teacher</h1><p>“I don't offer my personal experience; I give tools so that your unique personality can see its own inner wisdom.”</p></div></section>
+    body = f'''<section class="page-hero">{img("circle-dmitry-hero", ALT["circle-dmitry-hero"], eager=True).replace("<img ", "<img style=\"object-position:50% 24%\" ")}<div class="wrap"><h1>Dmitry Glazkov, vipassana teacher</h1><p>“I don't offer my personal experience; I give tools so that your unique personality can see its own inner wisdom.”</p></div></section>
 <section class="band"><div class="wrap split"><div class="prose" style="font-size:19px">
 <p>Dmitry teaches Insight Vipassana in the tradition of Mahasi Sayadaw, alongside yoga and Ayurveda. He has practised for more than sixteen years and taught for over eleven, and every year he sits a month-long or 21-day intensive retreat himself.</p>
 <p>For several years he taught yoga on the vipassana retreats of Anthony Markwell, a former Buddhist monk and the founder of the Indriya Retreat Centre on Koh Phangan, Thailand, and he now leads his own retreats there. In England he founded <a href="https://sadhama.com" rel="noopener">Sadhama</a> with his wife, Karen Buckland, on the community-led Hardwick Estate in South Oxfordshire. Together they have run more than 35 retreats for over 1,700 participants.</p>
@@ -530,13 +535,13 @@ SHOP_FAQ = [
     ('I bought a course on Gurucan. How do I move it?', 'Write to info@sadhama.com with the email you used and we will open the same course for you in the app, at no cost.'),
 ]
 def build_shop():
-    body = f'''<section class="page-hero">{img("fb-yoga-misty", "Morning yoga in the mist at Hardwick", eager=True)}<div class="wrap"><h1>Online courses and yoga classes</h1><p>Meditation, yoga, breath and Ayurveda with Dmitry and Karen, to practise at home in the Sadhama app. Start with the free lessons.</p></div></section>
+    body = f'''<section class="page-hero">{img("stupa-pose", ALT["stupa-pose"], eager=True).replace("<img ", "<img style=\"object-position:50% 30%\" ")}<div class="wrap"><h1>Online courses and yoga classes</h1><p>Meditation, yoga, breath and Ayurveda with Dmitry and Karen, to practise at home in the Sadhama app. Start with the free lessons.</p></div></section>
 <section class="band"><div class="wrap"><div data-sadhama-shop></div></div></section>
 <section class="band mist"><div class="wrap" style="max-width:820px"><h2>Questions</h2>{faq_html(SHOP_FAQ)}</div></section>
 <section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Practise with Dmitry in person, on a silent retreat by the Thames.</p>{book_btn('See retreat dates')}</div></section>'''
     ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SHOP_FAQ]}]
     page('courses.html', 'Online Meditation, Yoga & Ayurveda Courses | Sadhama', 'Online vipassana, yoga, breath and Ayurveda courses and single yoga classes with Dmitry Glazkov and Karen Buckland. Free lessons to start, lifetime access, 7-day refund.',
-         body, 'courses.html', 'fb-yoga-misty', ld, scripts='<script src="assets/shop.js?v=2" defer></script>')
+         body, 'courses.html', 'stupa-pose', ld, scripts='<script src="assets/shop.js?v=3" defer></script>')
 
 # ---------- ask ananda ----------
 def build_ananda():
