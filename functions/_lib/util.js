@@ -10,12 +10,37 @@ import COURSES from './courses.json';
 export { COURSES };
 // Courses built into the site (courses.json) plus courses imported from Gurucan, whose catalogue lives in KV ("catalog").
 // Each: {title, amount (pence, 0 = free), currency, lessons: [paid lesson ids], free: [free lesson ids]}
+// Gurucan exports some courses with their stages scrambled (Vital Endurance: Day 3, 2, 7, 1, 6, 5, 4) and the free lessons
+// following that scrambled order. tidyCourse puts the stages back in order (Day One…Seven, Module 1…3, the introduction first,
+// Vata/Pitta/Kapha in the usual order, bonus material last), puts "Course Intro" first within its stage, cleans stray markup from
+// stage titles, and makes the free lessons the first ones of the course again (keeping how many there are).
+const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+const stageRank = s => {
+  const t = String(s.title || '').toLowerCase(), first = ((s.lessons || [])[0] || {}).title || '';
+  const n = /\b(?:day|module|week|step|part)\s*:?\s*(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/.exec(t);
+  if (/bonus/.test(t)) return 900 + (/practice/.test(t) ? 1 : 0);
+  if (n) return 100 + (+n[1] || NUM[n[1]]);
+  if (/intro|yoga for your nature|welcome|getting started/.test(t) || (s.lessons || []).some(l => /course intro/i.test(l.title || ''))) return 10;
+  const d = /^(vata|pitta|kapha)\b/.exec(t); if (d) return 200 + ['vata', 'pitta', 'kapha'].indexOf(d[1]);
+  return 500;
+};
+export function tidyCourse(c) {
+  if (!c || !Array.isArray(c.stages) || !c.stages.length) return c;
+  const stages = c.stages.map((s, i) => ({ s: Object.assign({}, s, { title: String(s.title || '').replace(/<[^>]*>|&lt;[^&]*&gt;/g, '').trim(),
+    lessons: (s.lessons || []).map((l, j) => ({ l, j })).sort((a, b) => (/^course intro/i.test(b.l.title || '') - /^course intro/i.test(a.l.title || '')) || a.j - b.j).map(x => Object.assign({}, x.l)) }), i }));
+  const rs = stages.map(x => stageRank(x.s)).filter(r => r !== 500 && r < 900);   // only reorder a course whose stages are visibly out of order
+  if (rs.some((r, i) => i && r < rs[i - 1])) stages.sort((a, b) => (stageRank(a.s) - stageRank(b.s)) || a.i - b.i);
+  const out = Object.assign({}, c, { stages: stages.map(x => x.s) });
+  const ls = out.stages.flatMap(s => s.lessons), n = ls.filter(l => l.free).length;
+  if (c.amount && n) { let k = 0; for (const l of ls) { l.free = !l.hidden && !/\(hidden\)/i.test(l.title || '') && k < n; if (l.free) k++; } }
+  return out;
+}
 export async function getCourses(env) {
   const all = Object.assign({}, COURSES);
   const cat = env.COURSE_CONTENT ? await env.COURSE_CONTENT.get('catalog', { type: 'json', cacheTtl: 60 }).catch(() => null) : null;
   const dr = await draftMap(env);
-  for (const c of (cat && cat.courses) || []) if (!all[c.id]) {
-    const ls = c.stages.flatMap(s => s.lessons), free = !c.amount;
+  for (const c0 of (cat && cat.courses) || []) if (!all[c0.id]) {
+    const c = tidyCourse(c0), ls = c.stages.flatMap(s => s.lessons), free = !c.amount;
     all[c.id] = { title: c.title, draft: isDraft(c, dr), amount: c.amount || 0, currency: 'gbp', lessons: ls.filter(l => !free && !l.free).map(l => l.id), free: ls.filter(l => free || l.free).map(l => l.id) };
   }
   // single yoga classes (KV "classes", managed on /app/classes-admin.html): each one is sold like a one-lesson course, lesson "c1";

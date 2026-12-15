@@ -236,12 +236,11 @@
     const cl = jget('app-lastlesson', null), cc = cl && cs.find(c => c.id === cl.course), nx = cc && nextUp(cc);
     const levels = [...new Set(K.classes.map(k => k.level).filter(Boolean))];
     el.innerHTML = `<div class="chero2" style="background-image:linear-gradient(180deg,rgba(29,20,15,.35),rgba(29,20,15,.78)),url('../img/fb-marquee-sunset-sm.jpg')"><div class="pad" style="padding-bottom:21px">
-        ${drafts ? '<p class="small" style="margin:0 0 8px"><span class="tag" style="position:static;display:inline-block">Preview</span> Drafts are showing on this device. <a href="?drafts=0#courses" style="color:var(--gold)">Hide drafts</a></p>' : ''}<p class="eyebrow">Sadhama online</p><h1>Courses and classes</h1><p>Learn at your own pace, with the teachings, recordings and practices from our retreats at Hardwick.</p></div></div>
+        ${drafts ? '<p class="small" style="margin:0 0 8px"><span class="tag" style="position:static;display:inline-block">Preview</span> Drafts are showing on this device. <a href="?drafts=0#courses" style="color:var(--gold)">Hide drafts</a></p>' : ''}<p class="eyebrow">Sadhama online</p><h1>Courses and classes</h1><p>Learn at your own pace, with the teachings, recordings and practices from our retreats at Hardwick.</p>${K.classes.length ? `<div class="cjump"><button class="chip main" data-jump="ccourses">Courses <em>${cs.length}</em></button><button class="chip" data-jump="classes">Yoga classes <em>${K.classes.length}</em></button></div>` : ''}</div></div>
       <div class="pad">
       ${cc ? `<section class="card cnext"><h2>Up next</h2><div class="unx">${ring(pct(cc))}<span><b>${esc(nx ? nx.title : 'Course complete')}</b><span>${esc(cc.title)} · ${nDone(cc)} of ${allLessons(cc).length} lessons</span></span></div>
         <button class="btn" id="cnext-go" style="margin-top:13px">${nx ? (nDone(cc) ? 'Continue' : 'Start') : 'See your certificate'}</button></section>` : ''}
       <section class="card"><h2>Your week</h2>${rhythm()}</section>
-      ${K.classes.length ? `<div class="cjump"><button class="chip main" data-jump="ccourses">Courses <em>${cs.length}</em></button><button class="chip" data-jump="classes">Yoga classes <em>${K.classes.length}</em></button></div>` : ''}
       <h2 class="sec-t" style="font-size:26px;margin-top:21px" id="ccourses">Courses</h2>
       <div class="csearch"><input id="cq" type="search" placeholder="Search courses and lessons" aria-label="Search courses and lessons" value="${esc(cq)}"></div>
       <div class="chips2 cfil" role="tablist">${FILTERS.map(([k, l]) => `<button class="chip ${cf === k ? 'main' : ''}" data-cf="${k}" aria-pressed="${cf === k}">${l}</button>`).join('')}</div>
@@ -260,7 +259,7 @@
     const bind = () => { el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => openCourse(b.dataset.c)); el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => openClass(b.dataset.k)); };
     bind();
     if ($('cnext-go')) $('cnext-go').onclick = () => nx ? openLesson(cc.id, nx.id) : certificate(cc);
-    el.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { const t = $(b.dataset.jump); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 89, behavior: 'smooth' }); });
+    el.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { const t = $(b.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('cq').oninput = e => { cq = e.target.value; $('clist').innerHTML = courseList(cs); bind(); };
     el.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { cf = b.dataset.cf; el.querySelectorAll('[data-cf]').forEach(x => { x.classList.toggle('main', x === b); x.setAttribute('aria-pressed', x === b); }); $('clist').innerHTML = courseList(cs); bind(); });
     el.querySelectorAll('[data-kd]').forEach(b => b.onclick = () => { kf.dur = b.dataset.kd; el.querySelectorAll('[data-kd]').forEach(x => x.classList.toggle('main', x === b)); $('klist').innerHTML = classList(K); bind(); });
@@ -1016,7 +1015,8 @@ function brushFit(sel){
   const FIT = {};
   const fitOne = el => {
     if (el.dataset.fit) return; const m = /url\(["']?([^"')]+)["']?\)/.exec(el.style.backgroundImage || el.style.background || ''); if (!m) return;
-    el.dataset.fit = '1'; const url = m[1];
+    const url = m[1]; if (!el.classList.contains('kimg') && !/\/api\/media/.test(url)) return;   // our own retreat photos have no words on them: they may fill the frame
+    el.dataset.fit = '1';
     const go = r => { const b = el.getBoundingClientRect(); if (!r || !b.width || !b.height) { delete el.dataset.fit; return; } if (Math.abs(Math.log(r / (b.width / b.height))) < 0.03) return;
       el.style.aspectRatio = String(r); el.style.height = 'auto'; el.classList.add('fit'); };
     if (FIT[url]) return go(FIT[url]);
