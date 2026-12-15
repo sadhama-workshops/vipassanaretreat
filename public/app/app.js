@@ -193,15 +193,15 @@
   const MERCH = [['merch-tiger-tee', 'Shoulder Tiger tee'], ['merch-guardians-hoodie', 'Sauna Guardians hoodie'], ['merch-twin-longsleeve', 'Twin Guardians long sleeve'], ['merch-wheel-hoodie', 'Unity Wheel hoodie']];
   let cq = '', cf = 'all', kf = { dur: 'any', level: 'any' };
   const FILTERS = [['all', 'All'], ['meditation', 'Meditation'], ['yoga', 'Yoga'], ['ayurveda', 'Ayurveda'], ['free', 'Free'], ['mine', 'Yours']];
-  const courseCard = c => { const p = pct(c); return `<button class="course" data-c="${c.id}"><div class="cover" style="${coverCss(c)}"><span class="tag">${c.draft ? 'Draft' : c.price ? (keyFor(c) ? 'Yours' : c.price) : 'Free'}</span>${p ? `<span class="pring">${ring(p, 40)}</span>` : ''}</div>
-    <div class="meta"><b>${esc(c.title)}</b><span>${esc(c.sub || '')}</span><span class="facts">${allLessons(c).length} lessons${(() => { const m = allLessons(c).reduce((a, l) => a + minsOf(l), 0); return m ? ' · ' + fmtMins(m) : ''; })()}${p ? ` · ${p}% done` : ''}</span>${p ? `<div class="bar"><i style="width:${p}%"></i></div>` : ''}</div></button>`; };
+  const courseCard = c => { const p = pct(c); return `<button class="course" data-c="${c.id}"><div class="cover" style="${coverCss(c)}">${p ? `<span class="pring">${ring(p, 40)}</span>` : ''}</div>
+    <div class="meta"><em class="ptag">${c.draft ? 'Draft' : c.price ? (keyFor(c) ? 'Yours' : c.price) : 'Free'}</em><b>${esc(c.title)}</b><span>${esc(c.sub || '')}</span><span class="facts">${allLessons(c).length} lessons${(() => { const m = allLessons(c).reduce((a, l) => a + minsOf(l), 0); return m ? ' · ' + fmtMins(m) : ''; })()}${p ? ` · ${p}% done` : ''}</span>${p ? `<div class="bar"><i style="width:${p}%"></i></div>` : ''}</div></button>`; };
   function courseList(cs) {
     const q = cq.toLowerCase(), list = cs.filter(c => (cf === 'all' || (cf === 'free' ? !c.price : cf === 'mine' ? (c.price ? !!keyFor(c) : pct(c) > 0) : TOPIC(c) === cf))
       && (!q || `${c.title} ${c.sub || ''} ${c.desc || ''} ${allLessons(c).map(l => l.title).join(' ')}`.toLowerCase().includes(q)));
     return list.length ? `<div class="cgrid">${list.map(courseCard).join('')}</div>` : `<p class="small" style="margin:13px 0 21px">Nothing matches yet. Try another word or filter.</p>`;
   }
-  const classCard = k => `<button class="kcard" data-k="${k.id}"><div class="kimg" style="background-image:url('${esc(k.photo)}')"><span class="tag">${k.demo ? 'Example' : !k.price ? 'Free' : keyFor(asCourse(k)) ? 'Yours' : esc(k.price)}</span>${k.mins ? `<span class="kdur">${k.mins} min</span>` : ''}</div>
-    <b>${esc(k.title)}</b><span>${esc([k.level, k.style].filter(Boolean).join(' · '))}</span></button>`;
+  const classCard = k => `<button class="kcard" data-k="${k.id}"><div class="kimg" style="background-image:url('${esc(k.photo)}')">${k.mins ? `<span class="kdur">${k.mins} min</span>` : ''}</div>
+    <em class="ptag">${k.demo ? 'Example' : !k.price ? 'Free' : keyFor(asCourse(k)) ? 'Yours' : esc(k.price)}</em><b>${esc(k.title)}</b><span>${esc([k.level, k.style].filter(Boolean).join(' · '))}</span></button>`;
   const durOk = k => kf.dur === 'any' || (kf.dur === 's' ? k.mins <= 20 : kf.dur === 'm' ? k.mins > 20 && k.mins <= 45 : k.mins > 45);
   function classList(K) {
     const list = K.classes.filter(k => durOk(k) && (kf.level === 'any' || k.level === kf.level));
@@ -987,6 +987,19 @@ function brushFit(sel){
     if(w){ const v=Math.round(w)+'px'; if(h.style.getPropertyValue('--tw')!==v) h.style.setProperty('--tw',v); }
   });
   let q=0; const later=()=>{ if(!q) q=requestAnimationFrame(()=>{q=0;run();}); };
+  // Covers are shown whole: when a picture's shape differs from its frame (often a cover with words on it), it sits uncropped
+  // in the frame over a soft blurred copy of itself, so no text is cut off. Photos that already fit simply fill the frame.
+  const FIT = {};
+  const fitOne = el => {
+    if (el.dataset.fit) return; const m = /url\(["']?([^"')]+)["']?\)/.exec(el.style.backgroundImage || el.style.background || ''); if (!m) return;
+    el.dataset.fit = '1'; const url = m[1];
+    const go = r => { const b = el.getBoundingClientRect(); if (!r || !b.width || !b.height) { delete el.dataset.fit; return; } if (Math.abs(Math.log(r / (b.width / b.height))) < 0.08) return;
+      const u = url.replace(/"/g, '%22'); el.classList.add('fit'); el.insertAdjacentHTML('afterbegin', `<i class="fitbg" style="background-image:url(&quot;${u}&quot;)"></i><i class="fitfg" style="background-image:url(&quot;${u}&quot;)"></i>`); };
+    if (FIT[url]) return go(FIT[url]);
+    const im = new Image(); im.onload = () => { FIT[url] = im.naturalWidth / im.naturalHeight; go(FIT[url]); }; im.src = url;
+  };
+  const fitAll = () => document.querySelectorAll('.course .cover,.kcard .kimg,.chero3,.ihero').forEach(fitOne);
+  new MutationObserver(() => requestAnimationFrame(fitAll)).observe(document.body, { childList: true, subtree: true }); fitAll();
   new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','class']});
   addEventListener('resize',later); if(document.fonts) document.fonts.ready.then(later); later();
 }
