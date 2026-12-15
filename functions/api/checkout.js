@@ -1,11 +1,14 @@
-// POST /api/checkout {course, gift?: {to, name, from, msg}, ref?} → a Stripe Checkout page for that course, class or the all-classes pass.
+// POST /api/checkout {course, gift?: {to, name, from, msg}, ref?, back?} → a Stripe Checkout page for that course, class or the all-classes pass.
 // A gift is paid by the buyer; after payment /api/unlock turns it into a link for the friend (and emails it when an address was given).
 // ref = the referral code of the friend who invited this person ("Practise together"), kept on the payment for Karen and Dmitry.
-import { getCourses, json, stripe } from '../_lib/util.js';
+// back = the shop page the buyer came from (the website or sadhama.com): "Back" on Stripe's page returns there, not to the app.
+import { getCourses, json, stripe, shopCors, shopPreflight, SHOP_ORIGINS } from '../_lib/util.js';
+export const onRequestOptions = shopPreflight;
 const clip = (s, n) => String(s || '').replace(/[\r\n]+/g, ' ').trim().slice(0, n);
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) { return shopCors(ctx.request, await checkout(ctx)); }
+async function checkout({ request, env }) {
   if (!env.STRIPE_SECRET_KEY || !env.ACCESS_SECRET) return json({ error: 'not configured' }, 503);
-  const { course, gift, ref } = await request.json().catch(() => ({}));
+  const { course, gift, ref, back } = await request.json().catch(() => ({}));
   const c = (await getCourses(env))[course]; if (!c || !c.amount || c.draft) return json({ error: 'unknown course' }, 404);
   const origin = new URL(request.url).origin, g = gift && typeof gift === 'object';
   const to = g && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(gift.to || '') ? clip(gift.to, 120) : '';
@@ -18,6 +21,7 @@ export async function onRequestPost({ request, env }) {
     'custom_text[submit][message]': g ? 'Your friend receives a personal link to open the gift in the Sadhama app.' : 'Lifetime access. If it isn\'t right for you, write within 7 days for a full refund.',
     success_url: `${origin}/app/?session_id={CHECKOUT_SESSION_ID}${g ? '&gift=1' : ''}#courses`, cancel_url: `${origin}/app/?cancelled=${encodeURIComponent(course)}#courses`,
   };
+  try { const b = new URL(back); if (SHOP_ORIGINS.test(b.origin)) p.cancel_url = b.href.slice(0, 400); } catch (e) {}
   if (g) Object.assign(p, { 'metadata[gift]': '1', 'metadata[gift_to]': to, 'metadata[gift_name]': clip(gift.name, 80), 'metadata[gift_from]': clip(gift.from, 80), 'metadata[gift_msg]': clip(gift.msg, 480) });
   if (ref && /^[a-z0-9]{4,16}$/.test(ref)) p['metadata[ref]'] = ref;
   const s = await stripe(env, 'checkout/sessions', p);

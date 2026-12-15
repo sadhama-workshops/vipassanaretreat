@@ -26,7 +26,7 @@ APP_PROMPT = ('<aside class="appcta"><img src="app/unity-main.svg" width="55" he
   '<p>Select any words as you read or listen and tap <b>Save to my notes</b>. In the free Sadhama app they gather in one place, '
   'with your favourites, the thought for today and the bell of mindfulness, and they can sync across your devices.</p>'
   '<a class="btn book" href="app/">Open the app</a> <span class="small muted appcta-n">Free · no app store · add it to your home screen</span></div></aside>')
-NAV = [('retreats.html', 'Retreats & booking'), ('testimonials.html', 'Reviews'), ('gallery.html', 'Gallery'), ('articles.html', 'Articles'), ('ask-ananda.html', 'Ask Ananda'), ('library.html', 'Dhamma library'), ('timer.html', 'Meditation timer'), ('complete-guide.html', 'Online course'), ('teacher.html', 'Teacher')]
+NAV = [('retreats.html', 'Retreats & booking'), ('testimonials.html', 'Reviews'), ('gallery.html', 'Gallery'), ('articles.html', 'Articles'), ('ask-ananda.html', 'Ask Ananda'), ('library.html', 'Dhamma library'), ('timer.html', 'Meditation timer'), ('courses.html', 'Courses & yoga'), ('teacher.html', 'Teacher')]
 
 def book_btn(label='Book your place', cls='btn book', extra='', uuid=None):
     u = uuid or WT['vip']
@@ -88,7 +88,7 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 {fbx}{KB_FOOT}<footer><div class="wrap"><div class="cols">
 <div><img src="{up}assets/sadhama-logo-colour-lg.png" width="160" height="99" alt="Sadhama" style="margin-bottom:14px"><p>Silent Insight Vipassana retreats in nature, on the River Thames at Hardwick Estate, Oxfordshire. Run by <a href="https://sadhama.com" rel="noopener">Sadhama</a>.</p></div>
 <div><h4>Retreats</h4><ul><li><a href="{up}retreats.html">2027 dates &amp; booking</a></li><li><a href="{up}articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat?</a></li><li><a href="{up}articles/silent-retreat-near-london.html">Silent retreat near London</a></li><li><a href="https://sadhama.com" rel="noopener">Yoga, sweat lodge &amp; other retreats ↗</a></li><li><a href="https://sadhama.com/online-programmes-2/" rel="noopener">Sadhama online courses ↗</a></li></ul></div>
-<div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}complete-guide.html">Complete Guide to Vipassana (online course)</a></li><li><a href="{up}articles.html">All articles</a></li><li><a href="/app/">The Sadhama app</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}courses.html">Online courses &amp; yoga classes</a></li><li><a href="{up}complete-guide.html">Complete Guide to Vipassana (online course)</a></li><li><a href="{up}articles.html">All articles</a></li><li><a href="/app/">The Sadhama app</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:info@sadhama.com">info@sadhama.com</a></li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="mailto:info@sadhama.com">Write to us</a></li></ul>{social_html('social foot-social')}</div>
 </div><p class="small" style="margin-top:28px;opacity:.75">Sutta translations by Bhikkhu Sujato, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
 {book_btn('Book a retreat', 'btn book float-book')}
@@ -519,6 +519,24 @@ def build_teacher():
 <section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Sit with Dmitry by the Thames in 2027.</p>{book_btn()}</div></section>'''
     ld = [{"@context": "https://schema.org", "@type": "Person", "name": "Dmitry Glazkov", "jobTitle": "Vipassana meditation teacher", "worksFor": ORG, "url": DOMAIN + "/teacher.html", "image": DOMAIN + "/img/dmitry-portrait.jpg"}]
     page('teacher.html', 'Dmitry Glazkov, Vipassana Teacher | Vipassana Retreat UK', 'Meet Dmitry Glazkov, Insight Vipassana teacher, who leads silent retreats at Hardwick Estate, Oxfordshire, and in Thailand.', body, 'teacher.html', 'dmitry-portrait', ld)
+
+# ---------- the shop: every course and single yoga class from the app (src/shop.js, also embedded on sadhama.com) ----------
+SHOP_FAQ = [
+    ('Where do I watch the lessons after I buy?', 'In the Sadhama app, which opens straight after payment. It works in any browser on your phone, tablet or computer, and you can add it to your home screen. Nothing to download from an app store.'),
+    ('Can I use it on more than one device?', 'Yes. Sign in to the app with your email and your courses follow you to every device. If you ever lose access, "Already bought it?" in the app sends your key to the email you paid with.'),
+    ('How long do I keep it?', 'For life. One payment, no subscription. Each course and class is yours to practise as often as you like.'),
+    ('What if it is not right for me?', 'Write to info@sadhama.com within 7 days of buying and we will refund you in full, no questions asked.'),
+    ('Should I buy single classes or the pass?', 'Buy a single class to try one practice. The all-classes pass gives you every yoga class, including each new one as it arrives, and pays for itself after about fifteen classes.'),
+    ('I bought a course on Gurucan. How do I move it?', 'Write to info@sadhama.com with the email you used and we will open the same course for you in the app, at no cost.'),
+]
+def build_shop():
+    body = f'''<section class="page-hero">{img("fb-yoga-misty", "Morning yoga in the mist at Hardwick", eager=True)}<div class="wrap"><h1>Online courses and yoga classes</h1><p>Meditation, yoga, breath and Ayurveda with Dmitry and Karen, to practise at home in the Sadhama app. Start with the free lessons.</p></div></section>
+<section class="band"><div class="wrap"><div data-sadhama-shop></div></div></section>
+<section class="band mist"><div class="wrap" style="max-width:820px"><h2>Questions</h2>{faq_html(SHOP_FAQ)}</div></section>
+<section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Practise with Dmitry in person, on a silent retreat by the Thames.</p>{book_btn('See retreat dates')}</div></section>'''
+    ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SHOP_FAQ]}]
+    page('courses.html', 'Online Meditation, Yoga & Ayurveda Courses | Sadhama', 'Online vipassana, yoga, breath and Ayurveda courses and single yoga classes with Dmitry Glazkov and Karen Buckland. Free lessons to start, lifetime access, 7-day refund.',
+         body, 'courses.html', 'fb-yoga-misty', ld, scripts='<script src="assets/shop.js?v=1" defer></script>')
 
 # ---------- ask ananda ----------
 def build_ananda():
@@ -1085,7 +1103,7 @@ a.addEventListener('ended',()=>{const o=get();o[id]={t:0,done:true};put(o);art.c
          body, '', 'fb-marquee-sunset', ld, scripts=js, extra_head=COURSE_HEAD)
 
 def build_seo(arts):
-    urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html', 'complete-guide.html'] + [f'articles/{a["slug"]}.html' for a in arts]
+    urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html', 'complete-guide.html', 'courses.html'] + [f'articles/{a["slug"]}.html' for a in arts]
     # lastmod changes only when a page's visible text changes (tools/lastmod.json keeps a fingerprint per page),
     # so Google can trust it instead of seeing every page "updated" on every build
     lmf = ROOT / 'tools' / 'lastmod.json'; lm = json.loads(lmf.read_text()) if lmf.exists() else {}
@@ -1108,14 +1126,16 @@ if __name__ == '__main__':
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
     os.makedirs(os.path.join(OUT, 'brand'), exist_ok=True)
     for f in os.listdir(os.path.join(SRC, 'brand')): shutil.copy(os.path.join(SRC, 'brand', f), os.path.join(OUT, 'brand', f))
-    for f in ('site.css', 'site.js', 'notes.js', 'tips.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js', 'article-audio.js', 'hls.light.min.js'):
+    for f in ('site.css', 'site.js', 'notes.js', 'tips.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js', 'article-audio.js', 'hls.light.min.js', 'shop.js', 'shop.css'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
+    # the shop also runs on sadhama.com, where a page may not say its script is UTF-8: keep shop.js plain ASCII (£, ā… as \\u escapes)
+    q = OUT / 'assets' / 'shop.js'; q.write_text(''.join(ch if ord(ch) < 128 else '\\u%04x' % ord(ch) for ch in q.read_text(encoding='utf-8')), encoding='ascii')
     (OUT / 'assets' / 'kokoro').mkdir(exist_ok=True); shutil.copy(SRC / 'kokoro' / 'kokoro.web.js', OUT / 'assets' / 'kokoro' / 'kokoro.web.js')
     ttsv = hashlib.md5((SRC / 'tts-worker.js').read_bytes() + (SRC / 'kokoro-worker.js').read_bytes()).hexdigest()[:8]
     for f in ('reader.js', 'timer.js', 'ananda.js'):
         q = OUT / 'assets' / f; q.write_text(q.read_text().replace('__TTSV__', ttsv))
     arts = load_articles()
-    build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_guide(); build_seo(arts)
+    build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_guide(); build_shop(); build_seo(arts)
     import build_app; build_app.build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN)
     # Cloudflare Pages serves /page for /page.html (308): use the clean form in absolute URLs (canonical, og, JSON-LD, sitemap)
     clean = re.compile(r'(https://vipassanaretreat\.com/[^"\'<>\s]*?)\.html')

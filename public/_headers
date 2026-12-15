@@ -10,3 +10,8 @@
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /assets/orn/*
   Access-Control-Allow-Origin: *
+/app/courses.json
+  Access-Control-Allow-Origin: *
+/assets/shop.*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300

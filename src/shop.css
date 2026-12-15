@@ -1,0 +1,103 @@
+/* Sadhama shop (src/shop.js): courses and yoga classes on any page. Everything is scoped to .sx so it sits safely inside
+   vipassanaretreat.com and the sadhama.com WordPress theme. Sadhama design rules: golden ratio, Fibonacci spacing
+   (5 8 13 21 34 55 89), brand gradient #f79610 → #f7310f for actions, warm linen ground, ink #231f20. */
+.sx{--sx-ink:#231f20;--sx-soft:#5d5650;--sx-line:#e9dfd0;--sx-paper:#fff;--sx-linen:#fbf8f2;--sx-mist:#f3ebde;--sx-oak:#1f3a2e;
+ --sx-brand:linear-gradient(100deg,#f79610 0%,#f15a29 55%,#f7310f 100%);--sx-deep:#b4430f;--sx-r:13px;
+ --sx-serif:var(--serif,inherit);--sx-shadow:0 1px 2px rgba(40,30,15,.05),0 8px 21px rgba(40,30,15,.08);
+ color:var(--sx-ink);font-size:17px;line-height:1.618}
+.sx *{box-sizing:border-box}
+.sx button{font:inherit;color:inherit}
+.sx h2,.sx h3{font-family:var(--sx-serif);color:var(--sx-ink);line-height:1.18;margin:0}
+.sx h2::after,.sx h3::after{display:none!important}
+.sx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* tabs */
+.sx-tabs{display:inline-flex;gap:5px;padding:5px;border-radius:999px;background:var(--sx-mist);margin:0 0 13px}
+.sx-tabs button{border:0;background:transparent;border-radius:999px;padding:0 21px;min-height:44px;font-weight:600;cursor:pointer;color:var(--sx-soft)}
+.sx-tabs button span{display:inline-block;min-width:21px;margin-left:5px;padding:0 5px;border-radius:8px;background:rgba(0,0,0,.06);font-size:13px}
+.sx-tabs button[aria-selected=true]{background:var(--sx-paper);color:var(--sx-ink);box-shadow:var(--sx-shadow)}
+.sx-tabs button[aria-selected=true] span{background:var(--sx-brand);color:#fff}
+.sx-trust{display:flex;flex-wrap:wrap;gap:5px 21px;list-style:none;margin:0 0 21px;padding:0;font-size:14px;color:var(--sx-soft)}
+.sx-trust li{position:relative;padding-left:18px;margin:0}
+.sx-trust li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--sx-brand)}
+/* chips and filters */
+.sx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 21px}
+.sx-chips button{border:1.5px solid var(--sx-line);background:var(--sx-paper);border-radius:999px;padding:0 18px;min-height:40px;cursor:pointer;font-size:15px}
+.sx-chips button[aria-pressed=true]{border-color:transparent;background:var(--sx-ink);color:#fff}
+.sx-filters{display:grid;grid-template-columns:1.618fr 1fr 1fr;gap:8px;margin:0 0 8px}
+.sx-filters input,.sx-filters select{width:100%;min-height:44px;border:1.5px solid var(--sx-line);border-radius:var(--sx-r);background:var(--sx-paper);padding:0 13px;font:inherit;font-size:15px;color:var(--sx-ink)}
+.sx-count{font-size:14px;color:var(--sx-soft);margin:0 0 13px}
+@media(max-width:640px){.sx-filters{grid-template-columns:1fr 1fr}.sx-search{grid-column:1/-1}}
+/* cards: picture in the golden rectangle, cards that end together */
+.sx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:34px 21px;margin:0 0 34px}
+.sx-card{display:flex;flex-direction:column;background:var(--sx-paper);border-radius:var(--sx-r);overflow:hidden;box-shadow:var(--sx-shadow);transition:transform .2s,box-shadow .2s}
+.sx-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(40,30,15,.06),0 13px 34px rgba(40,30,15,.12)}
+.sx-open{display:block;border:0;padding:0;background:none;cursor:pointer;width:100%}
+.sx-img{position:relative;aspect-ratio:1.618;background:#6b1f24 center/cover no-repeat}
+/* whole pictures: never cropped (covers carry their own titles); a blur of the same picture fills the rest of the frame */
+.sx-fit{position:relative;overflow:hidden;background:#3a2a24}
+.sx-fit::before{content:"";position:absolute;inset:-34px;background:var(--bg) center/cover no-repeat;filter:blur(21px) saturate(1.1) brightness(.85)}
+.sx-fit img{position:relative;display:block;width:100%;height:100%;object-fit:contain;margin:0;max-width:none}
+.sx-wide{aspect-ratio:16/9}
+/* price and length sit under the picture, so they never cover a cover's words */
+.sx-badges{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 3px}
+.sx-tag,.sx-free,.sx-dur{font-size:13px;font-weight:600;line-height:1;padding:6px 11px;border-radius:999px}
+.sx-tag{background:var(--sx-ink);color:#fff}
+.sx-free{background:var(--sx-brand);color:#fff}
+.sx-dur{background:var(--sx-mist);color:var(--sx-ink)}
+.sx-body{padding:13px 21px 21px;display:flex;flex-direction:column;gap:5px;flex:1}
+.sx-body h3{font-size:21px}
+.sx-link{border:0;background:none;padding:0;text-align:left;cursor:pointer;font-family:inherit!important;font-weight:inherit;line-height:inherit}
+.sx-link:hover{color:var(--sx-deep)}
+.sx-k{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sx-deep);font-weight:600}
+.sx-sub{margin:0;color:var(--sx-soft);font-size:15px;line-height:1.5}
+.sx-meta{margin:auto 0 0;padding-top:8px;font-size:14px;color:var(--sx-soft)}
+.sx-skel,.sx-loading p{background:var(--sx-mist);border-radius:5px;animation:sx-p 1.6s ease-in-out infinite}
+@keyframes sx-p{50%{opacity:.5}}
+/* the all-classes pass */
+.sx-pass{display:grid;grid-template-columns:1.618fr 1fr;gap:21px;align-items:center;padding:34px;margin:0 0 34px;border-radius:21px;color:#fff;
+ background:linear-gradient(120deg,rgba(35,31,32,.9),rgba(107,31,36,.82)),url(https://vipassanaretreat.com/img/fb-yoga-misty.jpg) center/cover}
+.sx-pass h3{color:#fff;font-size:clamp(24px,3vw,32px);margin:5px 0 8px}
+.sx-pass p{margin:0}.sx-pass .sx-k{color:#ffb36b}
+.sx-pass-buy{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sx-pass-buy b{font-family:var(--sx-serif);font-size:42px;line-height:1}
+@media(max-width:700px){.sx-pass{grid-template-columns:1fr;padding:21px}.sx-pass-buy{align-items:flex-start}}
+/* buttons */
+.sx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;
+ background:var(--sx-brand);color:#fff!important;font-weight:600;font-size:16px;text-decoration:none!important;white-space:nowrap;box-shadow:0 5px 13px rgba(241,90,41,.28)}
+.sx-btn:hover{filter:brightness(1.06)}.sx-btn:disabled{opacity:.7;cursor:progress}
+.sx-ghost{background:transparent;color:var(--sx-ink)!important;border:1.5px solid var(--sx-ink);box-shadow:none}
+.sx-err{color:#a1260c;font-size:15px;margin:8px 0 0}
+/* how it works */
+.sx-how{list-style:none;counter-reset:sx;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:21px;margin:21px 0 0;padding:34px 0 0;border-top:1px solid var(--sx-line)}
+.sx-how li{counter-increment:sx;position:relative;padding-left:47px;margin:0;color:var(--sx-soft);font-size:15px}
+.sx-how li::before{content:counter(sx);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--sx-brand);color:#fff;font-weight:600;display:grid;place-items:center}
+.sx-how b{color:var(--sx-ink)}
+/* details: a sheet that rises from the bottom on phones, a centred card on wider screens */
+.sx-dlg{width:min(720px,100%);max-height:92vh;padding:0;border:0;border-radius:21px;background:var(--sx-linen);color:var(--sx-ink);box-shadow:0 21px 89px rgba(0,0,0,.35);overflow:auto}
+.sx-dlg::backdrop{background:rgba(20,16,14,.55);backdrop-filter:blur(3px)}
+@media(max-width:640px){.sx-dlg{margin:auto 0 0;max-height:94vh;border-radius:21px 21px 0 0;max-width:100%}}
+.sx-hero{aspect-ratio:2.2;padding:13px 68px}
+.sx-hero img{border-radius:8px}
+@media(max-width:640px){.sx-hero{aspect-ratio:auto;height:min(62vw,260px);padding:62px 13px 13px}.sx-x{top:9px!important;right:9px!important}}
+.sx-x{position:absolute;z-index:1;top:13px;right:13px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:26px!important;line-height:1;cursor:pointer}
+.sx-d{padding:21px 34px 34px}
+@media(max-width:640px){.sx-d{padding:21px}}
+.sx-d h2{font-size:clamp(26px,4vw,34px);margin:5px 0 8px}
+.sx-d h3{font-size:22px;margin:34px 0 13px}
+.sx-d p{margin:0 0 13px}
+.sx-lede{font-family:var(--sx-serif);font-size:19px;color:var(--sx-soft)}
+.sx-buybar{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:13px;margin:13px -34px 21px;padding:13px 34px;background:var(--sx-linen);border-bottom:1px solid var(--sx-line)}
+@media(max-width:640px){.sx-buybar{margin:13px -21px 21px;padding:13px 21px}}
+.sx-buybar b{font-family:var(--sx-serif);font-size:32px;line-height:1;margin-right:5px}
+.sx-buybar .sx-err{flex-basis:100%;margin:0}
+.sx-stage{border:1px solid var(--sx-line);border-radius:var(--sx-r);background:var(--sx-paper);margin:0 0 8px}
+.sx-stage summary{cursor:pointer;padding:13px 21px;font-weight:600;display:flex;justify-content:space-between;gap:13px;list-style-position:inside}
+.sx-stage summary span{font-weight:400;color:var(--sx-soft);font-size:14px}
+.sx-stage ol{margin:0;padding:0 21px 13px 47px}
+.sx-stage li{padding:8px 0;border-top:1px solid var(--sx-line);display:flex;flex-direction:column;font-size:15px}
+.sx-stage small{color:var(--sx-soft);font-size:13px}
+.sx-stage em{font-style:normal;font-weight:600;color:#fff;background:var(--sx-brand);border-radius:5px;padding:1px 8px;margin-left:5px}
+.sx-facts{display:grid;grid-template-columns:auto 1fr;gap:8px 21px;margin:21px 0;padding:21px;border-radius:var(--sx-r);background:var(--sx-paper)}
+.sx-facts dt{font-weight:600}.sx-facts dd{margin:0;color:var(--sx-soft)}
+.sx-guar{margin-top:21px!important;padding:13px 21px;border-left:3px solid #f15a29;background:var(--sx-mist);border-radius:0 var(--sx-r) var(--sx-r) 0;font-size:15px}
+@media(prefers-reduced-motion:reduce){.sx-card,.sx-loading *{transition:none;animation:none}}

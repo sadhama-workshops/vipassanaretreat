@@ -89,6 +89,12 @@ export async function getClasses(env) {
 // may this unlock key open this course's paid lessons? (its own key, or the all-classes pass for a class)
 export const canOpen = (k, cid, c) => !!k && k.kind === 'access' && (k.c === cid || (c.kind === 'class' && k.c === PASS));
 export const MEDIA_RE = /^[a-z0-9-]+\.(mp3|m4a|mp4|pdf|png|jpe?g|webp|gif|m3u8|ts)$/;
+// The shop on sadhama.com (and on the website) reads the catalogue and starts checkout from another site: these are the sites allowed to.
+export const SHOP_ORIGINS = /^https:\/\/((www\.)?sadhama\.com|(www\.)?vipassanaretreat\.com|[a-z0-9-]+\.vipassanaretreat\.pages\.dev)$/;
+export const shopCors = (request, r) => { const o = request.headers.get('Origin') || '';
+  if (SHOP_ORIGINS.test(o)) { r.headers.set('Access-Control-Allow-Origin', o); r.headers.set('Access-Control-Allow-Headers', 'Content-Type'); r.headers.set('Access-Control-Allow-Methods', 'GET, POST'); r.headers.append('Vary', 'Origin'); }
+  return r; };
+export const shopPreflight = ({ request }) => shopCors(request, new Response(null, { status: 204 }));
 export const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
