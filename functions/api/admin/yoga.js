@@ -41,6 +41,12 @@ export async function onRequestPost({ request, env }) {
     if (c) { c.photo = `/api/media?course=${c.id}&lesson=c1&file=cover.jpg&v=${Date.now().toString(36)}`; if (d.cover.mins) c.mins = Math.round(d.cover.mins); await K.put('classes', JSON.stringify(v)); }
     return json({ ok: true, photo: c && c.photo });
   }
+  if (Array.isArray(d.hide) || Array.isArray(d.show)) {  // hide a class from the shop (draft) or put it back, keeping everything else
+    const v = (await K.get('classes', 'json')) || { classes: [] }, hide = new Set(d.hide || []), show = new Set(d.show || []); let n = 0;
+    for (const c of v.classes) { if (hide.has(c.id) && !c.draft) { c.draft = true; n++; } if (show.has(c.id) && c.draft) { c.draft = false; n++; } }
+    if (n) await K.put('classes', JSON.stringify(v));
+    return json({ ok: true, updated: n });
+  }
   if (d.widePhotos) {  // swap the 4:3 YouTube thumbnail (black bands) for the wide one
     const v = (await K.get('classes', 'json')) || { classes: [] }; let n = 0;
     for (const c of v.classes) { const m = /i\.ytimg\.com\/vi\/([\w-]+)\/hqdefault/.exec(c.photo || ''); if (m) { const p = await ytPhoto(m[1]); if (p !== c.photo) { c.photo = p; n++; } } }
