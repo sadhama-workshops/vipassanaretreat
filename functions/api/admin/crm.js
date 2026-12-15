@@ -79,6 +79,9 @@ export async function onRequestPost({ request, env }) {
     for (const id of Object.keys(all)) tokens[id] = await sign(env, { kind: 'access', c: id, e: 'admin-preview', t: Date.now(), exp });
     return json({ tokens });
   }
+  if (d.menus === 'status') { const st = await K(env).get('staging/menus', 'json'), live = await K(env).get('menus', 'json');
+    return json({ staged: st ? { at: st.at, menus: st.menus.length, recipes: st.menus.reduce((n, m) => n + m.recipes.length, 0) } : null, live: live ? { menus: live.menus.length, recipes: live.menus.reduce((n, m) => n + m.recipes.length, 0) } : null }); }
+  if (d.menus === 'apply') return json(await applyMenus(env));
   if (d.importSales) {
     if (!env.STRIPE_SECRET_KEY) return json({ error: 'STRIPE_SECRET_KEY is not set' }, 503);
     let n = 0;
@@ -91,4 +94,31 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, added: n });
   }
   return json({ error: 'unknown' }, 400);
+}
+
+// Karen's menus from Gurucan → KV "menus", with every picture copied into R2 "menus/<file>" (Gurucan's CDN only)
+const slug = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'x';
+const dosha = t => /pitta/i.test(t) ? 'pitta' : /vata/i.test(t) ? 'vata' : /kapha/i.test(t) ? 'kapha' : 'all';
+const clean = h => String(h || '').replace(/<(script|style|iframe|object|embed)[\s\S]*?<\/\1>/gi, '').replace(/\son\w+="[^"]*"/gi, '').replace(/javascript:/gi, '');
+async function copyImg(env, src, name) {
+  if (!src || !/^https:\/\/cdn(-temp\d*)?\.gurucan\.com\//.test(src) || !env.COURSE_MEDIA) return '';
+  const ext = (src.match(/\.(png|jpe?g|webp|gif)(\?|$)/i) || [, 'png'])[1].toLowerCase().replace('jpeg', 'jpg'), file = `${name}.${ext}`;
+  if (!(await env.COURSE_MEDIA.head('menus/' + file))) { const r = await fetch(encodeURI(decodeURI(src))); if (!r.ok) return '';
+    await env.COURSE_MEDIA.put('menus/' + file, r.body, { httpMetadata: { contentType: ext === 'jpg' ? 'image/jpeg' : 'image/' + ext } }); }
+  return '/api/menus?img=' + file;
+}
+async function applyMenus(env) {
+  const st = await K(env).get('staging/menus', 'json'); if (!st) return { error: 'Nothing staged yet' };
+  const out = [];
+  for (const m of st.menus) {
+    const mid = slug(m.title), recipes = [];
+    for (const r of m.recipes || []) {
+      const rid = mid + '-' + slug(r.title).slice(0, 30); let html = clean(r.html), i = 0;
+      for (const p of r.pics || []) { const u = await copyImg(env, p, `${rid}-p${++i}`); html = html.split(p).join(u || ''); }
+      recipes.push({ id: rid, title: String(r.title || '').trim(), desc: String(r.desc || '').slice(0, 400), img: await copyImg(env, r.img, rid), html });
+    }
+    out.push({ id: mid, title: String(m.title || '').trim(), desc: String(m.desc || '').slice(0, 600), dosha: dosha(m.title), img: await copyImg(env, m.img, mid), recipes });
+  }
+  await K(env).put('menus', JSON.stringify({ at: Date.now(), menus: out }));
+  return { ok: true, menus: out.length, recipes: out.reduce((n, m) => n + m.recipes.length, 0) };
 }

@@ -49,6 +49,7 @@ tr.click{cursor:pointer}tr.click:hover{background:#fff3e2}
 <section data-view="courses" hidden><h2>Courses</h2>
 <div class="card"><div class="row"><button class="btn" id="unlockall">Open every course on this device</button><a class="btn ghost" href="./?drafts#courses" target="_blank">Show the app with drafts</a><a class="btn ghost" href="./?drafts=0#courses" target="_blank">Show the app as students see it</a><a class="btn ghost" href="classes-admin">Yoga classes, prices and pass</a></div>
 <p class="small" id="unlockmsg">“Open every course” unlocks all paid lessons in the app on this browser for 30 days, so you can check the layout, videos and features. It records no sale.</p></div>
+<div class="card"><h3 style="margin-top:0">Karen's menus and recipes</h3><p id="mn" class="small">Checking…</p><button class="btn small" id="mn-go" hidden>Add the menus to the Ayurveda courses</button></div>
 <div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Course</th><th>Price</th><th>Lessons</th><th>Students</th><th>In the app</th><th></th></tr></thead><tbody id="clist"></tbody></table></div>
 <p class="small">Draft courses are hidden from students and can't be bought. They show in the app only on a device that opened it with <b>?drafts</b>. Built-in courses and yoga classes are managed in the code and on the classes page.</p></section>
 <section data-view="give" hidden><h2>Give a course</h2><div class="two"><form class="card" id="gf">
@@ -147,7 +148,13 @@ async function inbox() {
   $('ilist').querySelectorAll('[data-s]').forEach(b => b.onclick = () => openStudent(b.dataset.s));
 }
 // ---------- courses ----------
-async function renderCourses() {
+async function menusStatus() { try { const r = await api('crm', { menus: 'status' });
+  $('mn').innerHTML = (r.live ? `<b class="ok">${r.live.menus} menus, ${r.live.recipes} recipes</b> are in the Ayurveda courses, each matched to its dosha (pitta menus in the pitta courses, and so on). ` : 'No menus in the courses yet. ')
+    + (r.staged ? `${r.staged.menus} menus with ${r.staged.recipes} recipes were sent from Gurucan ${when(r.staged.at)}.` : 'Nothing sent from Gurucan yet.');
+  $('mn-go').hidden = !r.staged; $('mn-go').textContent = r.live ? 'Update the menus from Gurucan' : 'Add the menus to the Ayurveda courses';
+  $('mn-go').onclick = async () => { $('mn-go').disabled = true; $('mn-go').textContent = 'Copying the recipes and pictures…'; try { const a = await api('crm', { menus: 'apply' }); toast(a.error || `Added ${a.menus} menus, ${a.recipes} recipes`); } catch (er) { toast(er.message); } $('mn-go').disabled = false; menusStatus(); };
+  } catch (er) { $('mn').textContent = er.message; } }
+async function renderCourses() { menusStatus();
   await loadCourses(); const S = await loadStudents().catch(() => []);
   $('clist').innerHTML = COURSES.map(c => { const n = S.filter(s => (s.courses || []).includes(c.id)).length;
     return `<tr><td><b>${esc(c.title)}</b><br><span class="small">${esc(c.kind === 'built-in' ? 'Built-in course' : c.kind === 'class' ? 'Yoga class' : c.kind === 'pass' ? 'All-classes pass' : 'Course')} · ${esc(c.id)}</span></td><td>${c.amount ? gbp(c.amount) : 'Free'}</td><td>${c.lessons || ''}</td><td>${n || ''}</td>

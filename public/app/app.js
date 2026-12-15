@@ -290,7 +290,7 @@
         <div class="buybar"><span><b>${esc(c.price)}</b><span>Lifetime access · 7-day refund</span></span><button class="btn" id="buy3">Unlock</button></div>` : ''}</div>`;
     $('back').onclick = renderCourses;
     el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => openLesson(id, b.dataset.l));
-    bindMenus();
+    bindMenus(); if (TOPIC(c) === 'ayurveda') loadMenus(c);
     ['buy2', 'buy3'].forEach(k => { if ($(k)) $(k).onclick = () => buy(c); });
     if ($('try')) $('try').onclick = () => openLesson(id, (L.find(l => l.free && !p[l.id]) || L.find(l => l.free)).id);
     $('invite').onclick = () => inviteSheet(c); if ($('gift')) $('gift').onclick = () => giftSheet(c); $('help').onclick = () => helpSheet(c);
@@ -509,12 +509,27 @@
   const KAREN = `<section class="card teacher"><img src="../img/karen-chef-sm.jpg" alt="Karen" loading="lazy"><div><h2>Karen Buckland</h2><p style="margin:0">Karen runs Sadhama with Dmitry and cooks the plant-based Ayurvedic food on every retreat. Guests call her kitchen the heart of the place.</p></div></section>`;
   const DIET = /eating|diet|meal|menu|recipe|food|water as medicine|drinking|herbs/i;
   function menusCard(c) {
-    const L = allLessons(c).filter(l => DIET.test(l.title)); if (!L.length) return '';
+    const L = allLessons(c).filter(l => DIET.test(l.title));
     const d = store.get('app-dosha') || 'all', dosh = t => /vata/i.test(t) ? 'vata' : /pitta/i.test(t) ? 'pitta' : /kapha/i.test(t) ? 'kapha' : 'all';
     const has = new Set(L.map(l => dosh(l.title)));
     return `<section class="card menus" id="menus"><h2>Diet and menus for your dosha</h2><p class="small" style="margin:0 0 13px">Karen's kitchen: what to eat and drink for your nature, gathered from this course. Not sure of your dosha? <a href="https://sadhama.com/online-programmes-2/" target="_blank" rel="noopener">Take the two-minute quiz</a>.</p>
       ${has.size > 1 ? `<div class="chips2" style="margin-bottom:8px">${[['all', 'All'], ['vata', 'Vata · air'], ['pitta', 'Pitta · fire'], ['kapha', 'Kapha · earth and water']].filter(([k]) => k === 'all' || has.has(k)).map(([k, l]) => `<button class="chip ${d === k ? 'main' : ''}" data-dosha="${k}">${l}</button>`).join('')}</div>` : ''}
-      ${L.map(l => `<button class="lesson" data-l="${l.id}" data-d="${dosh(l.title)}" ${d !== 'all' && dosh(l.title) !== 'all' && dosh(l.title) !== d ? 'hidden' : ''}><span class="n">${ICON.leaf || '•'}</span><span><b>${esc(l.title)}</b><span>${esc(l.kind || 'Lesson')}${l.free ? ' · free' : ''}</span></span></button>`).join('')}</section>`;
+      ${L.map(l => `<button class="lesson" data-l="${l.id}" data-d="${dosh(l.title)}" ${d !== 'all' && dosh(l.title) !== 'all' && dosh(l.title) !== d ? 'hidden' : ''}><span class="n">${ICON.leaf || '•'}</span><span><b>${esc(l.title)}</b><span>${esc(l.kind || 'Lesson')}${l.free ? ' · free' : ''}</span></span></button>`).join('')}<div id="menus-k"></div></section>`;
+  }
+  // Karen's menus and recipes (from Gurucan's Meal plans), matched to the course's dosha; the recipes open for students of the course
+  async function loadMenus(c) {
+    const box = $('menus-k'); if (!box) return;
+    let r; try { r = await (await fetch(`/api/menus?course=${encodeURIComponent(c.id)}`)).json(); } catch (e) { return; }
+    if (!$('menus-k') || !(r.menus || []).length) { if (!allLessons(c).some(l => DIET.test(l.title)) && $('menus')) $('menus').remove(); return; }
+    const own = owns(c);
+    box.innerHTML = r.menus.map(m => `<div class="mmenu"><div class="mhead">${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : ''}<div><b>${esc(m.title)}</b>${m.desc ? `<span>${esc(m.desc)}</span>` : ''}</div></div>
+      <div class="mrec">${m.recipes.map(x => `<button class="rcp" data-r="${esc(x.id)}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : '<i></i>'}<span>${esc(x.title)}</span>${own ? '' : '<em>🔒</em>'}</button>`).join('')}</div></div>`).join('');
+    box.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => {
+      if (!owns(c)) return unlockSheet(c, "Karen's recipes come with the full course");
+      const key = keyFor(c); let x;
+      try { const q = await fetch(`/api/menus?course=${encodeURIComponent(c.id)}&recipe=${encodeURIComponent(b.dataset.r)}`, { headers: key ? { Authorization: 'Bearer ' + key } : {} }); if (!q.ok) throw 0; x = await q.json(); } catch (e) { return toast('The recipe could not load just now.'); }
+      sheet(`${x.img ? `<img class="rimg" src="${esc(x.img)}" alt="">` : ''}<h2>${esc(x.title)}</h2>${x.desc ? `<p class="small">${esc(x.desc)}</p>` : ''}<div class="rhtml">${x.html || ''}</div>`);
+    });
   }
   function bindMenus() {
     document.querySelectorAll('#menus [data-dosha]').forEach(b => b.onclick = () => { const d = b.dataset.dosha; store.set('app-dosha', d);
