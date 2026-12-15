@@ -209,6 +209,27 @@
   }
   // only the newest screen may draw: a slow list must never cover a course opened after it (e.g. after a purchase)
   let VSEQ = 0;
+  // Course descriptions from Gurucan: tidy them for reading and selling. Headline lines become bold lead-ins, short lines become
+  // sub-headings, bullet lines become lists, notes get their own box, and the phrases that sell (lifetime access, free lessons,
+  // numbers of lessons…) are bolded.
+  const SELL = /(lifetime access|at your own pace|step[- ]by[- ]step|free lessons?|certificate|daily practice|guided meditations?|\b\d+\s+(?:lessons|videos|modules|practices|weeks|days|minutes)\b)/gi;
+  function richDesc(html) {
+    const box = document.createElement('div'); box.innerHTML = html;
+    const out = [];
+    box.querySelectorAll('p').forEach((p, i) => {
+      const parts = p.innerHTML.split(/<br\s*\/?>/i).map(x => x.replace(/<(?!\/?(strong|b|em|i)\b)[^>]+>/gi, '').replace(/&nbsp;/g, ' ').trim()).filter(Boolean);
+      if (!parts.length) return;
+      const txt = x => x.replace(/<[^>]+>/g, '');
+      const sell = x => x.replace(/(^|>)([^<]+)/g, (m, a, t) => a + t.replace(SELL, '<strong>$1</strong>'));
+      const short = x => txt(x).length <= 90 && !/[.!?…:]$/.test(txt(x));
+      if (/^(n\.?\s?b\.?|please note|note:)/i.test(txt(parts[0]))) { out.push(`<p class="dnote">${parts.join('<br>')}</p>`); return; }
+      if (parts.length >= 3 && parts.every(x => /^[-•✓✔*–]\s*/.test(txt(x)))) { out.push(`<ul>${parts.map(x => `<li>${sell(x.replace(/^[-•✓✔*–]\s*/, ''))}</li>`).join('')}</ul>`); return; }
+      if (parts.length === 1 && short(parts[0]) && txt(parts[0]).length <= 70) { out.push(`<h3>${parts[0]}</h3>`); return; }
+      if (parts.length > 1 && short(parts[0])) { out.push(`<p class="dmod"><strong class="dlead">${parts[0]}</strong>${sell(parts.slice(1).join('<br>'))}</p>`); return; }
+      out.push(`<p${i === 0 ? ' class="lede"' : ''}>${sell(parts.join('<br>'))}</p>`);
+    });
+    return out.join('') || html;
+  }
   async function renderCourses() {
     const my = ++VSEQ;
     const [cs, K] = await Promise.all([courses(), classes()]), el = $('v-courses'); if (my !== VSEQ) return;
@@ -220,7 +241,8 @@
       ${cc ? `<section class="card cnext"><h2>Up next</h2><div class="unx">${ring(pct(cc))}<span><b>${esc(nx ? nx.title : 'Course complete')}</b><span>${esc(cc.title)} · ${nDone(cc)} of ${allLessons(cc).length} lessons</span></span></div>
         <button class="btn" id="cnext-go" style="margin-top:13px">${nx ? (nDone(cc) ? 'Continue' : 'Start') : 'See your certificate'}</button></section>` : ''}
       <section class="card"><h2>Your week</h2>${rhythm()}</section>
-      <h2 class="sec-t" style="font-size:26px;margin-top:21px">Courses</h2>
+      ${K.classes.length ? `<div class="cjump"><button class="chip main" data-jump="ccourses">Courses <em>${cs.length}</em></button><button class="chip" data-jump="classes">Yoga classes <em>${K.classes.length}</em></button></div>` : ''}
+      <h2 class="sec-t" style="font-size:26px;margin-top:21px" id="ccourses">Courses</h2>
       <div class="csearch"><input id="cq" type="search" placeholder="Search courses and lessons" aria-label="Search courses and lessons" value="${esc(cq)}"></div>
       <div class="chips2 cfil" role="tablist">${FILTERS.map(([k, l]) => `<button class="chip ${cf === k ? 'main' : ''}" data-cf="${k}" aria-pressed="${cf === k}">${l}</button>`).join('')}</div>
       <div id="clist">${courseList(cs)}</div>
@@ -238,6 +260,7 @@
     const bind = () => { el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => openCourse(b.dataset.c)); el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => openClass(b.dataset.k)); };
     bind();
     if ($('cnext-go')) $('cnext-go').onclick = () => nx ? openLesson(cc.id, nx.id) : certificate(cc);
+    el.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { const t = $(b.dataset.jump); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 89, behavior: 'smooth' }); });
     $('cq').oninput = e => { cq = e.target.value; $('clist').innerHTML = courseList(cs); bind(); };
     el.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { cf = b.dataset.cf; el.querySelectorAll('[data-cf]').forEach(x => { x.classList.toggle('main', x === b); x.setAttribute('aria-pressed', x === b); }); $('clist').innerHTML = courseList(cs); bind(); });
     el.querySelectorAll('[data-kd]').forEach(b => b.onclick = () => { kf.dur = b.dataset.kd; el.querySelectorAll('[data-kd]').forEach(x => x.classList.toggle('main', x === b)); $('klist').innerHTML = classList(K); bind(); });
@@ -280,7 +303,7 @@
       ${done && !jget('app-asked', {})['end:' + id] ? `<section class="card"><h2>How was it?</h2><p class="small" style="margin:0 0 13px">Tell us whether the course gave you what you hoped for, and what we could do better.</p><button class="btn" id="endq">Two-minute feedback</button></section>` : ''}
       ${nDone(c) >= Math.min(3, L.length) && !jget('app-asked', {})['review:' + id] ? `<section class="card"><h2>Share your experience</h2><p class="small" style="margin:0 0 13px">A few words, or a short video, help others find the practice.<span id="bonusline"></span></p><button class="chip main" id="rev" style="padding:8px 16px">Write a review</button></section>` : ''}
       ${c.price && !own && !c.draft ? `<p class="small" style="margin:-5px 0 21px">${esc(c.guarantee || 'If it isn\'t right for you, write within 7 days for a full refund.')} <button class="back" id="restore" style="display:inline;margin:0 0 0 5px">Already bought it?</button></p>` : ''}
-      ${c.descHtml ? `<div class="sec-p ltext">${c.descHtml}</div>` : `<p class="sec-p">${esc(c.desc || '')}</p>`}
+      ${c.descHtml ? `<div class="sec-p ltext cdesc">${richDesc(c.descHtml)}</div>` : `<p class="sec-p">${esc(c.desc || '')}</p>`}
       ${c.stages.map((s, si) => { const dn = s.lessons.filter(l => p[l.id]).length; return `<details class="stg" ${si === cur || (cur < 0 && si === 0) || c.stages.length < 3 ? 'open' : ''}><summary><span class="stage">${esc(s.title)}</span><span class="small">${dn}/${s.lessons.length}</span></summary>${s.lessons.map((l, i) => {
         const locked = !own && !l.free, fav = isFav(`lesson:${id}/${l.id}`); return `<button class="lesson ${p[l.id] ? 'done' : ''} ${locked ? 'locked' : ''} ${nx === l ? 'nextl' : ''}" data-l="${l.id}"><span class="n">${p[l.id] ? '✓' : locked ? '🔒' : (l.n || i + 1)}</span><span><b>${esc(l.title)}${fav ? ' <em class="hf">♥</em>' : ''}</b><span>${nx === l ? 'Up next · ' : ''}${esc(l.kind || '')}${l.dur ? ' · ' + l.dur : ''}${l.free && !own ? ' · free preview' : ''}</span></span></button>`; }).join('')}</details>`; }).join('')}
       ${TOPIC(c) === 'ayurveda' ? menusCard(c) : ''}
@@ -987,14 +1010,15 @@ function brushFit(sel){
     if(w){ const v=Math.round(w)+'px'; if(h.style.getPropertyValue('--tw')!==v) h.style.setProperty('--tw',v); }
   });
   let q=0; const later=()=>{ if(!q) q=requestAnimationFrame(()=>{q=0;run();}); };
-  // Covers are shown whole: when a picture's shape differs from its frame (often a cover with words on it), it sits uncropped
-  // in the frame over a soft blurred copy of itself, so no text is cut off. Photos that already fit simply fill the frame.
+  // Covers are shown whole: when a picture's shape differs from its frame (often a cover with words on it), the frame takes
+  // the picture's own shape, so nothing is cropped and nothing is stretched or padded. The big course header keeps a height
+  // limit on wide screens; there the picture sits centred on the plain page colour.
   const FIT = {};
   const fitOne = el => {
     if (el.dataset.fit) return; const m = /url\(["']?([^"')]+)["']?\)/.exec(el.style.backgroundImage || el.style.background || ''); if (!m) return;
     el.dataset.fit = '1'; const url = m[1];
-    const go = r => { const b = el.getBoundingClientRect(); if (!r || !b.width || !b.height) { delete el.dataset.fit; return; } if (Math.abs(Math.log(r / (b.width / b.height))) < 0.08) return;
-      const u = url.replace(/"/g, '%22'); el.classList.add('fit'); el.insertAdjacentHTML('afterbegin', `<i class="fitbg" style="background-image:url(&quot;${u}&quot;)"></i><i class="fitfg" style="background-image:url(&quot;${u}&quot;)"></i>`); };
+    const go = r => { const b = el.getBoundingClientRect(); if (!r || !b.width || !b.height) { delete el.dataset.fit; return; } if (Math.abs(Math.log(r / (b.width / b.height))) < 0.03) return;
+      el.style.aspectRatio = String(r); el.style.height = 'auto'; el.classList.add('fit'); };
     if (FIT[url]) return go(FIT[url]);
     const im = new Image(); im.onload = () => { FIT[url] = im.naturalWidth / im.naturalHeight; go(FIT[url]); }; im.src = url;
   };
