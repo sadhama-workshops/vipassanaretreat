@@ -41,6 +41,12 @@ export async function onRequestPost({ request, env }) {
     if (c) { c.photo = `/api/media?course=${c.id}&lesson=c1&file=cover.jpg&v=${Date.now().toString(36)}`; if (d.cover.mins) c.mins = Math.round(d.cover.mins); await K.put('classes', JSON.stringify(v)); }
     return json({ ok: true, photo: c && c.photo });
   }
+  if (d.mins && typeof d.mins === 'object') {  // {mins: {<class id>: minutes}}: lengths read from YouTube in the dashboard
+    const v = (await K.get('classes', 'json')) || { classes: [] }; let n = 0;
+    for (const c of v.classes) { const m = Math.round(+d.mins[c.id] || 0); if (m > 0 && m < 600) { c.mins = m; n++; } }
+    if (n) await K.put('classes', JSON.stringify(v));
+    return json({ ok: true, updated: n });
+  }
   if (Array.isArray(d.add)) {
     const v = (await K.get('classes', 'json')) || { classes: [] }, out = [];
     for (const a of d.add.slice(0, 120)) {

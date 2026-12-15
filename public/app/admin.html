@@ -186,7 +186,16 @@ async function addYoga(items) {
   for (const a of r.added) { if (!a.video || a.video.t === 'yt') continue;
     try { const g = await grabFrame(`/api/media?course=${a.id}&lesson=c1&file=${encodeURIComponent(a.video.file)}&key=${encodeURIComponent(tokens[a.id] || '')}`, a.video.t === 'hls');
       await api('yoga', { cover: { id: a.id, jpg: g.jpg, mins: g.mins } }); msg(`Covers made: ${++n}`); } catch (e) { console.log('cover', a.id, e); } }
+  const yts = r.added.filter(a => a.video && a.video.t === 'yt');
+  if (yts.length) { msg('Reading the video lengths…'); try { const mins = {}; for (const a of yts) { const s = await ytSeconds(a.video.yt); if (s) mins[a.id] = s / 60; } await api('yoga', { mins }); } catch (e) { console.log('lengths', e); } }
   msg(`Done: ${r.added.length} classes, ${n} covers made from the videos.`); return r;
+}
+// a YouTube video's length in seconds, from a hidden player
+async function ytSeconds(id) {
+  if (!(window.YT && YT.Player)) await new Promise((ok, no) => { window.onYouTubeIframeAPIReady = ok; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = no; document.head.append(s); setTimeout(() => no(new Error('timeout')), 15000); });
+  const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-2000px;top:0;width:320px;height:180px'; const el = document.createElement('div'); box.append(el); document.body.append(box);
+  const s = await new Promise(ok => { const t = setTimeout(() => ok(0), 12000); const p = new YT.Player(el, { videoId: id, width: 320, height: 180, playerVars: { mute: 1 }, events: { onReady: () => { let n = 0; const iv = setInterval(() => { const x = p.getDuration(); if (x > 0 || n++ > 20) { clearInterval(iv); clearTimeout(t); ok(x); } }, 250); } } }); });
+  box.remove(); return s;
 }
 window.addYoga = addYoga;
 // the best of a few frames of the video (bright and lively, not a black or blurry moment) as a 1280 px JPEG, and the video's length
