@@ -73,6 +73,8 @@ p{margin:0 0 1em}
 .page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,20,.1),rgba(10,25,20,.7))}
 .page-hero .wrap{position:relative;z-index:1;padding-bottom:36px;width:100%}
+/* a taller hero for photos of people: faces sit in the upper half, the title over the lower part (checked with tools/crop_check.py) */
+.page-hero.tall{min-height:clamp(440px,48vw,720px)}.page-hero.tall::after{background:linear-gradient(180deg,rgba(10,25,20,0) 45%,rgba(10,25,20,.78))}
 .page-hero h1{color:#fff;max-width:18em}.page-hero p{color:#eef4f0;max-width:40em;font-family:var(--serif);font-size:20px}
 /* grids & cards */
 .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
@@ -586,3 +588,33 @@ body.has-mini{padding-bottom:170px}
 .ndict .dtrout{font:17px/1.5 var(--serif)}.ndict .dtrout a{font:600 14px var(--sans);margin-left:8px;white-space:nowrap}
 .ndict .dsrc{font:12.5px var(--sans);color:var(--soft);margin:18px 0 0}
 .ndpill[hidden],.ndict [hidden]{display:none!important}
+/* Photo crops (tools/crop_check.py): people photos lean to the top so heads stay in frame; per-photo focal points below */
+.card img,.split img,.mosaic img,.team img{object-position:50% 33%}
+img[src$="fb-interview.jpg"]{object-position:50% 15%!important}
+img[src$="fb-meditator-red.jpg"]{object-position:50% 20%!important}
+img[src$="fb-meal-laughter.jpg"]{object-position:50% 30%!important}
+/* Heroes of people: words never sit on faces. .under = photo whole, words in a band below (all widths); .stack = the same on phones */
+.page-hero.under{display:block;min-height:0;background:#2b2015}
+.page-hero.under img{position:static;display:block;height:auto;max-height:82vh;object-position:50% 35%}
+.page-hero.under::after{display:none}
+.page-hero.under .wrap{padding-top:var(--s5);padding-bottom:var(--s5)}
+@media(max-width:700px){
+.page-hero.stack{display:block;min-height:0!important;background:#2b2015}
+.page-hero.stack img{position:static;display:block;height:auto;aspect-ratio:auto}
+.page-hero.stack::after{display:none}
+.page-hero.stack .wrap{padding-top:var(--s4);padding-bottom:var(--s5)}
+.page-hero.stack h1,.page-hero.under h1{font-size:var(--t3)}
+}
+/* Course page hero: photo on the right so Dmitry is never under the title; stacked below 900px */
+@media(min-width:901px){
+.cg-hero.split{background:#2b2015}
+.cg-hero.split img{left:45%;width:55%;object-position:8% 35%}
+.cg-hero.split .wrap{width:100%}.cg-hero.split .wrap>*{max-width:calc(45vw - (100vw - min(100vw,1240px))/2 - 21px)}.cg-hero.split h1{font-size:clamp(36px,4.2vw,56px)}
+.cg-hero.split::after{background:linear-gradient(90deg,#2b2015 0%,#2b2015 45%,rgba(43,32,21,0) 57%),linear-gradient(180deg,rgba(43,32,21,0) 62%,rgba(43,32,21,.7) 100%)}
+}
+@media(max-width:900px){
+.cg-hero.split{display:block;min-height:0;background:#2b2015}
+.cg-hero.split img{position:static;display:block;height:auto;aspect-ratio:4/3;object-position:20% 40%}
+.cg-hero.split::after{display:none}
+.cg-hero.split .wrap{padding-block:var(--s5)}
+}
