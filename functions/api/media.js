@@ -7,7 +7,9 @@ export async function onRequestGet({ request, env }) {
   if (!c || !env.COURSE_MEDIA) return json({ error: 'not found' }, 404);
   if (!MEDIA_RE.test(file)) return json({ error: 'not found' }, 404);
   const cover = file.startsWith('cover.');      // course covers are public
-  if (!cover && !file.startsWith(lid + '-')) return json({ error: 'not found' }, 404);
+  // a class made from a course's practice keeps its video where it is: "<course>/<lesson>-…" in R2
+  const from = c.kind === 'class' && c.from && lid === 'c1' && !cover ? c.from : null, store = from ? from.course : cid;
+  if (!cover && !file.startsWith((from ? from.lesson : lid) + '-')) return json({ error: 'not found' }, 404);
   const free = cover || (c.free || []).includes(lid);
   if (!free) {
     if (!c.lessons.includes(lid)) return json({ error: 'not found' }, 404);
@@ -15,12 +17,12 @@ export async function onRequestGet({ request, env }) {
     if (!canOpen(k, cid, c)) return json({ error: 'locked' }, 403);
   }
   if (file.endsWith('.m3u8')) {     // an HLS playlist: point its segments back at this endpoint, with the same key
-    const o = await env.COURSE_MEDIA.get(`${cid}/${file}`); if (!o) return json({ error: 'not found' }, 404);
+    const o = await env.COURSE_MEDIA.get(`${store}/${file}`); if (!o) return json({ error: 'not found' }, 404);
     const key = q.get('key') ? '&key=' + encodeURIComponent(q.get('key')) : '';
     const body = (await o.text()).replace(/^([a-z0-9-]+\.ts)$/gm, (_, f) => `/api/media?course=${cid}&lesson=${lid}&file=${f}${key}`);
     return new Response(body, { headers: { 'Content-Type': 'application/vnd.apple.mpegurl', 'Cache-Control': 'private, max-age=3600' } });
   }
-  const obj = await env.COURSE_MEDIA.get(`${cid}/${file}`, { range: request.headers, onlyIf: request.headers });
+  const obj = await env.COURSE_MEDIA.get(`${store}/${file}`, { range: request.headers, onlyIf: request.headers });
   if (!obj) return json({ error: 'not found' }, 404);
   const h = new Headers(); obj.writeHttpMetadata(h); h.set('etag', obj.httpEtag); h.set('Accept-Ranges', 'bytes');
   h.set('Cache-Control', free ? 'public, max-age=86400' : 'private, max-age=86400');

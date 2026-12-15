@@ -21,7 +21,7 @@ export async function getCourses(env) {
   // single yoga classes (KV "classes", managed on /app/classes-admin.html): each one is sold like a one-lesson course, lesson "c1";
   // the optional all-classes pass is its own product, PASS, whose unlock key opens every class
   const cls = await getClasses(env);
-  for (const c of cls.classes) if (!all[c.id]) all[c.id] = { title: c.title, kind: 'class', draft: !!c.draft, amount: c.amount || 0, currency: 'gbp', lessons: c.amount ? ['c1'] : [], free: c.amount ? [] : ['c1'] };
+  for (const c of cls.classes) if (!all[c.id]) all[c.id] = { title: c.title, kind: 'class', from: c.from || null, draft: !!c.draft, amount: c.amount || 0, currency: 'gbp', lessons: c.amount ? ['c1'] : [], free: c.amount ? [] : ['c1'] };
   if (cls.pass && cls.pass.amount && !cls.pass.off) all[PASS] = { title: cls.pass.title || 'All yoga classes', kind: 'pass', amount: cls.pass.amount, currency: 'gbp', lessons: [], free: [] };
   return all;
 }

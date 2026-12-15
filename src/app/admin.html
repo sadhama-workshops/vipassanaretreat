@@ -50,6 +50,8 @@ tr.click{cursor:pointer}tr.click:hover{background:#fff3e2}
 <div class="card"><div class="row"><button class="btn" id="unlockall">Open every course on this device</button><a class="btn ghost" href="./?drafts#courses" target="_blank">Show the app with drafts</a><a class="btn ghost" href="./?drafts=0#courses" target="_blank">Show the app as students see it</a><a class="btn ghost" href="classes-admin.html">Yoga classes, prices and pass</a></div>
 <p class="small" id="unlockmsg">“Open every course” unlocks all paid lessons in the app on this browser for 30 days, so you can check the layout, videos and features. It records no sale.</p></div>
 <div class="card"><h3 style="margin-top:0">Karen's menus and recipes</h3><p id="mn" class="small">Checking…</p><button class="btn small" id="mn-go" hidden>Add the menus to the Ayurveda courses</button></div>
+<div class="card"><h3 style="margin-top:0">Yoga classes from your courses</h3><p class="small">Finds every yoga, pranayama and kriya practice inside the courses (the same video in several courses counts once) so you can sell each one on its own, £10, and in the all-classes pass. Covers come from YouTube, or from a frame of the video.</p>
+<button class="btn small" id="yg-scan">Find the practices</button><div id="yg" style="margin-top:13px"></div></div>
 <div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Course</th><th>Price</th><th>Lessons</th><th>Students</th><th>In the app</th><th></th></tr></thead><tbody id="clist"></tbody></table></div>
 <p class="small">Draft courses are hidden from students and can't be bought. They show in the app only on a device that opened it with <b>?drafts</b>. Built-in courses and yoga classes are managed in the code and on the classes page.</p></section>
 <section data-view="give" hidden><h2>Give a course</h2><div class="two"><form class="card" id="gf">
@@ -166,6 +168,42 @@ async function renderCourses() { menusStatus();
 $('unlockall').onclick = async () => { try { const { tokens } = await api('crm', { preview: true }); let a = {}; try { a = JSON.parse(localStorage.getItem('app-access')) || {}; } catch (e) {}
   localStorage.setItem('app-access', JSON.stringify(Object.assign(a, tokens))); localStorage.setItem('app-drafts', '1');
   $('unlockmsg').innerHTML = `<b class="ok">Done.</b> Every course and class (${Object.keys(tokens).length}) is open in the app on this browser for 30 days. <a href="./?drafts#courses" target="_blank">Open the app</a>`; } catch (er) { $('unlockmsg').innerHTML = `<b class="no">${esc(er.message)}</b>`; } };
+// ---------- yoga classes from the courses ----------
+const slugify = t => 'yc-' + String(t).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 48);
+let YG = [];
+$('yg-scan').onclick = async () => { $('yg').innerHTML = '<p class="muted">Looking through every course…</p>';
+  try { YG = await api('yoga'); } catch (er) { $('yg').innerHTML = `<p class="no">${esc(er.message)}</p>`; return; }
+  $('yg').innerHTML = `<p class="small">${YG.length} practices found.</p><table><thead><tr><th></th><th>Class</th><th>Found in</th></tr></thead><tbody>${YG.map((g, i) => { const s0 = g.sources[0], made = g.sources.find(x => x.made);
+    return `<tr><td><input type="checkbox" data-i="${i}" ${made ? '' : 'checked'} style="width:auto"></td><td><input data-t="${i}" value="${esc(s0.title)}" style="margin-bottom:5px"><textarea data-d="${i}" rows="2" placeholder="A short description">${esc(s0.text.slice(0, 280))}</textarea>${made ? `<span class="tag live">Already a class</span>` : ''}</td><td class="small">${g.sources.map(x => esc(x.courseTitle)).join('<br>')}<br>${g.video.t === 'yt' ? 'YouTube' : 'Video in your storage'}</td></tr>`; }).join('')}</tbody></table>
+  <p><button class="btn" id="yg-add">Add the ticked ones as classes</button> <span id="yg-msg" class="small"></span></p>`;
+  $('yg-add').onclick = () => addYoga([...document.querySelectorAll('#yg [data-i]:checked')].map(b => { const i = +b.dataset.i, g = YG[i], s0 = g.sources[0];
+    return { key: g.key, video: g.video, id: slugify(document.querySelector(`[data-t="${i}"]`).value), title: document.querySelector(`[data-t="${i}"]`).value.trim(), desc: document.querySelector(`[data-d="${i}"]`).value.trim(), course: s0.course, lesson: s0.lesson }; }));
+};
+async function addYoga(items) {
+  const msg = t => { if ($('yg-msg')) $('yg-msg').textContent = t; };
+  msg(`Adding ${items.length} classes…`); const r = await api('yoga', { add: items }); msg(`Added ${r.added.length}. Making covers…`);
+  const { tokens } = await api('crm', { preview: true }); let n = 0;
+  for (const a of r.added) { if (!a.video || a.video.t === 'yt') continue;
+    try { const g = await grabFrame(`/api/media?course=${a.id}&lesson=c1&file=${encodeURIComponent(a.video.file)}&key=${encodeURIComponent(tokens[a.id] || '')}`, a.video.t === 'hls');
+      await api('yoga', { cover: { id: a.id, jpg: g.jpg, mins: g.mins } }); msg(`Covers made: ${++n}`); } catch (e) { console.log('cover', a.id, e); } }
+  msg(`Done: ${r.added.length} classes, ${n} covers made from the videos.`); return r;
+}
+window.addYoga = addYoga;
+// the best of a few frames of the video (bright and lively, not a black or blurry moment) as a 1280 px JPEG, and the video's length
+async function grabFrame(url, hls) {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
+  if (hls && !v.canPlayType('application/vnd.apple.mpegurl')) { if (!window.Hls) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/assets/hls.light.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); }); const h = new Hls(); h.loadSource(url); h.attachMedia(v); } else v.src = url;
+  await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error('video')); setTimeout(() => no(new Error('timeout')), 30000); });
+  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); let best = null;
+  for (const f of [0.18, 0.3, 0.42, 0.55]) {
+    v.currentTime = v.duration * f; await new Promise(ok => { v.onseeked = ok; setTimeout(ok, 12000); });
+    const w = Math.min(1280, v.videoWidth || 1280); c.width = w; c.height = Math.round(w * (v.videoHeight || 720) / (v.videoWidth || 1280)); x.drawImage(v, 0, 0, c.width, c.height);
+    const d = x.getImageData(0, 0, c.width, c.height).data; let sum = 0, sq = 0, n = 0; for (let i = 0; i < d.length; i += 64) { const l = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; sum += l; sq += l * l; n++; }
+    const mean = sum / n, sd = Math.sqrt(sq / n - mean * mean), score = sd - Math.abs(mean - 140) * 0.5;
+    if (!best || score > best.score) best = { score, jpg: c.toDataURL('image/jpeg', 0.84) };
+  }
+  return { jpg: best.jpg, mins: v.duration / 60 };
+}
 // ---------- give ----------
 function give() { $('g-c').innerHTML = courseOptions(); }
 $('gf').onsubmit = async e => { e.preventDefault(); const b = $('g-go'); b.disabled = true;
