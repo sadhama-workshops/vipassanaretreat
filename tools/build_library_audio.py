@@ -167,6 +167,8 @@ def plan(books, max_hours, force, repo_only):
             jobs.append({'id': f'{book}-{k + 1}', 'name': f'{cat[book]["title"]} {k + 1}/{len(groups)}', 'book': book,
                          'chunks': ','.join(g), 'est_render_h': round(h, 2)})
             total += h / RTF
+    # the shortest job goes first, so a problem with the upload shows up within minutes, not hours
+    if len(jobs) > 1: k = min(range(len(jobs)), key=lambda i: jobs[i]['est_render_h']); jobs.insert(0, jobs.pop(k))
     print(f'{len(jobs)} jobs, about {total:.1f} hours of audio to record', file=sys.stderr)
     return jobs
 
