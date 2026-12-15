@@ -47,6 +47,12 @@ export async function onRequestPost({ request, env }) {
     if (n) await K.put('classes', JSON.stringify(v));
     return json({ ok: true, updated: n });
   }
+  if (d.prices && typeof d.prices === 'object') {  // {prices: {<class id>: pence}}
+    const v = (await K.get('classes', 'json')) || { classes: [] }; let n = 0;
+    for (const c of v.classes) { const a = Math.round(+d.prices[c.id] || 0); if (a >= 100 && a <= 100000 && a !== c.amount) { c.amount = a; c.price = '£' + (a % 100 ? (a / 100).toFixed(2) : a / 100); n++; } }
+    if (n) await K.put('classes', JSON.stringify(v));
+    return json({ ok: true, updated: n });
+  }
   if (d.widePhotos) {  // swap the 4:3 YouTube thumbnail (black bands) for the wide one
     const v = (await K.get('classes', 'json')) || { classes: [] }; let n = 0;
     for (const c of v.classes) { const m = /i\.ytimg\.com\/vi\/([\w-]+)\/hqdefault/.exec(c.photo || ''); if (m) { const p = await ytPhoto(m[1]); if (p !== c.photo) { c.photo = p; n++; } } }
