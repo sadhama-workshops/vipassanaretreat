@@ -67,8 +67,15 @@
   function seek(t) {
     t = Math.max(0, Math.min(t, (times && times.dur) || +box.dataset.dur || t));
     if (audio.readyState >= 1) { try { audio.currentTime = t; } catch (e) { wanted = t; } } else wanted = t;
-    mark(blockAt(t), true); progress();
+    mark(blockAt(t), true); progress(); check(t, 0);
   }
+  // some phones quietly ignore a jump and start from 0:00: check it landed, and if not, load again starting there
+  let checkId = 0;
+  function check(t, n) { const my = ++checkId; setTimeout(() => {
+    if (my !== checkId || audio.paused) return; const c = audio.currentTime;
+    if (c >= t - 1 && c <= t + 8) return;
+    if (n < 2) { const base = audio.src.split('#')[0]; wanted = t; audio.src = base + '#t=' + t.toFixed(2); audio.play().catch(() => {}); check(t, n + 1); }
+  }, 1500); }
   audio.addEventListener('loadedmetadata', () => { if (wanted != null) { try { audio.currentTime = wanted; } catch (e) {} wanted = null; } showRate(); });
   async function play(from) {
     mini.hidden = false; document.body.classList.add('has-mini'); showRate(); media();
@@ -110,6 +117,14 @@
     const el = e.target.closest('[data-ai]'); if (!el || !times) return;
     follow = true; backTo.hidden = true; const i = +el.dataset.ai; cur = -1; seek(times.start[i]); if (audio.paused) play();
   });
+  // pause while the meaning or notes sheet is open; carry on from that paragraph when it closes
+  let held = null;
+  window.addEventListener('sad-hold', e => {
+    held = null; if (audio.paused || !times) return;
+    const n = e.detail && e.detail.node, el = n && (n.nodeType === 1 ? n : n.parentElement), p = el && el.closest && el.closest('[data-ai]');
+    held = p ? +p.dataset.ai : Math.max(0, blockAt(audio.currentTime)); audio.pause();
+  });
+  window.addEventListener('sad-release', () => { if (held == null) return; const i = held; held = null; follow = true; backTo.hidden = true; cur = -1; seek(times.start[i]); play(); });
   backTo.onclick = () => { follow = true; backTo.hidden = true; const i = cur; cur = -1; mark(i, true); };
   const userScroll = () => { if (!audio.paused && Date.now() - autoScroll > 900) { follow = false; if (cur >= 0) backTo.hidden = false; } };
   addEventListener('wheel', userScroll, {passive: true}); addEventListener('touchmove', userScroll, {passive: true});

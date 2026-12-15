@@ -9,7 +9,8 @@
       '<b>Notes</b> keeps everything you save while reading or listening.',
       'Ideas or a mistake to report? Tell us at the bottom of <b>Your practice</b>.'] },
     player: { t: 'How the reading player works', p: 'Press <b>▶ Listen</b> and the text is read aloud to you.', li: [
-      '<b>Tap</b> any paragraph to read from there.',
+      '<b>Tap</b> any sentence to read from there.',
+      '<b>Press and hold</b> a word, then tap <b>Aa Meaning</b> to see what it means, with a translation into your own language.',
       '<b>Select words</b> and tap <b>Save to my notes</b>, or tap <b>✎ Save</b> while listening to keep what is being read.',
       '<b>☾</b> sets a sleep timer; the <b>speed</b> chip slows or quickens the voice; ↺ ↻ step a paragraph.',
       'Your place is kept to the sentence, and <b>Carry on</b> in the library brings you straight back.',
