@@ -619,4 +619,9 @@ img[src$="fb-meal-laughter.jpg"]{object-position:50% 30%!important}
 .cg-hero.split .wrap{padding-block:var(--s5)}
 }
 /* Whole-photo hero (Dima: never crop the banner): the photo keeps its own shape, centred on the dark band, at most 88% of the screen tall */
-.page-hero.whole img{width:auto;max-width:100%;max-height:88vh;height:auto;margin:0 auto;object-fit:contain}
+.page-hero.whole .ph-frame{position:relative}
+.page-hero.whole img{width:100%;max-height:none;aspect-ratio:3/2;height:auto;object-fit:cover;object-position:50% 30%}
+.page-hero.whole .ph-frame::before{content:"";position:absolute;inset:0 0 50% 0;z-index:1;background:linear-gradient(180deg,rgba(43,32,21,.55),rgba(43,32,21,0))}
+.page-hero.whole .ph-over{position:absolute;left:0;right:0;bottom:71%;z-index:2;padding:0 var(--s4);text-align:center}
+.page-hero.whole .ph-over h1{margin:0 auto;max-width:none;font-size:clamp(24px,4.4vw,64px);line-height:1.1;text-shadow:0 2px 21px rgba(20,12,4,.55)}
+.page-hero.whole>.wrap{padding-top:var(--s5)}
