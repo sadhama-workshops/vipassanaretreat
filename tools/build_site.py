@@ -535,7 +535,7 @@ SHOP_FAQ = [
     ('I bought a course on Gurucan. How do I move it?', 'Write to info@sadhama.com with the email you used and we will open the same course for you in the app, at no cost.'),
 ]
 def build_shop():
-    body = f'''<section class="page-hero tall stack">{img("stupa-pose", ALT["stupa-pose"], eager=True).replace("<img ", "<img style=\"object-position:50% 45%\" ")}<div class="wrap"><h1>Online courses and yoga classes</h1><p>Meditation, yoga, breath and Ayurveda with Dmitry and Karen, to practise at home in the Sadhama app. Start with the free lessons.</p></div></section>
+    body = f'''<section class="page-hero under whole">{img("stupa-pose", ALT["stupa-pose"], eager=True)}<div class="wrap"><h1>Online courses and yoga classes</h1><p>Meditation, yoga, breath and Ayurveda with Dmitry and Karen, to practise at home in the Sadhama app. Start with the free lessons.</p></div></section>
 <section class="band"><div class="wrap"><div data-sadhama-shop></div></div></section>
 <section class="band mist"><div class="wrap" style="max-width:820px"><h2>Questions</h2>{faq_html(SHOP_FAQ)}</div></section>
 <section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Practise with Dmitry in person, on a silent retreat by the Thames.</p>{book_btn('See retreat dates')}</div></section>'''
