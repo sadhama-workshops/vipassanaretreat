@@ -107,9 +107,9 @@
       const free = top === 'b' ? 'six' : 'five';
       const view = $('[data-view=result]');
       const offer = top === 'b' ? '' : `<form class="dq-offer" novalidate><div class="dq-offer-pic"><img src="${API}/api/menus?img=${C.recipeImg}" alt="${esc(C.recipes[0])}" loading="lazy"></div><div>
-          <p class="dq-k">Free from Karen and Dmitry</p><h3>Your 7-day ${N} reset, with Karen's recipes</h3>
-          <ul><li><b>Karen's one-day ${N} menu</b>: ${C.recipes.map(esc).join(', ')}. Full recipes, straight from the course.</li><li><b>A day-by-day plan</b> that brings in the five habits one at a time, so they stick.</li><li>Your result and scores, to compare when you check in again.</li></ul>
-          <label class="dq-sr" for="dq-e">Your email</label><div class="dq-row"><input id="dq-e" type="email" placeholder="Your email" autocomplete="email" required><button class="dq-btn" type="submit">Send me the reset</button></div>
+          <p class="dq-k">Free from Karen and Dmitry</p><h3>Your 7-day ${N} reset, and a taste of Karen's kitchen</h3>
+          <ul><li><b>Karen's ${esc(C.recipes[0].toLowerCase())}</b>: one full recipe from the course, to start your mornings well. The rest of her ${N} menus wait for you inside.</li><li><b>A day-by-day plan</b> that brings in the five habits one at a time, so they stick.</li><li>Your result and scores, to compare when you check in again.</li></ul>
+          <label class="dq-sr" for="dq-e">Your email</label><div class="dq-row"><input id="dq-e" type="email" placeholder="Your email" autocomplete="email" required><button class="dq-btn" type="submit">Send me the reset and recipe</button></div>
           <p class="dq-small dq-mmsg" role="status">We'll also send a few short letters about balancing ${N}. Unsubscribe any time.</p></div></form>`;
       view.innerHTML = `
       <div class="dq-col">
@@ -134,7 +134,9 @@
         ${C.dayText.length ? `<ol class="dq-days">${C.dayText.map(([t, x], i) => `<li><img src="${pic(DAYPICS[i])}" alt="" loading="lazy"><div><span>Day ${i + 1}</span><b>${t}</b><p>${x}</p></div></li>`).join('')}</ol>` : ''}
         <div class="dq-buy"><a class="dq-btn" href="${app(cid)}" data-go>Start free in the app</a><span><b>£88</b> for the full course · the first ${free} lessons are free · yours for life · 7-day refund</span></div></div></section>
       <div class="dq-col">
-        <section class="dq-sec dq-app"><img src="${API}/app/unity-main.svg" width="64" height="64" alt=""><div><h3>Your course lives in the Sadhama app</h3><p>It works on your phone and your computer, with no app store: open it and add it to your home screen. Your lessons, Karen's menus for your dosha, your notes and a gentle bell of mindfulness are all in one place, and your progress is kept.</p></div></section>
+        <section class="dq-sec dq-app"><img class="dq-tiger" src="${API}/app/tiger.webp" alt="" aria-hidden="true" title="The painted tiger from the Sadhama sauna: guardian of the taiga and of practice"><p class="dq-k">☸︎ In the Sadhama app</p><h3>Your course, in your pocket</h3><p>It opens on your phone, tablet or computer, with no app store: add it to your home screen and it is there each morning.</p>
+          <ul><li><b>Up next</b> takes you straight back to where you left off, with progress beads like a mala</li><li>Karen's full ${top === 'b' ? '' : N + ' '}menus and recipes, a practice plan for your calendar, and a certificate when you finish</li><li>Your reflections in your notes, and favourite lessons saved to come back to</li><li>Free extras: a meditation timer, guided loving-kindness, Ask Ananda and the Dhamma library</li><li>Questions? Write to Dmitry and Karen from the app</li></ul>
+          <a class="dq-btn dq-ghost" href="${app(cid)}" data-go>Start the free lessons</a></section>
         ${C.quotes.length ? `<section class="dq-sec"><h3>What students say</h3>${C.quotes.map(([q, w]) => `<blockquote class="dq-quote"><p>“${q}”</p><cite>${w}</cite></blockquote>`).join('')}</section>` : ''}
         <section class="dq-sec"><h3>Questions</h3>
           <details><summary>How long does it take each day?</summary><p>About 30 to 45 minutes: a yoga or breath practice and a short lesson. Days can be repeated or spread out; the course is yours for life.</p></details>

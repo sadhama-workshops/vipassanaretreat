@@ -35,12 +35,14 @@ async function lead({ request, env }) {
     const list = +env.DOSHA_LIST_ID || 0;
     await fetch('https://api.brevo.com/v3/contacts', { method: 'POST', headers: h, body: JSON.stringify(Object.assign({ email, updateEnabled: true }, list ? { listIds: [list] } : {})) }).catch(() => null);
     const C = DOSHA.R[vik], origin = new URL(request.url).origin, cid = DOSHA.COURSE[vik] || DOSHA.COURSE.b, N = NAME[vik];
-    // Karen's one-day menu for this dosha: breakfast, lunch and dinner from the course's recipes (KV "menus")
-    let recipes = '';
+    // One recipe only (breakfast), as a taste: the rest of Karen's menu is named, and waits in the course (KV "menus")
+    let recipe = '', more = [], total = 0;
     if (C && C.menu) {
       const menus = ((await env.COURSE_CONTENT.get('menus', 'json').catch(() => null)) || {}).menus || [], m = menus.find(x => x.id === C.menu);
-      const pick = m ? ['breakfast', 'lunch', 'dinner'].map(w => m.recipes.find(x => new RegExp('^' + w, 'i').test(x.title))).filter(Boolean) : [];
-      recipes = pick.map(x => `<h2 style="font-family:Georgia,serif;font-size:22px;margin:28px 0 8px">${esc(x.title)}</h2>${x.img ? `<img src="${origin}${x.img}" alt="" width="520" style="width:100%;max-width:520px;border-radius:10px;margin:0 0 10px">` : ''}${x.html}`).join('');
+      const all = m ? m.recipes || [] : [], x = all.find(y => /^breakfast/i.test(y.title)) || all[0];
+      if (x) recipe = `<h2 style="font-family:Georgia,serif;font-size:22px;margin:20px 0 8px">${esc(x.title)}</h2>${x.img ? `<img src="${origin}${x.img}" alt="" width="520" style="width:100%;max-width:520px;border-radius:10px;margin:0 0 10px">` : ''}${x.html}`;
+      const rest = all.filter(y => y !== x); total = rest.length;
+      more = rest.slice(0, 4).map(y => String(y.title).replace(/^(breakfast|lunch|dinner|snack|drink)s?\s*[:\-–]\s*/i, ''));
     }
     const li = (a, f) => a.map(f).join('');
     const btn = (t, u) => `<p style="margin:22px 0"><a href="${u}" style="display:inline-block;background:#f15a29;color:#fff;padding:13px 24px;border-radius:34px;text-decoration:none;font-weight:600">${t}</a></p>`;
@@ -49,11 +51,14 @@ async function lead({ request, env }) {
       + (C ? `<p>${esc(C.line)}</p>` : '')
       + (C && C.plan ? `<h1 style="font-family:Georgia,serif;font-size:26px;margin:30px 0 10px">Your 7-day ${N} reset</h1><p>One small step a day. By day seven, the five habits are in place.</p><ol style="padding-left:20px">${li(C.plan, (x, i) => `<li style="margin-bottom:10px"><b>Day ${i + 1}.</b> ${esc(x)}</li>`)}</ol>` : '')
       + (C ? `<h1 style="font-family:Georgia,serif;font-size:26px;margin:30px 0 10px">The five things, in full</h1><ol style="padding-left:20px">${li(C.tips, ([t, x]) => `<li style="margin-bottom:10px"><b>${esc(t)}</b><br>${esc(x)}</li>`)}</ol>` : '')
-      + (recipes ? `<h1 style="font-family:Georgia,serif;font-size:26px;margin:34px 0 4px">Karen's one-day ${N} menu</h1><p>Straight from the course: breakfast, lunch and dinner to settle ${N}.</p>${recipes}` : '')
-      + `<h1 style="font-family:Georgia,serif;font-size:26px;margin:34px 0 10px">When you want the whole rhythm</h1><p>The reset gets you started. ${C && C.course ? `<b>${esc(C.course)}</b>` : 'Our course'} takes you through seven days of yoga, breath, food, water and herbs fitted to your state, with Dmitry and Karen, in the Sadhama app. The first lessons are free.</p>${btn('Start free in the app', `${origin}/app/?c=${cid}#courses`)}`
+      + (recipe ? `<h1 style="font-family:Georgia,serif;font-size:26px;margin:34px 0 4px">A taste of Karen's kitchen</h1><p>One recipe from the course, to start your ${N} mornings well.</p>${recipe}` : '')
+      + `<div style="background:#fdf6ef;border:2px solid #f7631f;border-radius:14px;padding:22px 24px;margin:34px 0">`
+      + `<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 10px">The rest is waiting in the course</h1><p>Tips and one recipe calm things for a few days. To settle ${N} for good, your body needs a rhythm it can remember. ${C && C.course ? `<b>${esc(C.course)}</b>` : 'Our course'} gives you seven days of yoga and breath for your state, food and herbs, and a simple daily routine, with Dmitry and Karen, in the Sadhama app.</p>`
+      + (total ? `<p>Inside, the rest of Karen's ${N} menu is waiting for you, including ${more.map(esc).join(more.length > 2 ? ', ' : ' and ')}${total > more.length ? `, and ${total - more.length} more` : ''}.</p>` : '')
+      + `<p><b>£88</b>, yours for life, with a 7-day refund. The first ${vik === 'b' ? 'six' : 'five'} lessons are free, so you can start today and see how it feels.</p>${btn('Start the free lessons', `${origin}/app/?c=${cid}#courses`)}</div>`
       + `<p>Your full result is here any time: <a href="https://sadhama.com/dosha/">sadhama.com/dosha</a></p><p>With warmth,<br>Dmitry and Karen, Sadhama</p></div>`;
     const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: h, body: JSON.stringify({ sender: { name: 'Sadhama', email: env.SENDER_EMAIL || 'info@sadhama.com' }, to: [{ email }],
-      subject: vik && vik !== 'b' ? `Your 7-day ${N} reset, with Karen's recipes` : 'Your Ayurveda check-in', htmlContent: html, tags: ['dosha-plan'] }) }).catch(() => null);
+      subject: vik && vik !== 'b' ? `Your 7-day ${N} reset, and one of Karen's recipes` : 'Your Ayurveda check-in', htmlContent: html, tags: ['dosha-plan'] }) }).catch(() => null);
     sent = !!(r && r.ok);
   }
   await count('email', vik);
