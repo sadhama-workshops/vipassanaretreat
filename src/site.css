@@ -621,9 +621,7 @@ img[src$="fb-meal-laughter.jpg"]{object-position:50% 30%!important}
 /* Whole-photo hero (Dima: never crop the banner): the photo keeps its own shape, centred on the dark band, at most 88% of the screen tall */
 .page-hero.whole .ph-frame{position:relative}
 .page-hero.whole img{width:100%;max-height:none;aspect-ratio:3/2;height:auto;object-fit:cover;object-position:50% 30%}
-.page-hero.whole .ph-frame::before{content:"";position:absolute;inset:0 0 50% 0;z-index:1;background:linear-gradient(180deg,rgba(43,32,21,.55),rgba(43,32,21,0))}
-.page-hero.whole .ph-over{position:absolute;left:0;right:0;bottom:77%;z-index:2;padding:0 var(--s4);text-align:center}
+.page-hero.whole .ph-frame::before{content:"";position:absolute;inset:0 0 45% 0;z-index:1;background:linear-gradient(180deg,rgba(43,32,21,.62),rgba(43,32,21,.3) 55%,rgba(43,32,21,0))}
+.page-hero.whole .ph-over{position:absolute;left:0;right:0;top:clamp(8px,4.5%,55px);z-index:2;padding:0 var(--s4);text-align:center}
 .page-hero.whole .ph-over h1{margin:0 auto;max-width:none;font-size:clamp(24px,4.4vw,64px);line-height:1.1;text-shadow:0 2px 21px rgba(20,12,4,.55)}
-.page-hero.whole .ph-frame::after{content:"";position:absolute;inset:62% 0 0 0;z-index:1;background:linear-gradient(180deg,rgba(43,32,21,0),rgba(43,32,21,.72))}
-.page-hero.whole .ph-under{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 var(--s4) clamp(13px,3vw,var(--s6));text-align:center}
-.page-hero.whole .ph-under p{margin:0 auto;max-width:34em;font-size:clamp(14px,1.7vw,24px);line-height:1.45;text-shadow:0 1px 13px rgba(20,12,4,.8)}
+.page-hero.whole .ph-over p{margin:clamp(5px,1vw,13px) auto 0;max-width:36em;font-size:clamp(12.5px,1.6vw,23px);line-height:1.4;color:#fff;text-shadow:0 1px 13px rgba(20,12,4,.85)}
