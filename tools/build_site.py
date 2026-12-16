@@ -1111,22 +1111,17 @@ a.addEventListener('ended',()=>{const o=get();o[id]={t:0,done:true};put(o);art.c
          body, '', 'fb-marquee-sunset', ld, scripts=js, extra_head=COURSE_HEAD)
 
 # ---------- the Vikruti check-in (dosha quiz) ----------
+# The check-in itself is src/dosha.js, which runs on any page with <div data-sadhama-dosha></div> (its home is sadhama.com/dosha).
+# Its questions and result pages (functions/_lib/dosha.json) are served as assets/dosha-data.js; ?v= changes when either changes.
 def build_dosha():
-    data = json.loads((ROOT / 'functions' / '_lib' / 'dosha.json').read_text())
-    body = f'''<section class="dq-hero">{img("meadow-salute", ALT["meadow-salute"], eager=True)}<div class="wrap"><p class="dq-k">Sadhama Ayurveda check-in</p><h1>What's out of balance in you right now?</h1><p>Fifteen questions about the last few weeks. In three minutes you will know which dosha is raised, why, and five things to do about it this week.</p></div></section>
-<div id="dq">
-<div data-view="start" class="dq-start-card"><h2>Your state, not just your type</h2>
-<p>Most dosha quizzes ask how you were born: your build, your bones, your nose. Ayurveda calls that <i>prakruti</i>, and it never changes. This check-in asks how you are <b>now</b>: sleep, digestion, skin, mood and energy. That is your <i>vikruti</i>, the imbalance you can feel, and the one you can change.</p>
-<ul class="dq-points"><li>15 quick questions, about 3 minutes</li><li>Your result straight away, no email needed</li><li>Five practical things to do this week, from Dmitry and Karen</li></ul>
-<button type="button" class="btn book dq-go">Start the check-in</button><button type="button" class="dq-last small" hidden>See my last result</button>
-<p class="small muted">A self check-in, not a diagnosis. Your answers stay on this device.</p></div>
-<div data-view="quiz" hidden aria-live="polite"></div>
-<div data-view="result" hidden></div>
-</div>'''
-    data_js = '<script>window.DOSHA=' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
+    data = (ROOT / 'functions' / '_lib' / 'dosha.json').read_text()
+    (OUT / 'assets' / 'dosha-data.js').write_text('window.DOSHA=' + json.dumps(json.loads(data), ensure_ascii=False).replace('</', '<\\/') + ';\n')
+    v = hashlib.md5(data.encode() + (SRC / 'dosha.js').read_bytes() + (SRC / 'dosha.css').read_bytes()).hexdigest()[:8]
     page('dosha.html', 'Ayurveda Dosha Check-In: What Is Out of Balance Now? | Sadhama',
          'A free 3-minute Ayurveda check-in for your vikruti, your current state: find out whether Vata, Pitta or Kapha is raised right now, why, and five things to do this week.',
-         body, '', 'meadow-salute', scripts=data_js + '<script src="assets/dosha.js?v=1" defer></script>', extra_head='<link rel="stylesheet" href="assets/dosha.css?v=1">')
+         '<div style="padding:21px 0 0"><div data-sadhama-dosha></div></div>', '', 'meadow-salute', canonical='https://sadhama.com/dosha/',
+         scripts=f'<script src="assets/dosha.js?v={v}" defer></script>', extra_head='<style>.float-book,.nl-pop{display:none!important}</style>')
+    return v
 
 def build_seo(arts):
     urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html', 'complete-guide.html', 'courses.html'] + [f'articles/{a["slug"]}.html' for a in arts]
