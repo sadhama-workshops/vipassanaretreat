@@ -1110,6 +1110,24 @@ a.addEventListener('ended',()=>{const o=get();o[id]={t:0,done:true};put(o);art.c
          'Six free loving-kindness audio sessions with vipassana teacher Dmitry Glazkov, recorded live on retreat: evening talks, guided mettā and short teachings.',
          body, '', 'fb-marquee-sunset', ld, scripts=js, extra_head=COURSE_HEAD)
 
+# ---------- the Vikruti check-in (dosha quiz) ----------
+def build_dosha():
+    data = json.loads((ROOT / 'functions' / '_lib' / 'dosha.json').read_text())
+    body = f'''<section class="dq-hero">{img("meadow-salute", ALT["meadow-salute"], eager=True)}<div class="wrap"><p class="dq-k">Sadhama Ayurveda check-in</p><h1>What's out of balance in you right now?</h1><p>Fifteen questions about the last few weeks. In three minutes you will know which dosha is raised, why, and five things to do about it this week.</p></div></section>
+<div id="dq">
+<div data-view="start" class="dq-start-card"><h2>Your state, not just your type</h2>
+<p>Most dosha quizzes ask how you were born: your build, your bones, your nose. Ayurveda calls that <i>prakruti</i>, and it never changes. This check-in asks how you are <b>now</b>: sleep, digestion, skin, mood and energy. That is your <i>vikruti</i>, the imbalance you can feel, and the one you can change.</p>
+<ul class="dq-points"><li>15 quick questions, about 3 minutes</li><li>Your result straight away, no email needed</li><li>Five practical things to do this week, from Dmitry and Karen</li></ul>
+<button type="button" class="btn book dq-go">Start the check-in</button><button type="button" class="dq-last small" hidden>See my last result</button>
+<p class="small muted">A self check-in, not a diagnosis. Your answers stay on this device.</p></div>
+<div data-view="quiz" hidden aria-live="polite"></div>
+<div data-view="result" hidden></div>
+</div>'''
+    data_js = '<script>window.DOSHA=' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
+    page('dosha.html', 'Ayurveda Dosha Check-In: What Is Out of Balance Now? | Sadhama',
+         'A free 3-minute Ayurveda check-in for your vikruti, your current state: find out whether Vata, Pitta or Kapha is raised right now, why, and five things to do this week.',
+         body, '', 'meadow-salute', scripts=data_js + '<script src="assets/dosha.js?v=1" defer></script>', extra_head='<link rel="stylesheet" href="assets/dosha.css?v=1">')
+
 def build_seo(arts):
     urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html', 'complete-guide.html', 'courses.html'] + [f'articles/{a["slug"]}.html' for a in arts]
     # lastmod changes only when a page's visible text changes (tools/lastmod.json keeps a fingerprint per page),
@@ -1134,7 +1152,7 @@ if __name__ == '__main__':
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
     os.makedirs(os.path.join(OUT, 'brand'), exist_ok=True)
     for f in os.listdir(os.path.join(SRC, 'brand')): shutil.copy(os.path.join(SRC, 'brand', f), os.path.join(OUT, 'brand', f))
-    for f in ('site.css', 'site.js', 'notes.js', 'tips.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js', 'article-audio.js', 'hls.light.min.js', 'shop.js', 'shop.css'):
+    for f in ('site.css', 'site.js', 'notes.js', 'tips.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js', 'article-audio.js', 'hls.light.min.js', 'shop.js', 'shop.css', 'dosha.js', 'dosha.css'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
     # the shop also runs on sadhama.com, where a page may not say its script is UTF-8: keep shop.js plain ASCII (£, ā… as \\u escapes)
     q = OUT / 'assets' / 'shop.js'; q.write_text(''.join(ch if ord(ch) < 128 else '\\u%04x' % ord(ch) for ch in q.read_text(encoding='utf-8')), encoding='ascii')
@@ -1143,7 +1161,7 @@ if __name__ == '__main__':
     for f in ('reader.js', 'timer.js', 'ananda.js'):
         q = OUT / 'assets' / f; q.write_text(q.read_text().replace('__TTSV__', ttsv))
     arts = load_articles()
-    build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_guide(); build_shop(); build_seo(arts)
+    build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_guide(); build_shop(); build_dosha(); build_seo(arts)
     import build_app; build_app.build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN)
     # Cloudflare Pages serves /page for /page.html (308): use the clean form in absolute URLs (canonical, og, JSON-LD, sitemap)
     clean = re.compile(r'(https://vipassanaretreat\.com/[^"\'<>\s]*?)\.html')

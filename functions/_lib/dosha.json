@@ -1,0 +1,376 @@
+{
+ "Q": [
+  [
+   "Your skin has been",
+   [
+    [
+     "Dry, rough or flaky",
+     "your skin is dry and rough"
+    ],
+    [
+     "Red, with rashes, spots or a hot feeling",
+     "your skin is hot, red or breaking out"
+    ],
+    [
+     "Oily, puffy or pale",
+     "your skin is oily, puffy or pale"
+    ]
+   ]
+  ],
+  [
+   "Your body temperature",
+   [
+    [
+     "Cold hands and feet, I can't get warm",
+     "you can't get warm"
+    ],
+    [
+     "I overheat and sweat easily",
+     "you overheat easily"
+    ],
+    [
+     "Cool, damp and heavy",
+     "you feel cool, damp and heavy"
+    ]
+   ]
+  ],
+  [
+   "Joints and muscles",
+   [
+    [
+     "Stiff, cracking, aches that move about",
+     "your joints are stiff and cracking"
+    ],
+    [
+     "Tender, hot or inflamed",
+     "your joints feel hot or inflamed"
+    ],
+    [
+     "Heavy, swollen, slow to get going",
+     "your body feels heavy and swollen"
+    ]
+   ]
+  ],
+  [
+   "Your appetite",
+   [
+    [
+     "Comes and goes, I forget meals",
+     "you forget meals"
+    ],
+    [
+     "Sharp, I get irritable if a meal is late",
+     "you get irritable when a meal is late"
+    ],
+    [
+     "Low, but I eat for comfort",
+     "you eat for comfort more than hunger"
+    ]
+   ]
+  ],
+  [
+   "After a meal",
+   [
+    [
+     "Bloating and wind",
+     "you bloat after meals"
+    ],
+    [
+     "Acid or heartburn",
+     "you get acid or heartburn"
+    ],
+    [
+     "Heavy and sleepy",
+     "meals leave you heavy and sleepy"
+    ]
+   ]
+  ],
+  [
+   "Your bowels",
+   [
+    [
+     "Dry, hard or irregular",
+     "your bowels are irregular"
+    ],
+    [
+     "Loose or urgent",
+     "your bowels are loose or urgent"
+    ],
+    [
+     "Slow and sticky, with mucus",
+     "your bowels are slow and sticky"
+    ]
+   ]
+  ],
+  [
+   "Your weight",
+   [
+    [
+     "Dropping without trying",
+     "you are losing weight without trying"
+    ],
+    [
+     "Steady, but I run hot",
+     "you run hot"
+    ],
+    [
+     "Creeping up, holding water",
+     "your weight is creeping up"
+    ]
+   ]
+  ],
+  [
+   "Your sleep",
+   [
+    [
+     "Hard to drop off, or awake at 2 to 4 am with a busy mind",
+     "you wake in the small hours with a busy mind"
+    ],
+    [
+     "I wake hot in the night, with vivid dreams",
+     "you wake hot in the night"
+    ],
+    [
+     "Long and deep, but I wake groggy",
+     "you sleep long and wake groggy"
+    ]
+   ]
+  ],
+  [
+   "Energy through the day",
+   [
+    [
+     "Bursts, then I crash",
+     "your energy comes in bursts and then crashes"
+    ],
+    [
+     "Driven, I push through until I burn out",
+     "you push through until you burn out"
+    ],
+    [
+     "Slow to start, heavy all day",
+     "you feel heavy all day"
+    ]
+   ]
+  ],
+  [
+   "Your mind",
+   [
+    [
+     "Scattered, racing, forgetful",
+     "your mind is racing and scattered"
+    ],
+    [
+     "Sharp, critical, impatient",
+     "you are sharper and more impatient than you like"
+    ],
+    [
+     "Foggy, dull, hard to get motivated",
+     "your mind feels foggy"
+    ]
+   ]
+  ],
+  [
+   "The feeling that visits most",
+   [
+    [
+     "Worry or fear",
+     "worry visits most"
+    ],
+    [
+     "Frustration or anger",
+     "frustration visits most"
+    ],
+    [
+     "Sadness, or wanting to withdraw",
+     "sadness visits most"
+    ]
+   ]
+  ],
+  [
+   "Under pressure you",
+   [
+    [
+     "Freeze or feel overwhelmed",
+     "pressure overwhelms you"
+    ],
+    [
+     "Snap or take control",
+     "under pressure you snap"
+    ],
+    [
+     "Shut down and avoid it",
+     "under pressure you shut down"
+    ]
+   ]
+  ],
+  [
+   "What you reach for",
+   [
+    [
+     "Coffee and snacks to keep going",
+     "you run on coffee and snacks"
+    ],
+    [
+     "Spicy food, coffee or a drink to unwind",
+     "you reach for spice, coffee or a drink"
+    ],
+    [
+     "Sugar, bread and cheese",
+     "you reach for sugar and bread"
+    ]
+   ]
+  ],
+  [
+   "Head and breath",
+   [
+    [
+     "Dry throat, shallow breath",
+     "your breath is shallow"
+    ],
+    [
+     "Headaches, hot or red eyes",
+     "you get headaches or hot eyes"
+    ],
+    [
+     "Blocked nose, mucus, sinus",
+     "your nose and sinuses are blocked"
+    ]
+   ]
+  ],
+  [
+   "Life right now",
+   [
+    [
+     "Travel, change, no routine, cold and windy",
+     "life is full of change with no routine"
+    ],
+    [
+     "Deadlines, heat, too much on",
+     "you have too much on"
+    ],
+    [
+     "Sitting a lot, little movement, dark and damp",
+     "you are sitting a lot and moving little"
+    ]
+   ]
+  ]
+ ],
+ "FINE": "None of these, I feel fine",
+ "NATURE": [
+  [
+   "Your build since childhood",
+   [
+    "Slim and light",
+    "Medium and athletic",
+    "Solid and broad"
+   ]
+  ],
+  [
+   "Your temperament for most of your life",
+   [
+    "Lively and changeable",
+    "Focused and ambitious",
+    "Calm and steady"
+   ]
+  ],
+  [
+   "As a child you were",
+   [
+    "Always on the move",
+    "Always competing",
+    "Easy-going, a good sleeper"
+   ]
+  ]
+ ],
+ "COURSE": {
+  "v": "primal-vitality-vata",
+  "p": "vital-radiance-pitta",
+  "k": "vital-endurance-kapha",
+  "b": "ayurveda-for-wellbeing"
+ },
+ "R": {
+  "v": {
+   "head": "Right now, your Vata is running high",
+   "line": "Vata is air and space: the force that moves things. When it builds up, life starts to feel fast, scattered and cold.",
+   "what": "<p>A raised Vata is like wind through an open house. The mind runs ahead of the body, sleep thins out, digestion turns irregular, and the body dries and stiffens. You may feel creative and quick one hour, anxious and spent the next.</p><p>This is a <b>state</b>, not who you are. Ayurveda calls it <i>vikruti</i>: the way your doshas sit today, as opposed to <i>prakruti</i>, the nature you were born with. A state can change within days, once you give it what it needs.</p>",
+   "why": [
+    [
+     "Change and travel",
+     "A move, a new job, a trip, a loss. Vata is movement, so more movement adds to it."
+    ],
+    [
+     "Skipped meals and late nights",
+     "Irregular eating and sleeping is the quickest way to unsettle Vata."
+    ],
+    [
+     "Cold, wind and screens",
+     "Autumn and early winter are Vata seasons. Hours of screens, news and noise feed the same restlessness."
+    ]
+   ],
+   "tips": [
+    [
+     "Eat warm, cooked meals at the same times each day",
+     "Warmth, oil and regularity are the three medicines for Vata. Soups, stews, porridge and root vegetables; fewer salads, crackers and cold drinks."
+    ],
+    [
+     "Start the day with a cup of warm water and fresh ginger",
+     "It wakes the digestive fire gently and settles wind and bloating before breakfast."
+    ],
+    [
+     "Rub warm sesame oil into your feet before bed",
+     "Abhyanga, oil massage, is the classic remedy for dry, anxious Vata. Two minutes on the feet is enough to slow the mind for sleep."
+    ],
+    [
+     "Five minutes of alternate nostril breathing",
+     "Nadi shodhana balances the two sides of the nervous system. Sit tall, breathe slowly in through one nostril and out through the other, and let the exhale be the longer."
+    ],
+    [
+     "Lights out by half past ten",
+     "The hours before midnight are the calmest of the night. Vata sleep is light, so give it a long run-up: screens off an hour before."
+    ]
+   ],
+   "bridge": "<p>Tips calm the wind for a day. To settle it, you need a rhythm: the right practice, food and breath, every day for a week, until your body remembers it.</p><p>Dmitry knows this from the inside. Running a production company, teaching yoga and studying at the same time, with a baby on the way, he reached the point where he could not sit still, headaches came after every long day, and he felt tense where he used to be calm. A long retreat and a practice fitted to his state turned it round. This course is that practice, made for you.</p>",
+   "days": [
+    [
+     "Find your centre",
+     "What Vata is, what raised it in you, and a first practice to ground."
+    ],
+    [
+     "A daily rhythm",
+     "Dinacharya: the simple daily routine that settles Vata, and your first yoga sequence."
+    ],
+    [
+     "Breath that calms",
+     "Pranayama for Vata: slow, warming breath for a quiet mind."
+    ],
+    [
+     "Warm, grounding food",
+     "Karen's elemental eating for Vata: what to eat, when and how, with recipes."
+    ],
+    [
+     "Water as medicine",
+     "How and when to drink for a dry, airy constitution."
+    ],
+    [
+     "Herbs",
+     "The medicinal herbs and spices that nourish and steady Vata."
+    ],
+    [
+     "Re-check and keep it going",
+     "Take the check-in again, see what has moved, and keep the practice that worked."
+    ]
+   ],
+   "quotes": [
+    [
+     "I feel completely different after the exercises. I feel more balanced and have more energy and calmness. The evenings became calmer. I also added a walk before bed every day as recommended in the programme, and it helps a lot.",
+     "Lana M."
+    ],
+    [
+     "I found Dmitry's instructions really clear and nicely paced. His delivery imparted a groundedness and level-headedness which helped maintain a sense of peace and being safe.",
+     "Ben K."
+    ]
+   ]
+  }
+ }
+}
