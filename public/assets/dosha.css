@@ -78,6 +78,9 @@
 .dq-tips li{counter-increment:t;display:grid;grid-template-columns:42px 1fr;column-gap:13px;margin:0}
 .dq-tips li::before{content:counter(t);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--dq-brand);color:#fff;font:600 16px var(--dq-sans);display:grid;place-items:center}
 .dq-tips li span{color:var(--dq-soft);font-size:15.5px}
+.dq .dq-tips .dq-incourse{grid-column:2;display:block;margin-top:8px;padding:10px 13px;border-left:3px solid var(--dq-brand);background:#fff;border-radius:6px;font-size:14.5px;color:#9a3412;text-decoration:none;line-height:1.5}
+.dq .dq-tips .dq-incourse:hover{background:#fff3e6}
+.dq .dq-tips .dq-tipsnote{margin:26px 0 0;padding-top:18px;border-top:1px solid #f3dcc6;font-size:15.5px;font-style:italic;color:var(--dq-soft)}
 .dq-offer{margin-top:21px;display:grid;grid-template-columns:200px 1fr;gap:21px;background:var(--dq-paper);border:2px solid #f15a29;border-radius:var(--dq-r);padding:21px;box-shadow:0 10px 30px rgba(40,30,15,.08)}
 .dq-offer-pic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
 .dq-offer h3{font-size:24px}.dq-offer ul{list-style:none!important;margin:0 0 18px!important;display:grid;gap:8px}
