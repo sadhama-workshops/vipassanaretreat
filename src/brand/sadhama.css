@@ -7,6 +7,8 @@
    ========================================================================== */
 :root{--phi:1.618;--s1:5px;--s2:8px;--s3:13px;--s4:21px;--s5:34px;--s6:55px;--s7:89px;
  --sadhama-orange:#f15a29;--brand:linear-gradient(90deg,#f79610,#f7310f);--ink:#231f20;--linen:#fbf8f2}
+/* sadhama.com is a light site: tell browsers not to force a dark version (Chrome's auto dark mode, dark-mode apps) */
+:root{color-scheme:only light}
 
 /* reading rhythm: line height = φ, paragraph gaps 21 */
 .entry-content p,.entry-content li{line-height:1.618}
