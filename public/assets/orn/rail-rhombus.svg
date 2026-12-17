@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="377" viewBox="0 0 34 377">
+<!-- Sadhama side rail: the double sauna rule turned upright, with the rhombus-cross (sown field) knot from the sauna border (Sadhama Design Brain, sauna-borders D slim rule). Thick:thin = phi; 377 px repeat (Fibonacci). Use as a CSS mask, repeat-y. -->
+<g fill="#000">
+<rect x="13.70" y="0.00" width="2.2" height="170.50"/><rect x="18.10" y="0.00" width="1.36" height="170.50"/>
+<rect x="13.70" y="206.50" width="2.2" height="170.50"/><rect x="18.10" y="206.50" width="1.36" height="170.50"/>
+</g><g fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="square">
+<polyline points="17.00,179.50 8.00,188.50"/>
+<polyline points="17.00,179.50 26.00,188.50"/>
+<polyline points="20.00,182.50 11.00,191.50"/>
+<polyline points="14.00,182.50 23.00,191.50"/>
+<polyline points="23.00,185.50 14.00,194.50"/>
+<polyline points="11.00,185.50 20.00,194.50"/>
+<polyline points="26.00,188.50 17.00,197.50"/>
+<polyline points="8.00,188.50 17.00,197.50"/>
+<polyline points="17.00,197.50 20.00,200.50 17.00,203.50 14.00,200.50 17.00,197.50"/>
+<polyline points="17.00,179.50 14.00,176.50 17.00,173.50 20.00,176.50 17.00,179.50"/>
+<polyline points="26.00,188.50 29.00,191.50 32.00,188.50 29.00,185.50 26.00,188.50"/>
+<polyline points="8.00,188.50 5.00,185.50 2.00,188.50 5.00,191.50 8.00,188.50"/>
+</g></svg>

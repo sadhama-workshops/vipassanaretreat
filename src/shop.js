@@ -2,14 +2,14 @@
    Put <div data-sadhama-shop></div> on a page and load this script. It reads the same catalogue the app does
    (/api/catalog, /app/courses.json, /api/classes), takes payment with the same Stripe checkout (/api/checkout), and after
    payment the buyer lands in the Sadhama app with the course unlocked. Its server is the site the script came from,
-   or data-api="https://…" on the div. Courses come first, the single yoga classes follow on the same page; the buttons at the top jump to each. */
+   or data-api="https://…" on the div; data-only="classes" shows just the single yoga classes. Courses come first, the single yoga classes follow on the same page; the buttons at the top jump to each. */
 (function () {
   const me = document.currentScript, ROOTS = document.querySelectorAll('[data-sadhama-shop]');
   if (!ROOTS.length) return;
   const API = (ROOTS[0].dataset.api || (me && me.src ? new URL(me.src).origin : location.origin)).replace(/\/$/, '');
   if (!document.querySelector('link[data-sx-css]')) {
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.sxCss = '1';
-    l.href = (me && me.src ? me.src.replace(/shop\.js(\?.*)?$/, 'shop.css') : API + '/assets/shop.css') + '?v=3'; document.head.appendChild(l);
+    l.href = (me && me.src ? me.src.replace(/shop\.js(\?.*)?$/, 'shop.css') : API + '/assets/shop.css') + '?v=4'; document.head.appendChild(l);
   }
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const abs = u => !u ? '' : /^https?:/.test(u) ? u : API + '/' + u.replace(/^(\.\.\/)+/, '').replace(/^\//, '');
@@ -79,6 +79,7 @@
     const styles = [...new Set(data.classes.map(k => k.style).filter(Boolean))].sort();
     const worth = data.classes.reduce((t, k) => t + k.amt, 0), cheapest = Math.min(...data.classes.map(k => k.amt).filter(Boolean));
     root.classList.add('sx');
+    if (root.dataset.only === 'classes') root.classList.add('sx-only-classes');
     root.innerHTML = `
       <nav class="sx-tabs" aria-label="Jump to">
         <button data-go="courses" aria-current="true">Courses <span>${data.courses.length}</span></button>

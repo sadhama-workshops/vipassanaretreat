@@ -541,7 +541,7 @@ def build_shop():
 <section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Practise with Dmitry in person, on a silent retreat by the Thames.</p>{book_btn('See retreat dates')}</div></section>'''
     ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SHOP_FAQ]}]
     page('courses.html', 'Online Meditation, Yoga & Ayurveda Courses | Sadhama', 'Online vipassana, yoga, breath and Ayurveda courses and single yoga classes with Dmitry Glazkov and Karen Buckland. Free lessons to start, lifetime access, 7-day refund.',
-         body, 'courses.html', 'stupa-pose', ld, scripts='<script src="assets/shop.js?v=3" defer></script>')
+         body, 'courses.html', 'stupa-pose', ld, scripts='<script src="assets/shop.js?v=4" defer></script>')
 
 # ---------- ask ananda ----------
 def build_ananda():

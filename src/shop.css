@@ -120,3 +120,6 @@
 .sx-endbuy b{font-family:var(--sx-serif);font-size:32px;line-height:1;margin-right:5px}
 .sx-upsell{margin-top:13px!important;font-size:15px;color:var(--sx-soft)}.sx-upsell b{color:var(--sx-ink)}
 .sx-guar b{color:var(--sx-ink)}
+
+/* data-only="classes": a page that already shows its courses embeds just the single classes */
+.sx-only-classes .sx-tabs,.sx-only-classes [data-sec=courses]{display:none}
