@@ -27,6 +27,8 @@
 .entry-content h2.has-text-align-center::after,.entry-content h2.has-text-align-left::after{content:"";display:block;width:61.8%;aspect-ratio:12.9/1;min-height:6px;max-height:13px;margin:var(--s3) auto 0;background:var(--brand);
  -webkit-mask:url(https://vipassanaretreat.com/assets/orn/brush-line.png) no-repeat center/100% 100%;mask:url(https://vipassanaretreat.com/assets/orn/brush-line.png) no-repeat center/100% 100%}
 .entry-content h2.has-text-align-left::after{margin-left:0}
+/* the rule wins over older page-level styles that fixed the stroke at 89 px: always 61.8 % of the title's own width (Dima, 17 Dec) */
+.entry-content h2.has-text-align-center::after,.entry-content h2.has-text-align-left::after{width:61.8%!important;height:auto!important;aspect-ratio:12.9/1}
 
 /* section dividers: 55 px of air either side */
 .entry-content .wp-block-separator{margin-top:var(--s6);margin-bottom:var(--s6)}
