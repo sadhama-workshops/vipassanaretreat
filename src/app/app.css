@@ -380,3 +380,8 @@ details.stg summary::-webkit-details-marker{display:none}details.stg summary .st
 .course .cover .pring svg{width:40px;height:40px}
 .cjump .chip{background:rgba(248,243,232,.92);color:var(--maroon);border-color:transparent}.cjump .chip.main{background:var(--sun);color:#fff}
 #ccourses,#classes{scroll-margin-top:89px}
+/* sauna border D v2 (Design Brain favourite): endless knots + right-turning Spiritual Swastika; rules thick = thin x phi, gap = thick */
+.sb{--h:55px;display:flex;align-items:center;gap:calc(var(--h)*.1043);margin:0 auto;padding:21px 0;color:light-dark(#f15a29,#fbf8f2)}
+.sb svg{display:block;flex:none;overflow:visible}.sb .e{width:calc(var(--h)*.859);height:calc(var(--h)*.859)}.sb .c{width:calc(var(--h)*.7357);height:calc(var(--h)*.7357)}
+.sb i{flex:1;box-sizing:content-box;height:calc(var(--h)*.0582);border-top:calc(var(--h)*.0582) solid;border-bottom:calc(var(--h)*.036) solid}
+.sb{--h:42px}

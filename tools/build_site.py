@@ -1138,7 +1138,8 @@ def build_seo(arts):
     # knot border 3a between the main sections of the home page (2nd to 6th section)
     kb = (SRC / 'knotband.html').read_text(); ix = OUT / 'index.html'; h = ix.read_text(); parts = h.split('<section class="band')
     if len(parts) > 6 and 'class="kb"' not in h:
-        h = parts[0] + '<section class="band' + parts[1] + ''.join((kb if 1 <= i <= 5 else '') + '<section class="band' + x for i, x in enumerate(parts[2:], 1))
+        sb = (SRC / 'saunaborder.html').read_text()  # sauna border D v2 before the sauna section (Design Brain favourite)
+        h = parts[0] + '<section class="band' + parts[1] + ''.join((sb if i == 2 else kb if 1 <= i <= 5 else '') + '<section class="band' + x for i, x in enumerate(parts[2:], 1))
         ix.write_text(h)
     (OUT / 'sitemap.xml').write_text(sm)
     (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\nSitemap: {DOMAIN}/sitemap.xml\n')

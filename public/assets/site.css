@@ -504,7 +504,7 @@ html.in-app .text{font-size:18px;line-height:1.6}
 .kb i{flex:1;height:2px;background:linear-gradient(90deg,transparent,#f79610 38.2%,#f7310f)}.kb i:last-child{background:linear-gradient(270deg,transparent,#f79610 38.2%,#f7310f)}
 .kb b{width:8px;height:8px;flex:none;border-radius:50%;background:linear-gradient(90deg,#f79610,#f7310f)}
 @media(max-width:600px){.kb{gap:13px}.kb .k{width:26px;height:26px}.kb .c{width:42px;height:42px}}
-.in-app .kb{display:none}
+.in-app .kb,.in-app .sb{display:none}
 /* "How it works" cards (tips.js): golden-ratio steps 5·8·13·21·34; fade away for good after "Got it" */
 [data-tip]:empty{display:none}
 .tip{position:relative;margin:0 0 21px;padding:21px 21px 13px 21px;border-radius:13px;background:var(--tip-bg,color-mix(in srgb,#f79610 8%,var(--panel,var(--paper,#fff))));border:1px solid color-mix(in srgb,#f79610 34%,transparent);box-shadow:0 8px 21px -13px color-mix(in srgb,#f7310f 40%,transparent);overflow:hidden;max-height:900px;
@@ -627,3 +627,8 @@ img[src$="fb-meal-laughter.jpg"]{object-position:50% 30%!important}
 .page-hero.whole .ph-over::before{content:"";flex:1 1 0}.page-hero.whole .ph-over::after{content:"";flex:1.618 1 0}
 .page-hero.whole .ph-over h1{margin:0 auto;max-width:none;font-size:clamp(24px,4.4vw,64px);line-height:1.1;text-shadow:0 2px 21px rgba(20,12,4,.55)}
 .page-hero.whole .ph-over p{margin:clamp(5px,1vw,13px) auto 0;max-width:36em;font-size:clamp(12.5px,1.6vw,23px);line-height:1.4;color:#fff;text-shadow:0 1px 13px rgba(20,12,4,.85)}
+/* sauna border D v2 (Design Brain favourite): endless knots + right-turning Spiritual Swastika; rules thick = thin x phi, gap = thick */
+.sb{--h:55px;display:flex;align-items:center;gap:calc(var(--h)*.1043);max-width:1240px;margin:0 auto;padding:34px max(5vw,18px);color:light-dark(#f15a29,#fbf8f2)}
+.sb svg{display:block;flex:none;overflow:visible}.sb .e{width:calc(var(--h)*.859);height:calc(var(--h)*.859)}.sb .c{width:calc(var(--h)*.7357);height:calc(var(--h)*.7357)}
+.sb i{flex:1;box-sizing:content-box;height:calc(var(--h)*.0582);border-top:calc(var(--h)*.0582) solid;border-bottom:calc(var(--h)*.036) solid}
+@media(max-width:600px){.sb{--h:42px}}
