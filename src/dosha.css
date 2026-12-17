@@ -113,3 +113,5 @@
 .dq-us-t{padding:clamp(21px,4vw,34px);text-align:center}.dq-sign{font-family:var(--dq-serif);font-style:italic;font-size:20px}
 
 .dq .dq-story .dq-incourse{background:#fff8f1;margin-top:13px;font-size:15.5px}
+.dq .dq-tile{display:block;width:100%;max-width:610px;margin:0 auto 26px;border-radius:var(--dq-r);box-shadow:0 10px 30px rgba(40,30,15,.12)}
+.dq .dq-kind{display:block;width:100%;margin:21px 0 0;border-radius:var(--dq-r)}

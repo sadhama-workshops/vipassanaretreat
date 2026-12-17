@@ -484,7 +484,8 @@
      "Ben K."
     ]
    ],
-   "close": "Give the wind somewhere to settle"
+   "close": "Give the wind somewhere to settle",
+   "tile": "https://sadhama.com/wp-content/uploads/2024/10/course-website-buttons.jpg?w=1200"
   },
   "p": {
    "name": "Pitta",
@@ -674,7 +675,8 @@
      "Paddy F."
     ]
    ],
-   "close": "Bring your fire back to the hearth"
+   "close": "Bring your fire back to the hearth",
+   "tile": "https://sadhama.com/wp-content/uploads/2024/10/1-4.jpg?w=1200"
   },
   "k": {
    "name": "Kapha",
@@ -861,7 +863,8 @@
      "Bob S."
     ]
    ],
-   "close": "Get the water moving again"
+   "close": "Get the water moving again",
+   "tile": "https://sadhama.com/wp-content/uploads/2024/10/2-4.jpg?w=1200"
   },
   "b": {
    "name": "balanced",
