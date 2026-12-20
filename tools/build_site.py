@@ -529,6 +529,7 @@ def build_teacher():
 SHOP_FAQ = [
     ('Where do I watch the lessons after I buy?', 'In the Sadhama app, which opens straight after payment. It works in any browser on your phone, tablet or computer, and you can add it to your home screen. Nothing to download from an app store.'),
     ('Can I use it on more than one device?', 'Yes. Sign in to the app with your email and your courses follow you to every device. If you ever lose access, "Already bought it?" in the app sends your key to the email you paid with.'),
+    ('Can I use the courses offline?', 'Yes. In the app, tap "Download for offline" on a course and its talks, readings and pictures stay on your phone, to use on retreat, on a flight or anywhere without signal. Videos on YouTube still need a connection; videos hosted in the app can be saved too.'),
     ('How long do I keep it?', 'For life. One payment, no subscription. Each course and class is yours to practise as often as you like.'),
     ('What if it is not right for me?', 'Write to info@sadhama.com within 7 days of buying and we will refund you in full, no questions asked.'),
     ('Should I buy single classes or the pass?', 'Buy a single class to try one practice. The all-classes pass gives you every yoga class, including each new one as it arrives, and pays for itself after about fifteen classes.'),
@@ -541,7 +542,7 @@ def build_shop():
 <section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Practise with Dmitry in person, on a silent retreat by the Thames.</p>{book_btn('See retreat dates')}</div></section>'''
     ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SHOP_FAQ]}]
     page('courses.html', 'Online Meditation, Yoga & Ayurveda Courses | Sadhama', 'Online vipassana, yoga, breath and Ayurveda courses and single yoga classes with Dmitry Glazkov and Karen Buckland. Free lessons to start, lifetime access, 7-day refund.',
-         body, 'courses.html', 'stupa-pose', ld, scripts='<script src="assets/shop.js?v=4" defer></script>')
+         body, 'courses.html', 'stupa-pose', ld, scripts='<script src="assets/shop.js?v=5" defer></script>')
 
 # ---------- ask ananda ----------
 def build_ananda():

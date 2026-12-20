@@ -85,7 +85,7 @@
         <button data-go="courses" aria-current="true">Courses <span>${data.courses.length}</span></button>
         <button data-go="classes">Yoga classes <span>${data.classes.length}</span></button>
       </nav>
-      <ul class="sx-trust"><li><b>Lifetime access</b>, one payment</li><li>Phone, tablet and computer</li><li><b>7-day full refund</b></li><li>Secure payment by Stripe</li></ul>
+      <ul class="sx-trust"><li><b>Lifetime access</b>, one payment</li><li>Phone, tablet and computer</li><li><b>Works offline</b></li><li><b>7-day full refund</b></li><li>Secure payment by Stripe</li></ul>
       <section class="sx-sec" data-sec="courses">
         <div class="sx-head"><h2>Online courses</h2><p>Full journeys with Dmitry and Karen. <b>Most courses open with free lessons</b>, so you can start today and decide later.</p></div>
         <div class="sx-chips" role="group" aria-label="Topic"><button data-topic="" aria-pressed="true">All</button>${Object.entries(TOPICS).filter(([k]) => data.courses.some(c => c.topic === k)).map(([k, v]) => `<button data-topic="${k}" aria-pressed="false">${v}</button>`).join('')}</div>
@@ -134,7 +134,7 @@
     const value = c => `<ul class="sx-value">${[
       c.amt && c.nfree ? `<b>${c.nfree} lesson${c.nfree > 1 ? 's' : ''} free</b> to try before you buy` : !c.amt ? '<b>Free</b>, offered on d\u0101na' : '',
       `<b>${c.n} lessons</b>${c.mins ? `, about ${hours(c.mins)} of practice and teaching` : ''}`,
-      '<b>Yours for life</b>: one payment, no subscription', 'On your phone, tablet and computer, in the Sadhama app',
+      '<b>Yours for life</b>: one payment, no subscription', 'On your phone, tablet and computer, in the Sadhama app', '<b>Works offline</b>: download the talks and readings for retreats, flights and places with no signal',
       c.amt ? '<b>7-day full refund</b> if it isn\'t right for you' : ''].filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>`;
     const buyRow = c => `${c.amt ? `<b>${money(c.amt)}</b><button class="sx-btn" data-buy="${esc(c.id)}">Buy the course</button>` : `<b>Free</b>`}
           <a class="sx-btn ${c.amt ? 'sx-ghost' : ''}" href="${appLink(c.id)}" target="_blank" rel="noopener">${c.amt ? (c.nfree ? `Try ${c.nfree} free lesson${c.nfree > 1 ? 's' : ''}` : 'See it in the app') : 'Start in the app'}</a>`;

@@ -299,20 +299,22 @@
       <section class="card cprog">${mala(c)}<p class="small" style="margin:8px 0 13px">${nDone(c)} of ${L.length} lessons complete${done ? '. Sādhu!' : ''}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">${nx ? `<button class="btn" id="go-next">${nDone(c) ? 'Continue: ' : 'Start: '}${esc(nx.title.length > 34 ? nx.title.slice(0, 33) + '…' : nx.title)}</button>` : done ? '<button class="btn" id="cert">Your certificate</button>' : ''}
         <button class="chip" id="plan">Plan my practice</button><button class="chip" id="invite">Practise with a friend</button>${c.price ? '<button class="chip" id="gift">Give as a gift</button>' : ''}<button class="chip" id="share">Share</button><button class="chip" id="help">Help</button></div></section>
+      ${own || c.draft ? offCard(c) : ''}
       ${done && !jget('app-asked', {})['end:' + id] ? `<section class="card"><h2>How was it?</h2><p class="small" style="margin:0 0 13px">Tell us whether the course gave you what you hoped for, and what we could do better.</p><button class="btn" id="endq">Two-minute feedback</button></section>` : ''}
       ${nDone(c) >= Math.min(3, L.length) && !jget('app-asked', {})['review:' + id] ? `<section class="card"><h2>Share your experience</h2><p class="small" style="margin:0 0 13px">A few words, or a short video, help others find the practice.<span id="bonusline"></span></p><button class="chip main" id="rev" style="padding:8px 16px">Write a review</button></section>` : ''}
       ${c.price && !own && !c.draft ? `<p class="small" style="margin:-5px 0 21px">${esc(c.guarantee || 'If it isn\'t right for you, write within 7 days for a full refund.')} <button class="back" id="restore" style="display:inline;margin:0 0 0 5px">Already bought it?</button></p>` : ''}
       ${c.descHtml ? `<div class="sec-p ltext cdesc">${richDesc(c.descHtml)}</div>` : `<p class="sec-p">${esc(c.desc || '')}</p>`}
       ${c.stages.map((s, si) => { const dn = s.lessons.filter(l => p[l.id]).length; return `<details class="stg" ${si === cur || (cur < 0 && si === 0) || c.stages.length < 3 ? 'open' : ''}><summary><span class="stage">${esc(s.title)}</span><span class="small">${dn}/${s.lessons.length}</span></summary>${s.lessons.map((l, i) => {
-        const locked = !own && !l.free, fav = isFav(`lesson:${id}/${l.id}`); return `<button class="lesson ${p[l.id] ? 'done' : ''} ${locked ? 'locked' : ''} ${nx === l ? 'nextl' : ''}" data-l="${l.id}"><span class="n">${p[l.id] ? '✓' : locked ? '🔒' : (l.n || i + 1)}</span><span><b>${esc(l.title)}${fav ? ' <em class="hf">♥</em>' : ''}</b><span>${nx === l ? 'Up next · ' : ''}${esc(l.kind || '')}${l.dur ? ' · ' + l.dur : ''}${l.free && !own ? ' · free preview' : ''}</span></span></button>`; }).join('')}</details>`; }).join('')}
+        const locked = !own && !l.free, fav = isFav(`lesson:${id}/${l.id}`); return `<button class="lesson ${p[l.id] ? 'done' : ''} ${locked ? 'locked' : ''} ${nx === l ? 'nextl' : ''}" data-l="${l.id}"><span class="n">${p[l.id] ? '✓' : locked ? '🔒' : (l.n || i + 1)}</span><span><b>${esc(l.title)}${fav ? ' <em class="hf">♥</em>' : ''}</b><span>${nx === l ? 'Up next · ' : ''}${esc(l.kind || '')}${l.dur ? ' · ' + l.dur : ''}${l.free && !own ? ' · free preview' : ''}${offHas(id, l.id) ? ' · <em class="offm">saved</em>' : ''}</span></span></button>`; }).join('')}</details>`; }).join('')}
+      ${!own && !c.draft ? offCard(c) : ''}
       ${TOPIC(c) === 'ayurveda' ? menusCard(c) : ''}
       ${!c.price ? danaCard() : ''}
       ${TEACHER}${TOPIC(c) === 'ayurveda' ? KAREN : ''}
       ${c.price && !own && !c.draft ? `${proofCard()}<section class="card faq"><h2>Questions</h2>${FAQ(c).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
-        <div class="buybar"><span><b>${esc(c.price)}</b><span>Lifetime access · 7-day refund</span></span><button class="btn" id="buy3">Unlock</button></div>` : ''}</div>`;
+        <div class="buybar"><span><b>${esc(c.price)}</b><span>Lifetime access · works offline · 7-day refund</span></span><button class="btn" id="buy3">Unlock</button></div>` : ''}</div>`;
     $('back').onclick = renderCourses;
     el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => openLesson(id, b.dataset.l));
-    bindMenus(); if (TOPIC(c) === 'ayurveda') loadMenus(c);
+    bindMenus(); if (TOPIC(c) === 'ayurveda') loadMenus(c); bindOff(c);
     ['buy2', 'buy3'].forEach(k => { if ($(k)) $(k).onclick = () => buy(c); });
     if ($('try')) $('try').onclick = () => openLesson(id, (L.find(l => l.free && !p[l.id]) || L.find(l => l.free)).id);
     $('invite').onclick = () => inviteSheet(c); if ($('gift')) $('gift').onclick = () => giftSheet(c); $('help').onclick = () => helpSheet(c);
@@ -341,9 +343,9 @@
         ${K.pass ? `<p class="small" style="margin:13px 0 0">The pass opens all ${K.classes.filter(x => !x.demo).length || 'the'} classes now and every new one as it arrives.</p>` : ''}
         <p style="margin:8px 0 0"><button class="back" id="kgift" ${k.demo ? 'disabled' : ''}>Give this class as a gift</button></p>
         ${K.pass && K.pass.note ? `<p class="small" style="margin:13px 0 0">${esc(K.pass.note)}</p>` : ''}<p style="margin:13px 0 0"><button class="back" id="restore">Already bought it?</button></p></div>`}
-      <div class="sec-p">${(k.desc || '').split(/\n\n+/).map(t => `<p>${esc(t)}</p>`).join('')}</div>${!k.price ? danaCard() : ''}${TEACHER}${k.price && !own ? proofCard() : ''}</div>`;
+      ${own && !k.demo ? offCard(c) : ''}<div class="sec-p">${(k.desc || '').split(/\n\n+/).map(t => `<p>${esc(t)}</p>`).join('')}</div>${!k.price ? danaCard() : ''}${TEACHER}${k.price && !own ? proofCard() : ''}</div>`;
     if ($('kgift')) $('kgift').onclick = () => giftSheet(c);
-    $('back').onclick = renderCourses;
+    $('back').onclick = renderCourses; bindOff(c);
     if ($('play')) $('play').onclick = () => openLesson(id, 'c1');
     if ($('plan')) $('plan').onclick = () => planPractice(c);
     if ($('buy')) $('buy').onclick = () => buy(c);
@@ -483,7 +485,7 @@
     { k: 'video youtube black loading play', t: 'A video won\'t play', a: 'Videos stream from YouTube or our own server, so they need a connection. Try Wi-Fi, then tap "Refresh the app". On some work networks YouTube is blocked.' },
     { k: 'bought paid purchase locked unlock lost new phone device restore access', t: 'I bought it, but it is locked', a: 'Purchases are kept on the device you bought on. On a new phone or browser, open the course and tap "Already bought it?", or use "Restore a purchase" below: we email you a link that unlocks it here.' },
     { k: 'gift friend link received', t: 'I was given a gift', a: 'Open the link from the gift email on the phone or computer where you\'d like to practise. It unlocks the course there. The link works for a year.' },
-    { k: 'offline download plane retreat signal save', t: 'Using it offline', a: 'Open Your practice (the wheel at the top), then Downloads for offline, and save the course audio or books before you travel.' },
+    { k: 'offline download plane retreat signal save', t: 'Using it offline', a: 'Open a course and tap "Download for offline", or open Your practice (the wheel at the top), then Downloads for offline. Talks, readings, pictures and books then work with no signal; videos on YouTube still need a connection.' },
     { k: 'progress lost reset complete marked', t: 'My progress disappeared', a: 'Progress is kept on this device and in this browser. Private browsing, clearing website data or another browser start afresh. Your purchases can be restored by email.' },
     { k: 'install home screen app store icon', t: 'Putting the app on my home screen', a: 'On iPhone: tap Share, then "Add to Home Screen". On Android: the browser menu, then "Install app". It then opens like an app and works offline.' },
     { k: 'refund money back guarantee cancel', t: 'Refunds', a: 'If a course isn\'t right for you, write to us within 7 days of buying for a full refund: send a message below.' },
@@ -559,6 +561,7 @@
       document.querySelectorAll('#menus [data-d]').forEach(x => x.hidden = d !== 'all' && x.dataset.d !== 'all' && x.dataset.d !== d); });
   }
   const FAQ = c => [['How long do I have access?', 'For life, on every device. Your progress is kept on each device.'], ['Can I try it first?', `Yes: ${allLessons(c).filter(l => l.free).length || 'the first'} lessons are free. Start them now, no sign-up.`],
+    ['Can I use it offline?', 'Yes. Tap "Download for offline" on the course page and the talks, readings and pictures stay on your phone, for retreats, flights and places with no signal.'],
     ['What if it isn\'t right for me?', 'Write to us within 7 days and we refund you in full.'], ['Can I give it to someone?', 'Yes: tap "Give as a gift". Your friend receives their own link.'],
     ['I bought it on our old course site.', 'Use "Help" and send us a message with the email you used: we will unlock it here for you.']];
   // a locked lesson or the end of the free preview: a gentle, clear way to continue, not a dead end
@@ -570,7 +573,7 @@
       return `<details class="ist" ${st === c.stages[0] || c.stages.length < 3 ? 'open' : ''}><summary><b>${esc(st.title || 'Lessons')}</b><span>${ls.length} lesson${ls.length === 1 ? '' : 's'}</span></summary><ol>${shown.map(l => `<li class="${p[l.id] ? 'done' : l.free ? 'free' : 'lock'}"><span>${p[l.id] ? '✓' : l.free ? '' : '🔒'}</span>${esc(l.title)}${l.dur ? ` <em>${esc(l.dur)}</em>` : ''}</li>`).join('')}${ls.length > shown.length ? `<li class="more">and ${ls.length - shown.length} more</li>` : ''}</ol></details>`; };
     const s = sheet(`<div class="ihero" style="${coverCss(c).replace('-sm.jpg', '.jpg')}"><span>${esc(c.title)}</span></div>
       <h2>${esc(note || 'Continue the course')}</h2><p>${esc(c.pitch || c.sub || 'One payment, lifetime access, on every device.')}</p>
-      <div class="istats"><span><b>${L.length}</b> lessons</span>${total ? `<span><b>${fmtMins(total)}</b> of teaching</span>` : ''}${nFree ? `<span><b>${nFree}</b> free to try</span>` : ''}<span><b>for life</b> on every device</span></div>
+      <div class="istats"><span><b>${L.length}</b> lessons</span>${total ? `<span><b>${fmtMins(total)}</b> of teaching</span>` : ''}${nFree ? `<span><b>${nFree}</b> free to try</span>` : ''}<span><b>for life</b> on every device</span><span><b>offline</b> talks and readings</span></div>
       ${kindCount(c).length ? `<p class="small" style="margin:0 0 13px">Inside: ${kindCount(c).join(' · ')}.</p>` : ''}
       <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="u-buy">Unlock the whole course · ${esc(c.price)}</button><button class="chip" id="u-gift">Give as a gift</button></p>
       <div class="ipics">${pics.map(x => `<img src="../img/${x}-sm.jpg" alt="" loading="lazy">`).join('')}</div><p class="small" style="margin:5px 0 21px">Recorded with our retreat guests at Hardwick.</p>
@@ -585,6 +588,102 @@
     if (owns(c) || fr.length < 2 || done < Math.ceil(fr.length / 2) || done >= fr.length || store.get('app-mid-' + c.id)) return '';
     store.set('app-mid-' + c.id, '1');
     return `<section class="card midsell"><p class="small" style="margin:0 0 5px">${done} of ${fr.length} free lessons done</p><h2>Enjoying it? The whole course is waiting</h2><p style="margin:0 0 13px">${L.length - fr.length} more lessons are waiting${kindCount(c).length ? ' (in the whole course: ' + kindCount(c).join(' · ') + ')' : ''}. One payment, yours for life.</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button class="btn" id="mid-in">See everything inside</button><button class="chip" id="mid-x">Later</button></p></section>`; };
+  // ---------- offline: keep a course's talks, readings and pictures (and, if chosen, its videos) on this device ----------
+  // lessons are kept as JSON under /offline/lesson?…; media under its /api/media address without the unlock key, where the service worker finds it
+  const OFFC = 'sadhama-offline', OFFJOBS = {};
+  const offUrl = u => { const x = new URL(u, location.origin); x.searchParams.delete('key'); return x.pathname + x.search; };
+  const offKey = (cid, lid) => `/offline/lesson?course=${encodeURIComponent(cid)}&lesson=${encodeURIComponent(lid)}`;
+  const offAll = () => jget('app-offline', {}), offGet = cid => offAll()[cid];
+  const offSet = (cid, v) => { const a = offAll(); if (v) a[cid] = v; else delete a[cid]; store.set('app-offline', JSON.stringify(a)); };
+  const offHas = (cid, lid) => { const o = offGet(cid); return !!(o && (o.lessons || []).includes(lid)); };
+  const fmtMB = b => b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB';
+  const fromServer = (c, l) => !!(c.price || c.kind === 'class' || !(l.text || l.audio || l.video || l.blocks));
+  const STREAMED = ['video', 'hls', 'embed'];      // YouTube, streamed and embedded videos always need a connection
+  async function offLesson(cid, lid) { try { const r = await (await caches.open(OFFC)).match(offKey(cid, lid)); return r ? await r.json() : null; } catch (e) { return null; } }
+  function lessonFiles(l, body, video) {
+    const out = new Set(); let streamed = 0;
+    (l.audio || []).forEach(a => a.src && out.add(new URL(a.src, location.href).pathname));
+    for (const b of (body && body.blocks) || []) {
+      if (STREAMED.includes(b.t) || (b.t === 'mp4' && !video)) { streamed++; continue; }
+      if (b.t === 'link') continue;
+      [b.src, b.imgSrc].forEach(s => s && /^\/api\/media\?/.test(s) && out.add(s));
+      (b.html || '').replace(/\/api\/media\?[^"'\s<>)]+/g, m => out.add(m.replace(/&amp;/g, '&')));
+    }
+    if (body && body.video && !body.blocks) streamed++;
+    return { files: [...out], streamed };
+  }
+  async function saveOffline(c, video) {
+    if (OFFJOBS[c.id] || c.demo) return;
+    const own = owns(c), key = keyFor(c), L = allLessons(c).filter(l => own || l.free), job = OFFJOBS[c.id] = { done: 0, total: L.length, bytes: 0, stop: false };
+    const prev = offGet(c.id) || { lessons: [], files: [], bytes: 0 }, rec = { title: c.title, t: Date.now(), video: !!video, lessons: [], files: [], bytes: 0, streamed: 0 };
+    const akey = key ? '&key=' + encodeURIComponent(key) : '', cache = await caches.open(OFFC);
+    try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}   // ask the phone not to clear it when space is short
+    offProgress(c); let why = '';
+    const grab = async f => { const k = offUrl(f); if (rec.files.includes(k)) return; rec.files.push(k);
+      const hit = await cache.match(k); if (hit) { rec.bytes += +hit.headers.get('content-length') || (await hit.blob()).size; return; }
+      const r = await fetch(/^\/api\/media\?/.test(f) ? f + akey : f); if (!r.ok) return;   // a missing file is skipped, not fatal
+      let n = +r.headers.get('content-length') || 0; await cache.put(k, r);
+      if (!n) try { n = (await (await cache.match(k)).blob()).size; } catch (e) {}
+      rec.bytes += n; job.bytes += n; };
+    try {
+      if (c.coverFile) await grab(`/api/media?course=${c.id}&file=${c.coverFile}`);
+      for (const l of L) {
+        if (job.stop) { why = 'stopped'; break; }
+        let body = l;
+        if (fromServer(c, l)) { const r = await fetch(`/api/lesson?course=${c.id}&lesson=${l.id}`, { headers: key ? { Authorization: 'Bearer ' + key } : {} });
+          if (!r.ok) { job.done++; continue; } body = await r.json();
+          await cache.put(offKey(c.id, l.id), new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })); }
+        const need = lessonFiles(l, body, rec.video); rec.streamed += need.streamed;
+        for (const f of need.files) { if (job.stop) break; await grab(f); }
+        if (job.stop) { why = 'stopped'; break; }
+        rec.lessons.push(l.id); job.done++; offSet(c.id, Object.assign({}, prev, { lessons: [...new Set([...prev.lessons, ...rec.lessons])] })); offProgress(c);
+      }
+    } catch (e) { why = e && e.name === 'QuotaExceededError' ? 'full' : 'net'; }
+    if (why) {   // keep what was saved so far; the next tap carries on from there
+      offSet(c.id, Object.assign({}, rec, { lessons: [...new Set([...prev.lessons, ...rec.lessons])], files: [...new Set([...prev.files, ...rec.files])], bytes: Math.max(prev.bytes || 0, rec.bytes), video: prev.video || rec.video }));
+      toast(why === 'full' ? 'This phone is out of space. Free some room, or save without videos.' : why === 'net' ? 'The download paused: no connection. Tap "Save the rest" to carry on.' : 'Download stopped. What was saved stays on this phone.');
+    } else {
+      const keep = new Set(Object.entries(offAll()).filter(([k]) => k !== c.id).flatMap(([, v]) => v.files || []).concat(rec.files));
+      await Promise.all((prev.files || []).filter(f => !keep.has(f)).map(f => cache.delete(f)));   // e.g. videos, when saved again without them
+      offSet(c.id, rec);
+      toast(`Saved on this phone: ${c.title}${rec.bytes ? ' (' + fmtMB(rec.bytes) + ')' : ''}`);
+    }
+    delete OFFJOBS[c.id]; offProgress(c);
+  }
+  async function removeOffline(cid) {
+    const o = offGet(cid); if (!o) return; const cache = await caches.open(OFFC);
+    const keep = new Set(Object.entries(offAll()).filter(([k]) => k !== cid).flatMap(([, v]) => v.files || []));
+    await Promise.all([...(o.files || []).filter(f => !keep.has(f)).map(f => cache.delete(f)), ...(o.lessons || []).map(l => cache.delete(offKey(cid, l)))]);
+    offSet(cid, null); toast('Removed from this phone');
+  }
+  // the card on a course (or class) page
+  function offCard(c) {
+    if (c.demo || c.draft && !drafts) return '';
+    const own = owns(c), L = allLessons(c), can = L.filter(l => own || l.free); if (!can.length) return '';
+    const o = offGet(c.id), job = OFFJOBS[c.id], n = o ? can.filter(l => o.lessons.includes(l.id)).length : 0, all = n >= can.length, cls = c.kind === 'class';
+    const vids = cls || /video/i.test(L.map(l => l.kind || '').join(' ')), what = cls ? 'this class' : own ? 'the whole course' : `the ${can.length} free lesson${can.length === 1 ? '' : 's'}`;
+    let body;
+    if (job) body = `<p class="small" style="margin:0 0 8px">Saving ${cls ? 'the class' : `lesson ${Math.min(job.done + 1, job.total)} of ${job.total}`}${job.bytes ? ' · ' + fmtMB(job.bytes) : ''}…</p><div class="bar"><i style="width:${Math.round(job.done * 100 / job.total)}%"></i></div><p style="margin:13px 0 0"><button class="chip" data-off="stop">Stop</button></p>`;
+    else if (o && n) body = `<p style="margin:0 0 5px"><b>✓ ${all ? (cls ? 'Saved on this phone' : `${n} lesson${n === 1 ? '' : 's'} saved on this phone`) : `${n} of ${can.length} lessons saved`}</b>${o.bytes ? ' · ' + fmtMB(o.bytes) : ''}${o.video ? ' · with videos' : ''}</p>
+      ${o.streamed ? `<p class="small" style="margin:0 0 8px">${cls ? 'This class streams from the web, so it still needs a connection.' : `${o.streamed} video${o.streamed === 1 ? '' : 's'} ${o.video ? (o.streamed === 1 ? 'streams from the web and needs' : 'stream from the web and need') : (o.streamed === 1 ? 'is not saved and needs' : 'are not saved and need')} a connection.`}</p>` : ''}
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0">${all ? `<button class="chip" data-off="save">Check for updates</button>` : `<button class="chip main" data-off="save">Save the rest</button>`}${vids && !o.video && !cls ? '<button class="chip" data-off="vid">Add the videos too</button>' : ''}<button class="chip" data-off="del">Remove</button></p>
+      ${!own ? `<p class="small" style="margin:13px 0 0">Once the course is yours, all ${L.length} lessons can come with you.</p>` : ''}`;
+    else body = `<p class="small" style="margin:0 0 13px">Save ${what} on this phone, to listen and read on retreat, on a plane, or anywhere without signal.${vids && !cls ? ' Videos on YouTube still need a connection.' : ''}</p>
+      ${vids && !cls ? '<label class="sw" style="margin:0 0 13px"><input type="checkbox" id="off-vid"><span>Include the videos too (large files, best on Wi‑Fi)</span></label>' : ''}
+      <button class="btn" data-off="save">⤓ Download for offline</button>${!own ? `<p class="small" style="margin:13px 0 0">Once the course is yours, all ${L.length} lessons can come with you.</p>` : ''}`;
+    return `<section class="card offc" id="offc" data-c="${esc(c.id)}"><h2>Use it offline</h2>${body}</section>`;
+  }
+  function bindOff(c) {
+    const box = $('offc'); if (!box) return;
+    box.querySelectorAll('[data-off]').forEach(b => b.onclick = async () => { const a = b.dataset.off, o = offGet(c.id);
+      if (a === 'stop') { if (OFFJOBS[c.id]) OFFJOBS[c.id].stop = true; b.disabled = true; return; }
+      if (a === 'del') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to remove'; return; } await removeOffline(c.id); return offProgress(c); }
+      saveOffline(c, a === 'vid' || c.kind === 'class' || (o ? o.video : !!($('off-vid') || {}).checked)); });
+  }
+  function offProgress(c) {
+    const box = $('offc'); if (box && box.dataset.c === c.id) { box.outerHTML = offCard(c) || ''; bindOff(c); }
+    if ($('dls') && !offProgress.t) offProgress.t = setTimeout(() => { offProgress.t = 0; renderDownloads(); }, 400);
+  }
   // ---------- a lesson ----------
   const REFLECT = l => /yoga|asana|class/i.test(`${l.title} ${l.kind}`) ? 'How does your body feel now? Where is there more ease?'
     : /mett|loving|kind/i.test(l.title) ? 'Who came to mind? What did kindness feel like today?'
@@ -597,20 +696,26 @@
     const own = owns(c), key = keyFor(c);
     if (!own && !l.free) { if (c.kind === 'class') { toast('This class opens once it is yours.'); return openCourse(cid); } await openCourse(cid); return unlockSheet(c, 'This lesson is part of the full course'); }
     let body = l;
-    if (c.price || c.kind === 'class' || !(l.text || l.audio || l.video || l.blocks)) {        // paid lessons, classes and imported courses come from the server (the paid ones only with a valid unlock key)
-      try { const r = await fetch(`/api/lesson?course=${cid}&lesson=${lid}`, { headers: key ? { Authorization: 'Bearer ' + key } : {} }); if (!r.ok) throw 0; body = Object.assign({}, l, await r.json()); }
-      catch (e) { body = Object.assign({}, l, { text: 'This lesson could not load just now. Please check your connection and try again.' }); }
+    if (fromServer(c, l)) {        // paid lessons, classes and imported courses come from the server (the paid ones only with a valid unlock key), or from this phone when saved for offline
+      const saved = navigator.onLine === false && offHas(cid, lid) ? await offLesson(cid, lid) : null;
+      if (saved) body = Object.assign({}, l, saved);
+      else try { const r = await fetch(`/api/lesson?course=${cid}&lesson=${lid}`, { headers: key ? { Authorization: 'Bearer ' + key } : {} }); if (!r.ok) throw 0; const j = await r.json(); body = Object.assign({}, l, j);
+        if (offHas(cid, lid)) caches.open(OFFC).then(ca => ca.put(offKey(cid, lid), new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {}); }
+      catch (e) { const s2 = await offLesson(cid, lid); body = Object.assign({}, l, s2 || { text: navigator.onLine === false
+        ? 'You are offline, and this lesson is not saved on this phone yet. When you are back online, open the course and tap "Download for offline" to keep it with you.'
+        : 'This lesson could not load just now. Please check your connection and try again.' }); }
     }
+    const offline = navigator.onLine === false, needNet = `<p class="small card" style="text-align:center">This video needs an internet connection. The talks and readings saved on this phone play offline.</p>`;
     store.set('app-lastlesson', JSON.stringify({ course: cid, lesson: lid, title: l.title, courseTitle: c.title }));
     const el = $('v-courses'), done = (prog()[cid] || {})[lid];
     const aud = a => `${a.label ? `<p class="small" style="margin:13px 0 0"><b>${esc(a.label)}</b>${a.dur ? ' · ' + a.dur : ''}</p>` : ''}<audio controls preload="none" src="${esc(a.src)}" data-title="${esc(l.title)}"></audio>`;
     const vid = b => `<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.yt)}?rel=0&modestbranding=1&playsinline=1" title="${esc(l.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     const head = b => (b.title ? `<h3 class="bt">${esc(b.title)}</h3>` : '') + (b.desc ? `<p class="small">${esc(b.desc)}</p>` : '');
     const quiz = (b, n) => `<div class="quiz card" data-quiz="${n}"><p><b>${esc(b.q)}</b></p>${b.imgSrc ? `<img src="${esc(b.imgSrc)}" alt="">` : ''}${b.answers.map((a, i) => `<button class="qa" data-ok="${a.ok ? 1 : 0}">${esc(a.v)}</button>`).join('')}<p class="small qr" hidden></p></div>`;
-    const BLOCK = { video: vid, audio: aud, html: b => `<div class="ltext">${b.html || ''}</div>`,
+    const BLOCK = { video: b => offline ? needNet : vid(b), audio: aud, html: b => `<div class="ltext">${b.html || ''}</div>`,
       mp4: b => head(b) + `<video class="vid" controls preload="metadata" playsinline src="${esc(b.src)}"></video>`,
-      hls: b => head(b) + `<video class="vid" controls preload="none" playsinline data-hls="${esc(b.src)}"></video>`,
-      embed: b => /^https:\/\//.test(b.url || '') ? `<iframe class="vid" src="${esc(b.url)}" title="${esc(l.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>` : '',
+      hls: b => head(b) + (offline ? needNet : `<video class="vid" controls preload="none" playsinline data-hls="${esc(b.src)}"></video>`),
+      embed: b => offline ? needNet : /^https:\/\//.test(b.url || '') ? `<iframe class="vid" src="${esc(b.url)}" title="${esc(l.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>` : '',
       img: b => `<img class="limg" src="${esc(b.src)}" alt="${esc(b.alt || '')}">`,
       file: b => `<p><a class="chip" style="display:inline-block;padding:10px 18px" href="${esc(b.src)}" target="_blank" rel="noopener">Download ${esc(b.label || 'file')}</a></p>`,
       link: b => `<p><a class="chip" style="display:inline-block;padding:10px 18px" href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.text || 'Open')}</a></p>`, quiz };
@@ -804,7 +909,7 @@
       <label class="sw" style="margin-top:8px"><span>between</span><input type="time" id="bell-from" value="${p.bell.from}"><span>and</span><input type="time" id="bell-to" value="${p.bell.to}"></label>
       <p style="margin-top:13px"><button class="chip" id="bell-try" style="padding:8px 16px">Hear the bell</button></p>
       <p class="small" id="push-note" style="margin-top:13px">${ios && !standalone2 ? 'On iPhone, notifications work once Sadhama is on your home screen (Share → Add to Home Screen).' : 'With the app open, you hear the gong. When it is closed, the bell arrives as a quiet notification.'}</p></section>
-    <section class="card"><h2>Downloads for offline</h2><p class="small" style="margin-bottom:8px">Keep talks and texts on this phone for retreats, travel or no signal.</p><div id="dls">…</div></section>
+    <section class="card"><h2>Downloads for offline</h2><p class="small" style="margin-bottom:8px">Keep your courses' talks, readings and pictures, and books from the library, on this phone for retreats, travel or no signal.</p><div id="dls">…</div></section>
     <section class="card" id="app-fb"><h2>Help shape the app</h2><p class="small">What do you love, what is missing, any ideas or mistakes? Dmitry reads every message.</p>
       <div class="fb-stars" role="radiogroup" aria-label="Your rating">${[1,2,3,4,5].map(n => `<button type="button" data-v="${n}" aria-label="${n} out of 5">★</button>`).join('')}</div>
       <label class="fb-q"><span>Your feedback or idea</span><textarea rows="3" id="afb-t"></textarea></label>
@@ -870,22 +975,31 @@
     if (p.bell.on) for (let s = mm(p.bell.from); s <= mm(p.bell.to); s += p.bell.every) if (m === s && lastRing !== `${day}b${s}`) { lastRing = `${day}b${s}`; store.set('app-last-ring', lastRing); show('bell'); }
   }, 20000);
 
-  // downloads: course audio and library books, kept in their own cache
+  // downloads: whole courses and classes (see saveOffline) and library books, kept in their own cache
   async function renderDownloads() {
     const el = $('dls'); if (!el) return;
-    const cache = await caches.open('sadhama-offline'), keys = new Set((await cache.keys()).map(r => new URL(r.url).pathname));
-    const cs = await courses(), cat = await (await fetch('../library/catalog.json')).json();
-    const items = [];
-    for (const c of cs) { const files = allLessons(c).flatMap(l => (l.audio || []).map(a => new URL(a.src, location.href).pathname)); if (files.length) items.push({ id: 'c:' + c.id, title: c.title, sub: `${files.length} recordings`, files }); }
-    for (const b of cat) items.push({ id: 'b:' + b.slug, title: b.title, sub: b.en, book: b.slug });
-    const have = it => it.files ? it.files.every(f => keys.has(f)) : keys.has(`/library/${it.book}/index.json`) && (jget('app-books', []).includes(it.book));
-    el.innerHTML = items.map((it, i) => `<div class="dl"><span><b>${esc(it.title)}</b><span>${esc(it.sub)}</span></span><button class="chip ${have(it) ? '' : 'main'}" data-dl="${i}">${have(it) ? 'Saved ✓' : 'Save'}</button></div>`).join('');
+    const cache = await caches.open(OFFC), keys = new Set((await cache.keys()).map(r => new URL(r.url).pathname));
+    const cs = (await courses()).filter(c => !c.draft && owns(c) && allLessons(c).length), K = await classes();
+    const mine = cs.concat(K.classes.filter(k => !k.demo && k.price && owns(asCourse(k))).map(asCourse));
+    let cat = []; try { cat = await (await fetch('../library/catalog.json')).json(); } catch (e) {}
+    const off = offAll(), items = [];
+    for (const c of mine) { const o = off[c.id], job = OFFJOBS[c.id], n = allLessons(c).length;
+      items.push({ c, have: !!(o && o.lessons.length), sub: job ? `Saving… ${job.done} of ${job.total}${job.bytes ? ' · ' + fmtMB(job.bytes) : ''}` : o && o.lessons.length ? `${o.lessons.length < n ? o.lessons.length + ' of ' : ''}${n} lesson${n === 1 ? '' : 's'} saved${o.bytes ? ' · ' + fmtMB(o.bytes) : ''}` : `${n} lesson${n === 1 ? '' : 's'}`, busy: !!job }); }
+    for (const [cid, o] of Object.entries(off)) if (!mine.some(c => c.id === cid)) items.push({ gone: cid, title: o.title || cid, have: true, sub: `${o.lessons.length} free lessons saved${o.bytes ? ' · ' + fmtMB(o.bytes) : ''}` });
+    for (const b of cat) items.push({ book: b.slug, title: b.title, sub: b.en, have: keys.has(`/library/${b.slug}/index.json`) && jget('app-books', []).includes(b.slug) });
+    let used = ''; try { const e = navigator.storage && await navigator.storage.estimate(); if (e && e.usage > 2e6) used = `Sadhama uses ${fmtMB(e.usage)} on this phone.`; } catch (e) {}
+    el.innerHTML = (items.some(it => it.c || it.gone) ? '<p class="small" style="margin:0 0 5px"><b>Your courses and classes</b></p>' : '')
+      + items.map((it, i) => `${it.book && (i === 0 || !items[i - 1].book) ? '<p class="small" style="margin:13px 0 5px"><b>Books from the library</b></p>' : ''}<div class="dl"><span><b>${esc(it.c ? it.c.title : it.title)}</b><span>${esc(it.sub || '')}</span></span><button class="chip ${it.have || it.busy ? '' : 'main'}" data-dl="${i}" ${it.busy ? 'disabled' : ''}>${it.busy ? '…' : it.have ? 'Remove' : 'Save'}</button></div>`).join('')
+      + (used ? `<p class="small" style="margin:13px 0 0">${used}</p>` : '');
     el.querySelectorAll('[data-dl]').forEach(b => b.onclick = async () => {
       const it = items[+b.dataset.dl];
-      if (have(it)) { const fs = it.files || await bookFiles(it.book); await Promise.all(fs.map(f => cache.delete(f))); if (it.book) store.set('app-books', JSON.stringify(jget('app-books', []).filter(x => x !== it.book))); toast('Removed from this phone'); return renderDownloads(); }
-      b.disabled = true; const fs = it.files || await bookFiles(it.book); let n = 0;
+      if (it.c || it.gone) { const cid = it.c ? it.c.id : it.gone;
+        if (it.have) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again'; return; } await removeOffline(cid); return renderDownloads(); }
+        return saveOffline(it.c, it.c.kind === 'class'); }
+      if (it.have) { const fs = await bookFiles(it.book); await Promise.all(fs.map(f => cache.delete(f))); store.set('app-books', JSON.stringify(jget('app-books', []).filter(x => x !== it.book))); toast('Removed from this phone'); return renderDownloads(); }
+      b.disabled = true; const fs = await bookFiles(it.book); let n = 0;
       for (const f of fs) { try { const r = await fetch(f); if (r.ok) await cache.put(f, r); } catch (e) {} b.textContent = `${Math.round(++n * 100 / fs.length)}%`; }
-      if (it.book) store.set('app-books', JSON.stringify([...new Set([...jget('app-books', []), it.book])]));
+      store.set('app-books', JSON.stringify([...new Set([...jget('app-books', []), it.book])]));
       toast('Saved on this phone'); renderDownloads();
     });
   }

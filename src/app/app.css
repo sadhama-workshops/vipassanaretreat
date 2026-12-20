@@ -380,3 +380,6 @@ details.stg summary::-webkit-details-marker{display:none}details.stg summary .st
 .course .cover .pring svg{width:40px;height:40px}
 .cjump .chip{background:rgba(248,243,232,.92);color:var(--maroon);border-color:transparent}.cjump .chip.main{background:var(--sun);color:#fff}
 #ccourses,#classes{scroll-margin-top:89px}
+/* offline downloads: a quiet "saved" mark on lessons kept on this phone */
+.lesson .offm{font-style:normal;color:var(--sun)}
+.offc .bar{margin-top:0}
