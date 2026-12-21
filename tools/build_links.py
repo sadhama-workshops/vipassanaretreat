@@ -32,7 +32,7 @@ MORE = [
  ('Hire our sauna and tents', 'For your own gathering', S+'rental/'),
  ('Write to us', 'info@sadhama.com', 'mailto:info@sadhama.com'),
 ]
-SOCIAL = [('Instagram', 'https://www.instagram.com/sadhamayoga/'), ('YouTube', 'https://www.youtube.com/@sadhamayoga'), ('Facebook', 'https://www.facebook.com/sadhamayoga/')]
+SOCIAL = [('Instagram', 'https://www.instagram.com/sadhamayoga/'), ('YouTube', 'https://www.youtube.com/channel/UCWyHUGYlJ9egYGGUe-HIUsQ'), ('Facebook', 'https://www.facebook.com/sadhamayoga/')]
 
 def u(url):
     if url.startswith('mailto:'): return url
