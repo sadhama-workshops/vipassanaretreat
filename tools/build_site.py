@@ -696,7 +696,7 @@ def feedback_html(topic, questions, heading='How was it for you?'):
             f'{qs}<label class="fb-q"><span>Your name or email (optional, if you would like a reply)</span><input type="text" name="who" autocomplete="email"></label>'
             '<button class="btn" type="submit">Send feedback</button><p class="small muted fb-msg" role="status"></p></form>')
 
-GUIDE_URL = 'https://sadhama.gurucan.com/app/plans/666231a693bb9d00124dad4c'
+GUIDE_URL = 'https://vipassanaretreat.com/app/?c=complete-guide#courses'
 def guide_offer_html():
     return ('<section class="lk-l guide"><p class="lk-meta">Ready to go deeper?</p><h2>The Complete Guide to Vipassana Meditation</h2>'
             '<p>Dmitry\'s full online course, recorded straight after a 21-day intensive retreat: learn insight meditation step by step at home, at your own pace, with yoga to make sitting easy.</p>'
@@ -716,7 +716,7 @@ def social_html(cls='social'):
     return f'<p class="{cls}">' + ''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="Sadhama on {n}">{svg}<span>{n}</span></a>' for n, u, svg in SOCIAL) + '</p>'
 
 GUIDE_STAGES = [
-    ('Free', 'The 4 free lessons', 'Create a free account and begin straight away. No card needed.', [
+    ('Free', 'The 4 free lessons', 'Open the app and begin straight away. No card needed.', [
         ('Introduction to Vipassana', 'Where insight meditation comes from, what it is for, and why it needs no belief, only honest looking.'),
         ('The karma of prosperity', 'A Dhamma talk on generosity and intention, ending with a loving-kindness meditation.'),
         ('Guided mettā meditation', 'Recorded live on retreat, in video and audio. Lovely as an evening practice.'),
@@ -746,10 +746,10 @@ GUIDE_QUOTES = [
 GUIDE_FAQ = [
     ('I have never meditated. Is this for me?', 'Yes. The course starts from the very beginning and adds one step at a time. Experienced meditators also use it to refresh the method and go deeper with the fourth and fifth objects.'),
     ('Do I need to be a Buddhist, or believe anything?', 'No. Vipassana is a practical training of attention: you simply look at what is happening, as it is. People of every faith, and of none, practise it.'),
-    ('How much time does it take?', 'The core lessons are a 7-day journey, then you keep coming back: the talks, guided meditations and yoga become a daily practice. Twenty to forty minutes a day is a lovely start. You have a full year from the day you start.'),
-    ('Do I need to pay to try it?', 'No. The first 4 lessons are free. Just create an account. You only pay if you choose to continue.'),
+    ('How much time does it take?', 'The core lessons are a 7-day journey, then you keep coming back: the talks, guided meditations and yoga become a daily practice. Twenty to forty minutes a day is a lovely start. The course is yours for life.'),
+    ('Do I need to pay to try it?', 'No. The first 4 lessons are free. Just open the app and begin. You only pay if you choose to continue.'),
     ('I have a stiff back, knees or hips. Can I do the yoga?', 'The yoga is gentle and made for meditators. A whole lesson covers contraindications and how to adapt each practice. If you have a medical condition, check with your doctor first.'),
-    ('How do I access the course?', 'Sign up for a free login on Sadhama\'s course platform (Gurucan), then watch and listen in your browser or in the free Gurucan app on your phone. If a video or audio won\'t play, try the app or another browser, or write to us and we will sort it out.'),
+    ('How do I access the course?', 'In the Sadhama app, which opens in any browser on your phone, tablet or computer, with nothing to install. If a video or audio won\'t play, try another browser, or write to us and we will sort it out. If you bought the course on Gurucan before, write to us with the email you used and we will open it for you in the app, at no cost.'),
     ('Is it the same as coming on retreat?', 'Nothing quite replaces a week of silence by the river. But the course teaches the same method we use on retreat, so it is perfect preparation, and the best way to keep your practice alive afterwards.'),
     ('What if it isn\'t for me?', 'Try it for a week. If the course isn\'t right for you, write to <a href="mailto:info@sadhama.com">info@sadhama.com</a> within 7 days of joining and we will refund you in full.'),
     ('I have a question before I join.', 'Write to us at <a href="mailto:info@sadhama.com">info@sadhama.com</a>. Dmitry or Karen will answer personally.'),
@@ -912,9 +912,9 @@ f'<section class="band mist"><div class="wrap"><h2>What 280+ retreat guests say 
 
 '<section class="band" id="join"><div class="wrap"><div class="cg-price">'
 '<p class="cg-kicker" style="color:var(--sun-deep)">The Complete Guide to Vipassana Meditation</p>'
-'<p class="amt">£88</p><p class="small muted" style="margin:0">One payment · no subscription · a full year to learn at your own pace</p>'
+'<p class="amt">£88</p><p class="small muted" style="margin:0">One payment · no subscription · yours for life, at your own pace</p>'
 '<ul class="ticks"><li>Daily video instructions and guided meditations with Dmitry</li><li>12 live Dhamma talks (12+ hours), Q&amp;As and sutta readings</li><li>4 guided mettā meditations from a live retreat</li><li>4 progressive yoga sets and the Yoga Strategy</li>'
-'<li>The hindrances, and how to work with them in daily life</li><li>A full year of access from the day you start, in your browser or on your phone</li></ul>'
+'<li>The hindrances, and how to work with them in daily life</li><li>One payment, yours for life, on your phone, tablet or computer</li></ul>'
 f'{buy("Start the course")}<p class="cg-guar"><b>Try it for a week.</b> If the course isn\'t right for you, write to us within 7 days of joining and we will refund you in full.</p><p class="small muted" style="margin:14px 0 0">Questions first? <a href="mailto:info@sadhama.com">info@sadhama.com</a>. We answer personally.</p>'
 '</div></div></section>'
 

@@ -376,11 +376,11 @@ refs=[['See the course','/complete-guide.html']]),
 dict(id='course-free', q='Can I try the course for free?', k='course free trial try sample lessons first four 4 without paying taster',
 a='''Yes. The first four lessons are free: an introduction to vipassana, the karma of prosperity talk with loving-kindness, a guided mettā meditation, and the Yoga Strategy.
 
-Just create a free account. You only pay if you want to continue.''',
-refs=[['Start the free lessons','https://sadhama.gurucan.com/plans/666231a693bb9d00124dad4c']]),
+Just open the Sadhama app and begin. You only pay if you want to continue.''',
+refs=[['Start the free lessons','https://vipassanaretreat.com/app/?c=complete-guide#courses']]),
 
 dict(id='course-price', q='How much is the online course, and how long do I have access?', k='course price cost how much pay £88 88 pounds access how long year expire lifetime subscription',
-a='''£88, one payment, no subscription. You have a full year of access from the day you start, so you can go at your own pace and come back to the talks and practices as often as you like.''',
+a='''£88, one payment, no subscription. The course is yours for life, so you can go at your own pace and come back to the talks and practices as often as you like.''',
 refs=[['See the course','/complete-guide.html#join']]),
 
 dict(id='course-refund', q='Can I get a refund on the course?', k='course refund money back guarantee not for me cancel',
@@ -388,13 +388,13 @@ a='''Yes. If the course isn't right for you, write to info@sadhama.com within 7 
 refs=[['Email us','mailto:info@sadhama.com']]),
 
 dict(id='course-access', q='How do I log in and watch the course?', k='course login sign up account access watch app phone gurucan browser how video audio not playing bug problem error',
-a='''The course lives on Sadhama's course platform, Gurucan. Press "Start the free lessons", sign up with your name and email, and you can watch and listen in your browser or in the free Gurucan app on your phone.
+a='''The course is in the Sadhama app. Press "Start the free lessons" and it opens in any browser, on your phone, tablet or computer, with nothing to install.
 
-If a video or audio won't play, try the app or another browser first. Still stuck? Write to info@sadhama.com and we will sort it out.''',
-refs=[['Go to the course','https://sadhama.gurucan.com/plans/666231a693bb9d00124dad4c'],['Email us','mailto:info@sadhama.com']]),
+If a video or audio won't play, try another browser first. If you bought the course on Gurucan before, we will open it for you in the app, at no cost. Still stuck? Write to info@sadhama.com and we will sort it out.''',
+refs=[['Go to the course','https://vipassanaretreat.com/app/?c=complete-guide#courses'],['Email us','mailto:info@sadhama.com']]),
 
 dict(id='course-time', q='How much time does the course take each day?', k='course time how long minutes day daily week seven days pace',
-a='''The core lessons are a seven-day journey. Then the talks, guided meditations and yoga become your daily practice. Twenty to forty minutes a day is a lovely start. You have a year, so there is no rush.''',
+a='''The core lessons are a seven-day journey. Then the talks, guided meditations and yoga become your daily practice. Twenty to forty minutes a day is a lovely start. It is yours for life, so there is no rush.''',
 refs=[['See what is inside','/complete-guide.html#curriculum']]),
 
 dict(id='course-vs-retreat', q='Is the online course as good as a retreat?', k='course online versus retreat same different instead learn online really',
@@ -405,7 +405,7 @@ refs=[['Silent retreats at Hardwick','/retreats.html']]),
 
 dict(id='course-beginner', q='Is the course suitable for complete beginners?', k='course beginner never meditated new first time experience religious buddhist belief',
 a='''Yes. It starts from the very beginning, one step at a time, and no belief is needed. Experienced meditators use it too, to refresh the method and go deeper.''',
-refs=[['Start the free lessons','https://sadhama.gurucan.com/plans/666231a693bb9d00124dad4c']]),
+refs=[['Start the free lessons','https://vipassanaretreat.com/app/?c=complete-guide#courses']]),
 
 dict(id='why-seven-days', q='Why is the retreat seven days?', k='seven days 7 day retreat length why short long continuity satipatthana countdown',
 a='''In the Satipaṭṭhāna Sutta the Buddha counts down: "Anyone who develops these four kinds of mindfulness meditation in this way for seven years can expect one of two results: enlightenment in this very life, or if there's residue left behind, non-return." Then: let alone seven years. Six years, five, one year. Seven months, one month, a fortnight. And finally: "anyone who develops these four kinds of mindfulness meditation in this way for seven days can expect one of two results." (MN 10) Seven days is enough to really taste concentration and the Dhamma.
