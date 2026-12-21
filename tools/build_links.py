@@ -22,7 +22,7 @@ ONLINE = [
  ('vitality', 'Personal Vitality', '5 lessons free, then £88', 'Seven days of yoga, food and breath for your dosha', S+'personalvitality/', ''),
  ('guide', 'Complete Guide to Vipassana', '4 lessons free, then £88', 'Our silent retreat teaching, step by step at home', S+'vipassana-course/', ''),
  ('wellbeing', 'Ayurveda for Wellbeing', '6 lessons free, then £88', 'Vata, Pitta and Kapha together in one course', V+'app/?c=ayurveda-for-wellbeing#courses', ''),
- ('teachers', 'Ayurveda for Yoga Teachers', '£88', 'Bring Ayurveda into your own classes', S+'online-courses/', ''),
+ ('teachers', 'Ayurveda for Yoga Teachers', '6 lessons free, then £88', 'Bring Ayurveda into your own classes', S+'online-courses/', ''),
  ('classes', 'Yoga classes & all courses', 'Single classes too', 'Everything we teach online, in one place', S+'online-programmes-2/', ''),
 ]
 MORE = [
