@@ -1159,6 +1159,7 @@ if __name__ == '__main__':
         q = OUT / 'assets' / f; q.write_text(q.read_text().replace('__TTSV__', ttsv))
     arts = load_articles()
     build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_guide(); build_shop(); build_dosha(); build_seo(arts)
+    import build_links; build_links.build(OUT)
     import build_app; build_app.build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN)
     # Cloudflare Pages serves /page for /page.html (308): use the clean form in absolute URLs (canonical, og, JSON-LD, sitemap)
     clean = re.compile(r'(https://vipassanaretreat\.com/[^"\'<>\s]*?)\.html')
