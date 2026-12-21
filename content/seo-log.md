@@ -2,6 +2,30 @@
 
 Weekly notes from the site-care run: positions, what changed, what is planned. Newest first.
 
+## Monday 21st December 2026
+
+**Measured:** Live Google UK desktop results (OpenSEO, 21st December, top 50) and Search Console:
+
+| Query | 21st December | 14th December | First |
+|---|---|---|---|
+| vipassana retreat uk | 17th (/retreats), 37th (homepage) | 14th | uk.dhamma.org |
+| vipassana uk | not in top 50 on desktop, 14th on mobile (/retreats) | 17th | uk.dhamma.org |
+| vipassana retreat | 18th (/testimonials), 38th (/courses) | 16th | uk.dhamma.org |
+| silent meditation retreat near london | 20th (London article), 43rd (UK guide) | 20th | London Buddhist Centre |
+| silent retreat uk | 42nd (/retreats) | not in top 30 | Gaia House |
+| meditation retreat uk | not in top 50 (sadhama.com 50th) | not in top 30 | Sharpham |
+
+One live check is a snapshot; Search Console averages are steadier. 21st November to 18th December: 27 clicks, 1,820 impressions (data starts 27th November). Homepage 593 impressions, average position 15.6; /retreats 369, 26.6. Queries (homepage): "silent retreat" 5.2, "vipassana retreat uk" 10.2, "vipassana uk" 11.0, "vipassana meditation uk" 13.2, "vipassana retreat" 15.5. "What is a vipassana retreat" article: 107 impressions, 14.3 (10.4 for "vipassana meditation retreat what to expect"). All ten inspected pages are indexed except /dosha, which rightly points to sadhama.com/dosha/.
+
+**Changed (on-page):**
+- Fact fix: the International Meditation Centre (Wiltshire) teaches in the tradition of Sayagyi U Ba Khin, not Goenka (homepage table, UK guide, London article). Checked on its own site.
+- What-is-a-vipassana-retreat: opens with a one-sentence direct answer; timetable matches the retreats page (21:00 rest).
+- Event data: the Thailand retreat no longer describes the River Thames or shows the Hardwick marquee; Practice of Peace now has its price (£325). Clears two Search Console warnings.
+- Articles can carry an `updated:` date, used as dateModified in the structured data.
+- Courses page meta description cut to under 160 characters.
+
+**Planned:** still waiting for Dmitry: Q&A boxes on articles, link requests to UK round-ups. Watch "vipassana uk" next week.
+
 ## Monday 14th December 2026
 
 **Measured:** First run with real UK data. Search Console is now reachable through OpenSEO (project "Vipassana Retreat UK"). Live Google UK desktop results, 14th December:

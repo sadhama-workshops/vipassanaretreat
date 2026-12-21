@@ -203,7 +203,7 @@ def build_articles(arts):
 </div></div></div>
 <section class="band mist"><div class="wrap"><h2>Keep reading</h2><div class="grid">{"".join(card(r, 1) for r in related)}</div></div></section>'''
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a['title'], "description": a['description'], "author": AUTHOR,
-               "publisher": ORG, "datePublished": a['date'], "dateModified": a['date'], "image": f"{DOMAIN}/img/{a['image']}.jpg",
+               "publisher": ORG, "datePublished": a['date'], "dateModified": a.get('updated', a['date']), "image": f"{DOMAIN}/img/{a['image']}.jpg",
                "mainEntityOfPage": f"{DOMAIN}/articles/{a['slug']}.html", "keywords": a['keyword']},
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                   {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
@@ -337,7 +337,7 @@ def build_home(arts):
 <section class="band mist"><div class="wrap" style="max-width:860px"><h2>Vipassana in the UK: your options</h2><p class="lede" style="margin-bottom:22px">Vipassana has been taught in Britain for decades, and every traditional option offers the teaching for donation. They differ in length, method and how much contact you have with a teacher.</p>
 <div class="tbl"><table><thead><tr><th>Where</th><th>Tradition</th><th>Length</th><th>Teacher contact</th></tr></thead><tbody>
 <tr><td>Dhamma Dīpa (Herefordshire), Dhamma Sukhakārī (Suffolk)</td><td>Goenka</td><td>10 days</td><td>Recorded talks; assistant teachers answer questions</td></tr>
-<tr><td>International Meditation Centre (Wiltshire)</td><td>Goenka</td><td>10 days</td><td>Resident teacher</td></tr>
+<tr><td>International Meditation Centre (Wiltshire)</td><td>Sayagyi U Ba Khin</td><td>10 days</td><td>Teacher-led courses</td></tr>
 <tr><td>Amaravati (Hertfordshire)</td><td>Thai Forest monastery</td><td>Weekends to 10 days</td><td>Monks, nuns and lay teachers</td></tr>
 <tr><td><b>Our retreat at Hardwick (Oxfordshire)</b></td><td>Mahasi Insight Vipassana</td><td>7 days</td><td>Live Dhamma talks and personal interviews with Dmitry</td></tr>
 </tbody></table></div>
@@ -454,11 +454,12 @@ def build_retreats():
 <div class="date-card"><span class="yr">Hardwick · 4 days of gentle silence</span><span class="when">27–30 August 2027</span><p style="margin:0"><b>Practice of Peace.</b> Gentle meditation, yoga, forest bathing, sauna and plenty of time for yourself over the August bank holiday. A soft first step towards a 7 or 10-day vipassana.</p>{book_btn("Book Practice of Peace", uuid=WT["peace"])}</div>
 </div>{SADHAMA_MORE}</div></section>'''
     thai = event_ld('2027-01-25', '2027-01-31', 'Thailand January')
-    thai.update(name='7-Day Insight Vipassana Silent Meditation Retreat, Koh Phangan, Thailand (January 2027)', location={"@type": "Place", "name": "Indriya Retreat Centre", "address": {"@type": "PostalAddress", "streetAddress": "66/9 Moo 5", "addressLocality": "Koh Phangan", "addressRegion": "Surat Thani", "postalCode": "84280", "addressCountry": "TH"}},
-                offers={"@type": "Offer", "price": "350", "priceCurrency": "USD", "url": "https://www.wetravel.com/trips/thailand-vipassana-silent-meditation-retreat-in-koh-phangan-sadhama-rewild-retreats-7915926147", "availability": "https://schema.org/InStock"})
+    thai.update(name='7-Day Insight Vipassana Silent Meditation Retreat, Koh Phangan, Thailand (January 2027)', image=[f'{DOMAIN}/img/dmitry-portrait.jpg'],
+                description='Seven days of silent Insight Vipassana meditation with Dmitry Glazkov at the Indriya Retreat Centre by the sea on Koh Phangan, Thailand.', location={"@type": "Place", "name": "Indriya Retreat Centre", "address": {"@type": "PostalAddress", "streetAddress": "66/9 Moo 5", "addressLocality": "Koh Phangan", "addressRegion": "Surat Thani", "postalCode": "84280", "addressCountry": "TH"}},
+                offers={"@type": "Offer", "price": "350", "priceCurrency": "USD", "url": "https://www.wetravel.com/trips/thailand-vipassana-silent-meditation-retreat-in-koh-phangan-sadhama-rewild-retreats-7915926147", "availability": "https://schema.org/InStock", "validFrom": "2026-11-27"})
     peace = event_ld('2027-08-27', '2027-08-30', 'August')
     peace.update(name='Practice of Peace: 4-Day Gentle Silent Retreat (August 2027)', description='Four days of gentle silence at Hardwick Estate: simple meditation, yoga, forest bathing, riverside sauna and Ayurvedic food.')
-    peace.pop('offers', None)
+    peace['offers'] = {"@type": "Offer", "price": "325", "priceCurrency": "GBP", "url": "https://www.wetravel.com/trips/practice-of-peace-gentle-silence-creative-rest-2027-sadhama-rewild-retreats-6139477701", "availability": "https://schema.org/InStock", "validFrom": "2026-11-27"}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ + RETREAT_FAQ]}
     ld = [faq_ld] + [event_ld(*d) for d in DATES] + [thai, peace]
     page('retreats.html', '7-Day Silent Vipassana Retreat UK 2027: Dates & Booking', '7-day silent vipassana retreats at Hardwick Estate, Oxfordshire: 31st May, 26th July, 30th August 2027. £149 fee, teaching for dāna. 250+ reviews averaging 4.9.', body, 'retreats.html', 'marquee-dawn', ld)
@@ -541,7 +542,7 @@ def build_shop():
 <section class="band mist"><div class="wrap" style="max-width:820px"><h2>Questions</h2>{faq_html(SHOP_FAQ)}</div></section>
 <section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Practise with Dmitry in person, on a silent retreat by the Thames.</p>{book_btn('See retreat dates')}</div></section>'''
     ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SHOP_FAQ]}]
-    page('courses.html', 'Online Meditation, Yoga & Ayurveda Courses | Sadhama', 'Online vipassana, yoga, breath and Ayurveda courses and single yoga classes with Dmitry Glazkov and Karen Buckland. Free lessons to start, lifetime access, 7-day refund.',
+    page('courses.html', 'Online Meditation, Yoga & Ayurveda Courses | Sadhama', 'Online vipassana, yoga, breath and Ayurveda courses and yoga classes with Dmitry Glazkov and Karen Buckland. Free first lessons, lifetime access, 7-day refund.',
          body, 'courses.html', 'stupa-pose', ld, scripts='<script src="assets/shop.js?v=5" defer></script>')
 
 # ---------- ask ananda ----------

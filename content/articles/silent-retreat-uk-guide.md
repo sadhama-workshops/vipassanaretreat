@@ -4,6 +4,7 @@ description: How to choose a silent meditation retreat in the UK: Goenka courses
 keyword: silent retreat uk
 image: fb-dawn-sit
 date: 2026-12-06
+updated: 2026-12-21
 ---
 
 A silent retreat is one of the kindest things you can do for your mind. For a few days you stop talking, put the phone away and simply pay attention. In the UK you have more choice than most people realise, and the retreats differ a great deal. Some are strict ten-day trainings. Some are gentle weekends with yoga and massage. Some are run by monks, some by lay teachers, some by wellness companies.
@@ -16,7 +17,7 @@ I teach silent Insight Vipassana retreats on the Thames in Oxfordshire, and I ha
 
 **2. Monastery retreats.** Theravada monasteries such as [Amaravati](https://amaravati.org/retreat-centre/frequently-asked-questions/) in Hertfordshire run retreats led by monks, nuns and experienced lay teachers, on donations. They are simple, devotional and deeply peaceful. Camping is not possible there.
 
-**3. Insight (vipassana) retreats with a living teacher.** Lay-led retreats where the teacher gives Dhamma talks and meets you personally to check your practice. Our Insight Vipassana retreats are this kind: sitting and walking meditation, daily yoga, in a meadow by the river. The International Meditation Centre in Wiltshire (Goenka tradition) also runs monthly ten-day courses, with a suggested donation for food and lodging.
+**3. Insight (vipassana) retreats with a living teacher.** Lay-led retreats where the teacher gives Dhamma talks and meets you personally to check your practice. Our Insight Vipassana retreats are this kind: sitting and walking meditation, daily yoga, in a meadow by the river. The International Meditation Centre in Wiltshire also runs monthly ten-day courses in the tradition of Sayagyi U Ba Khin, who was S.N. Goenka's teacher, with a suggested donation for food and lodging.
 
 **4. Wellness and "silent" weekend retreats.** Found on booking sites: silence for part of the day, often with yoga, sound baths, spa treatments or detox food. Lovely as a rest, but usually not a meditation training. If you want to learn to meditate, check how many hours of actual practice there are and who teaches it.
 

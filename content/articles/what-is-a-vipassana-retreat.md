@@ -4,11 +4,16 @@ description: What really happens on a vipassana retreat: silence, noting, walkin
 keyword: what is a vipassana retreat
 image: fb-sitting-marquee
 date: 2026-11-27
+updated: 2026-12-21
 ---
+
+A vipassana retreat is a residential silent meditation retreat, often seven or ten days long, where you train in insight meditation: sitting, walking and paying close attention, until you begin to see your own mind clearly.
+
+That is the short answer. Here is the longer one.
 
 Search for "meditation" and you'll see someone sitting on a mountain top in full lotus, perfectly serene. For the first couple of days of a retreat, that won't be you. And that's fine.
 
-So let me tell you honestly what a vipassana retreat is, as someone who has sat many of them, including month-long ones, and teaches them at Hardwick, on the banks of the Thames.
+I say this as someone who has sat many of them, including month-long ones, and teaches them at Hardwick, on the banks of the Thames.
 
 ## Vipassana is the result, not the technique
 
@@ -54,7 +59,7 @@ The schedule follows the rhythm of a monastery. A bell tells you where to be, so
 - Lunch and rest
 - Walking and sitting through the afternoon, with another Dhamma talk and optional teacher interviews
 - Guided loving-kindness (*mettā*) meditation
-- 21:30 sleep
+- 21:00 rest
 
 The full timetable is on our [retreats page](/retreats/).
 

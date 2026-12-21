@@ -5,6 +5,7 @@ description: Looking for a silent meditation retreat near London? Our 7-day vipa
 keyword: silent retreat near London
 image: fb-marquee-hills
 date: 2026-11-27
+updated: 2026-12-21
 ---
 
 People often write to us with the same question: is there a proper silent retreat near London, without flying to Thailand or waiting months for a place?
@@ -52,7 +53,7 @@ If our dates don't suit you, these are the traditional silent retreats I would p
 
 - **Amaravati Buddhist Monastery**, Great Gaddesden, Hertfordshire: about an hour from London. Retreats in the Thai Forest tradition, led by monks, nuns and lay teachers. [Retreat centre](https://amaravati.org/retreat-centre/frequently-asked-questions/)
 - **Dhamma Sukhakārī**, near Stowmarket, Suffolk: ten-day courses in the tradition of S.N. Goenka. Places often go to a waiting list. [Course schedule](https://dhamma.org/en/schedules/schuk)
-- **International Meditation Centre**, Heddington, Wiltshire: monthly ten-day courses in the Goenka tradition, with a suggested donation for food and lodging. [IMC UK](https://internationalmeditationcentre.org/)
+- **International Meditation Centre**, Heddington, Wiltshire: monthly ten-day courses in the tradition of Sayagyi U Ba Khin, S.N. Goenka's teacher, with a suggested donation for food and lodging. [IMC UK](https://internationalmeditationcentre.org/)
 
 What makes Hardwick different is the setting and the size of the step: seven days rather than ten, practice outdoors in a meadow, gentle yoga each morning, and personal interviews with the teacher. For a wider comparison, read [silent retreats in the UK](/articles/silent-retreat-uk-guide.html).
 
