@@ -11,6 +11,7 @@ The same map is kept in Claude's shared account memory as `/areas/sadhama-assets
 | **Sadhama app** (PWA at vipassanaretreat.com/app: Today, Meditate, Courses, Library, Notes, Ask, Your practice, bell) | **This same repo.** There is no separate app repo. Source `src/app/` (app.js, app.css, quotes.json, icons); shell built by `tools/build_app.py` | Same push as the website |
 | **Book reader / audio player** (Dhamma library, used on read.html and inside the app's Library tab) | `src/reader.js` (+ `src/notes.js` highlights to notes, `src/tips.js` "How it works" cards); TTS workers `src/tts-*.js` | Same push |
 | Library texts (Sujato translations, CC0) | `tools/build_library.py` from SuttaCentral bilara-data → `public/library/`, `public/downloads/` | Same push; bump `LIBV` at top of `src/reader.js` |
+| **Instagram link-in-bio page** (vipassanaretreat.com/links, short address links.sadhama.com) | `tools/build_links.py` (offers, dates and prices in the lists at the top; `until` hides a link after its date); photos `public/img/links/` | Run `python3 tools/build_links.py`, same push |
 | Articles | `content/articles/*.md`; audio by `tools/build_audio.py` (George voice) | Same push |
 | Ask Ananda answers | `content/ananda_qa.py` | Same push |
 | Server functions (accounts, notes sync, push bells, course unlock, Stripe checkout) | `functions/api/*`, `functions/_lib/*` (Cloudflare Pages Functions) | Same push; secrets in Cloudflare dashboard |
