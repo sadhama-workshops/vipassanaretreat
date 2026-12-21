@@ -158,6 +158,10 @@
     stages: [{ title: 'Class', lessons: [{ id: 'c1', title: k.title, kind: `${k.style || 'Yoga'} class`, dur: k.mins ? k.mins + ' min' : '', free: !k.price }] }] });
   const findCourse = async id => (await courses()).find(x => x.id === id) || ((await classes()).classes.filter(k => k.id === id).map(asCourse)[0]);
   const allLessons = c => c.stages.flatMap(s => s.lessons);
+  // Refund rule, the same everywhere: within 14 days of buying, and no more than a quarter of the paid lessons opened (a single class: not yet started)
+  const refundText = c => { const paid = allLessons(c).filter(l => !l.free).length, q = Math.floor(paid / 4);
+    return paid <= 1 ? 'If it isn\'t right for you, write to us within 14 days of buying for a full refund, as long as you haven\'t started it yet.'
+      : `If it isn\'t right for you, write to us within 14 days of buying for a full refund, as long as you\'ve opened no more than a quarter of the paid lessons (${q} of ${paid} here).`; };
   const pct = c => { const p = prog()[c.id] || {}, L = allLessons(c); return L.length ? Math.round(L.filter(l => p[l.id]).length * 100 / L.length) : 0; };
   const nDone = c => { const p = prog()[c.id] || {}; return allLessons(c).filter(l => p[l.id]).length; };
   const nextUp = c => { const p = prog()[c.id] || {}, L = allLessons(c); return L.find(l => !p[l.id] && (owns(c) || l.free)) || null; };
@@ -302,7 +306,7 @@
       ${own || c.draft ? offCard(c) : ''}
       ${done && !jget('app-asked', {})['end:' + id] ? `<section class="card"><h2>How was it?</h2><p class="small" style="margin:0 0 13px">Tell us whether the course gave you what you hoped for, and what we could do better.</p><button class="btn" id="endq">Two-minute feedback</button></section>` : ''}
       ${nDone(c) >= Math.min(3, L.length) && !jget('app-asked', {})['review:' + id] ? `<section class="card"><h2>Share your experience</h2><p class="small" style="margin:0 0 13px">A few words, or a short video, help others find the practice.<span id="bonusline"></span></p><button class="chip main" id="rev" style="padding:8px 16px">Write a review</button></section>` : ''}
-      ${c.price && !own && !c.draft ? `<p class="small" style="margin:-5px 0 21px">${esc(c.guarantee || 'If it isn\'t right for you, write within 7 days for a full refund.')} <button class="back" id="restore" style="display:inline;margin:0 0 0 5px">Already bought it?</button></p>` : ''}
+      ${c.price && !own && !c.draft ? `<p class="small" style="margin:-5px 0 21px">${esc(refundText(c))} <button class="back" id="restore" style="display:inline;margin:0 0 0 5px">Already bought it?</button></p>` : ''}
       ${c.descHtml ? `<div class="sec-p ltext cdesc">${richDesc(c.descHtml)}</div>` : `<p class="sec-p">${esc(c.desc || '')}</p>`}
       ${c.stages.map((s, si) => { const dn = s.lessons.filter(l => p[l.id]).length; return `<details class="stg" ${si === cur || (cur < 0 && si === 0) || c.stages.length < 3 ? 'open' : ''}><summary><span class="stage">${esc(s.title)}</span><span class="small">${dn}/${s.lessons.length}</span></summary>${s.lessons.map((l, i) => {
         const locked = !own && !l.free, fav = isFav(`lesson:${id}/${l.id}`); return `<button class="lesson ${p[l.id] ? 'done' : ''} ${locked ? 'locked' : ''} ${nx === l ? 'nextl' : ''}" data-l="${l.id}"><span class="n">${p[l.id] ? '✓' : locked ? '🔒' : (l.n || i + 1)}</span><span><b>${esc(l.title)}${fav ? ' <em class="hf">♥</em>' : ''}</b><span>${nx === l ? 'Up next · ' : ''}${esc(l.kind || '')}${l.dur ? ' · ' + l.dur : ''}${l.free && !own ? ' · free preview' : ''}${offHas(id, l.id) ? ' · <em class="offm">saved</em>' : ''}</span></span></button>`; }).join('')}</details>`; }).join('')}
@@ -311,7 +315,7 @@
       ${!c.price ? danaCard() : ''}
       ${TEACHER}${TOPIC(c) === 'ayurveda' ? KAREN : ''}
       ${c.price && !own && !c.draft ? `${proofCard()}<section class="card faq"><h2>Questions</h2>${FAQ(c).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
-        <div class="buybar"><span><b>${esc(c.price)}</b><span>Lifetime access · works offline · 7-day refund</span></span><button class="btn" id="buy3">Unlock</button></div>` : ''}</div>`;
+        <div class="buybar"><span><b>${esc(c.price)}</b><span>Lifetime access · works offline · 14-day refund if under ¼ watched</span></span><button class="btn" id="buy3">Unlock</button></div>` : ''}</div>`;
     $('back').onclick = renderCourses;
     el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => openLesson(id, b.dataset.l));
     bindMenus(); if (TOPIC(c) === 'ayurveda') loadMenus(c); bindOff(c);
@@ -488,7 +492,7 @@
     { k: 'offline download plane retreat signal save', t: 'Using it offline', a: 'Open a course and tap "Download for offline", or open Your practice (the wheel at the top), then Downloads for offline. Talks, readings, pictures and books then work with no signal; videos on YouTube still need a connection.' },
     { k: 'progress lost reset complete marked', t: 'My progress disappeared', a: 'Progress is kept on this device and in this browser. Private browsing, clearing website data or another browser start afresh. Your purchases can be restored by email.' },
     { k: 'install home screen app store icon', t: 'Putting the app on my home screen', a: 'On iPhone: tap Share, then "Add to Home Screen". On Android: the browser menu, then "Install app". It then opens like an app and works offline.' },
-    { k: 'refund money back guarantee cancel', t: 'Refunds', a: 'If a course isn\'t right for you, write to us within 7 days of buying for a full refund: send a message below.' },
+    { k: 'refund money back guarantee cancel', t: 'Refunds', a: 'If a course isn\'t right for you, write to us within 14 days of buying for a full refund, as long as you\'ve opened no more than a quarter of its paid lessons (a single class: before you start it). Send a message below.' },
     { k: 'notification reminder bell daily', t: 'Reminders and the bell', a: 'Switch them on in Your practice. On iPhone, notifications need the app added to your home screen first.' },
     { k: 'payment card stripe declined checkout', t: 'Payment did not go through', a: 'Payments are handled by Stripe. Try another card or Apple Pay or Google Pay. If you were charged but the course is locked, use "Restore a purchase" below.' },
   ];
@@ -562,7 +566,7 @@
   }
   const FAQ = c => [['How long do I have access?', 'For life, on every device. Your progress is kept on each device.'], ['Can I try it first?', `Yes: ${allLessons(c).filter(l => l.free).length || 'the first'} lessons are free. Start them now, no sign-up.`],
     ['Can I use it offline?', 'Yes. Tap "Download for offline" on the course page and the talks, readings and pictures stay on your phone, for retreats, flights and places with no signal.'],
-    ['What if it isn\'t right for me?', 'Write to us within 7 days and we refund you in full.'], ['Can I give it to someone?', 'Yes: tap "Give as a gift". Your friend receives their own link.'],
+    ['What if it isn\'t right for me?', refundText(c)], ['Can I give it to someone?', 'Yes: tap "Give as a gift". Your friend receives their own link.'],
     ['I bought it on our old course site.', 'Use "Help" and send us a message with the email you used: we will unlock it here for you.']];
   // a locked lesson or the end of the free preview: a gentle, clear way to continue, not a dead end
   function unlockSheet(c, note) {
@@ -580,7 +584,7 @@
       <h3 class="ih">What's inside</h3>${c.stages.map(stage).join('')}
       <div class="iteach"><img src="../img/${TOPIC(c) === 'ayurveda' ? 'karen-chef' : 'dmitry-portrait'}-sm.jpg" alt="" loading="lazy"><p><b>${TOPIC(c) === 'ayurveda' ? 'Karen and Dmitry' : 'Dmitry Glazkov'}</b>${TOPIC(c) === 'ayurveda' ? 'Karen cooks the plant-based Ayurvedic food at our retreats; Dmitry teaches yoga, Ayurveda and Insight Vipassana.' : 'teaches Insight Vipassana in the tradition of the monasteries of Burma and Thailand, with Karen, at Hardwick and abroad.'}</p></div>
       <p class="pline" style="margin:21px 0 5px">${PROOF.line}</p>${PROOF.quotes.slice(0, 2).map(([t, n]) => `<blockquote class="iq">“${esc(t)}” <span>${esc(n)}</span></blockquote>`).join('')}
-      <div class="ibuy"><button class="btn" id="u-buy2">Unlock for ${esc(c.price)}</button><span class="small">${esc(c.guarantee || 'If it isn\'t right for you, write within 7 days for a full refund.')}</span></div>`);
+      <div class="ibuy"><button class="btn" id="u-buy2">Unlock for ${esc(c.price)}</button><span class="small">${esc(refundText(c))}</span></div>`);
     s.querySelector('#u-buy').onclick = s.querySelector('#u-buy2').onclick = () => buy(c); s.querySelector('#u-gift').onclick = () => { s.close(); giftSheet(c); };
   }
   // halfway through the free lessons, once per course: a light invitation at the top of the next lesson
@@ -1105,7 +1109,7 @@
   const cancelled = new URLSearchParams(location.search).get('cancelled');
   if (cancelled && /^[\w-]{2,60}$/.test(cancelled)) { history.replaceState(null, '', location.pathname + '#courses'); show('courses');
     setTimeout(async () => { const c = await findCourse(cancelled); if (!c) return; await openCourse(c.id); const L = allLessons(c);
-      const s = sheet(`<h2>Still deciding?</h2><p>That's alright. Take your time with it.</p><ul class="small"><li>${L.some(l => l.free) ? `The first ${L.filter(l => l.free).length} lessons are free to try, no sign-up.` : 'You can read everything inside on this page.'}</li><li>It's yours for life, on every device.</li><li>If it isn't right for you, write within 7 days for a full refund.</li></ul>
+      const s = sheet(`<h2>Still deciding?</h2><p>That's alright. Take your time with it.</p><ul class="small"><li>${L.some(l => l.free) ? `The first ${L.filter(l => l.free).length} lessons are free to try, no sign-up.` : 'You can read everything inside on this page.'}</li><li>It's yours for life, on every device.</li><li>${esc(refundText(c))}</li></ul>
         <p style="display:flex;gap:8px;flex-wrap:wrap">${L.some(l => l.free) ? '<button class="btn" id="sd-try">Try a free lesson</button>' : ''}<button class="chip" id="sd-buy">Unlock now</button><button class="chip" id="sd-help">I had a problem paying</button></p>`);
       if (s.querySelector('#sd-try')) s.querySelector('#sd-try').onclick = () => { s.close(); openLesson(c.id, L.find(l => l.free).id); };
       s.querySelector('#sd-buy').onclick = () => buy(c); s.querySelector('#sd-help').onclick = () => { s.close(); helpSheet(c); }; }, 80); }

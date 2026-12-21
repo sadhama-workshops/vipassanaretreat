@@ -384,7 +384,7 @@ a='''£88, one payment, no subscription. The course is yours for life, so you ca
 refs=[['See the course','/complete-guide.html#join']]),
 
 dict(id='course-refund', q='Can I get a refund on the course?', k='course refund money back guarantee not for me cancel',
-a='''Yes. If the course isn't right for you, write to info@sadhama.com within 7 days of joining and we will refund you in full.''',
+a='''Yes. If the course isn't right for you, write to info@sadhama.com within 14 days of buying and we will refund you in full, as long as you have opened no more than a quarter of the paid lessons (for the Complete Guide, 6 of its 27). The first 4 lessons are free, so you can try it before you buy.''',
 refs=[['Email us','mailto:info@sadhama.com']]),
 
 dict(id='course-access', q='How do I log in and watch the course?', k='course login sign up account access watch app phone gurucan browser how video audio not playing bug problem error',

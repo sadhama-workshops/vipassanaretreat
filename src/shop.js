@@ -85,7 +85,7 @@
         <button data-go="courses" aria-current="true">Courses <span>${data.courses.length}</span></button>
         <button data-go="classes">Yoga classes <span>${data.classes.length}</span></button>
       </nav>
-      <ul class="sx-trust"><li><b>Lifetime access</b>, one payment</li><li>Phone, tablet and computer</li><li><b>Works offline</b></li><li><b>7-day full refund</b></li><li>Secure payment by Stripe</li></ul>
+      <ul class="sx-trust"><li><b>Lifetime access</b>, one payment</li><li>Phone, tablet and computer</li><li><b>Works offline</b></li><li><b>14-day refund</b> if under ¼ watched</li><li>Secure payment by Stripe</li></ul>
       <section class="sx-sec" data-sec="courses">
         <div class="sx-head"><h2>Online courses</h2><p>Full journeys with Dmitry and Karen. <b>Most courses open with free lessons</b>, so you can start today and decide later.</p></div>
         <div class="sx-chips" role="group" aria-label="Topic"><button data-topic="" aria-pressed="true">All</button>${Object.entries(TOPICS).filter(([k]) => data.courses.some(c => c.topic === k)).map(([k, v]) => `<button data-topic="${k}" aria-pressed="false">${v}</button>`).join('')}</div>
@@ -135,7 +135,7 @@
       c.amt && c.nfree ? `<b>${c.nfree} lesson${c.nfree > 1 ? 's' : ''} free</b> to try before you buy` : !c.amt ? '<b>Free</b>, offered on dāna' : '',
       `<b>${c.n} lessons</b>${c.mins ? `, about ${hours(c.mins)} of practice and teaching` : ''}`,
       '<b>Yours for life</b>: one payment, no subscription', 'On your phone, tablet and computer, in the Sadhama app', '<b>Works offline</b>: download the talks and readings for retreats, flights and places with no signal',
-      c.amt ? '<b>7-day full refund</b> if it isn\'t right for you' : ''].filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>`;
+      c.amt ? `<b>14-day refund</b> if it isn't right for you, as long as you've watched no more than a quarter` : ''].filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>`;
     const buyRow = c => `${c.amt ? `<b>${money(c.amt)}</b><button class="sx-btn" data-buy="${esc(c.id)}">Buy the course</button>` : `<b>Free</b>`}
           <a class="sx-btn ${c.amt ? 'sx-ghost' : ''}" href="${appLink(c.id)}" target="_blank" rel="noopener">${c.amt ? (c.nfree ? `Try ${c.nfree} free lesson${c.nfree > 1 ? 's' : ''}` : 'See it in the app') : 'Start in the app'}</a>`;
     function openCourse(c) {
@@ -147,7 +147,7 @@
         ${value(c)}
         <h3>About the course</h3><div class="sx-desc">${descHtml(c)}</div>
         <h3>What's inside</h3>${byStage.map((s, i) => `<details class="sx-stage"${i === 0 ? ' open' : ''}><summary>${esc(s.t)} <span>${s.ls.length} lesson${s.ls.length > 1 ? 's' : ''}</span></summary><ol>${s.ls.map(l => `<li><span>${esc(l.title)}</span><small>${esc([l.kind, l.dur].filter(Boolean).join(' · '))}${l.free && c.amt ? ' <em>Free</em>' : ''}</small></li>`).join('')}</ol></details>`).join('')}
-        ${c.amt ? `<p class="sx-guar"><b>Our promise.</b> ${esc(c.guarantee || "Try it for a week. If it isn't right for you, write within 7 days and we will refund you in full.")}</p>` : '<p class="sx-guar"><b>Free, offered on dāna.</b> If it helps you, you can give a little back in the app.</p>'}
+        ${c.amt ? `<p class="sx-guar"><b>Our promise.</b> ${esc((c.n - c.nfree) <= 1 ? "If it isn't right for you, write to us within 14 days of buying for a full refund, as long as you haven't started it yet." : `If it isn't right for you, write to us within 14 days of buying for a full refund, as long as you've opened no more than a quarter of the paid lessons (${Math.floor((c.n - c.nfree) / 4)} of ${c.n - c.nfree} here).`)}</p>` : '<p class="sx-guar"><b>Free, offered on dāna.</b> If it helps you, you can give a little back in the app.</p>'}
         <div class="sx-endbuy">${buyRow(c)}</div></div>`;
       show('course=' + c.id);
     }
@@ -158,7 +158,7 @@
           ${data.pass ? `<button class="sx-btn sx-ghost" data-buy="${esc(data.pass.id)}">All ${data.classes.length} classes · ${money(data.pass.amt)}</button>` : ''}</div>
         ${k.desc ? `<p>${esc(plain(k.desc))}</p>` : ''}
         <dl class="sx-facts">${[['Style', k.style], ['Level', k.level], ['Length', k.mins && k.mins + ' minutes'], ['Focus', k.focus], ['You need', k.props]].filter(x => x[1]).map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
-        <p class="sx-guar"><b>Yours for life</b>, to practise as often as you like in the Sadhama app. If it isn't right for you, write within 7 days for a full refund.</p>
+        <p class="sx-guar"><b>Yours for life</b>, to practise as often as you like in the Sadhama app. If it isn't right for you, write to us within 14 days of buying for a full refund, as long as you haven't started the class yet (with the pass: no more than a quarter of the classes).</p>
         ${data.pass ? `<p class="sx-upsell">Love practising with Dmitry? <b>The all-classes pass gives you all ${data.classes.length} classes for ${money(data.pass.amt)}</b>, and every new one as it arrives.</p>` : ''}</div>`;
       show('class=' + k.id);
     }

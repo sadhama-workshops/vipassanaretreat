@@ -18,7 +18,7 @@ async function checkout({ request, env }) {
     'line_items[0][price_data][product_data][name]': g ? `Gift: ${c.title}` : c.title,
     'line_items[0][price_data][product_data][description]': c.kind === 'class' ? 'A yoga class with Dmitry, yours for life on every device.' : c.kind === 'pass' ? 'Every Sadhama yoga class, including new ones as they arrive.' : 'Lifetime access on every device, in the Sadhama app.',
     'metadata[course]': course, customer_creation: 'always', allow_promotion_codes: 'true', billing_address_collection: 'auto',
-    'custom_text[submit][message]': g ? 'Your friend receives a personal link to open the gift in the Sadhama app.' : 'Lifetime access. If it isn\'t right for you, write within 7 days for a full refund.',
+    'custom_text[submit][message]': g ? 'Your friend receives a personal link to open the gift in the Sadhama app.' : (c.lessons.length > 1 ? `Lifetime access. Full refund within 14 days of buying, as long as you've opened no more than a quarter of the paid lessons (${Math.floor(c.lessons.length / 4)} of ${c.lessons.length}).` : 'Lifetime access. Full refund within 14 days of buying, as long as you haven\'t started it yet.'),
     success_url: `${origin}/app/?session_id={CHECKOUT_SESSION_ID}${g ? '&gift=1' : ''}#courses`, cancel_url: `${origin}/app/?cancelled=${encodeURIComponent(course)}#courses`,
   };
   try { const b = new URL(back); if (SHOP_ORIGINS.test(b.origin)) p.cancel_url = b.href.slice(0, 400); } catch (e) {}

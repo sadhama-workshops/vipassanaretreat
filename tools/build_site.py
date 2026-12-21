@@ -532,7 +532,7 @@ SHOP_FAQ = [
     ('Can I use it on more than one device?', 'Yes. Sign in to the app with your email and your courses follow you to every device. If you ever lose access, "Already bought it?" in the app sends your key to the email you paid with.'),
     ('Can I use the courses offline?', 'Yes. In the app, tap "Download for offline" on a course and its talks, readings and pictures stay on your phone, to use on retreat, on a flight or anywhere without signal. Videos on YouTube still need a connection; videos hosted in the app can be saved too.'),
     ('How long do I keep it?', 'For life. One payment, no subscription. Each course and class is yours to practise as often as you like.'),
-    ('What if it is not right for me?', 'Write to info@sadhama.com within 7 days of buying and we will refund you in full, no questions asked.'),
+    ('What if it is not right for me?', 'Write to info@sadhama.com within 14 days of buying and we will refund you in full, as long as you have opened no more than a quarter of the paid lessons. For a single class: as long as you haven\'t started it yet.'),
     ('Should I buy single classes or the pass?', 'Buy a single class to try one practice. The all-classes pass gives you every yoga class, including each new one as it arrives, and pays for itself after about fifteen classes.'),
     ('I bought a course on Gurucan. How do I move it?', 'Write to info@sadhama.com with the email you used and we will open the same course for you in the app, at no cost.'),
 ]
@@ -542,8 +542,8 @@ def build_shop():
 <section class="band mist"><div class="wrap" style="max-width:820px"><h2>Questions</h2>{faq_html(SHOP_FAQ)}</div></section>
 <section class="band"><div class="wrap cta-box" style="max-width:1100px;margin:0 auto"><p>Practise with Dmitry in person, on a silent retreat by the Thames.</p>{book_btn('See retreat dates')}</div></section>'''
     ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SHOP_FAQ]}]
-    page('courses.html', 'Online Meditation, Yoga & Ayurveda Courses | Sadhama', 'Online vipassana, yoga, breath and Ayurveda courses and yoga classes with Dmitry Glazkov and Karen Buckland. Free first lessons, lifetime access, 7-day refund.',
-         body, 'courses.html', 'stupa-pose', ld, scripts='<script src="assets/shop.js?v=5" defer></script>')
+    page('courses.html', 'Online Meditation, Yoga & Ayurveda Courses | Sadhama', 'Online vipassana, yoga, breath and Ayurveda courses and yoga classes with Dmitry Glazkov and Karen Buckland. Free first lessons, lifetime access, 14-day refund.',
+         body, 'courses.html', 'stupa-pose', ld, scripts='<script src="assets/shop.js?v=6" defer></script>')
 
 # ---------- ask ananda ----------
 def build_ananda():
@@ -751,7 +751,7 @@ GUIDE_FAQ = [
     ('I have a stiff back, knees or hips. Can I do the yoga?', 'The yoga is gentle and made for meditators. A whole lesson covers contraindications and how to adapt each practice. If you have a medical condition, check with your doctor first.'),
     ('How do I access the course?', 'In the Sadhama app, which opens in any browser on your phone, tablet or computer, with nothing to install. If a video or audio won\'t play, try another browser, or write to us and we will sort it out. If you bought the course on Gurucan before, write to us with the email you used and we will open it for you in the app, at no cost.'),
     ('Is it the same as coming on retreat?', 'Nothing quite replaces a week of silence by the river. But the course teaches the same method we use on retreat, so it is perfect preparation, and the best way to keep your practice alive afterwards.'),
-    ('What if it isn\'t for me?', 'Try it for a week. If the course isn\'t right for you, write to <a href="mailto:info@sadhama.com">info@sadhama.com</a> within 7 days of joining and we will refund you in full.'),
+    ('What if it isn\'t for me?', 'Try the 4 free lessons first. If you buy and the course isn\'t right for you, write to <a href="mailto:info@sadhama.com">info@sadhama.com</a> within 14 days of buying and we will refund you in full, as long as you have opened no more than a quarter of the paid lessons (6 of the 27).'),
     ('I have a question before I join.', 'Write to us at <a href="mailto:info@sadhama.com">info@sadhama.com</a>. Dmitry or Karen will answer personally.'),
 ]
 GUIDE_HEAD = '''<style>
@@ -846,7 +846,7 @@ f'<section class="cg-hero split">{img("dmitry-teaching", ALT["dmitry-teaching"],
 '<h1>The Complete Guide to Vipassana Meditation</h1>'
 '<p class="lede">Keep the retreat alive in your daily life. Learn insight meditation at home, step by step, with more than 12 hours of Dhamma talks recorded live on retreat. The first 4 lessons are free.</p>'
 f'<div class="cg-cta">{buy("Start the 4 free lessons")}<a class="link" href="#join">Full course · £88</a><a class="link" href="#watch">▶ Watch the introduction</a></div>'
-'<ul class="cg-facts"><li>4 lessons free</li><li>12+ hours of retreat Dhamma talks</li><li>4 guided mettā meditations</li><li>4 yoga sets for meditators</li><li>7-day refund</li></ul>'
+'<ul class="cg-facts"><li>4 lessons free</li><li>12+ hours of retreat Dhamma talks</li><li>4 guided mettā meditations</li><li>4 yoga sets for meditators</li><li>14-day refund</li></ul>'
 '</div></section>'
 
 '<section class="band" style="padding-block:clamp(28px,4vw,44px)"><div class="wrap cg-trust">'
@@ -915,7 +915,7 @@ f'<section class="band mist"><div class="wrap"><h2>What 280+ retreat guests say 
 '<p class="amt">£88</p><p class="small muted" style="margin:0">One payment · no subscription · yours for life, at your own pace</p>'
 '<ul class="ticks"><li>Daily video instructions and guided meditations with Dmitry</li><li>12 live Dhamma talks (12+ hours), Q&amp;As and sutta readings</li><li>4 guided mettā meditations from a live retreat</li><li>4 progressive yoga sets and the Yoga Strategy</li>'
 '<li>The hindrances, and how to work with them in daily life</li><li>One payment, yours for life, on your phone, tablet or computer</li></ul>'
-f'{buy("Start the course")}<p class="cg-guar"><b>Try it for a week.</b> If the course isn\'t right for you, write to us within 7 days of joining and we will refund you in full.</p><p class="small muted" style="margin:14px 0 0">Questions first? <a href="mailto:info@sadhama.com">info@sadhama.com</a>. We answer personally.</p>'
+f'{buy("Start the course")}<p class="cg-guar"><b>Our promise.</b> If the course isn\'t right for you, write to us within 14 days of buying and we will refund you in full, as long as you have opened no more than a quarter of the paid lessons (6 of the 27).</p><p class="small muted" style="margin:14px 0 0">Questions first? <a href="mailto:info@sadhama.com">info@sadhama.com</a>. We answer personally.</p>'
 '</div></div></section>'
 
 '<section class="band mist"><div class="wrap"><h2>Not quite ready? Start for free</h2><p class="lede" style="max-width:60ch">There is no hurry. Try a little of Dmitry\'s teaching first, and come back whenever it feels right.</p><div class="cg-free">'
