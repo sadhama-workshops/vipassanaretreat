@@ -1,5 +1,5 @@
 // Web Push for the opt-in daily reminder and bell of mindfulness.
-// Needs (Cloudflare Pages → Settings): KV namespace bound as PUSH; secrets VAPID_PRIVATE_JWK and TICK_SECRET.
+// Needs (Cloudflare Pages → Settings): KV namespace bound as PUSH; secret VAPID_PRIVATE_JWK.
 export const VAPID_PUBLIC = 'BOQGb2AtYWBk5Ey-AA7Zf5CgFSFnOTVxSXMiKj3FWTcLfczCWhaW1sjUFqupJ5CfPedYXAee-_SfQnWxxL_BWeU';
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const enc = o => b64u(new TextEncoder().encode(JSON.stringify(o)));

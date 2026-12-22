@@ -1,14 +1,22 @@
 # Rings the opt-in daily reminders and bells of mindfulness for app users who switched them on.
+# No password needed: the website checks GitHub's signed proof that the request comes from this workflow on main.
 name: Reminders and bells
 on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: bells
+  cancel-in-progress: false
 jobs:
   tick:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
-      - name: Send what is due
-        run: |
-          if [ -z "${{ secrets.TICK_SECRET }}" ]; then echo "TICK_SECRET not set yet"; exit 0; fi
-          curl -fsS -X POST https://vipassanaretreat.com/api/push/tick -H "X-Tick-Secret: ${{ secrets.TICK_SECRET }}" || true
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - run: node tools/bells_run.mjs
