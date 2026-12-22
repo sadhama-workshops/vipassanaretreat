@@ -16,6 +16,7 @@ The same map is kept in Claude's shared account memory as `/areas/sadhama-assets
 | Ask Ananda answers | `content/ananda_qa.py` | Same push |
 | Server functions (accounts, notes sync, push bells, course unlock, Stripe checkout) | `functions/api/*`, `functions/_lib/*` (Cloudflare Pages Functions) | Same push; secrets in Cloudflare dashboard |
 | **Social media plan** (Instagram, Facebook, YouTube) | Private planner page https://claude.ai/artifact/7oemibSNm6jLuEyHhQ2E18 (cards in its database, collection `posts`; only cards Dmitry has set to `approved` may be published) | Pictures and videos live on the `social-media` branch (`public/social/`), served at https://social-media.vipassanaretreat.pages.dev/social/ . Never merge that branch into `main` |
+| **Social publisher** (our own; no paid service) | `functions/_lib/social.js` (posting, retries, learning), `functions/api/social/*`, dashboard tab Social in `src/app/admin.html`; clock `.github/workflows/social.yml` + `tools/social_run.mjs`; tests `node tools/tests/social.test.mjs` | It posts what is in `public/social/queue.json` on the `social-media` branch, built only from approved cards with `tools/social_queue.mjs`. Public health and results: https://vipassanaretreat.com/api/social/status . Connections are entered on /app/admin.html#social and kept encrypted in KV. While `ready` is false, posts go out through Windsor.ai instead; never use both for the same post |
 | **sadhama.com** | WordPress.com (classic theme Balasana); use the WordPress connector. Plugins include Redirection. Shared brand CSS imported from vipassanaretreat.com/brand/sadhama.css (`src/brand/`) | Edits through the WordPress connector; show Dmitry before publishing |
 | Online courses | Our own shop: the Sadhama app with Stripe (`functions/api/catalog.js`, `checkout.js`); shop on sadhama.com/online-courses. Gurucan is no longer used: link to `https://vipassanaretreat.com/app/?c=<course-id>#courses` | |
 | Bookings | WeTravel (embed uid 202227; trip uuids in `tools/build_site.py` WT) | |
@@ -35,6 +36,8 @@ gh api repos/sadhama-workshops/vipassanaretreat/commits/<sha>/check-runs   # con
 - A branch other than `main` gets its own Cloudflare preview URL and leaves the live site alone.
 - GitHub Actions: `bells.yml` (mindfulness-bell push tick), `indexnow.yml` (pings Bing after deploy), `library-audio.yml`.
 - The shell cannot reach the live sites (proxy). Use WebFetch, or the Mac's built-in browser when the Mac is online.
+
+- Dmitry has said (22nd December 2026) that fetching and searching any website is always allowed in this work: don't ask him first.
 
 ## Other shared resources
 - Google Drive "Dhamma Brain (Claude)" folder id `1oSsYLsOthAbvOGVSsJP30Oq80oOb5pU8` (talks, interviews, Story_Bank).

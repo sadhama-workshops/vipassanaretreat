@@ -1,0 +1,25 @@
+# Sadhama's own social publisher. GitHub starts this every so often (its clock can be an hour late), so each run looks ahead:
+# when an approved post is due within 75 minutes it waits for the exact time, reads the newest approvals again, and posts.
+# No passwords here: vipassanaretreat.com checks GitHub's signed proof that the request comes from this workflow on main.
+name: Social publisher
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: social-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - run: node tools/social_run.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
