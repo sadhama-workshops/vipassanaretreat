@@ -1,26 +1,30 @@
 // POST from .github/workflows/bells.yml → sends the reminders and bells that are due, and says in how many minutes the next one is.
-// Only our own workflow on main can call it (GitHub signs the proof), so no shared password is needed. TICK_SECRET still works if set.
+// Only our own workflow on main can call it (GitHub signs the proof), so no shared password is needed.
+// Body {ids:[…]}: carry on with devices the last call had no room for (Cloudflare allows about 50 outgoing calls per request).
 import { json } from '../../_lib/util.js';
-import { sendPush } from '../../_lib/push.js';
+import { devices, pushKey, sendPush } from '../../_lib/push.js';
 import { fromOurWorkflow } from '../../_lib/gh.js';
 import { localNow, plan } from '../../_lib/bells.js';
+const ROOM = 40;
 export async function onRequestPost({ request, env }) {
-  const secret = !!env.TICK_SECRET && request.headers.get('X-Tick-Secret') === env.TICK_SECRET;
-  if (!secret && !(await fromOurWorkflow(request, 'sadhama-bells'))) return json({ error: 'forbidden' }, 403);
-  const missing = [!env.PUSH && 'PUSH', !env.VAPID_PRIVATE_JWK && 'VAPID_PRIVATE_JWK'].filter(Boolean); if (missing.length) return json({ ok: false, missing });
-  let cursor, sent = 0, checked = 0, refused = 0, next = null;
-  do {
-    const page = await env.PUSH.list({ cursor }); cursor = page.list_complete ? null : page.cursor;
-    for (const k of page.keys) {
-      const rec = await env.PUSH.get(k.name, 'json'); if (!rec || !rec.sub) continue; checked++;
-      const now = localNow(rec.tz), { hit, due, wait } = plan(rec, now); if (wait != null) next = next == null ? wait : Math.min(next, wait);
-      if (!hit) continue;
-      rec.sent = rec.sent || {}; for (const d of due) rec.sent[`${d.kind}-${d.slot}`] = now.day;   // a bell at the same minute as the reminder is not rung twice
-      rec.last = { kind: hit.kind, at: Date.now() };
-      await env.PUSH.put(k.name, JSON.stringify(rec));
-      const status = await sendPush(env, rec.sub).catch(() => 0);
-      if (status === 404 || status === 410) await env.PUSH.delete(k.name); else if (status >= 200 && status < 300) sent++; else refused++;
+  if (!(await fromOurWorkflow(request, 'sadhama-bells'))) return json({ error: 'forbidden' }, 403);
+  const D = devices(env), key = await pushKey(env, true).catch(() => null), missing = [!D && 'storage', !key && 'signing key'].filter(Boolean); if (missing.length) return json({ ok: false, missing });
+  const body = await request.json().catch(() => ({})); let ids = Array.isArray(body.ids) ? body.ids.filter(x => typeof x === 'string') : null, next = null, checked = 0; const recs = {};
+  if (!ids) {
+    const st = await D.state(), keep = {}; let changed = false; ids = [];
+    for (const id of await D.all()) {
+      const rec = await D.get(id); if (!rec || !rec.sub) continue; checked++; recs[id] = rec;
+      const now = localNow(rec.tz), done = (st[id] && st[id].day === now.day && st[id].slots) || [], { due, wait } = plan(rec, now, done);
+      if (wait != null) next = next == null ? wait : Math.min(next, wait);
+      if (due.length) { ids.push(id); changed = true; keep[id] = { day: now.day, slots: done.concat(due.map(d => d.kind + '-' + d.slot)) }; } else if (done.length) keep[id] = st[id];
     }
-  } while (cursor);
-  return json({ ok: true, checked, sent, refused, next });
+    if (changed) await D.saveState(keep);   // one write for everyone, before sending: a crash can lose a bell but never rings it twice
+  }
+  let sent = 0, refused = 0;
+  for (const id of ids.slice(0, ROOM)) {
+    const rec = recs[id] || await D.get(id); if (!rec || !rec.sub) continue;
+    const status = await sendPush(key, rec.sub).catch(() => 0);
+    if (status === 404 || status === 410) await D.delete(id); else if (status >= 200 && status < 300) sent++; else refused++;
+  }
+  return json({ ok: true, checked, sent, refused, next, rest: ids.slice(ROOM) });
 }

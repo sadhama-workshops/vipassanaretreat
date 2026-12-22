@@ -34,7 +34,7 @@ gh api repos/sadhama-workshops/vipassanaretreat/commits/<sha>/check-runs   # con
 ```
 - Phones keep the old app until the service-worker cache name `sadhama-vNN` in `tools/build_app.py` is bumped. Bump it for any app/CSS/JS change.
 - A branch other than `main` gets its own Cloudflare preview URL and leaves the live site alone.
-- GitHub Actions: `bells.yml` (mindfulness-bell push tick), `indexnow.yml` (pings Bing after deploy), `library-audio.yml`.
+- GitHub Actions: `bells.yml` (app reminders and bells: `tools/bells_run.mjs` → `/api/push/tick`; needs no secrets, the signing key makes itself and lives encrypted in KV; tests `node tools/tests/bells.test.mjs`), `social.yml` (social publisher), `indexnow.yml` (pings Bing after deploy), `library-audio.yml`.
 - The shell cannot reach the live sites (proxy). Use WebFetch, or the Mac's built-in browser when the Mac is online.
 
 - Dmitry has said (22nd December 2026) that fetching and searching any website is always allowed in this work: don't ask him first.

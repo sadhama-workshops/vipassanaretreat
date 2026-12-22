@@ -877,7 +877,7 @@
   $('verse-fav').onclick = () => { if (!todayVerse) return; const on = toggleFav({ id: 'verse:' + todayVerse.t.slice(0, 40), type: todayVerse.by === 'Dmitry' ? 'Thought' : 'Verse', title: todayVerse.t.split('\n')[0].slice(0, 90), text: todayVerse.t, sub: todayVerse.by === 'Dmitry' ? 'Dmitry' : todayVerse.src, src: todayVerse.link ? '..' + todayVerse.link : '', go: todayVerse.link ? 'library' : 'today' }); $('verse-fav').setAttribute('aria-pressed', String(on)); };
 
   // ---------- your practice: favourites, reminders and bells, downloads ----------
-  const VAPID = 'BOQGb2AtYWBk5Ey-AA7Zf5CgFSFnOTVxSXMiKj3FWTcLfczCWhaW1sjUFqupJ5CfPedYXAee-_SfQnWxxL_BWeU';
+  const pushKey = async () => { const r = await fetch('/api/push/key').catch(() => null); return r && r.ok ? (await r.json()).key : null; };
   const prefs = () => Object.assign({ reminder: { on: false, time: '07:00' }, bell: { on: false, from: '09:00', to: '18:00', every: 60 } }, jget('app-prefs', {}));
   const savePrefs = p => store.set('app-prefs', JSON.stringify(p));
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone2 = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -888,12 +888,16 @@
     let sub = await reg.pushManager.getSubscription();
     if (!any) { if (sub) { await fetch('/api/push/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sub, reminder: { on: false }, bell: { on: false } }) }).catch(() => {}); await sub.unsubscribe().catch(() => {}); } return 'off'; }
     if (Notification.permission !== 'granted' && await Notification.requestPermission() !== 'granted') return 'denied';
-    if (!sub) { const k = Uint8Array.from(atob(VAPID.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k }); }
+    const key = await pushKey(); if (!key) return 'local';
+    if (sub && store.get('app-push-key') !== key) { await sub.unsubscribe().catch(() => {}); sub = null; }   // made with an older key: it would never ring
+    if (!sub) { const k = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k }); store.set('app-push-key', key); }
     const r = await fetch('/api/push/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sub, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, reminder: p.reminder, bell: p.bell }) }).catch(() => null);
     if (!r || !r.ok) return 'local';
     const { id } = await r.json(); await (await caches.open('sadhama-prefs')).put('/push-id', new Response('', { headers: { 'x-id': id } }));
-    return 'push';
+    store.set('app-push-at', String(Date.now())); return 'push';
   }
+  // someone switched these on earlier and allowed notifications: quietly make sure the server knows, once a day, never asking again
+  setTimeout(() => { const p = prefs(); if ((p.reminder.on || p.bell.on) && 'Notification' in window && Notification.permission === 'granted' && Date.now() - (+store.get('app-push-at') || 0) > 864e5) syncPush(p).catch(() => {}); }, 4000);
   const fmtT = t => { const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${h < 12 ? 'am' : 'pm'}`; };
   async function renderMe() {
     const p = prefs(), F = favs(), el = $('v-me'), ab = about();
