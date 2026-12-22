@@ -15,6 +15,7 @@ The same map is kept in Claude's shared account memory as `/areas/sadhama-assets
 | Articles | `content/articles/*.md`; audio by `tools/build_audio.py` (George voice) | Same push |
 | Ask Ananda answers | `content/ananda_qa.py` | Same push |
 | Server functions (accounts, notes sync, push bells, course unlock, Stripe checkout) | `functions/api/*`, `functions/_lib/*` (Cloudflare Pages Functions) | Same push; secrets in Cloudflare dashboard |
+| **Social media plan** (Instagram, Facebook, YouTube) | Private planner page https://claude.ai/artifact/7oemibSNm6jLuEyHhQ2E18 (cards in its database, collection `posts`; only cards Dmitry has set to `approved` may be published) | Pictures and videos live on the `social-media` branch (`public/social/`), served at https://social-media.vipassanaretreat.pages.dev/social/ . Never merge that branch into `main` |
 | **sadhama.com** | WordPress.com (classic theme Balasana); use the WordPress connector. Plugins include Redirection. Shared brand CSS imported from vipassanaretreat.com/brand/sadhama.css (`src/brand/`) | Edits through the WordPress connector; show Dmitry before publishing |
 | Online courses | Our own shop: the Sadhama app with Stripe (`functions/api/catalog.js`, `checkout.js`); shop on sadhama.com/online-courses. Gurucan is no longer used: link to `https://vipassanaretreat.com/app/?c=<course-id>#courses` | |
 | Bookings | WeTravel (embed uid 202227; trip uuids in `tools/build_site.py` WT) | |
