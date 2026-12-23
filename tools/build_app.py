@@ -72,7 +72,7 @@ def courses(COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO):
           'desc': 'Every evening on retreat, as the sun goes down over the meadow, we put the noting aside and practise mettā. These are the real recordings: three evening talks, three guided meditations and three short teachings. Take one a day, or the one you need.',
           'stages': [{'title': 'Six sessions', 'lessons': [
               {'id': f'lk{L["n"]}', 'n': L['n'], 'title': L['title'], 'kind': L['kind'], 'from': L['from'], 'free': True,
-               'text': lesson_links(L['text']), 'timer': L.get('timer'),
+               'text': lesson_links(L['text']), 'timer': L.get('timer'), **({'after': lesson_links(L['after'])} if L.get('after') else {}),
                'dur': fm(sum(d for _, _, d in L['audio'])),
                'audio': [{'label': lbl, 'src': f'../assets/guided/{f}.mp3', 'dur': fm(d)} for f, lbl, d in L['audio']]} for L in COURSE]}]}
     gid = 'complete-guide'
@@ -261,7 +261,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     # Meta asks every app for a privacy page, also one that only we use
     (A / 'publisher-privacy.html').write_text((ROOT / 'src/app/publisher-privacy.html').read_text())
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
-    sw = '''const C='sadhama-v37',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/assets/buddha-eyes.svg','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
+    sw = '''const C='sadhama-v38',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/assets/buddha-eyes.svg','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(refreshOffline))});
 async function refreshOffline(){try{const c=await caches.open('sadhama-offline');for(const r of await c.keys()){if(new URL(r.url).pathname.startsWith('/library/')){const res=await fetch(r.url,{cache:'no-cache'});if(res.ok)await c.put(r,res)}}}catch(e){}}

@@ -733,6 +733,7 @@
       ${!own && l.free ? midNudge(c, L) : ''}<p class="kind">${esc(l.kind || '')}${l.from ? ' · from ' + esc(l.from) : ''}${l.dur ? ' · ' + esc(l.dur) : ''}</p><h1>${esc(l.title)}</h1>${media}
       <div style="font-size:18px">${(body.text || '').split(/\n\n+/).map(p => `<p>${p}</p>`).join('')}</div>
       ${l.timer ? `<p><a class="chip" style="display:inline-block;padding:10px 18px" data-go="meditate" data-src="../timer.html?guided=${l.timer}&intro=0">Sit with this meditation in the timer</a></p>` : ''}
+      ${body.after ? `<div class="ltext">${body.after}</div>` : ''}
       <p style="display:flex;gap:13px;flex-wrap:wrap;margin-top:21px"><button class="btn ${done ? 'ghost' : ''}" id="done">${done ? '✓ Completed' : 'Mark as complete'}</button>
       ${nxt ? `<button class="btn ghost" id="next">${nxtOpen ? 'Next' : '🔒 Next'}: ${esc(nxt.title)}</button>` : ''}</p>
       <div class="card upnext" id="upnext" hidden></div>
