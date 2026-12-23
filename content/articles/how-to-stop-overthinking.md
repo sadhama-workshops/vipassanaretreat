@@ -83,11 +83,11 @@ There's a whole discourse on this. A discourse is one of the Buddha's recorded t
 
 That's the aim. Not an empty head, but a mind that's yours to use.
 
-In the discourse just before it, the Buddha says something every overthinker will recognise. (A "mendicant" is his word for a monk or nun, but it's true for all of us.)
+In the discourse just before it, the Buddha says something every overthinker will recognise. (He's speaking to monks, but it's true for all of us.)
 
 > *Thinking and considering for too long would tire my body. And when the body is tired, the mind is stressed.*
 >
-> *Whatever a mendicant frequently thinks about and considers becomes their heart's inclination.*
+> *Whatever a monk frequently thinks about and considers becomes their heart's inclination.*
 >
 > Middle Discourses 19
 
