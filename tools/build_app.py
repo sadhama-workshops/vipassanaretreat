@@ -75,6 +75,13 @@ def courses(COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO):
                'text': lesson_links(L['text']), 'timer': L.get('timer'),
                'dur': fm(sum(d for _, _, d in L['audio'])),
                'audio': [{'label': lbl, 'src': f'../assets/guided/{f}.mp3', 'dur': fm(d)} for f, lbl, d in L['audio']]} for L in COURSE]}]}
+    # the text read aloud (tools/build_course_audio.py), only while the recording says exactly these words
+    for l in lk['stages'][0]['lessons']:
+        words = ''.join(f'<p>{p}</p>' for p in re.split(r'\n\n+', l['text'])) + ('\n' + l['after'] if l.get('after') else '')
+        try: rec = json.loads((ROOT / 'public/audio/courses' / f"{l['id']}.json").read_text())
+        except Exception: continue
+        if rec['hash'] == __import__('hashlib').sha1(words.encode()).hexdigest()[:16]:
+            l['read'] = {'src': '../audio/courses/' + rec['file'], 'dur': rec['dur'], 'start': rec['start']}
     gid = 'complete-guide'
     # The real lesson list, in the same order as on Gurucan (course 663a0b8af24b5f00112e9c85). Only titles live here:
     # every lesson's video, audio and text is in Cloudflare KV (COURSE_CONTENT) and its audio in R2 (COURSE_MEDIA).
@@ -261,7 +268,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     # Meta asks every app for a privacy page, also one that only we use
     (A / 'publisher-privacy.html').write_text((ROOT / 'src/app/publisher-privacy.html').read_text())
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
-    sw = '''const C='sadhama-v37',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/assets/buddha-eyes.svg','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
+    sw = '''const C='sadhama-v38',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/assets/buddha-eyes.svg','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(refreshOffline))});
 async function refreshOffline(){try{const c=await caches.open('sadhama-offline');for(const r of await c.keys()){if(new URL(r.url).pathname.startsWith('/library/')){const res=await fetch(r.url,{cache:'no-cache'});if(res.ok)await c.put(r,res)}}}catch(e){}}

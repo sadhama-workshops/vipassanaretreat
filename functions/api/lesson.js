@@ -11,6 +11,7 @@ async function noteOpened(env, email, cid, lid, paid) {
   if (r && r.open && r.open[cid] && r.open[cid].ids.includes(lid)) return;   // already noted: no write
   await crmUpdate(env, key, x => { x.open = x.open || {}; const o = x.open[cid] = x.open[cid] || { ids: [], first: Date.now() }; if (!o.ids.includes(lid)) o.ids.push(lid); o.paid = paid; o.last = Date.now(); });
 }
+const sha16 = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
 export async function onRequestGet({ request, env, waitUntil }) {
   const q = new URL(request.url).searchParams, cid = q.get('course'), lid = q.get('lesson'), c = (await getCourses(env))[cid];
   if (!c) return json({ error: 'unknown course' }, 404);
@@ -23,6 +24,12 @@ export async function onRequestGet({ request, env, waitUntil }) {
   }
   const saved = env.COURSE_CONTENT ? await env.COURSE_CONTENT.get(`${cid}/${lid}`, 'json') : null;
   if (!saved) return json({ text: 'This lesson is on its way into the app. Thank you for your patience: it will appear here as soon as it has been moved across.' });
+  // the text read aloud (tools/build_course_audio.py): only while the recording says exactly these words. A class shares its lesson's recording.
+  const words = (saved.blocks || []).filter(b => b.t === 'html' && b.html).map(b => b.html);
+  if (words.length) {
+    const from = c.kind === 'class' && c.from ? c.from : { course: cid, lesson: lid }, r = await env.COURSE_CONTENT.get(`read/${from.course}/${from.lesson}`, 'json').catch(() => null);
+    if (r && r.hash === await sha16(words.join('\n'))) saved.read = { src: `/api/media?course=${cid}&lesson=${lid}&file=${encodeURIComponent(r.file)}`, dur: r.dur, start: r.start };
+  }
   const url = f => `/api/media?course=${cid}&lesson=${lid}&file=${encodeURIComponent(f)}`;
   for (const b of saved.blocks || []) {
     if (b.file) b.src = url(b.file);

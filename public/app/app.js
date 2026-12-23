@@ -11,14 +11,15 @@
   // ---------- navigation ----------
   function frame(name, src) {
     let f = document.querySelector(`#v-${name} iframe`);
-    if (!f) { f = document.createElement('iframe'); f.title = name; f.allow = 'autoplay; fullscreen'; $(`v-${name}`).appendChild(f); f.src = src || FRAMES[name]; }
+    if (!f) { f = document.createElement('iframe'); f.title = name; f.allow = 'autoplay; fullscreen'; $(`v-${name}`).appendChild(f); f.src = src || FRAMES[name];
+      f.addEventListener('load', () => { try { f.contentDocument.addEventListener('play', () => READ.yield(), true); } catch (e) {} }); }   // one voice at a time
     else if (src && !f.src.endsWith(src.replace('../', ''))) f.src = src;
     return f;
   }
   function show(name, src) {
     if (!views.includes(name)) name = 'today';
     views.forEach(v => { $(`v-${v}`).hidden = v !== name; const t = document.querySelector(`[data-tab="${v}"]`); if (t) t.setAttribute('aria-current', v === name ? 'page' : 'false'); });
-    if (FRAMES[name]) frame(name, src);
+    READ.leave(); if (FRAMES[name]) frame(name, src);
     if (name === 'today') renderToday();
     if (name === 'me') renderMe();
     if (name === 'notes') renderNotes();
@@ -613,6 +614,7 @@
       [b.src, b.imgSrc].forEach(s => s && /^\/api\/media\?/.test(s) && out.add(s));
       (b.html || '').replace(/\/api\/media\?[^"'\s<>)]+/g, m => out.add(m.replace(/&amp;/g, '&')));
     }
+    if (body && body.read && body.read.src) out.add(/^\/api\/media\?/.test(body.read.src) ? body.read.src : new URL(body.read.src, location.href).pathname);   // the text read aloud
     if (body && body.video && !body.blocks) streamed++;
     return { files: [...out], streamed };
   }
@@ -688,27 +690,137 @@
     const box = $('offc'); if (box && box.dataset.c === c.id) { box.outerHTML = offCard(c) || ''; bindOff(c); }
     if ($('dls') && !offProgress.t) offProgress.t = setTimeout(() => { offProgress.t = 0; renderDownloads(); }, 400);
   }
+  // ---------- listening to a lesson's text (the same idea as the article and library players) ----------
+  // Each text has one recording in George's voice with the start of every paragraph (tools/build_course_audio.py), sent with the lesson as `read`.
+  // One <audio> for all of them, outside the page, so it keeps playing while you move around the app or put the phone away, and carries on with the next lesson.
+  const LEAF = 'p,h1,h2,h3,h4,h5,h6,li';
+  const readBlocks = root => [...root.querySelectorAll('.ltext, [data-read]')].flatMap(function pick(el) {   // the same choice as blocks_of() in tools/build_course_audio.py
+    return el.matches(LEAF) || !el.querySelector(LEAF) ? (el.textContent.trim() ? [el] : []) : [...el.children].flatMap(pick); });
+  const READ = (() => {
+    const a = new Audio(); a.preload = 'none'; try { a.preservesPitch = true; } catch (e) {}
+    let T = null, els = [], page = null, cur = -1, follow = true, autoAt = 0, wanted = null, checkId = 0, savedAt = 0, ahead = null, sleepT = null, sleepI = 0, others = [];
+    const box = document.createElement('section'); box.className = 'rdm'; box.hidden = true; box.setAttribute('aria-label', 'Now listening');
+    box.innerHTML = `<div class="rdm-bar" role="slider" tabindex="0" aria-label="Position in the text" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <div class="rdm-row"><button class="rdm-t" data-a="open" aria-label="Go to this lesson"><b></b><span></span></button><button class="rdm-c" data-a="next" aria-label="Carry on with the next lesson by itself">Autoplay</button><button class="rdm-c" data-a="speed" aria-label="Reading speed"></button><button class="rdm-c" data-a="sleep" aria-label="Sleep timer">☾</button></div>
+      <div class="rdm-btns"><button data-a="prev" aria-label="Back one paragraph">↺</button><button data-a="back" aria-label="Back 15 seconds">−15</button><button class="main" data-a="play" aria-label="Play">▶</button><button data-a="fwd" aria-label="Forward 15 seconds">+15</button><button data-a="para" aria-label="Forward one paragraph">↻</button><button data-a="stop" aria-label="Close the player">✕</button></div>`;
+    const backTo = document.createElement('button'); backTo.className = 'rdm-back'; backTo.hidden = true; backTo.textContent = "↓ Back to where I'm listening";
+    document.body.append(box, backTo);
+    const q = s => box.querySelector(s), fmt = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    const posKey = t => `app-pos-${t.c.id}-${t.l.id}-read`, rate = () => +store.get('app-speed') || 1, auto = () => store.get('app-read-next') !== '0';
+    const same = (t, cid, lid) => !!t && t.c.id === cid && t.l.id === lid, here = () => !!page && document.body.contains(page.btn) && same(T, page.c.id, page.l.id);
+    const now = () => wanted != null ? wanted : a.currentTime;
+    const at = t => { let k = -1; T.read.start.forEach((s, i) => { if (s <= t + 0.05) k = i; }); return k; };
+    const say = s => { q('.rdm-t span').textContent = s || `${fmt(now())} / ${fmt(T.read.dur)} · read by George`; };
+    const label = () => { if (!page || !document.body.contains(page.btn)) return; const on = here() && !box.hidden && !a.paused, p = +store.get(posKey(page)) || 0;
+      page.btn.textContent = on ? '❚❚ Pause' : (here() && !box.hidden) || p > 5 ? '▶ Carry on listening' : `▶ Listen to the text · ${Math.max(1, Math.round(page.read.dur / 60))} min`; };
+    function ui() {
+      const on = !a.paused; q('[data-a=play]').textContent = on ? '❚❚' : '▶'; q('[data-a=play]').setAttribute('aria-label', on ? 'Pause' : 'Play');
+      q('[data-a=speed]').textContent = rate() + '×'; q('[data-a=next]').setAttribute('aria-pressed', String(auto()));
+      document.body.classList.toggle('has-read', !box.hidden); label();
+      try { navigator.mediaSession.playbackState = box.hidden ? 'none' : on ? 'playing' : 'paused'; } catch (e) {}
+    }
+    function mark(i, move) {
+      if (i === cur) return; cur = i; document.querySelectorAll('.lv .reading').forEach(x => x.classList.remove('reading'));
+      const el = here() && els[i]; if (!el) return; el.classList.add('reading');
+      if (move && !document.hidden) { if (follow) { autoAt = Date.now(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } else backTo.hidden = false; }
+    }
+    const tick = () => { const p = Math.min(100, now() / T.read.dur * 100); q('.rdm-bar i').style.width = p + '%'; q('.rdm-bar').setAttribute('aria-valuenow', Math.round(p)); q('.rdm-bar').setAttribute('aria-valuetext', `${fmt(now())} of ${fmt(T.read.dur)}`); say(); };
+    const HANDLERS = { play: () => play(), pause: () => a.pause(), stop: () => stop(), seekbackward: () => seek(now() - 15), seekforward: () => seek(now() + 15), previoustrack: () => para(-1), nexttrack: () => para(1), seekto: d => seek(d.seekTime) };
+    const lock = on => { if ('mediaSession' in navigator) for (const [k, f] of Object.entries(HANDLERS)) try { navigator.mediaSession.setActionHandler(k, on ? f : null); } catch (e) {} };   // lock screen and headphones
+    function seek(t) {
+      t = Math.max(0, Math.min(t, T.read.dur - 0.2)); if (a.readyState >= 1) { try { a.currentTime = t; } catch (e) { wanted = t; } } else wanted = t;
+      mark(at(t), true); tick(); landed(t, 0);
+    }
+    function landed(t, n) { const my = ++checkId; setTimeout(() => {      // some phones quietly ignore a jump and start from 0:00: load again, starting there
+      if (my !== checkId || a.paused || a.readyState < 1) return; const c = a.currentTime; if (c >= t - 1 && c <= t + 9) return;
+      if (n < 2) { wanted = t; a.src = a.src.split('#')[0] + '#t=' + t.toFixed(2); a.play().catch(() => {}); landed(t, n + 1); } }, 1500); }
+    function load(t) {      // t = {c, l, read}
+      keep(); T = t; cur = -1; wanted = null; checkId++; ahead = null; follow = true; backTo.hidden = true;
+      const k = keyFor(t.c); a.src = t.read.src + (k && /^\/api\/media\?/.test(t.read.src) ? '&key=' + encodeURIComponent(k) : ''); a.playbackRate = a.defaultPlaybackRate = rate();
+      const s = +store.get(posKey(t)) || 0; if (s > 5 && s < t.read.dur - 5) wanted = s - 2;
+      q('.rdm-t b').textContent = t.l.title; box.hidden = false;
+    }
+    function play() {
+      if (!T) return; others.forEach(o => o.pause());
+      document.querySelectorAll('iframe').forEach(f => { try { f.contentDocument.querySelectorAll('audio, video').forEach(m => m.pause()); } catch (e) {} });
+      lock(true); try { navigator.mediaSession.metadata = new MediaMetadata({ title: T.l.title, artist: 'Sadhama · read by George', album: T.c.title, artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
+      a.play().catch(e => { if (e && e.name === 'NotAllowedError') say('Tap ▶ to listen'); }); ui();
+    }
+    const keep = () => { if (T && !a.ended && now() > 0) store.set(posKey(T), String(now())); };
+    function stop() { keep(); a.pause(); box.hidden = true; backTo.hidden = true; mark(-1); lock(false); sleep(0); ui(); }
+    function para(d) { const i = at(now()), s = T.read.start, back = d < 0 && i >= 0 && now() - s[i] > 2.5; seek(s[Math.max(0, Math.min(s.length - 1, back ? i : i + d))]); if (a.paused) play(); }
+    const SLEEP = [0, 10, 20, 30, -1];      // minutes; -1 = the end of this lesson
+    function sleep(i) { sleepI = i; clearTimeout(sleepT); a.volume = 1; const m = SLEEP[i], b = q('[data-a=sleep]'); b.textContent = !m ? '☾' : m < 0 ? '☾ end' : `☾ ${m}`; b.setAttribute('aria-pressed', String(!!m));
+      if (m > 0) sleepT = setTimeout(() => { let n = 0; const f = setInterval(() => { a.volume = Math.max(0, 1 - ++n / 20); if (n >= 20) { clearInterval(f); a.pause(); sleep(0); } }, 300); }, m * 60000); }
+    // the next lesson's text is fetched just before this one ends, so the voice carries on even when the phone is locked
+    function getNext() {
+      if (ahead) return ahead.p; const L = allLessons(T.c), n = L[L.findIndex(x => x.id === T.l.id) + 1], c = T.c, h = { t: null };
+      ahead = h; h.p = !n || !(owns(c) || n.free) ? Promise.resolve(null) : lessonBody(c, n).then(b => h.t = b.read ? { c, l: n, read: b.read, only: textOnly(b) } : null, () => null); return h.p;
+    }
+    async function ended() {
+      const t = T, was = here(), end = SLEEP[sleepI] === -1; store.set(posKey(t), '0'); if (t.only) setDone(t.c, t.l.id, true);
+      if (end) sleep(0);
+      if (auto() && !end) { const n = (ahead && ahead.t) || await getNext(); if (T !== t || !a.ended) return;
+        if (n) { load(n); wanted = null; play(); if (was) openLesson(n.c.id, n.l.id); return; } }
+      ui(); say('The end. Sādhu!'); if (was && t.only) { const d = $('done'); if (d) { d.textContent = '✓ Completed'; d.classList.add('ghost'); } if (auto() && !end && page.upNext) page.upNext(); }
+    }
+    a.addEventListener('loadedmetadata', () => { a.playbackRate = rate(); if (wanted != null) { const w = wanted; try { a.currentTime = w; } catch (e) {} wanted = null; landed(w, 0); } });
+    a.addEventListener('timeupdate', () => { if (!T || box.hidden) return; mark(at(now()), true); tick(); if (Date.now() - savedAt > 3000) { savedAt = Date.now(); keep(); } if (auto() && SLEEP[sleepI] !== -1 && T.read.dur - now() < 20) getNext(); });
+    a.addEventListener('play', ui); a.addEventListener('pause', () => { keep(); ui(); }); a.addEventListener('waiting', () => say('Loading…')); a.addEventListener('ended', ended);
+    a.addEventListener('error', () => { if (T && !box.hidden) { say(navigator.onLine === false ? 'You are offline, and this one is not saved' : 'The recording could not load. Please try again.'); ui(); } });
+    addEventListener('pagehide', keep);
+    box.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || !T) return; const x = b.dataset.a;
+      if (x === 'play') a.paused ? play() : a.pause(); if (x === 'stop') stop(); if (x === 'back') seek(now() - 15); if (x === 'fwd') seek(now() + 15); if (x === 'prev') para(-1); if (x === 'para') para(1);
+      if (x === 'open') { follow = true; backTo.hidden = true; if (here() && !$('v-courses').hidden) { const i = cur; cur = -2; mark(i, true); } else openLesson(T.c.id, T.l.id); }
+      if (x === 'speed') { const S = [1, 1.25, 1.5, 0.75], s = S[(S.indexOf(rate()) + 1) % S.length]; store.set('app-speed', s); a.playbackRate = a.defaultPlaybackRate = s; ui(); }
+      if (x === 'next') { store.set('app-read-next', auto() ? '0' : '1'); ui(); toast(auto() ? 'The next lesson will follow by itself' : 'Will stop at the end of each lesson'); }
+      if (x === 'sleep') { sleep((sleepI + 1) % SLEEP.length); const m = SLEEP[sleepI]; toast(!m ? 'Sleep timer off' : m < 0 ? 'Will stop at the end of this lesson' : `Will fade out in ${m} minutes`); } });
+    const bar = q('.rdm-bar'); bar.addEventListener('click', e => { const r = bar.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * T.read.dur); });
+    bar.addEventListener('keydown', e => { const d = { ArrowLeft: -15, ArrowRight: 15 }[e.key]; if (d) { e.preventDefault(); seek(now() + d); } });
+    backTo.onclick = () => { follow = true; backTo.hidden = true; const i = cur; cur = -2; mark(i, true); };
+    const moved = () => { if (here() && !a.paused && Date.now() - autoAt > 900) follow = false; };
+    $('v-courses').addEventListener('wheel', moved, { passive: true }); $('v-courses').addEventListener('touchmove', moved, { passive: true });
+    return {
+      yield() { if (T && !box.hidden) { a.pause(); lock(false); } },      // another player has started: step back, and give it the lock screen
+      leave() { backTo.hidden = true; },
+      // called each time a lesson is drawn
+      attach(root, p, players) {
+        others = players; page = p.btn && p.read ? p : null; els = []; cur = -1; if (!page) return;
+        const b = readBlocks(root); els = b.length === p.read.start.length ? b : []; root.classList.toggle('canread', !!els.length);
+        p.btn.onclick = () => { if (here() && !box.hidden) a.paused ? play() : a.pause(); else { load({ c: p.c, l: p.l, read: p.read, only: p.only }); play(); } };
+        els.forEach((x, i) => x.addEventListener('click', e => { if (!here() || box.hidden || e.target.closest('a, button') || String(getSelection()).trim()) return; follow = true; backTo.hidden = true; cur = -1; seek(p.read.start[i]); if (a.paused) play(); }));
+        if (here() && !box.hidden) mark(at(now()), true); label();
+      } };
+  })();
   // ---------- a lesson ----------
   const REFLECT = l => /yoga|asana|class/i.test(`${l.title} ${l.kind}`) ? 'How does your body feel now? Where is there more ease?'
     : /mett|loving|kind/i.test(l.title) ? 'Who came to mind? What did kindness feel like today?'
     : /meditat|guided|sit/i.test(l.title) ? 'What did you notice in this sit? The breath, the body, the mind?'
     : /talk|q&a|dhamma/i.test(l.title) ? 'What one sentence from this talk will you take into your day?' : 'What will you take with you from this lesson?';
+  // paid lessons, classes and imported courses come from the server (the paid ones only with a valid unlock key), or from this phone when saved for offline
+  async function lessonBody(c, l) {
+    if (!fromServer(c, l)) return l;
+    const cid = c.id, lid = l.id, key = keyFor(c), saved = navigator.onLine === false && offHas(cid, lid) ? await offLesson(cid, lid) : null;
+    if (saved) return Object.assign({}, l, saved);
+    try { const r = await fetch(`/api/lesson?course=${cid}&lesson=${lid}`, { headers: key ? { Authorization: 'Bearer ' + key } : {} }); if (!r.ok) throw 0; const j = await r.json();
+      if (offHas(cid, lid)) caches.open(OFFC).then(ca => ca.put(offKey(cid, lid), new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
+      return Object.assign({}, l, j); }
+    catch (e) { const s2 = await offLesson(cid, lid); return Object.assign({}, l, s2 || { text: navigator.onLine === false
+      ? 'You are offline, and this lesson is not saved on this phone yet. When you are back online, open the course and tap "Download for offline" to keep it with you.'
+      : 'This lesson could not load just now. Please check your connection and try again.' }); }
+  }
+  const textOnly = b => !b.video && !(b.audio || []).length && !(b.blocks || []).some(x => ['video', 'mp4', 'hls', 'embed', 'audio', 'quiz'].includes(x.t));   // nothing to watch, play or answer
+  function setDone(c, lid, on) {
+    const p = prog(), L = allLessons(c); p[c.id] = p[c.id] || {}; const was = p[c.id][lid]; p[c.id][lid] = on; store.set('app-progress', JSON.stringify(p));
+    if (on && !was) { logLesson(c.id, lid); track('progress', { course: c.id, lesson: lid, done: L.filter(x => (prog()[c.id] || {})[x.id]).length, total: L.length }, c); if (pct(c) === 100 && L.length > 1) { toast('Sādhu! You have completed the whole course.'); setTimeout(() => certificate(c), 600); } else toast('Sādhu! Lesson complete.'); }
+  }
   async function openLesson(cid, lid) {
     show('courses', 'lesson'); const my = ++VSEQ;
     const c = await findCourse(cid); if (my !== VSEQ || !c) return;
     const L = allLessons(c), i = L.findIndex(l => l.id === lid), l = L[i]; if (!l) return openCourse(cid);
     const own = owns(c), key = keyFor(c);
     if (!own && !l.free) { if (c.kind === 'class') { toast('This class opens once it is yours.'); return openCourse(cid); } await openCourse(cid); return unlockSheet(c, 'This lesson is part of the full course'); }
-    let body = l;
-    if (fromServer(c, l)) {        // paid lessons, classes and imported courses come from the server (the paid ones only with a valid unlock key), or from this phone when saved for offline
-      const saved = navigator.onLine === false && offHas(cid, lid) ? await offLesson(cid, lid) : null;
-      if (saved) body = Object.assign({}, l, saved);
-      else try { const r = await fetch(`/api/lesson?course=${cid}&lesson=${lid}`, { headers: key ? { Authorization: 'Bearer ' + key } : {} }); if (!r.ok) throw 0; const j = await r.json(); body = Object.assign({}, l, j);
-        if (offHas(cid, lid)) caches.open(OFFC).then(ca => ca.put(offKey(cid, lid), new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {}); }
-      catch (e) { const s2 = await offLesson(cid, lid); body = Object.assign({}, l, s2 || { text: navigator.onLine === false
-        ? 'You are offline, and this lesson is not saved on this phone yet. When you are back online, open the course and tap "Download for offline" to keep it with you.'
-        : 'This lesson could not load just now. Please check your connection and try again.' }); }
-    }
+    let body = await lessonBody(c, l); if (my !== VSEQ) return;
     const offline = navigator.onLine === false, needNet = `<p class="small card" style="text-align:center">This video needs an internet connection. The talks and readings saved on this phone play offline.</p>`;
     store.set('app-lastlesson', JSON.stringify({ course: cid, lesson: lid, title: l.title, courseTitle: c.title }));
     const el = $('v-courses'), done = (prog()[cid] || {})[lid];
@@ -723,6 +835,7 @@
       img: b => `<img class="limg" src="${esc(b.src)}" alt="${esc(b.alt || '')}">`,
       file: b => `<p><a class="chip" style="display:inline-block;padding:10px 18px" href="${esc(b.src)}" target="_blank" rel="noopener">Download ${esc(b.label || 'file')}</a></p>`,
       link: b => `<p><a class="chip" style="display:inline-block;padding:10px 18px" href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.text || 'Open')}</a></p>`, quiz };
+    const only = textOnly(body), read = body.read && body.read.src ? body.read : null;
     if (body.blocks) body = Object.assign({}, body, { video: '', audio: [], text: '', html: body.blocks.map((b, n) => (BLOCK[b.t] || (() => ''))(b, n)).join('') });
     const media = (body.video ? `<iframe class="vid" src="${esc(body.video)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>` : '')
       + (body.audio || []).map(aud).join('') + (body.html || '');
@@ -730,8 +843,8 @@
     const nxt = L[i + 1], nxtOpen = nxt && (own || nxt.free), favId = `lesson:${cid}/${lid}`, refl = jget('app-refl', {})[`${cid}/${lid}`];
     el.innerHTML = (`<div class="pad lv"><button class="back" id="back">← ${esc(c.title)}</button>
       <div class="lpos">${L.length > 1 ? `<span>Lesson ${i + 1} of ${L.length}</span><div class="bar"><i style="width:${Math.round((i + 1) * 100 / L.length)}%"></i></div>` : '<span style="flex:1"></span>'}<button class="fav lfav" id="lfav" aria-pressed="${isFav(favId)}" aria-label="Keep this lesson in favourites">♡</button></div>
-      ${!own && l.free ? midNudge(c, L) : ''}<p class="kind">${esc(l.kind || '')}${l.from ? ' · from ' + esc(l.from) : ''}${l.dur ? ' · ' + esc(l.dur) : ''}</p><h1>${esc(l.title)}</h1>${media}
-      <div style="font-size:18px">${(body.text || '').split(/\n\n+/).map(p => `<p>${p}</p>`).join('')}</div>
+      ${!own && l.free ? midNudge(c, L) : ''}<p class="kind">${esc(l.kind || '')}${l.from ? ' · from ' + esc(l.from) : ''}${l.dur ? ' · ' + esc(l.dur) : ''}</p><h1>${esc(l.title)}</h1>${read ? '<div class="lread"><button class="btn" id="lread">▶ Listen</button><span class="small">While you listen, tap any paragraph to jump there.</span></div>' : ''}${media}
+      <div style="font-size:18px" data-read>${(body.text || '').split(/\n\n+/).map(p => `<p>${p}</p>`).join('')}</div>
       ${l.timer ? `<p><a class="chip" style="display:inline-block;padding:10px 18px" data-go="meditate" data-src="../timer.html?guided=${l.timer}&intro=0">Sit with this meditation in the timer</a></p>` : ''}
       <p style="display:flex;gap:13px;flex-wrap:wrap;margin-top:21px"><button class="btn ${done ? 'ghost' : ''}" id="done">${done ? '✓ Completed' : 'Mark as complete'}</button>
       ${nxt ? `<button class="btn ghost" id="next">${nxtOpen ? 'Next' : '🔒 Next'}: ${esc(nxt.title)}</button>` : ''}</p>
@@ -753,8 +866,7 @@
     el.querySelectorAll('[data-quiz] .qa').forEach(q => q.onclick = () => { const box = q.closest('[data-quiz]'), ok = q.dataset.ok === '1';
       q.classList.add(ok ? 'right' : 'wrong'); const r = box.querySelector('.qr'); r.hidden = false; r.textContent = ok ? 'Yes, that is right.' : 'Not quite. Have another look.'; });
     $('back').onclick = () => openCourse(cid);
-    const complete = on => { const p = prog(); p[cid] = p[cid] || {}; const was = p[cid][lid]; p[cid][lid] = on; store.set('app-progress', JSON.stringify(p));
-      if (on && !was) { logLesson(cid, lid); track('progress', { course: cid, lesson: lid, done: L.filter(x => (prog()[cid] || {})[x.id]).length, total: L.length }, c); if (pct(c) === 100 && L.length > 1) { toast('Sādhu! You have completed the whole course.'); setTimeout(() => certificate(c), 600); } else toast('Sādhu! Lesson complete.'); } };
+    const complete = on => setDone(c, lid, on);
     $('done').onclick = async () => { const was = !!(prog()[cid] || {})[lid]; complete(!was);
       if (was || !nxt || pct(c) === 100) return openLesson(cid, lid);             // unmarked, or the course is finished: stay
       if (nxtOpen) return openLesson(cid, nxt.id);                                 // straight on to the next lesson
@@ -781,7 +893,7 @@
     players.forEach((a, n) => {   // remember where you stopped; speed, skip and a sleep timer for talks; mark complete when the last one ends
       const k = `app-pos-${cid}-${lid}-${a.src.split('/').pop().split('&key=')[0]}`;   // without the unlock key
       a.playbackRate = +store.get('app-speed') || 1;
-      a.addEventListener('play', () => { a.playbackRate = +store.get('app-speed') || 1; players.forEach(o => o !== a && o.pause()); const t = +store.get(k); if (t > 5 && a.currentTime < 1) try { a.currentTime = t; } catch (e) {}
+      a.addEventListener('play', () => { READ.yield(); a.playbackRate = +store.get('app-speed') || 1; players.forEach(o => o !== a && o.pause()); const t = +store.get(k); if (t > 5 && a.currentTime < 1) try { a.currentTime = t; } catch (e) {}
         if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: l.title, artist: 'Dmitry Glazkov · Sadhama', album: c.title, artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] });
           navigator.mediaSession.setActionHandler('seekbackward', () => { a.currentTime = Math.max(0, a.currentTime - 15); }); navigator.mediaSession.setActionHandler('seekforward', () => { a.currentTime += 15; }); } catch (e) {} });
       let t0 = 0; a.addEventListener('timeupdate', () => { if (Date.now() - t0 > 4000) { t0 = Date.now(); store.set(k, a.currentTime); } });
@@ -800,6 +912,7 @@
           if (m) toast(m < 0 ? 'Will stop at the end of this talk' : `Will fade out in ${m} minutes`); } };
     });
     el.scrollTop = 0;
+    READ.attach(el, { c, l, read, only, btn: $('lread'), upNext }, players);
   }
   // videos moved from Gurucan as HLS streams: Safari plays them natively, other browsers through hls.js (loaded only when needed)
   let hlsLib = null;
