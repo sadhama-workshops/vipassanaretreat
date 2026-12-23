@@ -8,7 +8,7 @@ export async function onRequestGet(ctx) {
 async function unlock({ request, env }) {
   const q = new URL(request.url).searchParams;
   if (!env.ACCESS_SECRET) return json({ error: 'not configured' }, 503);
-  let course, email;
+  let course, email, pick;
   if (q.get('session_id')) {
     if (!env.STRIPE_SECRET_KEY) return json({ error: 'not configured' }, 503);
     const s = await stripe(env, `checkout/sessions/${encodeURIComponent(q.get('session_id'))}`).catch(() => null);
@@ -40,9 +40,12 @@ async function unlock({ request, env }) {
       }
       return json({ course, gift: true, link, to, name: m.gift_name || '', sent });
     }
+    // our gift with a course (not with a single class or the pass): one £10 yoga class to choose, see /api/gift-class
+    const bought = (await getCourses(env))[course];
+    if (bought && !bought.kind && bought.amount && !(await env.COURSE_CONTENT?.get(`gift-class/${s.id}`).catch(() => null))) pick = await sign(env, { kind: 'pick', s: s.id, c: course, e: email });
   } else {
     const k = await verify(env, q.get('key')); if (!k || k.kind !== 'link') return json({ error: 'invalid link' }, 403);
     course = k.c; email = k.e;
   }
-  return json({ course, token: await sign(env, { kind: 'access', c: course, e: email, t: Date.now() }) });
+  return json({ course, pick, token: await sign(env, { kind: 'access', c: course, e: email, t: Date.now() }) });
 }

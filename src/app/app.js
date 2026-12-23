@@ -193,7 +193,7 @@
       <p class="small" style="margin:8px 0 0">${n ? `${n} day${n === 1 ? '' : 's'} of practice this week.` : 'Your week of practice will light up here.'} A rhythm, not a streak: a missed day never takes anything away.</p>`;
   }
   const OTHER = [
-    { t: 'What is your dosha?', s: 'A two-minute quiz to find your Ayurvedic nature', u: 'https://sadhama.com/online-programmes-2/' },
+    { t: 'What is your dosha?', s: 'A free check-in: 15 questions, about 3 minutes', u: '../dosha.html' },
     { t: 'Retreats at Hardwick', s: 'Vipassana, yoga and Ayurveda by the Thames', u: '../retreats.html' }];
   const MERCH = [['merch-tiger-tee', 'Shoulder Tiger tee'], ['merch-guardians-hoodie', 'Sauna Guardians hoodie'], ['merch-twin-longsleeve', 'Twin Guardians long sleeve'], ['merch-wheel-hoodie', 'Unity Wheel hoodie']];
   let cq = '', cf = 'all', kf = { dur: 'any', level: 'any' };
@@ -301,10 +301,11 @@
       <p class="eyebrow">${{ meditation: 'Meditation', yoga: 'Yoga', ayurveda: 'Ayurveda' }[TOPIC(c)]} course${c.draft ? ' · draft' : ''}</p><h1 class="sec-t">${esc(c.title)}</h1>
       <p class="facts">${L.length} lessons${total ? ' · ' + fmtMins(total) : ''} · ${c.stages.length} part${c.stages.length === 1 ? '' : 's'}${c.price ? (own ? ' · yours for life' : ' · ' + esc(c.price)) : ' · free'}</p>
       ${c.price && !own && !c.draft ? `<section class="card pitch"><p style="margin:0 0 13px;font:500 21px/1.4 var(--serif)">${esc(c.pitch || c.sub || '')}</p>${kindCount(c).length ? `<p class="small" style="margin:0 0 13px">Inside: ${kindCount(c).join(' · ')}.</p>` : ''}
-        <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0">${L.some(l => l.free) ? `<button class="btn" id="try">Try ${L.filter(l => l.free).length} lessons free</button>` : ''}<button class="btn ${L.some(l => l.free) ? 'ghost' : ''}" id="buy2">Unlock for ${esc(c.price)}</button></p><p class="pline" style="margin:13px 0 0">${PROOF.line}</p></section>` : ''}
+        <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0">${L.some(l => l.free) ? `<button class="btn" id="try">Try ${L.filter(l => l.free).length} lessons free</button>` : ''}<button class="btn ${L.some(l => l.free) ? 'ghost' : ''}" id="buy2">Unlock for ${esc(c.price)}</button></p>${giftLine(c)}<p class="pline" style="margin:13px 0 0">${PROOF.line}</p></section>` : ''}
       <section class="card cprog">${mala(c)}<p class="small" style="margin:8px 0 13px">${nDone(c)} of ${L.length} lessons complete${done ? '. Sādhu!' : ''}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">${nx ? `<button class="btn" id="go-next">${nDone(c) ? 'Continue: ' : 'Start: '}${esc(nx.title.length > 34 ? nx.title.slice(0, 33) + '…' : nx.title)}</button>` : done ? '<button class="btn" id="cert">Your certificate</button>' : ''}
         <button class="chip" id="plan">Plan my practice</button><button class="chip" id="invite">Practise with a friend</button>${c.price ? '<button class="chip" id="gift">Give as a gift</button>' : ''}<button class="chip" id="share">Share</button><button class="chip" id="help">Help</button></div></section>
+      ${own && giftWaiting(id) ? '<section class="card gwait"><h2>Your gift is waiting</h2><p>One yoga class of your choice, from us, with this course.</p><button class="btn" id="gpick">Choose my class</button></section>' : ''}
       ${own || c.draft ? offCard(c) : ''}
       ${done && !jget('app-asked', {})['end:' + id] ? `<section class="card"><h2>How was it?</h2><p class="small" style="margin:0 0 13px">Tell us whether the course gave you what you hoped for, and what we could do better.</p><button class="btn" id="endq">Two-minute feedback</button></section>` : ''}
       ${nDone(c) >= Math.min(3, L.length) && !jget('app-asked', {})['review:' + id] ? `<section class="card"><h2>Share your experience</h2><p class="small" style="margin:0 0 13px">A few words, or a short video, help others find the practice.<span id="bonusline"></span></p><button class="chip main" id="rev" style="padding:8px 16px">Write a review</button></section>` : ''}
@@ -314,11 +315,11 @@
         const locked = !own && !l.free, fav = isFav(`lesson:${id}/${l.id}`); return `<button class="lesson ${p[l.id] ? 'done' : ''} ${locked ? 'locked' : ''} ${nx === l ? 'nextl' : ''}" data-l="${l.id}"><span class="n">${p[l.id] ? '✓' : locked ? '🔒' : (l.n || i + 1)}</span><span><b>${esc(l.title)}${fav ? ' <em class="hf">♥</em>' : ''}</b><span>${nx === l ? 'Up next · ' : ''}${esc(l.kind || '')}${l.dur ? ' · ' + l.dur : ''}${l.free && !own ? ' · free preview' : ''}${offHas(id, l.id) ? ' · <em class="offm">saved</em>' : ''}</span></span></button>`; }).join('')}</details>`; }).join('')}
       ${!own && !c.draft ? offCard(c) : ''}
       ${TOPIC(c) === 'ayurveda' ? menusCard(c) : ''}
-      ${!c.price ? (done ? danaEnd(c, dstory) : danaCard()) : ''}
+      ${!c.price ? (done ? danaEnd(c, dstory) + nextStep(c) : danaCard()) : ''}
       ${TEACHER}${TOPIC(c) === 'ayurveda' ? KAREN : ''}
       ${c.price && !own && !c.draft ? `${proofCard()}<section class="card faq"><h2>Questions</h2>${FAQ(c).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
         <div class="buybar"><span><b>${esc(c.price)}</b><span>Lifetime access · works offline · 14-day refund if under ¼ watched</span></span><button class="btn" id="buy3">Unlock</button></div>` : ''}</div>`;
-    $('back').onclick = renderCourses;
+    $('back').onclick = renderCourses; bindNext(c); if ($('gpick')) $('gpick').onclick = () => giftClassSheet(id);
     el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => openLesson(id, b.dataset.l));
     bindMenus(); if (TOPIC(c) === 'ayurveda') loadMenus(c); bindOff(c);
     ['buy2', 'buy3'].forEach(k => { if ($(k)) $(k).onclick = () => buy(c); });
@@ -494,6 +495,44 @@
       <p class="dask">${esc(d.ask)}</p><p>${esc(d.bridge)}</p>
       <blockquote>${esc(d.sutta)}<cite>${esc(d.ref)}. <a href="#" data-go="library" data-src="../${esc(d.link)}">Read it in the library</a></cite></blockquote>
       <p>${esc(D.invite)}</p><p class="dgive"><a class="btn" href="${DANA_URL}" target="_blank" rel="noopener">Give dāna</a><span class="small">Any amount, securely through PayPal</span></p><p class="small">${esc(D.either)}</p></section>`; };
+  // the one next step after Salute the Day: the free check-in, then a week of practice by email (kept apart from the dāna story above it)
+  const DOSHAS = [['primal-vitality-vata', 'Vata'], ['vital-radiance-pitta', 'Pitta'], ['vital-endurance-kapha', 'Kapha']];
+  const nextStep = c => c.id !== 'salute-the-day' ? '' : `<section class="card robe nstep"><img class="tiger" src="tiger.webp" alt="" aria-hidden="true"><h2>What does your body need now?</h2>
+      <p>One morning the mind is racing. Another, you wake up hot and impatient. Another, you can hardly leave the bed. Would you give all three the same practice?</p>
+      <p><a class="btn" href="../dosha.html?from=salute" id="ns-go">Take the free check-in</a></p><p class="small">15 questions, about 3 minutes. Your result comes straight away, with five things to do this week and the course that fits.</p></section>
+    <section class="card ntaste" id="ntaste" hidden></section>
+    <section class="card nplan"><h2>Seven mornings, by email</h2><p>Shall we send you a short plan to make this a habit? One small step each morning, for a week.</p>
+      <form id="ns-f" novalidate><label class="sr" for="ns-e">Your email</label><input id="ns-e" type="email" autocomplete="email" placeholder="Your email" required><button class="btn">Send me the plan</button></form>
+      <p class="small" id="ns-m" role="status">Five letters over nine days: the plan, a tip, a story, students' words, and the last one about our courses. Stop them with one tap.</p></section>`;
+  async function bindNext(c) {
+    if (c.id !== 'salute-the-day' || !$('ns-f')) return;
+    $('ns-go').addEventListener('click', () => track('next', { course: c.id, step: 'check-in' }));
+    $('ns-f').onsubmit = async e => { e.preventDefault(); const em = $('ns-e').value.trim(), m = $('ns-m'), b = $('ns-f').querySelector('button');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { m.textContent = 'Please check the email address.'; return; }
+      b.disabled = true; m.textContent = 'Sending…';
+      const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, source: 'salute' }) }).catch(() => null), j = r && r.ok ? await r.json().catch(() => null) : null;
+      if (!j) { b.disabled = false; m.textContent = 'Sorry, that did not go through. Please try again in a little while.'; return; }
+      $('ns-f').hidden = true; m.textContent = j.already ? 'Your letters are already on their way.' : j.sent ? 'Thank you. The plan is on its way to your inbox.' : 'Thank you. The plan will reach you by email soon.'; };
+    const T = (await Promise.all(DOSHAS.map(async ([id, n]) => { const k = await findCourse(id), f = k && !k.draft && k.price ? allLessons(k).filter(l => l.free) : []; return f.length ? { k, n, f } : null; }))).filter(Boolean), box = $('ntaste');
+    if (!box || !T.length) return;
+    box.innerHTML = `<h2>Know your dosha already?</h2><p class="small">Begin with the free lessons of its course.</p><p class="ntr">${T.map((t, i) => `<button class="chip" data-nt="${i}"><b>${t.n}:</b> ${t.f.length} free lessons</button>`).join('')}</p>`; box.hidden = false;
+    box.querySelectorAll('[data-nt]').forEach(b => b.onclick = () => { const t = T[+b.dataset.nt]; track('next', { course: t.k.id, step: 'taste' }); openCourse(t.k.id); });
+  }
+  // our gift with a course: one of the £10 yoga classes, chosen once (functions/api/gift-class.js)
+  const GIFT_AMOUNT = 1000, hasGift = c => !!c.price && c.kind !== 'class' && c.id !== PASS && !c.draft;
+  const giftLine = c => hasGift(c) ? `<p class="gline"><b>Our gift with it:</b> one £${GIFT_AMOUNT / 100} yoga class of your choice.</p>` : '';
+  const giftWaiting = id => (jget('app-gift-pick', {})[id] || '');
+  async function giftClassSheet(cid) {
+    const pick = giftWaiting(cid); if (!pick) return;
+    const K = await classes(), course = await findCourse(cid), d = (/vata|pitta|kapha/i.exec(course ? course.title : '') || [''])[0].toLowerCase(), fit = k => d && new RegExp(d, 'i').test((k.focus || '') + ' ' + k.title) ? 0 : 1;
+    const list = K.classes.filter(k => k.amount === GIFT_AMOUNT && !k.draft && !owns(k)).sort((a, b) => fit(a) - fit(b)); if (!list.length) return toast('The classes could not load just now.');
+    const s = sheet(`<h2>Choose your yoga class</h2><p>A gift from us with ${esc(course ? course.title : 'your course')}. Choose one; it is yours for life.</p><div class="gpick">${list.map((k, i) => `<button class="lesson" data-g="${i}"><span class="n">${fit(k) ? '🧡' : '★'}</span><span><b>${esc(k.title)}</b><span>${k.mins ? k.mins + ' min · ' : ''}${esc(k.focus || '')}${fit(k) ? '' : ' · fits your course'}</span></span></button>`).join('')}</div><p class="small">Not sure yet? Close this and choose later from your course page.</p>`);
+    s.querySelectorAll('[data-g]').forEach(b => b.onclick = async () => { const k = list[+b.dataset.g]; s.querySelectorAll('[data-g]').forEach(x => x.disabled = true);
+      const r = await fetch('/api/gift-class', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pick, class: k.id }) }).catch(() => null), j = r && r.ok ? await r.json().catch(() => null) : null;
+      if (!j || !j.token) { s.querySelectorAll('[data-g]').forEach(x => x.disabled = false); return toast('That did not go through. Please try again.'); }
+      const a = access(); a[j.course] = j.token; store.set('app-access', JSON.stringify(a)); const g = jget('app-gift-pick', {}); delete g[cid]; store.set('app-gift-pick', JSON.stringify(g)); CLASSES = null; s.close();
+      toast(j.already ? `Your gift was already chosen: ${j.title}.` : `${j.title} is yours.`); openCourse(j.course); });
+  }
   async function danaSheet(c) { const s = sheet(danaEnd(c, await danaStories())); s.addEventListener('click', e => { if (e.target.closest('[data-go]')) setTimeout(s.close); }); }
   // the help assistant: matches the question to known fixes, checks this device, and sends the details to us if it is still stuck
   const HELP = [
@@ -591,7 +630,7 @@
       <h2>${esc(note || 'Continue the course')}</h2><p>${esc(c.pitch || c.sub || 'One payment, lifetime access, on every device.')}</p>
       <div class="istats"><span><b>${L.length}</b> lessons</span>${total ? `<span><b>${fmtMins(total)}</b> of teaching</span>` : ''}${nFree ? `<span><b>${nFree}</b> free to try</span>` : ''}<span><b>for life</b> on every device</span><span><b>offline</b> talks and readings</span></div>
       ${kindCount(c).length ? `<p class="small" style="margin:0 0 13px">Inside: ${kindCount(c).join(' · ')}.</p>` : ''}
-      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="u-buy">Unlock the whole course · ${esc(c.price)}</button><button class="chip" id="u-gift">Give as a gift</button></p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="u-buy">Unlock the whole course · ${esc(c.price)}</button><button class="chip" id="u-gift">Give as a gift</button></p>${giftLine(c)}
       <div class="ipics">${pics.map(x => `<img src="../img/${x}-sm.jpg" alt="" loading="lazy">`).join('')}</div><p class="small" style="margin:5px 0 21px">Recorded with our retreat guests at Hardwick.</p>
       <h3 class="ih">What's inside</h3>${c.stages.map(stage).join('')}
       <div class="iteach"><img src="../img/${TOPIC(c) === 'ayurveda' ? 'karen-chef' : 'dmitry-portrait'}-sm.jpg" alt="" loading="lazy"><p><b>${TOPIC(c) === 'ayurveda' ? 'Karen and Dmitry' : 'Dmitry Glazkov'}</b>${TOPIC(c) === 'ayurveda' ? 'Karen cooks the plant-based Ayurvedic food at our retreats; Dmitry teaches yoga, Ayurveda and Insight Vipassana.' : 'teaches Insight Vipassana in the tradition of the monasteries of Burma and Thailand, with Karen, at Hardwick and abroad.'}</p></div>
@@ -870,7 +909,7 @@
       ${nxt ? `<button class="btn ghost" id="next">${nxtOpen ? 'Next' : '🔒 Next'}: ${esc(nxt.title)}</button>` : ''}</p>
       <div class="card upnext" id="upnext" hidden></div>
       ${!own && l.free && !L.slice(i + 1).some(x => x.free) ? `<section class="card unlock"><h2>You've reached the end of the free lessons</h2><p style="margin:0 0 13px">${esc(c.pitch || 'One payment, lifetime access, on every device.')}</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button class="btn" id="l-buy">Continue the course · ${esc(c.price)}</button><button class="chip" id="l-gift">Give as a gift</button></p><p class="small" style="margin:13px 0 0">${esc(c.guarantee || '')}</p></section>` : ''}
-      ${!c.price && !nxt ? danaEnd(c, dstory) : !c.price && done && i % 3 === 2 ? danaCard() : ''}
+      ${!c.price && !nxt ? danaEnd(c, dstory) + nextStep(c) : !c.price && done && i % 3 === 2 ? danaCard() : ''}
       ${nDone(c) >= 4 && L.length > 5 && !jget('app-asked', {})['invite:' + cid] ? `<section class="card"><button class="sx" id="inv-x" aria-label="Not now">×</button><h2>Practise together</h2><p class="small" style="margin:0 0 13px">You're ${nDone(c)} lessons in. A friend on the same path makes it easier to keep going: invite someone to take the course alongside you.</p><button class="chip main" id="inv" style="padding:8px 16px">Invite a friend</button></section>` : ''}
       <section class="card refl"><h2>Your reflection</h2><p class="small" style="margin:0 0 8px">${esc(REFLECT(l))}</p>
         <textarea id="refl" rows="3" placeholder="A few words, just for you">${esc(refl ? refl.text : '')}</textarea>
@@ -881,6 +920,7 @@
     if (i === 0 || !jget('app-asked', {})['join:' + cid]) { if (!jget('app-asked', {})['join:' + cid] && L.length > 1) { el.querySelector('.lpos').insertAdjacentHTML('afterend', joinCard(c)); bindJoin(c); } }
     if ($('l-buy')) $('l-buy').onclick = () => buy(c); if ($('l-gift')) $('l-gift').onclick = () => giftSheet(c);
     if ($('inv')) { $('inv').onclick = () => inviteSheet(c); $('inv-x').onclick = () => { const a = jget('app-asked', {}); a['invite:' + cid] = 1; store.set('app-asked', JSON.stringify(a)); $('inv').closest('.card').remove(); }; }
+    bindNext(c);
     $('askl').onsubmit = e => { e.preventDefault(); const q = $('askl-q').value.trim(); if (q) show('ask', `../ask-ananda.html?q=${encodeURIComponent(q)}`); };
     $('l-help').onclick = e => { e.preventDefault(); helpSheet(c); };
     el.querySelectorAll('[data-quiz] .qa').forEach(q => q.onclick = () => { const box = q.closest('[data-quiz]'), ok = q.dataset.ok === '1';
@@ -986,11 +1026,13 @@
           <p class="small" style="word-break:break-all;background:var(--bg);padding:8px 13px;border-radius:8px">${esc(j.link)}</p><button class="btn" id="gs">${j.sent ? 'Share the link too' : 'Send the link'}</button>`);
         s.querySelector('#gs').onclick = () => shareLink(`A gift for you: ${t}`, j.link, `I've given you "${t}" in the Sadhama app.`); return; }
       const a = access(); a[j.course] = j.token; store.set('app-access', JSON.stringify(a));
+      if (j.pick) { const g = jget('app-gift-pick', {}); g[j.course] = j.pick; store.set('app-gift-pick', JSON.stringify(g)); }
       history.replaceState(null, '', location.pathname + '#courses'); CLASSES = null;
       if (j.course === PASS) { toast('Thank you! Every yoga class is yours.'); show('courses'); setTimeout(() => { const k = $('classes'); if (k) k.scrollIntoView(); }, 600); }
       else { const c = await findCourse(j.course); toast(c && c.kind === 'class' ? 'Thank you! The class is yours.' : 'Thank you! The course is yours.'); await openCourse(j.course);
-        if (c && c.kind !== 'class') { const n = nextUp(c); const s = sheet(`<h2>Welcome to ${esc(c.title)}</h2><p>It's yours for life, on every device. A few minutes a day carries you further than a long session once a week.</p>
+        if (c && c.kind !== 'class') { const n = nextUp(c); const s = sheet(`<h2>Welcome to ${esc(c.title)}</h2><p>It's yours for life, on every device. A few minutes a day carries you further than a long session once a week.</p>${j.pick ? '<div class="gwait"><p><b>Our gift to you:</b> one yoga class of your choice.</p><button class="chip main" id="w-gift" style="padding:8px 16px">Choose my class</button></div>' : ''}
           <p style="display:flex;gap:8px;flex-wrap:wrap">${n ? '<button class="btn" id="w-go">Begin</button>' : ''}<button class="chip" id="w-plan">Plan my practice</button></p><p class="small">Purchases are kept on this device. On another phone, tap "Already bought it?" and we'll email you a link.</p>`);
+          if (j.pick) s.querySelector('#w-gift').onclick = () => { s.close(); giftClassSheet(c.id); };
           if (n) s.querySelector('#w-go').onclick = () => { s.close(); openLesson(c.id, n.id); }; s.querySelector('#w-plan').onclick = () => { s.close(); planPractice(c); }; } }
     } catch (e) {
       if (!q.get('session_id') && !key) return;   // a quiet retry of an earlier payment: try again next time

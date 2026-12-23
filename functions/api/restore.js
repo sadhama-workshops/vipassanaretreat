@@ -6,7 +6,9 @@ export async function onRequestPost({ request, env }) {
   if (!env.STRIPE_SECRET_KEY || !env.ACCESS_SECRET || !env.BREVO_API_KEY) return json({ error: 'not configured' }, 503);
   const list = await stripe(env, 'checkout/sessions', { 'customer_details[email]': email, limit: '50', status: 'complete' }, 'GET').catch(() => ({ data: [] }));
   const paid = list.data.some(s => s.payment_status === 'paid' && s.metadata?.course === course);
-  if (paid) {
+  // a class we gave with a course is not a Stripe payment of its own: the student's record knows it
+  const given = !paid && COURSES[course].kind === 'class' && env.COURSE_CONTENT ? (((await env.COURSE_CONTENT.get('crm/e:' + email.trim().toLowerCase(), 'json').catch(() => null)) || {}).courses || {})[course]?.via === 'gift-class' : false;
+  if (paid || given) {
     const key = await sign(env, { kind: 'link', c: course, e: email, exp: Date.now() + 3 * 864e5 });
     const link = `${new URL(request.url).origin}/app/?key=${encodeURIComponent(key)}#courses`;
     await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json' },

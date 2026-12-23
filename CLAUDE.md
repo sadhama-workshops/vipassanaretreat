@@ -21,6 +21,7 @@ The same map is kept in Claude's shared account memory as `/areas/sadhama-assets
 | **sadhama.com** | WordPress.com (classic theme Balasana); use the WordPress connector. Plugins include Redirection. Shared brand CSS imported from vipassanaretreat.com/brand/sadhama.css (`src/brand/`) | Edits through the WordPress connector; show Dmitry before publishing |
 | Online courses | Our own shop: the Sadhama app with Stripe (`functions/api/catalog.js`, `checkout.js`); shop on sadhama.com/online-courses. Gurucan is no longer used: link to `https://vipassanaretreat.com/app/?c=<course-id>#courses` | |
 | Bookings | WeTravel (embed uid 202227; trip uuids in `tools/build_site.py` WT) | |
+| Free course to paid course | Last page of Salute the Day (`nextStep` in `src/app/app.js`) → dosha check-in, free lessons, five letters (`functions/_lib/follow.js`, sent by `bells.yml` through `/api/follow`); one £10 class as a gift with a course (`functions/api/gift-class.js`); tests `node tools/tests/follow.test.mjs` | Same push |
 | Newsletter | Brevo (connector) | |
 
 ## Working from any chat
