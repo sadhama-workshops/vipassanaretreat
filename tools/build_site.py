@@ -1053,6 +1053,21 @@ f'<div class="mt-row"><span class="mt-lbl">Settle in first</span><div class="mt-
          body, 'timer.html', 'fb-golden-sunrise', ld, scripts=f'<script>window.MT_GUIDED={json.dumps(GUIDED)};</script><script src="assets/timer.js?v=2"></script>', extra_head=TIMER_HEAD)
 
 # ---------- loving-kindness course ----------
+# The Benefits of Love (Iti 22), Bhikkhu Sujato's translation, with "monks" for "mendicants" as everywhere on our sites
+SUTTA_LOVE = (
+    '<h3>The Buddha\'s recipe for happiness</h3>'
+    '<p>Doing good can look like a duty, or like something we give up for others. Does it feel that way when you do it? Look at your own mind on an evening when you have wished everybody well. In this short sutta, The Benefits of Love, the Buddha says that "good deeds" is simply another name for happiness, and he looks back over a very long time to show what grew from his own loving-kindness.</p>'
+    '<div class="sutta">'
+    '<p>This was said by the Buddha, the Perfected One: that is what I heard.</p>'
+    '<p>“Monks, don’t fear good deeds. For ‘good deeds’ is a term for happiness, for what is likable, desirable, and agreeable. I recall undergoing for a long time the likable, desirable, and agreeable results of good deeds performed over a long time. Having developed a mind of love for seven years, for seven eons of the cosmos contracting and expanding I didn’t return to this world again. As the eon contracted I went to the realm of sublime luminosity. As it expanded I was reborn in an empty mansion of divinity.</p>'
+    '<p>There I was the Divinity, the Great Divinity, the vanquisher, the unvanquished, the universal seer, the wielder of power. I was Sakka, lord of gods, thirty-six times. Many hundreds of times I was a king, a wheel-turning monarch, a just and principled king. My dominion extended to all four sides, I achieved stability in the country, and I possessed the seven treasures. Not to mention regional kingship!</p>'
+    '<p>Then I thought, ‘Of what deed of mine is this the fruit and result, that I am now so mighty and powerful?’ Then I thought, ‘It is the fruit and result of three kinds of deeds: giving, self-control, and restraint.’”</p>'
+    '<p>The Buddha spoke this matter. On this it is said:</p>'
+    '<p class="v">“One should practice only good deeds,<br>whose happy outcome stretches ahead.<br>Giving and moral conduct,<br>developing a mind of love:</p>'
+    '<p class="v">having developed these<br>three things yielding happiness,<br>that astute one is reborn<br>in a happy, pleasing world.”</p>'
+    '<p>This too is a matter that was spoken by the Blessed One: that is what I heard.</p>'
+    '<p class="c">So It Was Said 22, translated by Bhikkhu Sujato. <a href="read.html#itivuttaka-vagga3~iti22">Read or listen to it in our library</a></p></div>'
+    '<p>So here is the recipe, and it has only three ingredients: give something, do no harm, and develop a mind of love. You can start all three today.</p>')
 COURSE = [
     {"n": 1, "title": "Healing ill will with its opposite", "kind": "Short teaching", "from": "a morning talk on the hindrances, day 2",
      "text": "Anger is fire: it flares up fast, and it burns the one who holds it. Ayurveda heals with opposites, and so does the Buddha. The medicine for ill will is loving-kindness. Dmitry shares how, on one retreat, he couldn't let go of something unjust, and what finally helped.",
@@ -1062,7 +1077,8 @@ COURSE = [
      "audio": [("metta-1-talk", "The talk", 534.648), ("metta-1-guided", "The guided meditation", 1829.568)], "timer": "metta-1"},
     {"n": 3, "title": "Evening two: better than a hundred pots of food", "kind": "Talk and guided meditation", "from": "the evening session, day 4",
      "text": "Every action begins with an intention, so half an hour of sincerely wishing others well is a strong brew of good karma. The Buddha says that loving-kindness developed even for the time it takes to pull a cow's udder is more fruitful than giving away three hundred pots of food (<a href=\"read.html#samyutta-nikaya-sn20\">SN 20.4</a>). And yet we don't do it to gain anything. We do it to make the mind beautiful. In the meditation you soften the body and forgive yourself. In one of the rounds you may also include the troublesome one, if and when you feel ready, when it is not too sore.",
-     "audio": [("metta-2-talk", "The talk", 537.048), ("metta-2-guided", "The guided meditation", 1907.568)], "timer": "metta-2"},
+     "audio": [("metta-2-talk", "The talk", 537.048), ("metta-2-guided", "The guided meditation", 1907.568)], "timer": "metta-2",
+     "after": SUTTA_LOVE},
     {"n": 4, "title": "Don't hold the hot ember", "kind": "Short teaching", "from": "a morning talk, day 4",
      "text": "Why bring the troublesome person to mind at all? You don't need to go into the story. Just forgive, let go and move on: you are bigger than that. Holding the ember only burns your own hand. And try it next time someone cuts you up in traffic.",
      "audio": [("metta-extra-forgiveness", "Listen", 155.568)]},
@@ -1076,7 +1092,8 @@ COURSE = [
 COURSE_HEAD = '''<style>.lk{max-width:820px;margin:0 auto}.lk-l{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);margin:0 0 18px}
 .lk-l h2{margin:.1em 0 .2em;font-size:clamp(22px,3vw,28px)}.lk-meta{font:13px var(--sans);color:var(--soft);letter-spacing:.02em}.lk-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mist);font:600 14px var(--sans);margin-right:8px}
 .lk-a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 0;font:14px var(--sans)}.lk-a span{min-width:170px}.lk-a audio{flex:1;min-width:240px;height:40px}
-.lk-done .lk-n{background:var(--sun);color:#fff}.lk-tools{margin:14px 0 0;font:14px var(--sans)}</style>'''
+.lk-done .lk-n{background:var(--sun);color:#fff}.lk-tools{margin:14px 0 0;font:14px var(--sans)}
+.lk-l h3{margin:34px 0 8px}.sutta{margin:21px 0;padding:13px 21px;border-left:3px solid var(--sun);background:var(--mist);border-radius:0 13px 13px 0}.sutta .v{font-style:italic;padding-left:21px}.sutta .c{font:14px/1.5 var(--sans);color:var(--soft)}</style>'''
 
 def build_course():
     fm = lambda d: f"{round(d / 60)} min" if d >= 90 else f"{round(d)} sec"
@@ -1085,7 +1102,7 @@ def build_course():
         aud = ''.join(f'<div class="lk-a"><span><b>{lbl}</b> · {fm(d)}</span><audio controls preload="none" src="assets/guided/{f}.mp3" data-track="{f}" data-title="{html.escape(L["title"])}"></audio></div>' for f, lbl, d in L['audio'])
         tool = f'<p class="lk-tools"><a href="timer.html?guided={L["timer"]}&amp;intro=0">Sit with this meditation in the timer →</a></p>' if L.get('timer') else ''
         lessons += (f'<article class="lk-l" id="s{L["n"]}" data-lesson="{L["n"]}"><p class="lk-meta"><span class="lk-n">{L["n"]}</span>{L["kind"]} · from {L["from"]}</p>'
-                    f'<h2>{L["title"]}</h2><p>{L["text"]}</p>{aud}{tool}</article>')
+                    f'<h2>{L["title"]}</h2><p>{L["text"]}</p>{aud}{tool}{L.get("after", "")}</article>')
     body = (f'<section class="page-hero">{img("fb-marquee-sunset", ALT["fb-marquee-sunset"], eager=True)}<div class="wrap"><h1>A short course in loving-kindness</h1><p>Six sessions with Dmitry, recorded live on retreat at Hardwick.</p></div></section>'
             '<section class="band"><div class="wrap lk">'
             '<p class="lede">Every evening on retreat, as the sun goes down over the meadow, we put the noting aside for half an hour and practise mettā, loving-kindness. These are the real recordings from our May 2026 retreat: three evening talks, three guided meditations, and three short teachings from the day talks.</p>'
