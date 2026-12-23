@@ -1,0 +1,45 @@
+{
+ "_about": "The closing page of every free course: a story from Dmitry's own talks (his words, lightly tidied; never invent one), a few words from the suttas (Sujato), and an invitation to give dāna. Shown by src/app/app.js (danaEnd) and on loving-kindness.html (tools/build_site.py). A free course not named here gets 'default'.",
+ "default": "retreat-which-brings-relief",
+ "loving-kindness": {
+  "title": "The monk who doesn't use money",
+  "story": [
+   "“I remember an 80-year-old monk in Thailand. He's a proper monk. He doesn't take money. I wanted to give him something when I was leaving, but he's not interested. He's like, ‘I don't use money.’",
+   "So I left some dried fruit with the nun, who sometimes cooks porridge for him. I said, ‘I've got this bag of dried fruit. Can you put some in, whenever you cook for him? This makes me happy.’ She said, ‘Okay, I'll do it.’ So it makes me happy. He will enjoy.”"
+  ],
+  "from": "Dmitry, from an evening talk on loving-kindness",
+  "ask": "Who received more there: the monk with his porridge, or the one who left the bag?",
+  "bridge": "All through this course you have been giving: a friendly wish to yourself, to the people you love, and perhaps to someone you find difficult. Dāna, generosity, is the same wish made with the hands.",
+  "sutta": "“If sentient beings only knew, as I do, the fruit of giving and sharing, they would not eat without first giving, and the stain of stinginess would not occupy their minds. They would not eat without sharing even their last mouthful, their last morsel, so long as there was someone to receive it.”",
+  "ref": "The Buddha, So It Was Said 26 (Giving)",
+  "link": "read.html#itivuttaka-vagga3~iti26"
+ },
+ "retreat-which-brings-relief": {
+  "title": "A stranger with a wish to build",
+  "story": [
+   "“When Anthony Markwell was building his retreat centre in Thailand, he was asking for help. I didn't know that guy. I just saw his very honest and sincere wish to build something for people. And I thought, wow, that's great. I want that as well, but let me support someone who's got enough courage to be already doing it.",
+   "And I didn't know how much benefit I would get out of it. What I received is 1,000 times more. After many years, once it's all built, I'm going through the vipassana insights there. Now I'm teaching there. The universe doesn't know the ratio.”"
+  ],
+  "from": "Dmitry, from his retreat talks",
+  "ask": "Think of something that once helped you on your way. Who gave, before you ever arrived, so that it could be there?",
+  "bridge": "Every retreat, and every free course like this one, stands on somebody's earlier kindness. Dāna, generosity, is how it reaches the next person.",
+  "sutta": "“Some who have little are happy to provide, while some who have much don’t wish to give. An offering given from little is multiplied a thousand times.”",
+  "ref": "Verses spoken before the Buddha, Linked Discourses 1.32 (Stinginess)",
+  "link": "read.html#samyutta-nikaya-sn1~sn1.32"
+ },
+ "salute-the-day": {
+  "title": "Who wants to invest in one brick?",
+  "story": [
+   "“We got some land in Thailand, where we are developing a small community. And I thought, maybe we need to put a stupa there on top, before I build anything for myself. Then you think, okay, how do I do this?",
+   "And then I see my friend and teacher in Russia already building one, asking, ‘Hey, who wants to invest in one brick?’ Oh, that's wonderful. Someone is already doing it. You help someone who is already doing what you want to do.”"
+  ],
+  "from": "Dmitry, from the closing talk of a retreat",
+  "ask": "What would you love to see more of in the world? And who is already building it, one brick at a time?",
+  "bridge": "Yoga teaches the body to open. Dāna, generosity, does the same for the heart: you loosen the grip a little, and there is more room to breathe.",
+  "sutta": "“A donor is in a good mood before giving, while giving they feel confident, and after giving they’re uplifted.”",
+  "ref": "The Buddha, Numbered Discourses 6.37 (A Gift With Six Factors)",
+  "link": "read.html#anguttara-nikaya-an6~an6.37"
+ },
+ "invite": "This course is offered freely, so that no one is turned away. If it has helped you, you can help keep it open for whoever comes next. Any amount that is meaningful to you is the right amount. Notice your mind before you give, while you give, and afterwards.",
+ "either": "Nothing to spare just now? Then give someone your time, or a kind word today. That is dāna too. Thank you for practising with us."
+}

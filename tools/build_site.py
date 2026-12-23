@@ -689,6 +689,13 @@ def dana_html(lead='Everything here is free: the meditation timer, the loving-ki
             '<blockquote class="pull"><p>“The highest gift is the Dhamma. Your dāna is for others to also access it, to come and experience what you experienced, and maybe better. You can’t put a price tag on Dhamma, so give what is meaningful to you.”</p><cite>Dmitry, closing talk of the May 2026 retreat</cite></blockquote></div>'
             f'<div class="dana-cta"><a class="btn book" href="{DANA_URL}" target="_blank" rel="noopener">Give dāna</a><span class="small muted">Any amount, securely through PayPal</span></div></div></section>')
 
+def dana_story_html(course):
+    # the closing page of a free course, the same words as in the app (content/dana_stories.json)
+    D = json.loads((ROOT / 'content' / 'dana_stories.json').read_text()); d = D.get(course) or D[D['default']]; e = lambda t: html.escape(t, quote=False)
+    return ('<article class="lk-l lk-dana" id="dana"><p class="lk-meta">Before you go, a story</p>' f'<h2>{e(d["title"])}</h2><blockquote class="pull">' + ''.join(f'<p>{e(p)}</p>' for p in d['story']) + f'<cite>{e(d["from"])}</cite></blockquote>'
+            f'<p><b>{e(d["ask"])}</b></p><p>{e(d["bridge"])}</p><div class="sutta"><p>{e(d["sutta"])}</p><p class="c">{e(d["ref"])}, translated by Bhikkhu Sujato. <a href="{d["link"]}">Read or listen to it in our library</a></p></div>'
+            f'<p>{e(D["invite"])}</p><div class="dana-cta"><a class="btn book" href="{DANA_URL}" target="_blank" rel="noopener">Give dāna</a><span class="small muted">Any amount, securely through PayPal</span></div><p class="small muted">{e(D["either"])}</p></article>')
+
 def feedback_html(topic, questions, heading='How was it for you?'):
     qs = ''.join(f'<label class="fb-q"><span>{html.escape(q)}</span><textarea rows="2" name="q{i}" data-q="{html.escape(q)}"></textarea></label>' for i, q in enumerate(questions))
     return (f'<form class="fb" data-fb="{html.escape(topic)}" novalidate><h2>{heading}</h2><p class="muted">Your feedback helps us shape what we share next. Answer as much or as little as you like.</p>'
@@ -1093,7 +1100,7 @@ COURSE_HEAD = '''<style>.lk{max-width:820px;margin:0 auto}.lk-l{background:var(-
 .lk-l h2{margin:.1em 0 .2em;font-size:clamp(22px,3vw,28px)}.lk-meta{font:13px var(--sans);color:var(--soft);letter-spacing:.02em}.lk-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mist);font:600 14px var(--sans);margin-right:8px}
 .lk-a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 0;font:14px var(--sans)}.lk-a span{min-width:170px}.lk-a audio{flex:1;min-width:240px;height:40px}
 .lk-done .lk-n{background:var(--sun);color:#fff}.lk-tools{margin:14px 0 0;font:14px var(--sans)}
-.lk-l h3{margin:34px 0 8px}.sutta{margin:21px 0;padding:13px 21px;border-left:3px solid var(--sun);background:var(--mist);border-radius:0 13px 13px 0}.sutta .v{font-style:italic;padding-left:21px}.sutta .c{font:14px/1.5 var(--sans);color:var(--soft)}</style>'''
+.lk-l h3{margin:34px 0 8px}.sutta{margin:21px 0;padding:13px 21px;border-left:3px solid var(--sun);background:var(--mist);border-radius:0 13px 13px 0}.sutta .v{font-style:italic;padding-left:21px}.sutta .c{font:14px/1.5 var(--sans);color:var(--soft)}.lk-dana{border-color:var(--sun)}.lk-dana .dana-cta{margin:21px 0}</style>'''
 
 def build_course():
     fm = lambda d: f"{round(d / 60)} min" if d >= 90 else f"{round(d)} sec"
@@ -1108,11 +1115,11 @@ def build_course():
             '<p class="lede">Every evening on retreat, as the sun goes down over the meadow, we put the noting aside for half an hour and practise mettā, loving-kindness. These are the real recordings from our May 2026 retreat: three evening talks, three guided meditations, and three short teachings from the day talks.</p>'
             '<p>Take one session a day, or come back to whichever one you need. Sit comfortably, somewhere you won\'t be disturbed. The recordings were made live in the marquee, so you will hear the birds, the wind and, now and then, a passing shower. Your place in each recording is remembered on this device.</p>'
             f'{lessons}'
-            + guide_offer_html() + feedback_html('Loving-kindness course', ['Which session spoke to you most?', 'What did you find most helpful?', 'Was anything unclear, too long or missing?', 'What would you like us to share next?']) +
+            + dana_story_html('loving-kindness') + guide_offer_html() + feedback_html('Loving-kindness course', ['Which session spoke to you most?', 'What did you find most helpful?', 'Was anything unclear, too long or missing?', 'What would you like us to share next?']) +
             '<div class="lk-l" style="background:var(--mist);border:0"><h2>Carry it with you</h2><p>Loving-kindness grows with use. Try it in the queue, in traffic, with the person who annoys you most. May all beings be happy. May all beings be free.</p>'
             f'<p><a class="btn ghost" href="timer.html">Open the meditation timer</a> {book_btn("Sit with us in 2027")}</p></div>'
             '<p class="small muted">Talks and guided meditations by Dmitry Glazkov, Sadhama, recorded in May 2026. Please listen and share freely; do not re-upload elsewhere. Sutta references: Bhikkhu Sujato\'s translation on SuttaCentral.</p>'
-            '</div></section>' + dana_html())
+            '</div></section>')   # the dāna invitation comes right after the last session (dana_story_html)
     js = '''<script>{const K='lk-pos',get=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}},put=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
 const st=get();document.querySelectorAll('audio[data-track]').forEach(a=>{const id=a.dataset.track,art=a.closest('.lk-l');
 if(st[id]&&st[id].done)art.classList.add('lk-done');

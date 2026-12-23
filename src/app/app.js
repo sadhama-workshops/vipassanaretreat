@@ -293,6 +293,7 @@
     const c = await findCourse(id); if (my !== VSEQ) return; if (!c) return renderCourses();
     if (c.kind === 'class') return openClass(id);
     const p = prog()[id] || {}, own = owns(c), nx = nextUp(c), done = pct(c) === 100, L = allLessons(c);
+    const dstory = !c.price && done ? await danaStories() : null; if (my !== VSEQ) return;
     { const T = jget('app-tracked', {}), day = new Date().toISOString().slice(0, 10); if (T[id] !== day) { T[id] = day; store.set('app-tracked', JSON.stringify(T)); track('open', { course: id, total: L.length }, c); } }
     const total = L.reduce((a, l) => a + minsOf(l), 0), cur = nx ? c.stages.findIndex(s => s.lessons.includes(nx)) : -1;
     const el = $('v-courses');
@@ -313,7 +314,7 @@
         const locked = !own && !l.free, fav = isFav(`lesson:${id}/${l.id}`); return `<button class="lesson ${p[l.id] ? 'done' : ''} ${locked ? 'locked' : ''} ${nx === l ? 'nextl' : ''}" data-l="${l.id}"><span class="n">${p[l.id] ? '✓' : locked ? '🔒' : (l.n || i + 1)}</span><span><b>${esc(l.title)}${fav ? ' <em class="hf">♥</em>' : ''}</b><span>${nx === l ? 'Up next · ' : ''}${esc(l.kind || '')}${l.dur ? ' · ' + l.dur : ''}${l.free && !own ? ' · free preview' : ''}${offHas(id, l.id) ? ' · <em class="offm">saved</em>' : ''}</span></span></button>`; }).join('')}</details>`; }).join('')}
       ${!own && !c.draft ? offCard(c) : ''}
       ${TOPIC(c) === 'ayurveda' ? menusCard(c) : ''}
-      ${!c.price ? danaCard() : ''}
+      ${!c.price ? (done ? danaEnd(c, dstory) : danaCard()) : ''}
       ${TEACHER}${TOPIC(c) === 'ayurveda' ? KAREN : ''}
       ${c.price && !own && !c.draft ? `${proofCard()}<section class="card faq"><h2>Questions</h2>${FAQ(c).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
         <div class="buybar"><span><b>${esc(c.price)}</b><span>Lifetime access · works offline · 14-day refund if under ¼ watched</span></span><button class="btn" id="buy3">Unlock</button></div>` : ''}</div>`;
@@ -401,7 +402,8 @@
       <p class="small" style="margin:0">This is to celebrate that</p><input id="cname" class="cname" placeholder="Your name" value="${esc(store.get('app-name') || '')}" aria-label="Your name">
       <p class="small" style="margin:0">has completed, with patience and effort,</p><h2 class="ctitle">${esc(c.title)}</h2>${band}
       <p class="small" style="margin:0">${allLessons(c).length} lessons · ${when}</p><p class="csign">Dmitry Glazkov<span>Teacher, Sadhama · Hardwick</span></p></div>
-      <p style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:13px"><button class="btn" id="cprint">Save or print</button><button class="chip" id="cshare">Share the joy</button><button class="chip" id="crev">Share your experience</button></p>`);
+      <p style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:13px"><button class="btn" id="cprint">Save or print</button><button class="chip" id="cshare">Share the joy</button><button class="chip" id="crev">Share your experience</button></p>${c.price ? '' : '<p class="cdana"><span>One last thing before you go: a short story about giving.</span><button class="btn ghost" id="cdana">Read the story</button></p>'}`);
+    if (s.querySelector('#cdana')) s.querySelector('#cdana').onclick = () => { s.close(); danaSheet(c); };
     s.querySelector('#crev').onclick = () => { s.close(); jget('app-asked', {})['end:' + c.id] ? reviewSheet(c) : endSheet(c); };
     s.classList.add('certsheet');
     s.querySelector('#cname').oninput = e => store.set('app-name', e.target.value);
@@ -484,6 +486,15 @@
     <p class="dq">“Generosity is giving away a chunk of selfishness. ‘It's mine.’ And then a piece of it, given to the whole. A beautiful state of mind. Dāna is the gateway to prosperity. The universe doesn't know the ratio. You give with a full heart, something meaningful for you, and it can come back a hundred times.”</p>
     <p class="small" style="margin:0 0 13px">Dmitry, from his retreat talks. This course is free so that no one is turned away. If it has helped you, a gift of any size keeps the teaching free for the next person, and is itself a practice.</p>
     <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><a class="btn" href="${DANA_URL}" target="_blank" rel="noopener">Give dāna</a><a class="chip" href="#" data-go="library" data-src="../read.html#anguttara-nikaya-an5">The Buddha on the benefits of giving</a></p></section>`;
+  // the closing page of every free course: a story from Dmitry's talks, a few words from the suttas, then the invitation (content/dana_stories.json)
+  let DANA = null;
+  const danaStories = async () => DANA || (DANA = await fetch('dana.json').then(r => r.ok ? r.json() : null).catch(() => null));
+  const danaEnd = (c, D) => { const d = D && (D[c.id] || D[D.default]); if (!d) return danaCard();
+    return `<section class="card dana dend"><h2>Before you go, a story</h2><h3>${esc(d.title)}</h3><div class="dq">${d.story.map(p => `<p>${esc(p)}</p>`).join('')}</div><p class="small dsrc">${esc(d.from)}</p>
+      <p class="dask">${esc(d.ask)}</p><p>${esc(d.bridge)}</p>
+      <blockquote>${esc(d.sutta)}<cite>${esc(d.ref)}. <a href="#" data-go="library" data-src="../${esc(d.link)}">Read it in the library</a></cite></blockquote>
+      <p>${esc(D.invite)}</p><p class="dgive"><a class="btn" href="${DANA_URL}" target="_blank" rel="noopener">Give dāna</a><span class="small">Any amount, securely through PayPal</span></p><p class="small">${esc(D.either)}</p></section>`; };
+  async function danaSheet(c) { const s = sheet(danaEnd(c, await danaStories())); s.addEventListener('click', e => { if (e.target.closest('[data-go]')) setTimeout(s.close); }); }
   // the help assistant: matches the question to known fixes, checks this device, and sends the details to us if it is still stuck
   const HELP = [
     { k: 'audio sound play talk recording silent hear volume', t: 'A talk or recording won\'t play', a: 'Check the phone is not on silent (the side switch on iPhone) and the volume is up. Tap play once and wait a few seconds on a slow connection. If it still won\'t play, tap "Refresh the app" below.' },
@@ -827,7 +838,7 @@
     const L = allLessons(c), i = L.findIndex(l => l.id === lid), l = L[i]; if (!l) return openCourse(cid);
     const own = owns(c), key = keyFor(c);
     if (!own && !l.free) { if (c.kind === 'class') { toast('This class opens once it is yours.'); return openCourse(cid); } await openCourse(cid); return unlockSheet(c, 'This lesson is part of the full course'); }
-    let body = await lessonBody(c, l); if (my !== VSEQ) return;
+    let body = await lessonBody(c, l); const dstory = !c.price && i === L.length - 1 ? await danaStories() : null; if (my !== VSEQ) return;
     const offline = navigator.onLine === false, needNet = `<p class="small card" style="text-align:center">This video needs an internet connection. The talks and readings saved on this phone play offline.</p>`;
     store.set('app-lastlesson', JSON.stringify({ course: cid, lesson: lid, title: l.title, courseTitle: c.title }));
     const el = $('v-courses'), done = (prog()[cid] || {})[lid];
@@ -859,7 +870,7 @@
       ${nxt ? `<button class="btn ghost" id="next">${nxtOpen ? 'Next' : '🔒 Next'}: ${esc(nxt.title)}</button>` : ''}</p>
       <div class="card upnext" id="upnext" hidden></div>
       ${!own && l.free && !L.slice(i + 1).some(x => x.free) ? `<section class="card unlock"><h2>You've reached the end of the free lessons</h2><p style="margin:0 0 13px">${esc(c.pitch || 'One payment, lifetime access, on every device.')}</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button class="btn" id="l-buy">Continue the course · ${esc(c.price)}</button><button class="chip" id="l-gift">Give as a gift</button></p><p class="small" style="margin:13px 0 0">${esc(c.guarantee || '')}</p></section>` : ''}
-      ${!c.price && (prog()[cid] || {})[lid] && i % 3 === 2 ? danaCard() : ''}
+      ${!c.price && !nxt ? danaEnd(c, dstory) : !c.price && done && i % 3 === 2 ? danaCard() : ''}
       ${nDone(c) >= 4 && L.length > 5 && !jget('app-asked', {})['invite:' + cid] ? `<section class="card"><button class="sx" id="inv-x" aria-label="Not now">×</button><h2>Practise together</h2><p class="small" style="margin:0 0 13px">You're ${nDone(c)} lessons in. A friend on the same path makes it easier to keep going: invite someone to take the course alongside you.</p><button class="chip main" id="inv" style="padding:8px 16px">Invite a friend</button></section>` : ''}
       <section class="card refl"><h2>Your reflection</h2><p class="small" style="margin:0 0 8px">${esc(REFLECT(l))}</p>
         <textarea id="refl" rows="3" placeholder="A few words, just for you">${esc(refl ? refl.text : '')}</textarea>
