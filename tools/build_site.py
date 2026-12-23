@@ -684,7 +684,7 @@ SADHAMA_MORE = ('<div class="more-sadhama"><h3>More from Sadhama</h3><p>Looking 
 
 # ---------- shared blocks: dāna, feedback, course offer ----------
 DANA_URL = 'https://www.paypal.com/ncp/payment/8DJ7EV2FSQ4JC'
-def dana_html(lead='Everything here is free: the meditation timer, the loving-kindness course, the library and Ask Ananda. On retreat, the teaching is offered for dāna, as vipassana has been offered for 2,500 years. If it has helped you, you can give a little back, so others can find it too.'):
+def dana_html(lead='The meditation timer, the library, Ask Ananda and our short loving-kindness course are free to use. Our longer online courses are paid. On our Vipassana retreats the teaching is offered for dāna, as vipassana has been offered for 2,500 years. If something here has helped you, you can give a little back, so others can find it too.'):
     return (f'<section class="band dana" id="dana"><div class="wrap dana-in"><div><h2>Keep the Dhamma flowing</h2><p>{lead}</p>'
             '<blockquote class="pull"><p>“The highest gift is the Dhamma. Your dāna is for others to also access it, to come and experience what you experienced, and maybe better. You can’t put a price tag on Dhamma, so give what is meaningful to you.”</p><cite>Dmitry, closing talk of the May 2026 retreat</cite></blockquote></div>'
             f'<div class="dana-cta"><a class="btn book" href="{DANA_URL}" target="_blank" rel="noopener">Give dāna</a><span class="small muted">Any amount, securely through PayPal</span></div></div></section>')

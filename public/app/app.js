@@ -437,7 +437,7 @@
   function inviteSheet(c) {
     const url = `${location.origin}/app/?c=${c.id}&ref=${myRef()}#courses`;
     const s = sheet(`<h2>Practise together</h2><p>A friend on the same path makes it so much easier to keep going. Invite someone to take “${esc(c.title)}” alongside you: you can share what you notice after each lesson and keep each other on the cushion.</p>
-      <p class="small">${c.price ? 'The first lessons are free for them to try.' : 'It is free for them too.'}</p>
+      <p class="small">${!c.price ? 'It is free for them too.' : allLessons(c).some(l => l.free) ? 'The first lessons are free for them to try.' : 'They can read everything about the course before they decide.'}</p>
       <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="i-share">Send an invitation</button>${c.price ? '<button class="chip" id="i-gift">Or give it as a gift</button>' : ''}</p>`);
     s.querySelector('#i-share').onclick = () => shareLink(c.title, url, `I'm taking "${c.title}" with Sadhama. Would you like to practise it with me?`);
     if (s.querySelector('#i-gift')) s.querySelector('#i-gift').onclick = () => { s.close(); giftSheet(c); };
@@ -576,7 +576,7 @@
       document.querySelectorAll('#menus [data-dosha]').forEach(x => x.classList.toggle('main', x === b));
       document.querySelectorAll('#menus [data-d]').forEach(x => x.hidden = d !== 'all' && x.dataset.d !== 'all' && x.dataset.d !== d); });
   }
-  const FAQ = c => [['How long do I have access?', 'For life, on every device. Your progress is kept on each device.'], ['Can I try it first?', `Yes: ${allLessons(c).filter(l => l.free).length || 'the first'} lessons are free. Start them now, no sign-up.`],
+  const FAQ = c => [['How long do I have access?', 'For life, on every device. Your progress is kept on each device.'], ['Can I try it first?', allLessons(c).some(l => l.free) ? `Yes: ${allLessons(c).filter(l => l.free).length} lessons are free. Start them now, no sign-up.` : 'This course has no free lessons, but you can read everything inside on this page before you decide.'],
     ['Can I use it offline?', 'Yes. Tap "Download for offline" on the course page and the talks, readings and pictures stay on your phone, for retreats, flights and places with no signal.'],
     ['What if it isn\'t right for me?', refundText(c)], ['Can I give it to someone?', 'Yes: tap "Give as a gift". Your friend receives their own link.'],
     ['I bought it on our old course site.', 'Use "Help" and send us a message with the email you used: we will unlock it here for you.']];
