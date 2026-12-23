@@ -692,10 +692,15 @@
   }
   // ---------- listening to a lesson's text (the same idea as the article and library players) ----------
   // Each text has one recording in George's voice with the start of every paragraph (tools/build_course_audio.py), sent with the lesson as `read`.
-  // One <audio> for all of them, outside the page, so it keeps playing while you move around the app or put the phone away, and carries on with the next lesson.
+  // One <audio> for all of them, outside the page, so it keeps playing while you move around the app or put the phone away.
+  // After the text it goes on to the lesson's own talk or meditation, on the same <audio> (a locked phone would not let a second one start), then to the next lesson.
   const LEAF = 'p,h1,h2,h3,h4,h5,h6,li';
   const readBlocks = root => [...root.querySelectorAll('.ltext, [data-read]')].flatMap(function pick(el) {   // the same choice as blocks_of() in tools/build_course_audio.py
     return el.matches(LEAF) || !el.querySelector(LEAF) ? (el.textContent.trim() ? [el] : []) : [...el.children].flatMap(pick); });
+  const VIDEO = ['video', 'mp4', 'hls', 'embed'];
+  const lessonTrack = (c, l, b) => { const bl = b.blocks || [], talks = (b.blocks ? bl.filter(x => x.t === 'audio') : b.audio || []).filter(x => x.src);
+    return { c, l, k: 0, parts: [Object.assign({ pos: `app-pos-${c.id}-${l.id}-read` }, b.read), ...talks.map(x => ({ src: x.src, dur: 0, start: [], name: x.label && x.label !== 'Listen' ? x.label : 'the talk', pos: `app-pos-${c.id}-${l.id}-${new URL(x.src, location.href).href.split('/').pop()}` }))],   // the same place as the player on the page
+      video: !!b.video || bl.some(x => VIDEO.includes(x.t)), quiz: bl.some(x => x.t === 'quiz') }; };
   const READ = (() => {
     const a = new Audio(); a.preload = 'none'; try { a.preservesPitch = true; } catch (e) {}
     let T = null, els = [], page = null, cur = -1, follow = true, autoAt = 0, wanted = null, checkId = 0, savedAt = 0, ahead = null, sleepT = null, sleepI = 0, others = [];
@@ -706,13 +711,13 @@
     const backTo = document.createElement('button'); backTo.className = 'rdm-back'; backTo.hidden = true; backTo.textContent = "↓ Back to where I'm listening";
     document.body.append(box, backTo);
     const q = s => box.querySelector(s), fmt = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-    const posKey = t => `app-pos-${t.c.id}-${t.l.id}-read`, rate = () => +store.get('app-speed') || 1, auto = () => store.get('app-read-next') !== '0';
+    const P = () => T.parts[T.k], len = () => P().dur || a.duration || 0, rate = () => +store.get('app-speed') || 1, auto = () => store.get('app-read-next') !== '0';
     const same = (t, cid, lid) => !!t && t.c.id === cid && t.l.id === lid, here = () => !!page && document.body.contains(page.btn) && same(T, page.c.id, page.l.id);
     const now = () => wanted != null ? wanted : a.currentTime;
-    const at = t => { let k = -1; T.read.start.forEach((s, i) => { if (s <= t + 0.05) k = i; }); return k; };
-    const say = s => { q('.rdm-t span').textContent = s || `${fmt(now())} / ${fmt(T.read.dur)} · read by George`; };
-    const label = () => { if (!page || !document.body.contains(page.btn)) return; const on = here() && !box.hidden && !a.paused, p = +store.get(posKey(page)) || 0;
-      page.btn.textContent = on ? '❚❚ Pause' : (here() && !box.hidden) || p > 5 ? '▶ Carry on listening' : `▶ Listen to the text · ${Math.max(1, Math.round(page.read.dur / 60))} min`; };
+    const at = t => { let k = -1; P().start.forEach((s, i) => { if (s <= t + 0.05) k = i; }); return k; };
+    const say = s => { q('.rdm-t span').textContent = s || `${fmt(now())} / ${fmt(len())} · ${P().name || 'read by George'}`; };
+    const label = () => { if (!page || !document.body.contains(page.btn)) return; const on = here() && !box.hidden && !a.paused, p = +store.get(page.parts[0].pos) || 0;
+      page.btn.textContent = on ? '❚❚ Pause' : (here() && !box.hidden) || p > 5 ? '▶ Carry on listening' : `▶ Listen to the text · ${Math.max(1, Math.round(page.parts[0].dur / 60))} min`; };
     function ui() {
       const on = !a.paused; q('[data-a=play]').textContent = on ? '❚❚' : '▶'; q('[data-a=play]').setAttribute('aria-label', on ? 'Pause' : 'Play');
       q('[data-a=speed]').textContent = rate() + '×'; q('[data-a=next]').setAttribute('aria-pressed', String(auto()));
@@ -724,48 +729,51 @@
       const el = here() && els[i]; if (!el) return; el.classList.add('reading');
       if (move && !document.hidden) { if (follow) { autoAt = Date.now(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } else backTo.hidden = false; }
     }
-    const tick = () => { const p = Math.min(100, now() / T.read.dur * 100); q('.rdm-bar i').style.width = p + '%'; q('.rdm-bar').setAttribute('aria-valuenow', Math.round(p)); q('.rdm-bar').setAttribute('aria-valuetext', `${fmt(now())} of ${fmt(T.read.dur)}`); say(); };
+    const tick = () => { const p = Math.min(100, now() / (len() || 1) * 100); q('.rdm-bar i').style.width = p + '%'; q('.rdm-bar').setAttribute('aria-valuenow', Math.round(p)); q('.rdm-bar').setAttribute('aria-valuetext', `${fmt(now())} of ${fmt(len())}`); say(); };
     const HANDLERS = { play: () => play(), pause: () => a.pause(), stop: () => stop(), seekbackward: () => seek(now() - 15), seekforward: () => seek(now() + 15), previoustrack: () => para(-1), nexttrack: () => para(1), seekto: d => seek(d.seekTime) };
     const lock = on => { if ('mediaSession' in navigator) for (const [k, f] of Object.entries(HANDLERS)) try { navigator.mediaSession.setActionHandler(k, on ? f : null); } catch (e) {} };   // lock screen and headphones
     function seek(t) {
-      t = Math.max(0, Math.min(t, T.read.dur - 0.2)); if (a.readyState >= 1) { try { a.currentTime = t; } catch (e) { wanted = t; } } else wanted = t;
+      t = Math.max(0, Math.min(t, (len() || 1e9) - 0.2)); if (a.readyState >= 1) { try { a.currentTime = t; } catch (e) { wanted = t; } } else wanted = t;
       mark(at(t), true); tick(); landed(t, 0);
     }
     function landed(t, n) { const my = ++checkId; setTimeout(() => {      // some phones quietly ignore a jump and start from 0:00: load again, starting there
       if (my !== checkId || a.paused || a.readyState < 1) return; const c = a.currentTime; if (c >= t - 1 && c <= t + 9) return;
       if (n < 2) { wanted = t; a.src = a.src.split('#')[0] + '#t=' + t.toFixed(2); a.play().catch(() => {}); landed(t, n + 1); } }, 1500); }
-    function load(t) {      // t = {c, l, read}
-      keep(); T = t; cur = -1; wanted = null; checkId++; ahead = null; follow = true; backTo.hidden = true;
-      const k = keyFor(t.c); a.src = t.read.src + (k && /^\/api\/media\?/.test(t.read.src) ? '&key=' + encodeURIComponent(k) : ''); a.playbackRate = a.defaultPlaybackRate = rate();
-      const s = +store.get(posKey(t)) || 0; if (s > 5 && s < t.read.dur - 5) wanted = s - 2;
-      q('.rdm-t b').textContent = t.l.title; box.hidden = false;
+    function load(t, k) {      // t = lessonTrack(), k = which part: 0 the text, then the lesson's own audio
+      keep(); T = t; t.k = k || 0; mark(-1); cur = -1; wanted = null; checkId++; ahead = null; follow = true; backTo.hidden = true;
+      const key = keyFor(t.c), p = P(); a.src = p.src + (key && /^\/api\/media\?/.test(p.src) ? '&key=' + encodeURIComponent(key) : ''); a.playbackRate = a.defaultPlaybackRate = rate();
+      const s = +store.get(p.pos) || 0; if (s > 5 && (!p.dur || s < p.dur - 5)) wanted = s - 2;
+      q('.rdm-t b').textContent = t.l.title; box.hidden = false; box.classList.toggle('talk', !p.start.length);
     }
     function play() {
       if (!T) return; others.forEach(o => o.pause());
       document.querySelectorAll('iframe').forEach(f => { try { f.contentDocument.querySelectorAll('audio, video').forEach(m => m.pause()); } catch (e) {} });
-      lock(true); try { navigator.mediaSession.metadata = new MediaMetadata({ title: T.l.title, artist: 'Sadhama · read by George', album: T.c.title, artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
+      lock(true); try { navigator.mediaSession.metadata = new MediaMetadata({ title: T.l.title, artist: P().name ? 'Dmitry Glazkov · Sadhama' : 'Sadhama · read by George', album: T.c.title, artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
       a.play().catch(e => { if (e && e.name === 'NotAllowedError') say('Tap ▶ to listen'); }); ui();
     }
-    const keep = () => { if (T && !a.ended && now() > 0) store.set(posKey(T), String(now())); };
+    const keep = () => { if (T && !a.ended && now() > 0) store.set(P().pos, String(now())); };
     function stop() { keep(); a.pause(); box.hidden = true; backTo.hidden = true; mark(-1); lock(false); sleep(0); ui(); }
-    function para(d) { const i = at(now()), s = T.read.start, back = d < 0 && i >= 0 && now() - s[i] > 2.5; seek(s[Math.max(0, Math.min(s.length - 1, back ? i : i + d))]); if (a.paused) play(); }
+    function para(d) { const i = at(now()), s = P().start; if (!s.length) return seek(now() + d * 60); const back = d < 0 && i >= 0 && now() - s[i] > 2.5; seek(s[Math.max(0, Math.min(s.length - 1, back ? i : i + d))]); if (a.paused) play(); }
     const SLEEP = [0, 10, 20, 30, -1];      // minutes; -1 = the end of this lesson
     function sleep(i) { sleepI = i; clearTimeout(sleepT); a.volume = 1; const m = SLEEP[i], b = q('[data-a=sleep]'); b.textContent = !m ? '☾' : m < 0 ? '☾ end' : `☾ ${m}`; b.setAttribute('aria-pressed', String(!!m));
       if (m > 0) sleepT = setTimeout(() => { let n = 0; const f = setInterval(() => { a.volume = Math.max(0, 1 - ++n / 20); if (n >= 20) { clearInterval(f); a.pause(); sleep(0); } }, 300); }, m * 60000); }
     // the next lesson's text is fetched just before this one ends, so the voice carries on even when the phone is locked
     function getNext() {
       if (ahead) return ahead.p; const L = allLessons(T.c), n = L[L.findIndex(x => x.id === T.l.id) + 1], c = T.c, h = { t: null };
-      ahead = h; h.p = !n || !(owns(c) || n.free) ? Promise.resolve(null) : lessonBody(c, n).then(b => h.t = b.read ? { c, l: n, read: b.read, only: textOnly(b) } : null, () => null); return h.p;
+      ahead = h; h.p = !n || !(owns(c) || n.free) ? Promise.resolve(null) : lessonBody(c, n).then(b => h.t = b.read ? lessonTrack(c, n, b) : null, () => null); return h.p;
     }
     async function ended() {
-      const t = T, was = here(), end = SLEEP[sleepI] === -1; store.set(posKey(t), '0'); if (t.only) setDone(t.c, t.l.id, true);
+      const t = T, was = here(), end = SLEEP[sleepI] === -1; store.set(P().pos, '0');
+      if (t.k < t.parts.length - 1) { load(t, t.k + 1); play(); return; }      // from the text straight into this lesson's own talk or meditation
+      const only = !t.video && !t.quiz, watch = t.video && was && !document.hidden; if (only) setDone(t.c, t.l.id, true);
       if (end) sleep(0);
+      if (watch) { ui(); say('Now the video of this lesson'); const v = document.querySelector('.lv .vid'); if (v) v.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }      // someone is looking: the video comes next, not the next lesson
       if (auto() && !end) { const n = (ahead && ahead.t) || await getNext(); if (T !== t || !a.ended) return;
         if (n) { load(n); wanted = null; play(); if (was) openLesson(n.c.id, n.l.id); return; } }
-      ui(); say('The end. Sādhu!'); if (was && t.only) { const d = $('done'); if (d) { d.textContent = '✓ Completed'; d.classList.add('ghost'); } if (auto() && !end && page.upNext) page.upNext(); }
+      ui(); say('The end. Sādhu!'); if (was && only) { const d = $('done'); if (d) { d.textContent = '✓ Completed'; d.classList.add('ghost'); } if (auto() && !end && page.upNext) page.upNext(); }
     }
     a.addEventListener('loadedmetadata', () => { a.playbackRate = rate(); if (wanted != null) { const w = wanted; try { a.currentTime = w; } catch (e) {} wanted = null; landed(w, 0); } });
-    a.addEventListener('timeupdate', () => { if (!T || box.hidden) return; mark(at(now()), true); tick(); if (Date.now() - savedAt > 3000) { savedAt = Date.now(); keep(); } if (auto() && SLEEP[sleepI] !== -1 && T.read.dur - now() < 20) getNext(); });
+    a.addEventListener('timeupdate', () => { if (!T || box.hidden) return; mark(at(now()), true); tick(); if (Date.now() - savedAt > 3000) { savedAt = Date.now(); keep(); } if (auto() && SLEEP[sleepI] !== -1 && T.k === T.parts.length - 1 && len() && len() - now() < 20) getNext(); });
     a.addEventListener('play', ui); a.addEventListener('pause', () => { keep(); ui(); }); a.addEventListener('waiting', () => say('Loading…')); a.addEventListener('ended', ended);
     a.addEventListener('error', () => { if (T && !box.hidden) { say(navigator.onLine === false ? 'You are offline, and this one is not saved' : 'The recording could not load. Please try again.'); ui(); } });
     addEventListener('pagehide', keep);
@@ -775,7 +783,7 @@
       if (x === 'speed') { const S = [1, 1.25, 1.5, 0.75], s = S[(S.indexOf(rate()) + 1) % S.length]; store.set('app-speed', s); a.playbackRate = a.defaultPlaybackRate = s; ui(); }
       if (x === 'next') { store.set('app-read-next', auto() ? '0' : '1'); ui(); toast(auto() ? 'The next lesson will follow by itself' : 'Will stop at the end of each lesson'); }
       if (x === 'sleep') { sleep((sleepI + 1) % SLEEP.length); const m = SLEEP[sleepI]; toast(!m ? 'Sleep timer off' : m < 0 ? 'Will stop at the end of this lesson' : `Will fade out in ${m} minutes`); } });
-    const bar = q('.rdm-bar'); bar.addEventListener('click', e => { const r = bar.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * T.read.dur); });
+    const bar = q('.rdm-bar'); bar.addEventListener('click', e => { const r = bar.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * len()); });
     bar.addEventListener('keydown', e => { const d = { ArrowLeft: -15, ArrowRight: 15 }[e.key]; if (d) { e.preventDefault(); seek(now() + d); } });
     backTo.onclick = () => { follow = true; backTo.hidden = true; const i = cur; cur = -2; mark(i, true); };
     const moved = () => { if (here() && !a.paused && Date.now() - autoAt > 900) follow = false; };
@@ -785,10 +793,10 @@
       leave() { backTo.hidden = true; },
       // called each time a lesson is drawn
       attach(root, p, players) {
-        others = players; page = p.btn && p.read ? p : null; els = []; cur = -1; if (!page) return;
-        const b = readBlocks(root); els = b.length === p.read.start.length ? b : []; root.classList.toggle('canread', !!els.length);
-        p.btn.onclick = () => { if (here() && !box.hidden) a.paused ? play() : a.pause(); else { load({ c: p.c, l: p.l, read: p.read, only: p.only }); play(); } };
-        els.forEach((x, i) => x.addEventListener('click', e => { if (!here() || box.hidden || e.target.closest('a, button') || String(getSelection()).trim()) return; follow = true; backTo.hidden = true; cur = -1; seek(p.read.start[i]); if (a.paused) play(); }));
+        others = players; page = p.btn && p.parts[0].src ? p : null; els = []; cur = -1; if (!page) return;
+        const b = readBlocks(root); els = b.length === p.parts[0].start.length ? b : []; root.classList.toggle('canread', !!els.length);
+        p.btn.onclick = () => { if (here() && !box.hidden) a.paused ? play() : a.pause(); else { load(p); play(); } };
+        els.forEach((x, i) => x.addEventListener('click', e => { if (!here() || box.hidden || e.target.closest('a, button') || String(getSelection()).trim()) return; if (T.k) load(T); follow = true; backTo.hidden = true; cur = -1; seek(p.parts[0].start[i]); if (a.paused) play(); }));
         if (here() && !box.hidden) mark(at(now()), true); label();
       } };
   })();
@@ -809,7 +817,6 @@
       ? 'You are offline, and this lesson is not saved on this phone yet. When you are back online, open the course and tap "Download for offline" to keep it with you.'
       : 'This lesson could not load just now. Please check your connection and try again.' }); }
   }
-  const textOnly = b => !b.video && !(b.audio || []).length && !(b.blocks || []).some(x => ['video', 'mp4', 'hls', 'embed', 'audio', 'quiz'].includes(x.t));   // nothing to watch, play or answer
   function setDone(c, lid, on) {
     const p = prog(), L = allLessons(c); p[c.id] = p[c.id] || {}; const was = p[c.id][lid]; p[c.id][lid] = on; store.set('app-progress', JSON.stringify(p));
     if (on && !was) { logLesson(c.id, lid); track('progress', { course: c.id, lesson: lid, done: L.filter(x => (prog()[c.id] || {})[x.id]).length, total: L.length }, c); if (pct(c) === 100 && L.length > 1) { toast('Sādhu! You have completed the whole course.'); setTimeout(() => certificate(c), 600); } else toast('Sādhu! Lesson complete.'); }
@@ -835,7 +842,8 @@
       img: b => `<img class="limg" src="${esc(b.src)}" alt="${esc(b.alt || '')}">`,
       file: b => `<p><a class="chip" style="display:inline-block;padding:10px 18px" href="${esc(b.src)}" target="_blank" rel="noopener">Download ${esc(b.label || 'file')}</a></p>`,
       link: b => `<p><a class="chip" style="display:inline-block;padding:10px 18px" href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.text || 'Open')}</a></p>`, quiz };
-    const only = textOnly(body), read = body.read && body.read.src ? body.read : null;
+    const read = body.read && body.read.src ? body.read : null;
+    const trackOf = read && lessonTrack(c, l, body);
     if (body.blocks) body = Object.assign({}, body, { video: '', audio: [], text: '', html: body.blocks.map((b, n) => (BLOCK[b.t] || (() => ''))(b, n)).join('') });
     const media = (body.video ? `<iframe class="vid" src="${esc(body.video)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>` : '')
       + (body.audio || []).map(aud).join('') + (body.html || '');
@@ -912,7 +920,7 @@
           if (m) toast(m < 0 ? 'Will stop at the end of this talk' : `Will fade out in ${m} minutes`); } };
     });
     el.scrollTop = 0;
-    READ.attach(el, { c, l, read, only, btn: $('lread'), upNext }, players);
+    READ.attach(el, Object.assign({ parts: [{}] }, trackOf, { c, l, btn: $('lread'), upNext }), players);
   }
   // videos moved from Gurucan as HLS streams: Safari plays them natively, other browsers through hls.js (loaded only when needed)
   let hlsLib = null;
