@@ -307,7 +307,6 @@ def build_home(arts):
 
 <section class="band"><div class="wrap"><h2>2027 retreat dates</h2><p class="lede" style="margin-bottom:24px">Three 7-day Insight Vipassana retreats at Hardwick Estate, South Oxfordshire, in early summer, high summer and the turning of the season. Each has five full days of silence, and every group welcomes first-timers.</p>{dates_html()}<p class="small muted" style="margin-top:18px">Not ready for seven days? Sadhama also offers gentler, shorter retreats, yoga, sweat lodge and international retreats, and online courses, at <a href="https://sadhama.com" rel="noopener">sadhama.com</a>.</p></div></section>
 
-{video_reviews_html(items=[v for v in VIDEO_REVIEWS if v["cat"]=="vipassana"], heading="Hear it from people who have sat here", lede="Seven days of silence by the Thames, in their own words.")}
 <section class="band mist"><div class="wrap split"><div>
 <h2>Rest for a mind that never switches off</h2>
 <p class="lede">Vipassanā means seeing clearly. For one week the bell keeps time, your phone rests in a drawer, and you learn to meet thoughts, feelings and sensations without being swept along by them. Nothing in your life has to change first. You simply learn a kinder, clearer way of holding what is already there.</p>
@@ -336,6 +335,7 @@ def build_home(arts):
 <section class="band oak"><div class="wrap"><h2>From people who have sat with us</h2>
 <div class="stats" style="margin-bottom:28px"><div><b>4.9</b><span>average from 250+ guest reviews</span></div><div><b>35+</b><span>retreats run by Sadhama</span></div><div><b>1,700+</b><span>participants</span></div></div>
 {quotes_html()}<h3 class="mt">What guests mention most</h3>{themes_html(4)}<p style="margin-top:34px"><a class="btn light" href="/testimonials/">Read their stories</a></p></div></section>
+{video_reviews_html(items=[v for v in VIDEO_REVIEWS if v["cat"]=="vipassana"], heading="Hear it from them", lede="Seven days of silence by the Thames, in their own words.")}{(SRC / 'knotband.html').read_text()}
 
 <section class="band"><div class="wrap split">{img("fb-teacher-smile", ALT["fb-teacher-smile"], sizes="(max-width:820px) 100vw, 600px")}<div>
 <h2>Ask Ananda, your Dhamma assistant</h2>
@@ -1230,7 +1230,7 @@ def build_seo(arts):
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{lm[u]["date"]}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     # knot border 3a between the main sections of the home page (2nd to 6th section)
     kb = (SRC / 'knotband.html').read_text(); ix = OUT / 'index.html'; h = ix.read_text(); parts = h.split('<section class="band')
-    if len(parts) > 6 and 'class="kb"' not in h:
+    if len(parts) > 6 and h.count('class="kb"') < 2:
         h = parts[0] + '<section class="band' + parts[1] + ''.join((kb if 1 <= i <= 5 else '') + '<section class="band' + x for i, x in enumerate(parts[2:], 1))
         ix.write_text(h)
     (OUT / 'sitemap.xml').write_text(sm)
