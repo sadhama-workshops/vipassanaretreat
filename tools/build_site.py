@@ -240,32 +240,36 @@ def event_ld(s, e, label):
             "offers": {"@type": "Offer", "price": "149", "priceCurrency": "GBP", "url": TRIP, "availability": "https://schema.org/InStock", "validFrom": "2026-11-27"},
             "organizer": ORG, "performer": AUTHOR}
 
-QUOTES = [
- ('This was an amazing retreat - my best yet and I’ve been on a lot all over the world. The teachings were amazing, the food exemplary. It was a truly nurturing experience.', 'Anita M.'),
- ('This retreat was truly exceptional, possibly the best I’ve ever attended… Their deep knowledge of yoga and wellness was evident in every session, making each practice enriching and accessible for all levels.', 'Ian M.'),
- ('Under Dmitry’s kind, humorous and humble guidance, one can find their way back to their true selves… The food was another level!', 'Rachel B.'),
- ('Dmitry is a brilliant communicator, able to make everyone laugh and to push on in cold weather, and to pay close attention and offer incisive, precise and compassionate guidance when required.', 'Daniel A.'),
- ('The silence allowed for a deep immersion into the practice, fostering an environment of profound inner peace and clarity.', 'Dionne H.'),
-]
 def quotes_html():
-    return '<div class="quotes">' + ''.join(f'<blockquote class="quote"><p>“{html.escape(q)}”</p><cite>{n}, Sadhama retreat guest</cite></blockquote>' for q, n in QUOTES) + '</div>'
+    return '<div class="bda">' + ''.join(f'<div><span class="kicker">{k}</span>{story_quote(n, q, big=True)}</div>' for k, n, q in HOME) + '</div>'
 
 from video_reviews import VIDEO_REVIEWS   # guests on film, see content/video_reviews.py
 def video_reviews_html(items=None, heading='Guests on film', lede='', n=None, cls='band'):
-    """Row of portrait films. The player loads only when someone presses play.
-    Each film stays hidden until the day it is public; the whole section stays hidden until three are."""
+    """Row of portrait films with our own stills (img/films). The player loads only when someone presses play.
+    Before a film is public on YouTube its short captioned clip (films/<k>.mp4) plays from our own site; a film with
+    neither stays hidden until its day. The section shows as soon as one film can be played."""
     vs = [v for v in (items or VIDEO_REVIEWS) if v['yt']][:n]
     if not vs: return ''
-    cards = ''.join(f'<li class="vr" hidden data-from="{v["live"]}T17:30:00Z"><button type="button" class="vr-p" data-yt="{v["yt"]}" aria-label="Play {html.escape(v["name"])}’s story">'
-        f'<img data-src="https://i.ytimg.com/vi/{v["yt"]}/maxresdefault.jpg" alt="{html.escape(v["name"])} at Hardwick Estate"><span class="vr-i" aria-hidden="true"></span></button>'
-        f'<p class="vr-q">“{html.escape(v["quote"])}”</p><p class="vr-n"><b>{html.escape(v["name"])}</b> {html.escape(v["about"])}</p></li>' for v in vs)
-    return (f'<section class="{cls} vrs" id="films" hidden><div class="wrap"><div class="vr-h"><h2>{heading}</h2><div class="vr-nav"><button type="button" aria-label="Earlier films" data-d="-1">‹</button><button type="button" aria-label="More films" data-d="1">›</button></div></div>'
-            + (f'<p class="lede">{lede}</p>' if lede else '') + f'<ul class="vr-row" tabindex="0" aria-label="Guest films">{cards}</ul></div></section>' + VR_JS)
+    def card(v):
+        clip = f' data-clip="/films/{v["k"]}.mp4"' if (OUT / 'films' / f'{v["k"]}.mp4').exists() else ''
+        nm = html.escape(v['name'])
+        return (f'<li class="vr"{"" if clip else " hidden"} data-from="{v["live"]}T17:30:00Z"><button type="button" class="vr-p" data-yt="{v["yt"]}"{clip} aria-label="Play {nm}’s story">'
+            f'<img src="/img/films/{v["k"]}.jpg" width="540" height="960" loading="lazy" decoding="async" alt="{nm} at Hardwick Estate"><span class="vr-c"><span class="vr-q">“{html.escape(v["quote"])}”</span><span class="vr-n"><b>{nm}</b>{html.escape(v["about"])}</span></span><span class="vr-i" aria-hidden="true"></span></button></li>')
+    vs.sort(key=lambda v: not (OUT / 'films' / f'{v["k"]}.mp4').exists())
+    hide = '' if any((OUT / 'films' / f'{v["k"]}.mp4').exists() for v in vs) else ' hidden'
+    return (f'<section class="{cls} vrs" id="films"{hide}><div class="wrap"><div class="vr-h"><div><h2>{heading}</h2>' + (f'<p class="lede">{lede}</p>' if lede else '')
+            + f'</div><div class="vr-nav"><button type="button" aria-label="Earlier films" data-d="-1">‹</button><button type="button" aria-label="More films" data-d="1">›</button></div></div>'
+            + f'<ul class="vr-row" tabindex="0" aria-label="Guest films">{"".join(card(v) for v in vs)}</ul></div></section>' + VR_JS)
 VR_JS = """<script>document.querySelectorAll('.vrs:not([data-on])').forEach(s=>{s.dataset.on=1;const r=s.querySelector('.vr-row');let n=0;
-s.querySelectorAll('.vr').forEach(l=>{if(Date.parse(l.dataset.from)>Date.now())return;n++;l.hidden=false;const i=l.querySelector('img');i.src=i.dataset.src});if(n>2)s.hidden=false;
-s.querySelectorAll('.vr-nav button').forEach(b=>b.onclick=()=>r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:'smooth'}));
-r.addEventListener('click',e=>{const p=e.target.closest('.vr-p');if(!p)return;r.querySelectorAll('.vr-f').forEach(f=>{f.previousElementSibling.hidden=false;f.remove()});
-const f=document.createElement('iframe');f.className='vr-f';f.src='https://www.youtube-nocookie.com/embed/'+p.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=p.getAttribute('aria-label').replace('Play ','');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;p.hidden=true;p.after(f);f.focus()})})</script>"""
+const live=l=>Date.parse(l.dataset.from)<=Date.now();
+s.querySelectorAll('.vr').forEach(l=>{l.hidden=!live(l)&&!l.querySelector('.vr-p').dataset.clip;if(!l.hidden)n++});s.hidden=!n;
+const nav=s.querySelector('.vr-nav'),b=[...nav.children],upd=()=>{nav.hidden=r.scrollWidth<=r.clientWidth+4;b[0].disabled=r.scrollLeft<4;b[1].disabled=r.scrollLeft+r.clientWidth>r.scrollWidth-4};
+r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+b.forEach(x=>x.onclick=()=>r.scrollBy({left:x.dataset.d*r.clientWidth*.8,behavior:'smooth'}));
+r.addEventListener('click',e=>{const p=e.target.closest('.vr-p');if(!p)return;document.querySelectorAll('.vr-f').forEach(f=>{f.previousElementSibling.hidden=false;f.remove()});
+let f;if(p.dataset.clip&&!live(p.closest('.vr'))){f=document.createElement('video');f.controls=f.autoplay=f.playsInline=true;f.src=p.dataset.clip;f.poster=p.querySelector('img').src;f.onended=()=>{p.hidden=false;f.remove()}}
+else{f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+p.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true}
+f.className='vr-f';f.title=p.getAttribute('aria-label').replace('Play ','');p.hidden=true;p.after(f);f.focus()})})</script>"""
 
 TIMETABLE = [('4:30', 'Wake up'), ('5:00', 'Sitting meditation'), ('5:45', 'Meditative yoga'), ('6:45', 'Sitting meditation'), ('7:30', 'Breakfast, shower, mindful work'),
              ('9:00', 'Meditation instructions'), ('10:00', 'Walking meditation'), ('10:45', 'Sitting meditation'), ('11:30', 'Lunch and rest'),
@@ -303,6 +307,7 @@ def build_home(arts):
 
 <section class="band"><div class="wrap"><h2>2027 retreat dates</h2><p class="lede" style="margin-bottom:24px">Three 7-day Insight Vipassana retreats at Hardwick Estate, South Oxfordshire, in early summer, high summer and the turning of the season. Each has five full days of silence, and every group welcomes first-timers.</p>{dates_html()}<p class="small muted" style="margin-top:18px">Not ready for seven days? Sadhama also offers gentler, shorter retreats, yoga, sweat lodge and international retreats, and online courses, at <a href="https://sadhama.com" rel="noopener">sadhama.com</a>.</p></div></section>
 
+{video_reviews_html(items=[v for v in VIDEO_REVIEWS if v["cat"]=="vipassana"], heading="Hear it from people who have sat here", lede="Seven days of silence by the Thames, in their own words.")}
 <section class="band mist"><div class="wrap split"><div>
 <h2>Rest for a mind that never switches off</h2>
 <p class="lede">Vipassanā means seeing clearly. For one week the bell keeps time, your phone rests in a drawer, and you learn to meet thoughts, feelings and sensations without being swept along by them. Nothing in your life has to change first. You simply learn a kinder, clearer way of holding what is already there.</p>
@@ -310,7 +315,6 @@ def build_home(arts):
 <p style="margin-top:20px"><a href="/articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat? →</a></p></div>
 {img(SMILE, ALT[SMILE], sizes="(max-width:820px) 100vw, 600px")}</div></section>
 
-{video_reviews_html(items=[v for v in VIDEO_REVIEWS if v["cat"]=="vipassana"], heading="Hear it from people who have sat here", lede="Seven days of silence by the Thames, in their own words.")}
 <section class="band"><div class="wrap split">{img("fb-sauna-autumn", ALT["fb-sauna-autumn"], sizes="(max-width:820px) 100vw, 560px").replace("<img ", "<img style=\"aspect-ratio:4/5;object-fit:cover\" ")}<div>
 <h2>Serious practice, gently held</h2>
 <p class="lede">What makes a Sadhama vipassana different is the combination: an authentic practice and the original retreat schedule, as it is kept in the monasteries, held with real softness. You work hard on the cushion, and everything else is taken care of.</p>
@@ -331,7 +335,7 @@ def build_home(arts):
 
 <section class="band oak"><div class="wrap"><h2>From people who have sat with us</h2>
 <div class="stats" style="margin-bottom:28px"><div><b>4.9</b><span>average from 250+ guest reviews</span></div><div><b>35+</b><span>retreats run by Sadhama</span></div><div><b>1,700+</b><span>participants</span></div></div>
-<h3 style="margin:8px 0 14px">What guests mention most</h3>{themes_html(4)}<div style="margin-top:28px">{quotes_html()}</div><p style="margin-top:24px"><a class="btn light" href="/testimonials/">Read all guest reviews</a></p></div></section>
+{quotes_html()}<h3 class="mt">What guests mention most</h3>{themes_html(4)}<p style="margin-top:34px"><a class="btn light" href="/testimonials/">Read their stories</a></p></div></section>
 
 <section class="band"><div class="wrap split">{img("fb-teacher-smile", ALT["fb-teacher-smile"], sizes="(max-width:820px) 100vw, 600px")}<div>
 <h2>Ask Ananda, your Dhamma assistant</h2>
@@ -375,18 +379,38 @@ def stars(n):
 
 REVIEWS = json.loads((CONTENT / 'reviews.json').read_text())
 
+from review_stories import STORIES, PULLS, TOPICS, HOME   # which guest lines we show large, see content/review_stories.py
+_flat = lambda t: re.sub(r'\s+', ' ', t).strip()
+def said(name, line):
+    """A line may be shown only if this guest really wrote it, word for word."""
+    r = next((r for r in REVIEWS if r['name'] == name and _flat(line) in _flat(r['text'])), None)
+    if not r: sys.exit(f'review_stories.py: {name} did not write: {line}')
+    return r
+def story_quote(name, line, big=False):
+    r = said(name, line)
+    return f'<blockquote class="{"sq big" if big else "sq"}"><p>“{html.escape(line)}”</p><cite><b>{html.escape(name)}</b> {html.escape(r["retreat"].replace(" Silent Retreat", ""))}, {r["date"][:3]} {r["date"][-4:]}</cite></blockquote>'
+def stories_html():
+    out = ''
+    for k, (title, intro, photo, big, small) in enumerate(STORIES):
+        out += (f'<article class="st{" flip" if k % 2 else ""}" data-p="{photo}">{img(photo, ALT[photo], sizes="(max-width:820px) 100vw, 460px")}<div><h3>{title}</h3><p class="st-i">{intro}</p>{story_quote(*big, big=True)}'
+                f'<div class="st-s">{"".join(story_quote(*q) for q in small)}</div></div></article>')
+    return f'<div class="sts">{out}</div>'
+
 def review_card(r, clamp=True):
+    pull = PULLS.get((r['name'], r['date']))
+    if pull and _flat(pull) not in _flat(r['text']): sys.exit(f'review_stories.py: {r["name"]} did not write: {pull}')
+    tops = ' '.join(k for k, _, pat in TOPICS if re.search(pat, r['text'], re.I))
     paras = ''.join(f'<p>{html.escape(p)}</p>' for p in r['text'].split('\n') if p.strip())
-    return (f'<article class="rv{" clamp" if clamp else ""}" data-cat="{r["cat"]}" data-src="{r["src"]}"><header>{stars(r["stars"])}<span class="rv-src">{r["src"]}</span></header>'
-            f'<div class="rv-text">{paras}</div><footer><b>{html.escape(r["name"])}</b><span>{html.escape(r["retreat"])}{(" · " + html.escape(r["date"])) if r["date"] else ""}</span></footer></article>')
+    return (f'<article class="rv{" clamp" if clamp else ""}" data-cat="{r["cat"]}" data-t="{tops}"><header>{stars(r["stars"])}<span class="rv-src">{r["src"]}</span></header>'
+            + (f'<p class="rv-pull">“{html.escape(pull)}”</p>' if pull else '') + f'<div class="rv-text">{paras}</div><div class="rv-by"><b>{html.escape(r["name"])}</b><span>{html.escape(r["retreat"])}{(" · " + html.escape(r["date"])) if r["date"] else ""}</span></div></article>')
 
 THEMES = [
- ("Nourished", "food|karen", "the food, cooked with love by Karen", "Gorgeous food, tranquillity of mind"),
- ("At one with nature", "river|nature|oak|dawn|meadow|forest", "the river, the meadow and the old oaks", "Totally at one with nature"),
+ ("Nourished", "food|karen", "the food, cooked with love by Karen", "gorgeous food, tranquility of mind"),
+ ("At one with nature", "river|nature|oak|dawn|meadow|forest", "the river, the meadow and the old oaks", "totally at one with nature"),
  ("Peace and calm", "peace|calm|stillness|tranquil", "a deep, quiet peace", "I spent the whole week in tranquil peace"),
  ("Life-changing", "life[- ]chang|transform|profound", "a change that stayed with them", "Amazing, life changing"),
- ("Rested and reset", r"burn ?out|exhaust|rest(ed|ful)?\b|recharg|reset", "rest for a tired body and mind", "Both restful and recharging"),
- ("Safe and held", "safe|held|judg", "a kind space, free of judgement", "A warm, safe and thoughtful environment"),
+ ("Rested and reset", r"burn ?out|exhaust|rest(ed|ful)?\b|recharg|reset", "rest for a tired body and mind", "both restful and recharging"),
+ ("Safe and held", "safe|held|judg", "a kind space, free of judgement", "a warm, safe and thoughtful environment"),
 ]
 def themes_html(limit=None):
     n = len(REVIEWS)
@@ -492,17 +516,27 @@ RETREAT_FAQ = [
 ]
 
 def build_testimonials():
+    n = {k: sum(1 for r in REVIEWS if k in ('all', r['cat'])) for k in ('all', 'vipassana', 'peace', 'meditation')}
     cats = [('all', 'All'), ('vipassana', 'Insight Vipassana'), ('peace', 'Practice of Peace'), ('meditation', 'Other retreats')]
-    chips = ''.join(f'<button type="button" class="chip{" on" if k == "all" else ""}" data-f="{k}">{t}</button>' for k, t in cats)
-    body = f'''<section class="page-hero under">{img("fb-group-marquee", ALT["fb-group-marquee"], eager=True)}<div class="wrap"><h1>Reviews from our silent retreats</h1><p>{len(REVIEWS)} guests in their own words, about vipassana and meditation with Dmitry and Karen.</p>{RATINGS}</div></section>
+    chip = lambda a, k, t, on: f'<button type="button" class="chip{" on" if on else ""}" aria-pressed="{"true" if on else "false"}" data-{a}="{k}">{t}</button>'
+    chips = ''.join(chip('f', k, f'{t} <small>{n[k]}</small>', k == 'all') for k, t in cats)
+    topics = chip('t', '', 'Anything', True) + ''.join(chip('t', k, t, False) for k, t, _ in TOPICS)
+    body = f'''<section class="page-hero under">{img("fb-group-marquee", ALT["fb-group-marquee"], eager=True)}<div class="wrap"><h1>Reviews from our silent retreats</h1><p>What it is like to sit here, told by the people who did.</p>{RATINGS}</div></section>
 {video_reviews_html(heading="Guests on film", lede="Press play and hear it in their own voices.")}
-<section class="band mist"><div class="wrap"><h2>What guests mention most</h2><p class="lede" style="margin-bottom:22px">A quick summary, if you would rather not read every review.</p>{themes_html()}</div></section>
-<section class="band"><div class="wrap"><div class="rv-top"><div class="big"><b>4.85</b><span>{stars(5)}</span><span class="muted small">BookRetreats, Insight Vipassana UK</span></div>{scores_html()}</div>
-<div class="chips" role="group" aria-label="Filter reviews">{chips}</div><div class="rv-grid" id="rvs">{"".join(review_card(r, False) for r in REVIEWS)}</div>
-<p class="muted small" style="margin-top:24px">All Vipassana, Practice of Peace and meditation-related reviews rated 4 or 5 stars on Google, BookRetreats and WeTravel, shown with first name and initial.</p>
-<div class="cta-box"><p>Ready to experience it yourself? Seven days by the Thames, 2027.</p>{book_btn()}</div></div></section>'''
-    page('testimonials.html', 'Vipassana Retreat Reviews & Testimonials | Vipassana Retreat UK', f'Read {len(REVIEWS)} guest stories from our silent Insight Vipassana retreats in Oxfordshire, from over 250 reviews averaging 4.9 on Google, BookRetreats and WeTravel.', body, 'testimonials.html', 'group-panorama',
-         scripts="<script>{const g=document.getElementById('rvs');document.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.toggle('on',x===c));const f=c.dataset.f;g.querySelectorAll('.rv').forEach(r=>r.hidden=!(f==='all'||r.dataset.cat===f));});}</script>")
+<section class="band mist"><div class="wrap"><h2>A week in their words</h2><p class="lede">From the nerves before the first bell to the first days back at home.</p>{stories_html()}</div></section>
+<section class="band"><div class="wrap"><h2>What guests mention most</h2><p class="lede" style="margin-bottom:34px">Karen’s cooking comes up more than anything else.</p>{themes_html()}<div class="rv-top"><div class="big"><b>4.85</b><span>{stars(5)}</span><span class="muted small">BookRetreats, Insight Vipassana UK</span></div>{scores_html()}</div></div></section>
+<section class="band mist" id="all"><div class="wrap"><h2>Find a review that sounds like you</h2><p class="lede">{len(REVIEWS)} written reviews. Choose a retreat, or what you would most like to know about.</p>
+<div class="chips" role="group" aria-label="Which retreat">{chips}</div><div class="chips soft" role="group" aria-label="What it is about">{topics}</div><p class="small muted" id="rvn" aria-live="polite"></p>
+<div class="rv-grid" id="rvs">{"".join(review_card(r, False) for r in REVIEWS)}</div><p class="rv-more"><button type="button" class="btn ghost" id="rvm" hidden>Show more reviews</button></p>
+<p class="muted small" style="margin-top:21px">Reviews rated 4 or 5 stars on Google, BookRetreats and WeTravel, in the guests’ own spelling, with first name and initial.</p></div></section>
+<section class="band"><div class="wrap cta-box" style="margin:0 auto;max-width:1100px"><p>Ready to experience it yourself? Seven days by the Thames, 2027.</p>{book_btn()}</div></section>'''
+    page('testimonials.html', 'Vipassana Retreat Reviews & Testimonials | Vipassana Retreat UK', f'Watch and read guest stories from our silent Insight Vipassana retreats in Oxfordshire, from over 250 reviews averaging 4.9 on Google, BookRetreats and WeTravel.', body, 'testimonials.html', 'group-panorama', scripts=RV_JS)
+RV_JS = """<script>{const g=document.getElementById('rvs'),all=[...g.children],more=document.getElementById('rvm'),num=document.getElementById('rvn');let f='all',t='',max=9;
+const trim=()=>all.forEach(r=>{if(r.hidden||r.dataset.ok)return;r.dataset.ok=1;const x=r.querySelector('.rv-text');r.classList.add('clamp');if(x.scrollHeight<=x.clientHeight+4){r.classList.remove('clamp');return}
+const b=document.createElement('button');b.type='button';b.className='rv-b';b.textContent='Read more';b.setAttribute('aria-expanded','false');b.onclick=()=>{const c=r.classList.toggle('clamp');b.textContent=c?'Read more':'Show less';b.setAttribute('aria-expanded',String(!c))};x.after(b)});
+const draw=()=>{const m=all.filter(r=>(f==='all'||r.dataset.cat===f)&&(!t||r.dataset.t.split(' ').includes(t)));all.forEach(r=>r.hidden=true);m.slice(0,max).forEach(r=>r.hidden=false);more.hidden=m.length<=max;num.textContent=m.length?'Showing '+Math.min(max,m.length)+' of '+m.length:'No reviews match both choices yet. Try “All”.';trim()};
+document.querySelectorAll('#all .chip').forEach(c=>c.onclick=()=>{[...c.parentElement.children].forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',String(x===c))});if('f' in c.dataset)f=c.dataset.f;else t=c.dataset.t;max=9;draw()});
+more.onclick=()=>{const k=max;max+=9;draw();const n=all.filter(r=>!r.hidden)[k];if(n){n.tabIndex=-1;n.focus({preventScroll:true})}};draw()}</script>"""
 
 GALLERY = []  # filled at build time from img/gallery-*.jpg plus the core photos
 def drop_repeats(names):

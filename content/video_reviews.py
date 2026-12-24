@@ -1,19 +1,19 @@
 # Guests on film. Only people who sat an Insight Vipassana retreat (or Practice of Peace, marked) belong here.
 # yt: YouTube id, added once the film is uploaded. A guest without an id is left off the site.
 # live: the day the film goes public on YouTube (5pm UK). The page shows it from 5.30pm that day by itself; no new build is needed.
-# The picture is YouTube's own thumbnail, cropped to the film.
+# The picture is our own still, public/img/films/<k>.jpg. If public/films/<k>.mp4 exists, that short captioned clip plays on the site until the film is live.
 # Quotes are the guest's own words, shortened with … where something is left out.
 VIDEO_REVIEWS = [
  dict(k='lisa', name='Lisa', about='teaches meditation, Cornwall · May 2026', yt='30IWsajcEBk', live='2026-12-25', cat='vipassana', quote='Oh my god, it’s like my insides are sprinkled with gold.'),
  dict(k='kian', name='Kian', about='September 2025', yt='4QAK-Ci23kc', live='2026-12-27', cat='vipassana', quote='Oh god, how am I going to keep silent for this long?'),
- dict(k='robin', name='Robin', about='very first Vipassana · May 2026', yt='I3yPKcpsD4Y', live='2027-01-02', cat='vipassana', quote='It’s all about just feeling the earth and finding the breath.'),
- dict(k='karl', name='Karl', about='16 years of practice · September 2026', yt='2bW3RunxlNM', live='2026-12-31', cat='vipassana', quote='Concentrated, serious practice, beautifully led and guided.'),
  dict(k='vicky', name='Vicky', about='first Vipassana · May 2026', yt='CsnJbYTmE-o', live='2026-12-29', cat='vipassana', quote='The challenges are with the mind and getting through the practice.'),
- dict(k='gina', name='Gina', about='September 2025', yt='-cazxBGum2k', live='2027-01-12', cat='vipassana', quote='I found this to be the missing key.'),
- dict(k='lauren', name='Lauren', about='September 2026', yt='STddaskLOPQ', live='2027-01-10', cat='vipassana', quote='No, be present, I’m here doing this now.'),
+ dict(k='tina', name='Tina', about='September 2025', yt='75zLGJzApSM', live='2027-01-04', cat='vipassana', quote='…you really can stop the overthinking and control your mind…'),
+ dict(k='robin', name='Robin', about='very first Vipassana · May 2026', yt='I3yPKcpsD4Y', live='2027-01-02', cat='vipassana', quote='It’s all about just feeling the earth and finding the breath.'),
+ dict(k='karl', name='Karl', about='16 years of practice · September 2026', yt='2bW3RunxlNM', live='2026-12-31', cat='vipassana', quote='It’s a wonderful combination to contract and expand within seven days of practice.'),
  dict(k='marco', name='Marco', about='first meditation retreat · September 2025', yt='KmNZ6DM5Irs', live='2027-01-06', cat='vipassana', quote='Put the phone away for a week… and just see what you find.'),
+ dict(k='lauren', name='Lauren', about='September 2026', yt='STddaskLOPQ', live='2027-01-10', cat='vipassana', quote='No, be present, I’m here doing this now.'),
+ dict(k='gina', name='Gina', about='September 2025', yt='-cazxBGum2k', live='2027-01-12', cat='vipassana', quote='I found this to be the missing key.'),
  dict(k='spim', name='Spim', about='September 2025', yt='t0JCPSlx9F8', live='2027-01-14', cat='vipassana', quote='All I wanted from a retreat was a river, we got that.'),
- dict(k='tina', name='Tina', about='September 2025', yt='75zLGJzApSM', live='2027-01-04', cat='vipassana', quote='You really can stop the overthinking.'),
  dict(k='ali', name='Ali', about='third Vipassana here · September 2026', yt='zuE4MfYKpZc', live='2027-01-08', cat='vipassana', quote='They just make you feel so at home, so welcome.'),
  dict(k='conor', name='Conor', about='September 2025', yt='xfNdB10mpMc', live='2027-01-16', cat='vipassana', quote='I barely thought about my phone.'),
  dict(k='santos', name='Santos', about='May 2026', yt='L9cntbEBo4Q', live='2027-01-18', cat='vipassana', quote='Immensely satisfying as a reset from busy, busy life.'),
