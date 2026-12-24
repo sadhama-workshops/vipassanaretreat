@@ -627,3 +627,17 @@ img[src$="fb-meal-laughter.jpg"]{object-position:50% 30%!important}
 .page-hero.whole .ph-over::before{content:"";flex:1 1 0}.page-hero.whole .ph-over::after{content:"";flex:1.618 1 0}
 .page-hero.whole .ph-over h1{margin:0 auto;max-width:none;font-size:clamp(24px,4.4vw,64px);line-height:1.1;text-shadow:0 2px 21px rgba(20,12,4,.55)}
 .page-hero.whole .ph-over p{margin:clamp(5px,1vw,13px) auto 0;max-width:36em;font-size:clamp(12.5px,1.6vw,23px);line-height:1.4;color:#fff;text-shadow:0 1px 13px rgba(20,12,4,.85)}
+
+/* guests on film: a row of portrait videos */
+.vr-h{display:flex;align-items:end;justify-content:space-between;gap:20px}.vr-nav{display:flex;gap:10px;flex:none;padding-bottom:8px}
+.vr-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--sun);background:none;color:var(--sun-deep);font:26px/1 var(--sans);cursor:pointer}
+.vr-row{list-style:none;margin:22px 0 0;padding:4px 0 14px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.vr{flex:0 0 clamp(210px,62vw,250px);margin:0;scroll-snap-align:start}.vr::before{display:none}
+.vr-p,.vr-f{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:var(--r);overflow:hidden;background:#1f3a2e;box-shadow:var(--shadow)}
+.vr-p{position:relative;padding:0;cursor:pointer}.vr-p[hidden]{display:none}.vr-p img{width:100%;height:100%;object-fit:cover;display:block}
+.vr-i{position:absolute;left:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:var(--btn);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.vr-i::after{content:"";position:absolute;left:21px;top:16px;border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.vr-p:focus-visible,.vr-row:focus-visible,.vr-nav button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.vr-q{font:19px/1.4 var(--serif);margin:14px 0 6px}.vr-n{font:14px/1.45 var(--sans);color:var(--soft);margin:0}.vr-n b{color:var(--ink);display:block}
+.sec.vrs .wrap{padding:0}
+@media(max-width:560px){.vr-nav{display:none}}

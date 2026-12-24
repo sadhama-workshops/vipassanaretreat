@@ -250,6 +250,21 @@ QUOTES = [
 def quotes_html():
     return '<div class="quotes">' + ''.join(f'<blockquote class="quote"><p>“{html.escape(q)}”</p><cite>{n}, Sadhama retreat guest</cite></blockquote>' for q, n in QUOTES) + '</div>'
 
+from video_reviews import VIDEO_REVIEWS   # guests on film, see content/video_reviews.py
+def video_reviews_html(items=None, heading='Guests on film', lede='', n=None, cls='band'):
+    """Row of portrait films. Nothing loads from YouTube until someone presses play. Empty until films have an id."""
+    vs = [v for v in (items or VIDEO_REVIEWS) if v['yt']][:n]
+    if not vs: return ''
+    cards = ''.join(f'<li class="vr"><button type="button" class="vr-p" data-yt="{v["yt"]}" aria-label="Play {html.escape(v["name"])}’s story">'
+        f'<img src="/img/reviews/{v["k"]}.jpg" alt="{html.escape(v["name"])} at Hardwick Estate" width="540" height="960" loading="lazy"><span class="vr-i" aria-hidden="true"></span></button>'
+        f'<p class="vr-q">“{html.escape(v["quote"])}”</p><p class="vr-n"><b>{html.escape(v["name"])}</b> {html.escape(v["about"])}</p></li>' for v in vs)
+    return (f'<section class="{cls} vrs" id="films"><div class="wrap"><div class="vr-h"><h2>{heading}</h2><div class="vr-nav"><button type="button" aria-label="Earlier films" data-d="-1">‹</button><button type="button" aria-label="More films" data-d="1">›</button></div></div>'
+            + (f'<p class="lede">{lede}</p>' if lede else '') + f'<ul class="vr-row" tabindex="0" aria-label="Guest films">{cards}</ul></div></section>' + VR_JS)
+VR_JS = """<script>document.querySelectorAll('.vrs:not([data-on])').forEach(s=>{s.dataset.on=1;const r=s.querySelector('.vr-row');
+s.querySelectorAll('.vr-nav button').forEach(b=>b.onclick=()=>r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:'smooth'}));
+r.addEventListener('click',e=>{const p=e.target.closest('.vr-p');if(!p)return;r.querySelectorAll('.vr-f').forEach(f=>{f.previousElementSibling.hidden=false;f.remove()});
+const f=document.createElement('iframe');f.className='vr-f';f.src='https://www.youtube-nocookie.com/embed/'+p.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=p.getAttribute('aria-label').replace('Play ','');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;p.hidden=true;p.after(f);f.focus()})})</script>"""
+
 TIMETABLE = [('4:30', 'Wake up'), ('5:00', 'Sitting meditation'), ('5:45', 'Meditative yoga'), ('6:45', 'Sitting meditation'), ('7:30', 'Breakfast, shower, mindful work'),
              ('9:00', 'Meditation instructions'), ('10:00', 'Walking meditation'), ('10:45', 'Sitting meditation'), ('11:30', 'Lunch and rest'),
              ('13:30', 'Sitting meditation'), ('14:15', 'Walking meditation'), ('15:00', 'Meditation instructions'), ('15:45', 'Walking meditation · teacher interviews'),
@@ -293,6 +308,7 @@ def build_home(arts):
 <p style="margin-top:20px"><a href="/articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat? →</a></p></div>
 {img(SMILE, ALT[SMILE], sizes="(max-width:820px) 100vw, 600px")}</div></section>
 
+{video_reviews_html(heading="Hear it from people who have sat here", lede="In their own words, filmed at the end of their retreat.")}
 <section class="band"><div class="wrap split">{img("fb-sauna-autumn", ALT["fb-sauna-autumn"], sizes="(max-width:820px) 100vw, 560px").replace("<img ", "<img style=\"aspect-ratio:4/5;object-fit:cover\" ")}<div>
 <h2>Serious practice, gently held</h2>
 <p class="lede">What makes a Sadhama vipassana different is the combination: an authentic practice and the original retreat schedule, as it is kept in the monasteries, held with real softness. You work hard on the cushion, and everything else is taken care of.</p>
@@ -435,6 +451,7 @@ def build_retreats():
 <div>{img("karen-chef", ALT["karen-chef"], sizes="200px").replace("<img ", "<img style=\"object-position:62% 20%\" ")}<b>Karen Buckland</b><span>Co-founder of Sadhama and plant-based chef with 15+ years of experience, cooking Ayurvedically.</span></div>
 <div>{img("morning-stretch", ALT["morning-stretch"], sizes="200px")}<b>Bara Cechova</b><span>Leads the morning meditative yoga and bodywork.</span></div></div></section>
 
+{video_reviews_html(items=[v for v in VIDEO_REVIEWS if v["cat"]=="vipassana"], heading="Guests on film", cls="sec")}
 <section id="reviews" class="sec"><h2>What guests say</h2><div class="rv-top"><div class="big"><b>4.85</b><span>{stars(5)}</span><span class="muted small">85 reviews on BookRetreats</span></div>{scores_html()}</div>
 <div class="rv-grid">{"".join(review_card(r) for r in top)}</div><p><a class="btn ghost" href="/testimonials/">Read all {len(REVIEWS)} reviews</a></p></section>
 
@@ -476,6 +493,7 @@ def build_testimonials():
     cats = [('all', 'All'), ('vipassana', 'Insight Vipassana'), ('peace', 'Practice of Peace'), ('meditation', 'Other retreats')]
     chips = ''.join(f'<button type="button" class="chip{" on" if k == "all" else ""}" data-f="{k}">{t}</button>' for k, t in cats)
     body = f'''<section class="page-hero under">{img("fb-group-marquee", ALT["fb-group-marquee"], eager=True)}<div class="wrap"><h1>Reviews from our silent retreats</h1><p>{len(REVIEWS)} guests in their own words, about vipassana and meditation with Dmitry and Karen.</p>{RATINGS}</div></section>
+{video_reviews_html(heading="Guests on film", lede="Press play and hear it in their own voices.")}
 <section class="band mist"><div class="wrap"><h2>What guests mention most</h2><p class="lede" style="margin-bottom:22px">A quick summary, if you would rather not read every review.</p>{themes_html()}</div></section>
 <section class="band"><div class="wrap"><div class="rv-top"><div class="big"><b>4.85</b><span>{stars(5)}</span><span class="muted small">BookRetreats, Insight Vipassana UK</span></div>{scores_html()}</div>
 <div class="chips" role="group" aria-label="Filter reviews">{chips}</div><div class="rv-grid" id="rvs">{"".join(review_card(r, False) for r in REVIEWS)}</div>
