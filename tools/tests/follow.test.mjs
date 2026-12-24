@@ -20,7 +20,7 @@ assert.deepEqual(await J(post(Lead, '/api/lead', { email: 'A@x.org', source: 'sa
 assert.equal((await J(post(Lead, '/api/lead', { email: 'a@x.org', source: 'salute' }))).already, true); assert.equal(mail.length, 1); assert.equal((await post(Lead, '/api/lead', { email: 'no', source: 'salute' })).status, 400);
 // the timetable: days 2, 4, 7 and 9, once each
 const t0 = JSON.parse(m.get('follow/a@x.org')).at, went = []; for (let h = 0; h <= 24 * 14; h++) { const n = mail.length; await F.tick(env, O, t0 + h * 36e5); if (mail.length > n) went.push(h / 24); }
-assert.deepEqual(went, [2, 4, 7, 9]); assert.equal(mail.length, 5); assert.match(mail[4].htmlContent, /FLOWING/); assert(!mail.slice(0, 4).some(x => /FLOWING/.test(x.htmlContent))); assert.match(mail[4].htmlContent, /£88/); assert(!mail.some(x => /undefined|NaN|\[object/.test(x.htmlContent)));
+assert.deepEqual(went, [2, 4, 7, 9]); assert.equal(mail.length, 5); assert.match(mail[4].htmlContent, /Our gift with it/); assert(!mail.some(x => /FLOWING|10%/.test(x.htmlContent))); assert.match(mail[4].htmlContent, /£88/); assert(!mail.some(x => /undefined|NaN|\[object/.test(x.htmlContent)));
 // someone's own check-in result picks their course
 m.set('lead/dosha/p@x.org', JSON.stringify({ vikruti: 'p' })); assert.match((await F.letter(env, O, 'p@x.org', 4)).html, /Pitta running high/);
 // stopping: opening the link changes nothing, the button does; a purchase stops them too; a failed send is tried again

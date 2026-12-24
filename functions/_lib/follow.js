@@ -50,13 +50,12 @@ const LETTERS = [
     + `<ul style="padding-left:20px;margin:0 0 20px">${x.three.map(c => `<li style="margin:0 0 10px"><a href="${c.url}" style="color:#b3400f"><b>${esc(c.title)}</b></a>: ${c.feel} <span style="color:#6d6259">${c.free} free lessons.</span></li>`).join('')}</ul>`
     + P(`Not sure? The <a href="${x.origin}/dosha?from=letter" style="color:#b3400f">check-in</a> will tell you.`) + BYE }),
 
-  x => { const c = x.pick; return { subject: 'Seven days for your own nature', pre: 'The course, a yoga class as our gift, and a small thank-you.', body:
+  x => { const c = x.pick; return { subject: 'Seven days for your own nature', pre: 'The course, and a yoga class as our gift.', body:
     P('Hello,', 'This is the last of these letters. Thank you for reading them, and for every morning you came to the mat.')
     + P(c ? `Your check-in showed ${NAME[x.dosha]} running high. The course we made for that is <b>${esc(c.title)}</b>.` : 'If you would like to go further, we made three courses, one for each dosha: Vata, Pitta and Kapha.')
     + P('Each one is seven days of yoga and breath for your state, with food, Karen’s recipes and a simple daily routine. It takes about 30 to 45 minutes a day, and you can repeat a day or spread the days out.')
     + `<div style="background:#fdf6ef;border:2px solid #f79610;border-radius:14px;padding:22px 24px;margin:26px 0"><p style="margin:0 0 12px"><b>${esc(x.price)}, yours for life.</b> The first ${x.free} lessons are free, so begin there.</p>`
-    + `<p style="margin:0 0 12px"><b>Our gift with it:</b> one single yoga class of your choice from our ${esc(x.giftPrice)} classes. You choose it in the app after you buy.</p>`
-    + '<p style="margin:0"><b>A thank-you for finishing Salute the Day:</b> type <b>FLOWING</b> on the payment page for 10% off.</p></div>'
+    + `<p style="margin:0"><b>Our gift with it:</b> one single yoga class of your choice from our ${esc(x.giftPrice)} classes. You choose it in the app after you buy.</p></div>`
     + (c ? BTN('Start the free lessons', c.url) : BTN('Find the one for you', `${x.origin}/dosha?from=letter`))
     + P('If you buy it and it is not for you, write to us within 14 days. We refund you in full, as long as you have opened no more than a quarter of the paid lessons.', 'And if now is not the time, that is fine too. Salute the Day stays free. The sun comes up tomorrow as well.') + BYE }; },
 ];
