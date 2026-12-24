@@ -252,15 +252,17 @@ def quotes_html():
 
 from video_reviews import VIDEO_REVIEWS   # guests on film, see content/video_reviews.py
 def video_reviews_html(items=None, heading='Guests on film', lede='', n=None, cls='band'):
-    """Row of portrait films. Nothing loads from YouTube until someone presses play. Empty until films have an id."""
+    """Row of portrait films. The player loads only when someone presses play.
+    Each film stays hidden until the day it is public; the whole section stays hidden until three are."""
     vs = [v for v in (items or VIDEO_REVIEWS) if v['yt']][:n]
     if not vs: return ''
-    cards = ''.join(f'<li class="vr"><button type="button" class="vr-p" data-yt="{v["yt"]}" aria-label="Play {html.escape(v["name"])}’s story">'
-        f'<img src="/img/reviews/{v["k"]}.jpg" alt="{html.escape(v["name"])} at Hardwick Estate" width="540" height="960" loading="lazy"><span class="vr-i" aria-hidden="true"></span></button>'
+    cards = ''.join(f'<li class="vr" hidden data-from="{v["live"]}T17:30:00Z"><button type="button" class="vr-p" data-yt="{v["yt"]}" aria-label="Play {html.escape(v["name"])}’s story">'
+        f'<img data-src="https://i.ytimg.com/vi/{v["yt"]}/maxresdefault.jpg" alt="{html.escape(v["name"])} at Hardwick Estate"><span class="vr-i" aria-hidden="true"></span></button>'
         f'<p class="vr-q">“{html.escape(v["quote"])}”</p><p class="vr-n"><b>{html.escape(v["name"])}</b> {html.escape(v["about"])}</p></li>' for v in vs)
-    return (f'<section class="{cls} vrs" id="films"><div class="wrap"><div class="vr-h"><h2>{heading}</h2><div class="vr-nav"><button type="button" aria-label="Earlier films" data-d="-1">‹</button><button type="button" aria-label="More films" data-d="1">›</button></div></div>'
+    return (f'<section class="{cls} vrs" id="films" hidden><div class="wrap"><div class="vr-h"><h2>{heading}</h2><div class="vr-nav"><button type="button" aria-label="Earlier films" data-d="-1">‹</button><button type="button" aria-label="More films" data-d="1">›</button></div></div>'
             + (f'<p class="lede">{lede}</p>' if lede else '') + f'<ul class="vr-row" tabindex="0" aria-label="Guest films">{cards}</ul></div></section>' + VR_JS)
-VR_JS = """<script>document.querySelectorAll('.vrs:not([data-on])').forEach(s=>{s.dataset.on=1;const r=s.querySelector('.vr-row');
+VR_JS = """<script>document.querySelectorAll('.vrs:not([data-on])').forEach(s=>{s.dataset.on=1;const r=s.querySelector('.vr-row');let n=0;
+s.querySelectorAll('.vr').forEach(l=>{if(Date.parse(l.dataset.from)>Date.now())return;n++;l.hidden=false;const i=l.querySelector('img');i.src=i.dataset.src});if(n>2)s.hidden=false;
 s.querySelectorAll('.vr-nav button').forEach(b=>b.onclick=()=>r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:'smooth'}));
 r.addEventListener('click',e=>{const p=e.target.closest('.vr-p');if(!p)return;r.querySelectorAll('.vr-f').forEach(f=>{f.previousElementSibling.hidden=false;f.remove()});
 const f=document.createElement('iframe');f.className='vr-f';f.src='https://www.youtube-nocookie.com/embed/'+p.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=p.getAttribute('aria-label').replace('Play ','');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;p.hidden=true;p.after(f);f.focus()})})</script>"""
@@ -308,7 +310,7 @@ def build_home(arts):
 <p style="margin-top:20px"><a href="/articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat? →</a></p></div>
 {img(SMILE, ALT[SMILE], sizes="(max-width:820px) 100vw, 600px")}</div></section>
 
-{video_reviews_html(heading="Hear it from people who have sat here", lede="In their own words, filmed at the end of their retreat.")}
+{video_reviews_html(items=[v for v in VIDEO_REVIEWS if v["cat"]=="vipassana"], heading="Hear it from people who have sat here", lede="Seven days of silence by the Thames, in their own words.")}
 <section class="band"><div class="wrap split">{img("fb-sauna-autumn", ALT["fb-sauna-autumn"], sizes="(max-width:820px) 100vw, 560px").replace("<img ", "<img style=\"aspect-ratio:4/5;object-fit:cover\" ")}<div>
 <h2>Serious practice, gently held</h2>
 <p class="lede">What makes a Sadhama vipassana different is the combination: an authentic practice and the original retreat schedule, as it is kept in the monasteries, held with real softness. You work hard on the cushion, and everything else is taken care of.</p>
