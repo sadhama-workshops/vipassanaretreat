@@ -28,7 +28,7 @@ ONLINE = [
 MORE = [
  ('sadhama.com', 'All our retreats, and our story', S),
  ('vipassanaretreat.com', 'Silent retreats, articles and Dhamma library', V),
- ('Guest reviews', '4.9 ★ from 250+ guests', S+'#reviews'),
+ ('Guest reviews in full', '4.9 ★ from 250+ guests', V+'testimonials'),
  ('Hire our sauna and tents', 'For your own gathering', S+'rental/'),
  ('Write to us', 'info@sadhama.com', 'mailto:info@sadhama.com'),
 ]
