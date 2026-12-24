@@ -641,3 +641,5 @@ img[src$="fb-meal-laughter.jpg"]{object-position:50% 30%!important}
 .vr-q{font:19px/1.4 var(--serif);margin:14px 0 6px}.vr-n{font:14px/1.45 var(--sans);color:var(--soft);margin:0}.vr-n b{color:var(--ink);display:block}
 .sec.vrs .wrap{padding:0}
 @media(max-width:560px){.vr-nav{display:none}}
+/* a section that is hidden must never leave its knot border behind: two borders with nothing between them */
+section[hidden]+.kb,section[hidden]+script+.kb{display:none}

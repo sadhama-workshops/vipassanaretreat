@@ -505,11 +505,24 @@ def build_testimonials():
          scripts="<script>{const g=document.getElementById('rvs');document.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.toggle('on',x===c));const f=c.dataset.f;g.querySelectorAll('.rv').forEach(r=>r.hidden=!(f==='all'||r.dataset.cat===f));});}</script>")
 
 GALLERY = []  # filled at build time from img/gallery-*.jpg plus the core photos
+def drop_repeats(names):
+    """The same photo saved under two names (or in two sizes) shows once: compares a small fingerprint of each picture."""
+    try: from PIL import Image
+    except ImportError: sys.exit('The gallery check needs Pillow: pip install pillow')
+    kept = []
+    for n in names:
+        px = Image.open(OUT / 'img' / f'{n}.jpg').convert('L').resize((17, 16)).tobytes()
+        fp = [px[y * 17 + x] > px[y * 17 + x + 1] for y in range(16) for x in range(16)]
+        twin = next((k for k, f in kept if sum(a != b for a, b in zip(f, fp)) < 40), None)
+        if twin: print(f'gallery: {n} left out, same picture as {twin}')
+        else: kept.append((n, fp))
+    return [n for n, _ in kept]
 def build_gallery():
     names = sorted(p.stem for p in (OUT / 'img').glob('*.jpg') if not p.stem.endswith('-sm'))
-    skip = {'group-meadow', 'dmitry-in-tree'}  # near-identical to group-hills; tree photo is for the teacher page only
+    # near-identical to group-hills; tree photo is for the teacher page only; the rest are second shots of a moment already in the gallery
+    skip = {'group-meadow', 'dmitry-in-tree', 'marquee-dawn', 'circle-meadow', 'fb-teaching'}
     pics = list(dict.fromkeys([n for n in names if n.startswith('fb-')] + [n for n in ALT if n in names]))
-    pics = [n for n in pics if n not in skip]
+    pics = drop_repeats([n for n in pics if n not in skip])
     tl = [f'<a class="tile" href="img/{n}.jpg">{img(n, ALT.get(n, "Insight Vipassana retreat at Hardwick Estate"), sizes="(max-width:600px) 50vw, 300px")}</a>' for n in pics]
     THERAPY = [('therapy-shoulders', 'A therapist gently releasing a guest\'s shoulders on a blanket in the meadow at Hardwick, a Buddha statue beside them'),
                ('therapy-head', 'A calm head massage in the treatment tent at Hardwick, the guest resting with eyes closed')]
