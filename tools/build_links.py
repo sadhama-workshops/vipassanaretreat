@@ -18,6 +18,8 @@ ABROAD = [
  ('thailand', 'Vipassana in Thailand', '25th–31st January 2027', 'Seven silent days on Koh Phangan', WT+'thailand-vipassana-silent-meditation-retreat-in-koh-phangan-sadhama-rewild-retreats-7915926147', '2027-01-24'),
  ('kerala', 'Kerala Ayurvedic cleanse', '28th Dec – 11th Jan', 'New Year panchakarma in India. From £1,200', S+'new-year-cleanse-kerala/', '2026-12-27'),
 ]
+# Newest article, shown at the top from 'from' to 'until' (YYYY-MM-DD)
+ARTICLE = ('tongue-scraping', 'New article', 'Tongue scraping and the Ayurvedic morning routine', 'What matters more than brushing your teeth? Plus the 7-day course for your morning', S+'tongue-scraping/', '2026-12-29', '2027-01-26')
 ONLINE = [
  ('vitality', 'Personal Vitality', '5 lessons free, then £88', 'Seven days of yoga, food and breath for your dosha', S+'personalvitality/', ''),
  ('guide', 'Complete Guide to Vipassana', '4 lessons free, then £88', 'Our silent retreat teaching, step by step at home', S+'vipassana-course/', ''),
@@ -104,10 +106,12 @@ h3{font:500 25.4px/1.2 Newsreader,Georgia,serif;margin:34px 0 13px;text-align:ce
 footer{margin-top:34px;text-align:center}footer p{margin:0 0 21px;display:flex;justify-content:center;gap:21px;font-weight:600}footer p a{padding:13px 5px}
 @media(max-width:350px){nav{gap:5px}nav a{font-size:15px}}
 '''
-JS = "var t=new Date(),d=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);document.querySelectorAll('[data-until]').forEach(function(e){if(d>e.dataset.until)e.hidden=true})"
+JS = "var t=new Date(),d=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);document.querySelectorAll('[data-until]').forEach(function(e){if(d>e.dataset.until)e.hidden=true});document.querySelectorAll('[data-from]').forEach(function(e){if(d>=e.dataset.from&&!(e.dataset.until&&d>e.dataset.until))e.hidden=false})"
 
 def build(out):
     kb = (ROOT / 'src/knotband.html').read_text()
+    p, t, w, sub, l, fr, un = ARTICLE
+    art = f'<ul class="rows" data-from="{fr}" data-until="{un}" hidden><li><a class="row" href="{u(l)}"><span class="ph">{pic(p, "Dmitry smiling with his copper tongue scraper", False)}</span><span class="tx"><em>{html.escape(t)}</em><b>{html.escape(w)}</b><span>{html.escape(sub)}</span></span></a></li></ul>'
     lst = ''.join(f'<li><a href="{u(l)}"><b>{html.escape(t)}</b><span>{html.escape(s)}</span></a></li>' for t, s, l in MORE)
     vip = [('31st May – 6th June', '2027-05-31'), ('26th July – 1st August', '2027-07-26'), ('30th August – 5th September', '2027-08-30')]
     page = f'''<!DOCTYPE html>
@@ -121,6 +125,7 @@ def build(out):
 <header><img class="logo" src="assets/sadhama-logo-colour-lg.png" width="320" height="198" alt="Sadhama">
 <h1>Yoga, silence and Ayurveda by the river Thames</h1><p>Retreats with Dmitry and Karen, and practice to take home</p>
 <nav aria-label="Jump to"><a href="#retreats">Retreats</a><a href="#free">Free</a><a href="#online">Online</a></nav>
+{art}
 <a class="gift" data-until="2026-12-25" href="{u(S+'christmas-retreat-gift/')}"><b>Give a retreat this Christmas</b><span>With a gift confirmation by email, ready to print</span></a></header>
 {kb}
 <main><section><h2 id="retreats">Retreats in 2027</h2>
