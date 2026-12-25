@@ -34,8 +34,13 @@ function planCourse(c, p) {
   for (const [id, l] of Object.entries(p.add || {})) if (!all.has(id)) all.set(id, Object.assign({ id }, l));
   if (!p.free.every(id => all.has(id))) return null;      // the import has changed: keep the old rule rather than lose a lesson
   const out = new Set([...p.free, ...(p.hide || [])]), stages = c.stages.map(s => Object.assign({}, s, { lessons: s.lessons.filter(l => !out.has(l.id)) }));
-  const rest = p.rest === 'next' && stages[1] ? stages[0].lessons : []; if (rest.length) { stages[0].lessons = []; stages[1].lessons = rest.concat(stages[1].lessons); }
+  const first = p.rest === 'next' && stages[1] ? stages[0].lessons : []; if (first.length) { stages[0].lessons = []; stages[1].lessons = first.concat(stages[1].lessons); }
   stages[0].lessons = p.free.map(id => all.get(id)).concat(stages[0].lessons);
+  for (const [id, l] of Object.entries(p.add || {})) if (l.stage && !p.free.includes(id)) {      // an added module of its own, placed after the module that holds lesson `after`
+    let s = stages.find(x => x.title === l.stage);
+    if (!s) { const at = stages.findIndex(x => x.lessons.some(y => y.id === l.after)); s = { title: l.stage, lessons: [] }; stages.splice(at < 0 ? stages.length : at + 1, 0, s); }
+    const { stage, after, ...rest } = all.get(id); s.lessons.push(rest);
+  }
   (p.stages || []).forEach((t, i) => { if (stages[i]) stages[i].title = t; });
   for (const s of stages) s.lessons = s.lessons.map(l => Object.assign({}, l, { free: p.free.includes(l.id) }));
   const o = Object.assign({}, c, { stages: stages.filter(s => s.lessons.length), practice: p.practice, invite: p.invite, letters: !!p.letters });
