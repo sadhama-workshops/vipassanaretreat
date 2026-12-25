@@ -792,13 +792,13 @@ def social_html(cls='social'):
 GUIDE_STAGES = [
     ('Free', 'The 4 free lessons', 'Open the app and begin straight away. No card needed.', [
         ('Introduction to Vipassana', 'Where insight meditation comes from, what it is for, and why it needs no belief, only honest looking.'),
-        ('The karma of prosperity', 'A Dhamma talk on generosity and intention, ending with a loving-kindness meditation.'),
-        ('Guided mettā meditation', 'Recorded live on retreat, in video and audio. Lovely as an evening practice.'),
-        ('The Yoga Strategy: the method of the six priorities', 'Which muscles to strengthen, which to stretch, and how to build a stable, healthy posture.')]),
+        ('Practice instructions', 'What to notice, how to note it, and the attitude that makes the practice work.'),
+        ('Your first guided meditation', 'Sit with Dmitry and put the instructions into practice straight away.'),
+        ('Guided mettā meditation', 'Loving-kindness, recorded live on retreat. Lovely as an evening practice.')]),
     ('Video', 'The video course', 'Daily instructions recorded by Dmitry straight after his own 21-day intensive retreat.', [
         ('Satipaṭṭhāna vipassana sitting meditation', 'Noting, rising and falling, and the attitude that makes the instructions work.'),
         ('Walking meditation', 'Carrying mindfulness into movement, just as on retreat.'),
-        ('Loving-kindness (mettā) meditation', 'Softening the heart alongside the precision of insight.'),
+        ('Loving-kindness (mettā) and the karma of prosperity', 'Softening the heart alongside the precision of insight, with a Dhamma talk on generosity and intention.'),
         ('Meditation in daily life, and the hindrances', 'Desire, ill will, sleepiness, restlessness and doubt, and how to meet each one, on the cushion and off it.')]),
     ('Audio', 'The retreat audio library', 'Full recordings from a 7-day Insight Vipassana retreat, just as they were shared in the meditation hall.', [
         ('12 progressive Dhamma talks', 'More than 12 hours of teaching, following the arc of a real retreat.'),
@@ -806,6 +806,7 @@ GUIDE_STAGES = [
         ('4 guided mettā meditations', 'Recorded live on retreat, to sit with at home.'),
         ('Sutta readings', 'The original words of the Buddha that the practice rests on.')]),
     ('Yoga', 'Yoga for meditators', 'Four progressive Hatha yoga sets, each recorded after one of Dmitry\'s own long retreats.', [
+        ('The Yoga Strategy: the method of the six priorities', 'Which muscles to strengthen, which to stretch, and how to build a stable, healthy posture.'),
         ('Prepare the body for longer sits', 'Open the hips and settle the back.'),
         ('Support hips, knees and lower back', 'Practise safely, with guidelines and contraindications.'),
         ('Release physical and emotional tension', 'A body that feels like a friend rather than an obstacle.'),
@@ -993,7 +994,7 @@ f'{buy("Start the course")}<p class="cg-guar"><b>Our promise.</b> If the course 
 '</div></div></section>'
 
 '<section class="band mist"><div class="wrap"><h2>Not quite ready? Start for free</h2><p class="lede" style="max-width:60ch">There is no hurry. Try a little of Dmitry\'s teaching first, and come back whenever it feels right.</p><div class="cg-free">'
- f'<a class="cg-card" href="{GUIDE_URL}" target="_blank" rel="noopener"><h3>The course\'s 4 free lessons</h3><p>An introduction to vipassana, the karma of prosperity talk, a guided mettā and the Yoga Strategy.</p><p class="small" style="margin:0;color:var(--sun-deep)">Start free →</p></a>'
+ f'<a class="cg-card" href="{GUIDE_URL}" target="_blank" rel="noopener"><h3>The course\'s 4 free lessons</h3><p>An introduction to vipassana, the practice instructions, a guided meditation and a guided mettā.</p><p class="small" style="margin:0;color:var(--sun-deep)">Start free →</p></a>'
  ''
 '<a class="cg-card" href="loving-kindness.html"><h3>Loving-kindness course</h3><p>Six free sessions recorded live on retreat: talks and guided mettā.</p><p class="small" style="margin:0;color:var(--sun-deep)">Begin →</p></a>'
 '<a class="cg-card" href="timer.html"><h3>Meditation timer</h3><p>Sit at home with the Burmese gong we use at Hardwick.</p><p class="small" style="margin:0;color:var(--sun-deep)">Open the timer →</p></a>'

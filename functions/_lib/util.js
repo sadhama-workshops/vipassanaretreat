@@ -7,7 +7,10 @@
 // and these bindings (Settings → Bindings, Production and Preview): KV namespace sadhama-courses as COURSE_CONTENT,
 // private R2 bucket sadhama-courses as COURSE_MEDIA.
 import COURSES from './courses.json';
-export { COURSES };
+import PLAN from './free_plan.json';
+export { COURSES, PLAN };
+// where a lesson's text and media are kept: its own place, or that of the lesson it comes from (a class, a borrowed lesson)
+export const homeOf = (cid, lid, c) => c.kind === 'class' ? (c.from && lid === 'c1' ? c.from : null) : (c.from && c.from[lid]) || null;
 // Courses built into the site (courses.json) plus courses imported from Gurucan, whose catalogue lives in KV ("catalog").
 // Each: {title, amount (pence, 0 = free), currency, lessons: [paid lesson ids], free: [free lesson ids]}
 // Gurucan exports some courses with their stages scrambled (Vital Endurance: Day 3, 2, 7, 1, 6, 5, 4) and the free lessons
@@ -24,6 +27,23 @@ const stageRank = s => {
   const d = /^(vata|pitta|kapha)\b/.exec(t); if (d) return 200 + ['vata', 'pitta', 'kapha'].indexOf(d[1]);
   return 500;
 };
+// Which lessons are free, and in what order: free_plan.json. The free ones come first, so that nobody meets a lock halfway through them.
+const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+function planCourse(c, p) {
+  const all = new Map(c.stages.flatMap(s => s.lessons).map(l => [l.id, l]));
+  for (const [id, l] of Object.entries(p.add || {})) if (!all.has(id)) all.set(id, Object.assign({ id }, l));
+  if (!p.free.every(id => all.has(id))) return null;      // the import has changed: keep the old rule rather than lose a lesson
+  const out = new Set([...p.free, ...(p.hide || [])]), stages = c.stages.map(s => Object.assign({}, s, { lessons: s.lessons.filter(l => !out.has(l.id)) }));
+  const rest = p.rest === 'next' && stages[1] ? stages[0].lessons : []; if (rest.length) { stages[0].lessons = []; stages[1].lessons = rest.concat(stages[1].lessons); }
+  stages[0].lessons = p.free.map(id => all.get(id)).concat(stages[0].lessons);
+  (p.stages || []).forEach((t, i) => { if (stages[i]) stages[i].title = t; });
+  for (const s of stages) s.lessons = s.lessons.map(l => Object.assign({}, l, { free: p.free.includes(l.id) }));
+  const o = Object.assign({}, c, { stages: stages.filter(s => s.lessons.length), practice: p.practice, invite: p.invite, letters: !!p.letters });
+  if (p.sub) o.sub = o.desc = p.sub; if (p.descHtml) o.descHtml = p.descHtml;
+  if (o.pitch) o.pitch = o.pitch.replace(/The first \S+ lessons are free\./, `The first ${COUNT[p.free.length] || p.free.length} lessons are free.`);
+  if (p.pitch) o.pitch = p.pitch + (o.pitch || '');
+  return o;
+}
 export function tidyCourse(c) {
   if (!c || !Array.isArray(c.stages) || !c.stages.length) return c;
   const stages = c.stages.map((s, i) => ({ s: Object.assign({}, s, { title: String(s.title || '').replace(/<[^>]*>|&lt;[^&]*&gt;/g, '').trim(),
@@ -31,6 +51,7 @@ export function tidyCourse(c) {
   const rs = stages.map(x => stageRank(x.s)).filter(r => r !== 500 && r < 900);   // only reorder a course whose stages are visibly out of order
   if (rs.some((r, i) => i && r < rs[i - 1])) stages.sort((a, b) => (stageRank(a.s) - stageRank(b.s)) || a.i - b.i);
   const out = Object.assign({}, c, { stages: stages.map(x => x.s) });
+  const planned = c.amount && PLAN[c.id] && planCourse(out, PLAN[c.id]); if (planned) return planned;
   const ls = out.stages.flatMap(s => s.lessons), n = ls.filter(l => l.free).length;
   if (c.amount && n) { let k = 0; for (const l of ls) { l.free = !l.hidden && !/\(hidden\)/i.test(l.title || '') && k < n; if (l.free) k++; } }
   return out;
@@ -41,16 +62,20 @@ export async function getCourses(env) {
   const dr = await draftMap(env);
   for (const c0 of (cat && cat.courses) || []) if (!all[c0.id]) {
     const c = tidyCourse(c0), ls = c.stages.flatMap(s => s.lessons), free = !c.amount;
-    all[c.id] = { title: c.title, draft: isDraft(c, dr), amount: c.amount || 0, currency: 'gbp', lessons: ls.filter(l => !free && !l.free).map(l => l.id), free: ls.filter(l => free || l.free).map(l => l.id) };
+    all[c.id] = { title: c.title, draft: isDraft(c, dr), amount: c.amount || 0, currency: 'gbp', lessons: ls.filter(l => !free && !l.free).map(l => l.id), free: ls.filter(l => free || l.free).map(l => l.id),
+      from: Object.fromEntries(ls.filter(l => l.from && l.from.course).map(l => [l.id, l.from])) };      // lessons borrowed from another course
   }
   // single yoga classes (KV "classes", managed on /app/classes-admin.html): each one is sold like a one-lesson course, lesson "c1";
   // the optional all-classes pass is its own product, PASS, whose unlock key opens every class
-  const cls = await getClasses(env);
+  const cls = await shopClasses(env);
   for (const c of cls.classes) if (!all[c.id]) all[c.id] = { title: c.title, kind: 'class', from: c.from || null, draft: !!c.draft, amount: c.amount || 0, currency: 'gbp', lessons: c.amount ? ['c1'] : [], free: c.amount ? [] : ['c1'] };
   if (cls.pass && cls.pass.amount && !cls.pass.off) all[PASS] = { title: cls.pass.title || 'All yoga classes', kind: 'pass', amount: cls.pass.amount, currency: 'gbp', lessons: [], free: [] };
   return all;
 }
 export const PASS = 'class-pass';
+// the path from a course's free lessons to buying it (KV "step/<course>/<step>/<device or payment>"); only the live site is counted, not the previews
+export const STEPS = ['open', 'start', 'practice', 'end', 'invite', 'pay', 'bought'];
+export const isLive = request => /^(www\.)?vipassanaretreat\.com$/.test(new URL(request.url).hostname);
 // Draft or live: the admin dashboard keeps its choices in KV "settings".draft {id: true|false}, so a fresh Gurucan import never undoes them.
 // Until the first choice is saved there, these courses (Dima, 14th December 2026: they still need finishing) are drafts.
 export const DRAFT_DEFAULT = { 'whole-self': true, 'whole-self-pitta': true, 'breath-of-your-nature': true, 'breath-kapha': true, 'breath-pitta': true, 'breath-vata': true, 'serenity-pitta': true };
@@ -110,6 +135,11 @@ const escH = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': 
 export async function getClasses(env) {
   const v = env.COURSE_CONTENT ? await env.COURSE_CONTENT.get('classes', { type: 'json', cacheTtl: 60 }).catch(() => null) : null;
   return { pass: (v && v.pass) || null, classes: (v && v.classes) || [] };
+}
+// the same, as people see them: a class whose practice is free inside a course is free here too (free_plan.json)
+export async function shopClasses(env) {
+  const { pass, classes } = await getClasses(env);
+  return { pass, classes: classes.map(c => PLAN.freeClasses.includes(c.id) ? Object.assign({}, c, { amount: 0, price: '' }) : c) };
 }
 // may this unlock key open this course's paid lessons? (its own key, or the all-classes pass for a class)
 export const canOpen = (k, cid, c) => !!k && k.kind === 'access' && (k.c === cid || (c.kind === 'class' && k.c === PASS));

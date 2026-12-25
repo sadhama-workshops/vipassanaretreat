@@ -374,7 +374,7 @@ And four yoga sets for meditators, with the Yoga Strategy, the method of six pri
 refs=[['See the course','/complete-guide.html']]),
 
 dict(id='course-free', q='Can I try the course for free?', k='course free trial try sample lessons first four 4 without paying taster',
-a='''Yes. The first four lessons are free: an introduction to vipassana, the karma of prosperity talk with loving-kindness, a guided mettā meditation, and the Yoga Strategy.
+a='''Yes. The first four lessons are free: an introduction to vipassana, the practice instructions, a guided meditation with Dmitry, and a guided mettā (loving-kindness) meditation.
 
 Just open the Sadhama app and begin. You only pay if you want to continue.''',
 refs=[['Start the free lessons','https://vipassanaretreat.com/app/?c=complete-guide#courses']]),

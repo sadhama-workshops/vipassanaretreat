@@ -1,14 +1,14 @@
 // GET /api/media?course=…&lesson=…&file=…[&key=<unlock key>] → a lesson's audio from the private R2 bucket (COURSE_MEDIA),
 // with Range support so players can seek. Free lessons need no key; paid ones need the course's unlock key
 // (sent as ?key=, because an <audio> element cannot send an Authorization header).
-import { getCourses, canOpen, json, verify, MEDIA_RE } from '../_lib/util.js';
+import { getCourses, canOpen, homeOf, json, verify, MEDIA_RE } from '../_lib/util.js';
 export async function onRequestGet({ request, env }) {
   const q = new URL(request.url).searchParams, cid = q.get('course'), lid = q.get('lesson'), file = q.get('file') || '', c = (await getCourses(env))[cid];
   if (!c || !env.COURSE_MEDIA) return json({ error: 'not found' }, 404);
   if (!MEDIA_RE.test(file)) return json({ error: 'not found' }, 404);
   const cover = file.startsWith('cover.');      // course covers are public
   // a class made from a course's practice keeps its video where it is: "<course>/<lesson>-…" in R2
-  const from = c.kind === 'class' && c.from && lid === 'c1' && !cover ? c.from : null, store = from ? from.course : cid;
+  const from = cover ? null : homeOf(cid, lid, c), store = from ? from.course : cid;
   if (!cover && !file.startsWith((from ? from.lesson : lid) + '-')) return json({ error: 'not found' }, 404);
   const free = cover || (c.free || []).includes(lid);
   if (!free) {

@@ -2,7 +2,7 @@
 import assert from 'node:assert'; import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
 const d = mkdtempSync(join(tmpdir(), 'f-')); cpSync('functions', join(d, 'functions'), { recursive: true }); writeFileSync(join(d, 'package.json'), '{"type":"module"}');
 const L = p => join(d, 'functions', p), edit = (p, f) => writeFileSync(L(p), f(readFileSync(L(p), 'utf8')));
-edit('_lib/util.js', s => s.replace("from './courses.json'", "from './courses.json' with { type: 'json' }"));
+edit('_lib/util.js', s => s.replace(/(from '\.\/(?:courses|free_plan)\.json')/g, "$1 with { type: 'json' }"));
 for (const p of ['_lib/follow.js', 'api/lead.js']) edit(p, s => s.replace(/(dosha\.json')/, "$1 with { type: 'json' }"));
 writeFileSync(L('_lib/gh.js'), "export const fromOurWorkflow = async r => r.headers.get('Authorization') === 'Bearer good';");
 const m = new Map(), meta = new Map(), KV = { get: async (k, t) => { const v = m.get(k); return v == null ? null : (t === 'json' || t?.type === 'json') ? JSON.parse(v) : v; }, put: async (k, v, o) => { m.set(k, v); meta.set(k, o?.metadata); }, delete: async k => m.delete(k),

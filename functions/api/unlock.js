@@ -1,6 +1,6 @@
 // GET /api/unlock?session_id=… (back from Stripe) or ?key=… (from an email or gift link) → a key that unlocks the course on this device.
 // A paid gift returns, instead, the friend's link (valid a year) and emails it to them when the buyer gave their address.
-import { getCourses, json, sign, verify, stripe, crmUpdate, EMAIL_RE } from '../_lib/util.js';
+import { getCourses, json, sign, verify, stripe, crmUpdate, isLive, EMAIL_RE } from '../_lib/util.js';
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export async function onRequestGet(ctx) {
   try { return await unlock(ctx); } catch (e) { return json({ error: 'unlock failed: ' + String(e && e.message || e).slice(0, 160) }, 500); }
@@ -23,6 +23,7 @@ async function unlock({ request, env }) {
         r.ev.push({ at: Date.now(), t: gift ? 'bought-gift' : 'bought', course, amount: s.amount_total || 0, to: gift ? (m.gift_to || m.gift_name || '') : undefined, ref: m.ref || undefined }); });
       if (gift && EMAIL_RE.test(m.gift_to || '')) await crmUpdate(env, 'e:' + m.gift_to.toLowerCase(), r => { if (m.gift_name && !r.name) r.name = m.gift_name.slice(0, 80);
         r.courses[course] = { via: 'gift', at: Date.now(), amount: 0, note: `From ${m.gift_from || email}` }; r.ev.push({ at: Date.now(), t: 'given', course, how: 'gift', note: `Paid gift from ${m.gift_from || email}` }); });
+      if (!gift && isLive(request)) await env.COURSE_CONTENT.put(`step/${course}/bought/${s.id}`, '1');
       await env.COURSE_CONTENT.put(`crm-paid/${s.id}`, '1', { expirationTtl: 864e5 * 90 });
     } catch (e) { console.log('crm on unlock', e && e.message); }   // the student's key matters more than the dashboard
     if (s.metadata?.gift === '1') {

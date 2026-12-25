@@ -78,6 +78,7 @@
     const st = { topic: '', style: '', len: '', q: '', more: false }, SHOW = 9;
     const styles = [...new Set(data.classes.map(k => k.style).filter(Boolean))].sort();
     const worth = data.classes.reduce((t, k) => t + k.amt, 0), cheapest = Math.min(...data.classes.map(k => k.amt).filter(Boolean));
+    const nPaid = data.classes.filter(k => k.amt).length;
     root.classList.add('sx');
     if (root.dataset.only === 'classes') root.classList.add('sx-only-classes');
     root.innerHTML = `
@@ -92,9 +93,9 @@
         <div class="sx-grid sx-courses"></div>
       </section>
       <section class="sx-sec" data-sec="classes">
-        <div class="sx-head"><h2>Single yoga classes</h2><p>Just the practice you need, <b>from ${money(cheapest || 1000)} a class</b>, yours for life. Recorded with Dmitry on retreat and in the courses.</p></div>
+        <div class="sx-head"><h2>Single yoga classes</h2><p>Just the practice you need, ${nPaid < data.classes.length ? `<b>${data.classes.length - nPaid} of them free</b>, the others ` : ''}<b>from ${money(cheapest || 1000)} a class</b>, yours for life. Recorded with Dmitry on retreat and in the courses.</p></div>
         ${data.pass ? `<div class="sx-pass"><div><p class="sx-k">Best value</p><h3>${esc(data.pass.title)}, yours for life</h3>
-          <p>${esc(data.pass.note || 'Every class, including each new one as it arrives.')} <b>${data.classes.length} classes${worth > data.pass.amt ? `, worth ${money(worth)} one by one` : ''}.</b></p></div>
+          <p>${esc(data.pass.note || 'Every class, including each new one as it arrives.')} <b>${nPaid} paid classes${worth > data.pass.amt ? `, worth ${money(worth)} one by one` : ''}.</b></p></div>
           <div class="sx-pass-buy"><b>${money(data.pass.amt)}</b><button class="sx-btn" data-buy="${esc(data.pass.id)}">Get every class</button></div></div>` : ''}
         <div class="sx-filters">
           <label class="sx-search"><span class="sx-sr">Search classes</span><input type="search" placeholder="Search: hips, morning, breath\u2026" data-q></label>
@@ -154,12 +155,12 @@
     function openClass(k) {
       dlg.innerHTML = `<div class="sx-dtop"><button class="sx-x" aria-label="Close">\u00d7</button></div>${pic(k.photo, 'sx-hero')}
         <div class="sx-d"><p class="sx-k">${esc(['Yoga class with Dmitry', k.mins && k.mins + ' min', k.level].filter(Boolean).join(' \u00b7 '))}</p><h2>${esc(k.title)}</h2>
-        <div class="sx-buybar">${k.amt ? `<b>${money(k.amt)}</b><button class="sx-btn" data-buy="${esc(k.id)}">Buy this class</button>` : '<b>Free</b>'}
-          ${data.pass ? `<button class="sx-btn sx-ghost" data-buy="${esc(data.pass.id)}">All ${data.classes.length} classes \u00b7 ${money(data.pass.amt)}</button>` : ''}</div>
+        <div class="sx-buybar">${k.amt ? `<b>${money(k.amt)}</b><button class="sx-btn" data-buy="${esc(k.id)}">Buy this class</button>` : `<b>Free</b><a class="sx-btn" href="${appLink(k.id)}" target="_blank" rel="noopener">Start in the app</a>`}
+          ${data.pass && k.amt ? `<button class="sx-btn sx-ghost" data-buy="${esc(data.pass.id)}">All ${nPaid} paid classes \u00b7 ${money(data.pass.amt)}</button>` : ''}</div>
         ${k.desc ? `<p>${esc(plain(k.desc))}</p>` : ''}
         <dl class="sx-facts">${[['Style', k.style], ['Level', k.level], ['Length', k.mins && k.mins + ' minutes'], ['Focus', k.focus], ['You need', k.props]].filter(x => x[1]).map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
-        <p class="sx-guar"><b>Yours for life</b>, to practise as often as you like in the Sadhama app. If it isn't right for you, write to us within 14 days of buying for a full refund, as long as you haven't started the class yet (with the pass: no more than a quarter of the classes).</p>
-        ${data.pass ? `<p class="sx-upsell">Love practising with Dmitry? <b>The all-classes pass gives you all ${data.classes.length} classes for ${money(data.pass.amt)}</b>, and every new one as it arrives.</p>` : ''}</div>`;
+        ${!k.amt ? '<p class="sx-guar"><b>Free, offered on d\u0101na.</b> Practise it as often as you like in the Sadhama app.</p>' : `<p class="sx-guar"><b>Yours for life</b>, to practise as often as you like in the Sadhama app. If it isn't right for you, write to us within 14 days of buying for a full refund, as long as you haven't started the class yet (with the pass: no more than a quarter of the classes).</p>`}
+        ${data.pass && k.amt ? `<p class="sx-upsell">Love practising with Dmitry? <b>The all-classes pass gives you all ${nPaid} paid classes for ${money(data.pass.amt)}</b>, and every new one as it arrives.</p>` : ''}</div>`;
       show('class=' + k.id);
     }
     function show(h) {

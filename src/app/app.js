@@ -131,6 +131,8 @@
     try { const s = JSON.parse(store.get('sad-session') || 'null'); if (s && s.s) h['X-Session'] = s.s; } catch (e) {}
     if (key) h.Authorization = 'Bearer ' + key; return h; };
   const track = (ev, data, c) => { try { fetch('/api/track', { method: 'POST', keepalive: true, headers: whoHeaders(c), body: JSON.stringify(Object.assign({ ev }, data)) }).catch(() => {}); } catch (e) {} };
+  // the path from the first look to buying, counted once per device for each course: open, start, practice, end, invite, pay (the dashboard adds up the totals)
+  const step = (c, s) => { if (!c || !c.price || c.kind === 'class' || c.draft || (keyFor(c) && s !== 'pay')) return; const S = jget('app-steps', {}), k = `${c.id}/${s}`; if (S[k]) return; S[k] = 1; store.set('app-steps', JSON.stringify(S)); track('step', { course: c.id, step: s }, c); };
   async function courses() {
     if (COURSES) return COURSES;
     const base = await (await fetch('courses.json')).json();
@@ -250,7 +252,7 @@
       <div class="csearch"><input id="cq" type="search" placeholder="Search courses and lessons" aria-label="Search courses and lessons" value="${esc(cq)}"></div>
       <div class="chips2 cfil" role="tablist">${FILTERS.map(([k, l]) => `<button class="chip ${cf === k ? 'main' : ''}" data-cf="${k}" aria-pressed="${cf === k}">${l}</button>`).join('')}</div>
       <div id="clist">${courseList(cs)}</div>
-      ${K.classes.length || K.pass ? `<h2 class="sec-t" style="font-size:26px;margin-top:34px" id="classes">Yoga classes</h2><p class="sec-p">Single classes with Dmitry. Buy one at a time and keep it${K.pass ? `, or take every class with the <a href="#" id="pass-link">all-classes pass, ${esc(K.pass.price)}</a>` : ''}.</p>
+      ${K.classes.length || K.pass ? `<h2 class="sec-t" style="font-size:26px;margin-top:34px" id="classes">Yoga classes</h2><p class="sec-p">Single classes with Dmitry. ${K.classes.some(k => !k.price) ? 'Some are free. ' : ''}Buy one at a time and keep it${K.pass ? `, or take every class with the <a href="#" id="pass-link">all-classes pass, ${esc(K.pass.price)}</a>` : ''}.</p>
         <div class="chips2 cfil">${[['any', 'Any length'], ['s', 'Up to 20 min'], ['m', '20 to 45 min'], ['l', 'Over 45 min']].map(([k, l]) => `<button class="chip ${kf.dur === k ? 'main' : ''}" data-kd="${k}">${l}</button>`).join('')}</div>
         ${levels.length > 1 ? `<div class="chips2 cfil"><button class="chip ${kf.level === 'any' ? 'main' : ''}" data-kl="any">Every level</button>${levels.map(l => `<button class="chip ${kf.level === l ? 'main' : ''}" data-kl="${esc(l)}">${esc(l)}</button>`).join('')}</div>` : ''}
         <div id="klist">${classList(K)}</div>` : ''}
@@ -294,7 +296,7 @@
     if (c.kind === 'class') return openClass(id);
     const p = prog()[id] || {}, own = owns(c), nx = nextUp(c), done = pct(c) === 100, L = allLessons(c);
     const dstory = !c.price && done ? await danaStories() : null; if (my !== VSEQ) return;
-    { const T = jget('app-tracked', {}), day = new Date().toISOString().slice(0, 10); if (T[id] !== day) { T[id] = day; store.set('app-tracked', JSON.stringify(T)); track('open', { course: id, total: L.length }, c); } }
+    { const T = jget('app-tracked', {}), day = new Date().toISOString().slice(0, 10); if (T[id] !== day) { T[id] = day; store.set('app-tracked', JSON.stringify(T)); track('open', { course: id, total: L.length }, c); } step(c, 'open'); }
     const total = L.reduce((a, l) => a + minsOf(l), 0), cur = nx ? c.stages.findIndex(s => s.lessons.includes(nx)) : -1;
     const el = $('v-courses');
     el.innerHTML = `<div class="chero3" style="${coverCss(c).replace('-sm.jpg', '.jpg')}"><button class="back onimg" id="back">← All courses</button></div><div class="pad" style="padding-top:13px">
@@ -306,6 +308,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap">${nx ? `<button class="btn" id="go-next">${nDone(c) ? 'Continue: ' : 'Start: '}${esc(nx.title.length > 34 ? nx.title.slice(0, 33) + '…' : nx.title)}</button>` : done ? '<button class="btn" id="cert">Your certificate</button>' : ''}
         <button class="chip" id="plan">Plan my practice</button><button class="chip" id="invite">Practise with a friend</button>${c.price ? '<button class="chip" id="gift">Give as a gift</button>' : ''}<button class="chip" id="share">Share</button><button class="chip" id="help">Help</button></div></section>
       ${own && giftWaiting(id) ? '<section class="card gwait"><h2>Your gift is waiting</h2><p>One yoga class of your choice, from us, with this course.</p><button class="btn" id="gpick">Choose my class</button></section>' : ''}
+      ${freeDone(c) ? inviteCard(c) + lettersCard(c) : ''}
       ${own || c.draft ? offCard(c) : ''}
       ${done && !jget('app-asked', {})['end:' + id] ? `<section class="card"><h2>How was it?</h2><p class="small" style="margin:0 0 13px">Tell us whether the course gave you what you hoped for, and what we could do better.</p><button class="btn" id="endq">Two-minute feedback</button></section>` : ''}
       ${nDone(c) >= Math.min(3, L.length) && !jget('app-asked', {})['review:' + id] ? `<section class="card"><h2>Share your experience</h2><p class="small" style="margin:0 0 13px">A few words, or a short video, help others find the practice.<span id="bonusline"></span></p><button class="chip main" id="rev" style="padding:8px 16px">Write a review</button></section>` : ''}
@@ -319,7 +322,7 @@
       ${TEACHER}${TOPIC(c) === 'ayurveda' ? KAREN : ''}
       ${c.price && !own && !c.draft ? `${proofCard()}<section class="card faq"><h2>Questions</h2>${FAQ(c).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
         <div class="buybar"><span><b>${esc(c.price)}</b><span>Lifetime access · works offline · 14-day refund if under ¼ watched</span></span><button class="btn" id="buy3">Unlock</button></div>` : ''}</div>`;
-    $('back').onclick = renderCourses; bindNext(c); if ($('gpick')) $('gpick').onclick = () => giftClassSheet(id);
+    $('back').onclick = renderCourses; bindNext(c); bindInvite(c); if ($('gpick')) $('gpick').onclick = () => giftClassSheet(id);
     el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => openLesson(id, b.dataset.l));
     bindMenus(); if (TOPIC(c) === 'ayurveda') loadMenus(c); bindOff(c);
     ['buy2', 'buy3'].forEach(k => { if ($(k)) $(k).onclick = () => buy(c); });
@@ -347,7 +350,7 @@
       ${own && !k.demo ? `<p><button class="btn" id="play">▶ Start the class</button> <button class="chip" id="plan">Add to my calendar</button></p>`
         : `<div class="card unlock"><h2>${k.demo ? 'How buying a class will look' : 'Keep this class'}</h2><p style="margin:0 0 13px">One payment, yours for life, on every device. Practise it as often as you like.</p>
         <button class="btn" id="buy" ${k.demo ? 'disabled' : ''}>Buy this class for ${esc(k.price)}</button> ${K.pass ? `<button class="btn ghost" id="buypass" ${k.demo ? 'disabled' : ''}>Every class: ${esc(K.pass.price)}</button>` : ''}
-        ${K.pass ? `<p class="small" style="margin:13px 0 0">The pass opens all ${K.classes.filter(x => !x.demo).length || 'the'} classes now and every new one as it arrives.</p>` : ''}
+        ${K.pass ? `<p class="small" style="margin:13px 0 0">The pass opens all ${K.classes.filter(x => !x.demo && x.price).length || 'the'} paid classes now and every new one as it arrives.</p>` : ''}
         <p style="margin:8px 0 0"><button class="back" id="kgift" ${k.demo ? 'disabled' : ''}>Give this class as a gift</button></p>
         ${K.pass && K.pass.note ? `<p class="small" style="margin:13px 0 0">${esc(K.pass.note)}</p>` : ''}<p style="margin:13px 0 0"><button class="back" id="restore">Already bought it?</button></p></div>`}
       ${own && !k.demo ? offCard(c) : ''}<div class="sec-p">${(k.desc || '').split(/\n\n+/).map(t => `<p>${esc(t)}</p>`).join('')}</div>${!k.price ? danaCard() : ''}${TEACHER}${k.price && !own ? proofCard() : ''}</div>`;
@@ -497,7 +500,9 @@
       <p>${esc(D.invite)}</p><p class="dgive"><a class="btn" href="${DANA_URL}" target="_blank" rel="noopener">Give dāna</a><span class="small">Any amount, securely through PayPal</span></p><p class="small">${esc(D.either)}</p></section>`; };
   // the one next step after Salute the Day: the free check-in, then a week of practice by email (kept apart from the dāna story above it)
   const DOSHAS = [['primal-vitality-vata', 'Vata'], ['vital-radiance-pitta', 'Pitta'], ['vital-endurance-kapha', 'Kapha']];
-  const nextStep = c => c.id !== 'salute-the-day' ? '' : `<section class="card robe nstep"><img class="tiger" src="tiger.webp" alt="" aria-hidden="true"><h2>What does your body need now?</h2>
+  const nextStep = c => ['loving-kindness', 'retreat-which-brings-relief'].includes(c.id) ? `<section class="card nsit"><h2>When you would like to sit again</h2>
+      <p>The Complete Guide to Vipassana is our retreat teaching, step by step, at home. Its first lessons are free: how the practice works, then a guided sit with Dmitry.</p>
+      <p style="margin:0"><button class="chip main" id="ns-guide" style="padding:8px 16px">Open the free lessons</button></p></section>` : c.id !== 'salute-the-day' ? '' : `<section class="card robe nstep"><img class="tiger" src="tiger.webp" alt="" aria-hidden="true"><h2>What does your body need now?</h2>
       <p>One morning the mind is racing. Another, you wake up hot and impatient. Another, you can hardly leave the bed. Would you give all three the same practice?</p>
       <p><a class="btn" href="../dosha.html?from=salute" id="ns-go">Take the free check-in</a></p><p class="small">15 questions, about 3 minutes. Your result comes straight away, with five things to do this week and the course that fits.</p></section>
     <section class="card ntaste" id="ntaste" hidden></section>
@@ -505,14 +510,10 @@
       <form id="ns-f" novalidate><label class="sr" for="ns-e">Your email</label><input id="ns-e" type="email" autocomplete="email" placeholder="Your email" required><button class="btn">Send me the plan</button></form>
       <p class="small" id="ns-m" role="status">Five letters over nine days: the plan, a tip, a story, students' words, and the last one about our courses. Stop them with one tap.</p></section>`;
   async function bindNext(c) {
+    if ($('ns-guide')) $('ns-guide').onclick = () => { track('next', { course: c.id, step: 'guide' }); openCourse('complete-guide'); };
     if (c.id !== 'salute-the-day' || !$('ns-f')) return;
     $('ns-go').addEventListener('click', () => track('next', { course: c.id, step: 'check-in' }));
-    $('ns-f').onsubmit = async e => { e.preventDefault(); const em = $('ns-e').value.trim(), m = $('ns-m'), b = $('ns-f').querySelector('button');
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { m.textContent = 'Please check the email address.'; return; }
-      b.disabled = true; m.textContent = 'Sending…';
-      const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, source: 'salute' }) }).catch(() => null), j = r && r.ok ? await r.json().catch(() => null) : null;
-      if (!j) { b.disabled = false; m.textContent = 'Sorry, that did not go through. Please try again in a little while.'; return; }
-      $('ns-f').hidden = true; m.textContent = j.already ? 'Your letters are already on their way.' : j.sent ? 'Thank you. The plan is on its way to your inbox.' : 'Thank you. The plan will reach you by email soon.'; };
+    bindLetters($('ns-f'), $('ns-m'), { source: 'salute' });
     const T = (await Promise.all(DOSHAS.map(async ([id, n]) => { const k = await findCourse(id), f = k && !k.draft && k.price ? allLessons(k).filter(l => l.free) : []; return f.length ? { k, n, f } : null; }))).filter(Boolean), box = $('ntaste');
     if (!box || !T.length) return;
     box.innerHTML = `<h2>Know your dosha already?</h2><p class="small">Begin with the free lessons of its course.</p><p class="ntr">${T.map((t, i) => `<button class="chip" data-nt="${i}"><b>${t.n}:</b> ${t.f.length} free lessons</button>`).join('')}</p>`; box.hidden = false;
@@ -623,11 +624,12 @@
   function unlockSheet(c, note) {
     // the full landing, right where people decide: the photos, everything inside, the teacher, what guests say, then one clear button
     const L = allLessons(c), p = prog()[c.id] || {}, total = L.reduce((a, l) => a + minsOf(l), 0), nFree = L.filter(l => l.free).length;
+    step(c, 'invite');
     const pics = PHOTOS[TOPIC(c)].filter(x => !photoOf(c).includes(x)).slice(0, 3);
     const stage = st => { const ls = st.lessons, shown = ls.slice(0, 8);
       return `<details class="ist" ${st === c.stages[0] || c.stages.length < 3 ? 'open' : ''}><summary><b>${esc(st.title || 'Lessons')}</b><span>${ls.length} lesson${ls.length === 1 ? '' : 's'}</span></summary><ol>${shown.map(l => `<li class="${p[l.id] ? 'done' : l.free ? 'free' : 'lock'}"><span>${p[l.id] ? '✓' : l.free ? '' : '🔒'}</span>${esc(l.title)}${l.dur ? ` <em>${esc(l.dur)}</em>` : ''}</li>`).join('')}${ls.length > shown.length ? `<li class="more">and ${ls.length - shown.length} more</li>` : ''}</ol></details>`; };
     const s = sheet(`<div class="ihero" style="${coverCss(c).replace('-sm.jpg', '.jpg')}"><span>${esc(c.title)}</span></div>
-      <h2>${esc(note || 'Continue the course')}</h2><p>${esc(c.pitch || c.sub || 'One payment, lifetime access, on every device.')}</p>
+      <h2>${esc(note || 'Continue the course')}</h2><p>${esc((freeDone(c) && c.invite && c.invite.p) || c.pitch || c.sub || 'One payment, lifetime access, on every device.')}</p>
       <div class="istats"><span><b>${L.length}</b> lessons</span>${total ? `<span><b>${fmtMins(total)}</b> of teaching</span>` : ''}${nFree ? `<span><b>${nFree}</b> free to try</span>` : ''}<span><b>for life</b> on every device</span><span><b>offline</b> talks and readings</span></div>
       ${kindCount(c).length ? `<p class="small" style="margin:0 0 13px">Inside: ${kindCount(c).join(' · ')}.</p>` : ''}
       <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="u-buy">Unlock the whole course · ${esc(c.price)}</button><button class="chip" id="u-gift">Give as a gift</button></p>${giftLine(c)}
@@ -638,9 +640,28 @@
       <div class="ibuy"><button class="btn" id="u-buy2">Unlock for ${esc(c.price)}</button><span class="small">${esc(refundText(c))}</span></div>`);
     s.querySelector('#u-buy').onclick = s.querySelector('#u-buy2').onclick = () => buy(c); s.querySelector('#u-gift').onclick = () => { s.close(); giftSheet(c); };
   }
-  // halfway through the free lessons, once per course: a light invitation at the top of the next lesson
+  // the end of the free lessons: the course's own invitation (functions/_lib/free_plan.json), then, for those who would like it, a week of practice by email
+  const freeDone = c => { const f = c.price && !owns(c) && !c.draft ? allLessons(c).filter(l => l.free) : [], p = prog()[c.id] || {}; return f.length > 0 && f.every(l => p[l.id]); };
+  const inviteCard = c => { const v = c.invite || { h: "You've reached the end of the free lessons", p: c.pitch || 'One payment, lifetime access, on every device.' };
+    return `<section class="card unlock"><h2>${esc(v.h)}</h2><p style="margin:0 0 13px">${esc(v.p)}</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button class="btn" id="l-buy">Continue the course · ${esc(c.price)}</button><button class="chip" id="l-in">See everything inside</button><button class="chip" id="l-gift">Give as a gift</button></p>${giftLine(c)}<p class="small" style="margin:13px 0 0">One payment, yours for life. ${esc(refundText(c))}</p></section>`; };
+  const lettersCard = c => !c.letters || jget('app-letters', {})[c.id] ? '' : `<section class="card nplan"><h2>A week of practice, by email</h2><p>Not ready to decide? Practise first. We can send you a simple plan for seven days, using the lessons you already have.</p>
+      <form id="fl-f" novalidate><label class="sr" for="fl-e">Your email</label><input id="fl-e" type="email" autocomplete="email" placeholder="Your email" required><button class="btn">Send me the plan</button></form>
+      <p class="small" id="fl-m" role="status">Three letters over seven days: the plan, a story, and what students say, with a word about the course. Stop them with one tap.</p></section>`;
+  function bindInvite(c) {
+    if ($('l-buy')) $('l-buy').onclick = () => buy(c); if ($('l-gift')) $('l-gift').onclick = () => giftSheet(c); if ($('l-in')) { step(c, 'invite'); $('l-in').onclick = () => unlockSheet(c, 'The whole course'); }
+    if ($('fl-f')) bindLetters($('fl-f'), $('fl-m'), { source: 'free', course: c.id }, () => { const a = jget('app-letters', {}); a[c.id] = 1; store.set('app-letters', JSON.stringify(a)); });
+  }
+  function bindLetters(f, m, data, then) {
+    f.onsubmit = async e => { e.preventDefault(); const em = f.querySelector('input').value.trim(), b = f.querySelector('button');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { m.textContent = 'Please check the email address.'; return; }
+      b.disabled = true; m.textContent = 'Sending…';
+      const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ email: em }, data)) }).catch(() => null), j = r && r.ok ? await r.json().catch(() => null) : null;
+      if (!j) { b.disabled = false; m.textContent = 'Sorry, that did not go through. Please try again in a little while.'; return; }
+      f.hidden = true; if (then) then(); m.textContent = j.already ? 'Your letters are already on their way.' : j.sent ? 'Thank you. The plan is on its way to your inbox.' : 'Thank you. The plan will reach you by email soon.'; };
+  }
+  // after the first full practice, once per course: a light invitation at the top of the next lesson (never before they have practised)
   const midNudge = (c, L) => { const fr = L.filter(l => l.free), p = prog()[c.id] || {}, done = fr.filter(l => p[l.id]).length;
-    if (owns(c) || fr.length < 2 || done < Math.ceil(fr.length / 2) || done >= fr.length || store.get('app-mid-' + c.id)) return '';
+    if (owns(c) || fr.length < 2 || (c.practice ? !p[c.practice] : done < Math.ceil(fr.length / 2)) || done >= fr.length || store.get('app-mid-' + c.id)) return '';
     store.set('app-mid-' + c.id, '1');
     return `<section class="card midsell"><p class="small" style="margin:0 0 5px">${done} of ${fr.length} free lessons done</p><h2>Enjoying it? The whole course is waiting</h2><p style="margin:0 0 13px">${L.length - fr.length} more lessons are waiting${kindCount(c).length ? ' (in the whole course: ' + kindCount(c).join(' · ') + ')' : ''}. One payment, yours for life.</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button class="btn" id="mid-in">See everything inside</button><button class="chip" id="mid-x">Later</button></p></section>`; };
   // ---------- offline: keep a course's talks, readings and pictures (and, if chosen, its videos) on this device ----------
@@ -869,7 +890,7 @@
   }
   function setDone(c, lid, on) {
     const p = prog(), L = allLessons(c); p[c.id] = p[c.id] || {}; const was = p[c.id][lid]; p[c.id][lid] = on; store.set('app-progress', JSON.stringify(p));
-    if (on && !was) { logLesson(c.id, lid); track('progress', { course: c.id, lesson: lid, done: L.filter(x => (prog()[c.id] || {})[x.id]).length, total: L.length }, c); if (pct(c) === 100 && L.length > 1) { toast('Sādhu! You have completed the whole course.'); setTimeout(() => certificate(c), 600); } else toast('Sādhu! Lesson complete.'); }
+    if (on && !was) { if (lid === c.practice) step(c, 'practice'); if (freeDone(c)) step(c, 'end'); logLesson(c.id, lid); track('progress', { course: c.id, lesson: lid, done: L.filter(x => (prog()[c.id] || {})[x.id]).length, total: L.length }, c); if (pct(c) === 100 && L.length > 1) { toast('Sādhu! You have completed the whole course.'); setTimeout(() => certificate(c), 600); } else toast('Sādhu! Lesson complete.'); }
   }
   async function openLesson(cid, lid) {
     show('courses', 'lesson'); const my = ++VSEQ;
@@ -908,7 +929,7 @@
       <p style="display:flex;gap:13px;flex-wrap:wrap;margin-top:21px"><button class="btn ${done ? 'ghost' : ''}" id="done">${done ? '✓ Completed' : 'Mark as complete'}</button>
       ${nxt ? `<button class="btn ghost" id="next">${nxtOpen ? 'Next' : '🔒 Next'}: ${esc(nxt.title)}</button>` : ''}</p>
       <div class="card upnext" id="upnext" hidden></div>
-      ${!own && l.free && !L.slice(i + 1).some(x => x.free) ? `<section class="card unlock"><h2>You've reached the end of the free lessons</h2><p style="margin:0 0 13px">${esc(c.pitch || 'One payment, lifetime access, on every device.')}</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button class="btn" id="l-buy">Continue the course · ${esc(c.price)}</button><button class="chip" id="l-gift">Give as a gift</button></p><p class="small" style="margin:13px 0 0">${esc(c.guarantee || '')}</p></section>` : ''}
+      ${!own && l.free && !L.slice(i + 1).some(x => x.free) ? inviteCard(c) + lettersCard(c) : ''}
       ${!c.price && !nxt ? danaEnd(c, dstory) + nextStep(c) : !c.price && done && i % 3 === 2 ? danaCard() : ''}
       ${nDone(c) >= 4 && L.length > 5 && !jget('app-asked', {})['invite:' + cid] ? `<section class="card"><button class="sx" id="inv-x" aria-label="Not now">×</button><h2>Practise together</h2><p class="small" style="margin:0 0 13px">You're ${nDone(c)} lessons in. A friend on the same path makes it easier to keep going: invite someone to take the course alongside you.</p><button class="chip main" id="inv" style="padding:8px 16px">Invite a friend</button></section>` : ''}
       <section class="card refl"><h2>Your reflection</h2><p class="small" style="margin:0 0 8px">${esc(REFLECT(l))}</p>
@@ -918,7 +939,7 @@
       <p class="small" style="text-align:center;margin:21px 0 0">Trouble playing? <a href="#" id="l-help">Get help</a></p></div>`).replace(/(\/api\/media\?[^"']*?)(?=["'])/g, m => m + (akey && !/key=/.test(m) ? akey : ''));
     el.querySelectorAll('video[data-hls]').forEach(v => playHls(v));
     if (i === 0 || !jget('app-asked', {})['join:' + cid]) { if (!jget('app-asked', {})['join:' + cid] && L.length > 1) { el.querySelector('.lpos').insertAdjacentHTML('afterend', joinCard(c)); bindJoin(c); } }
-    if ($('l-buy')) $('l-buy').onclick = () => buy(c); if ($('l-gift')) $('l-gift').onclick = () => giftSheet(c);
+    bindInvite(c); if (!own && l.free) step(c, 'start');
     if ($('inv')) { $('inv').onclick = () => inviteSheet(c); $('inv-x').onclick = () => { const a = jget('app-asked', {}); a['invite:' + cid] = 1; store.set('app-asked', JSON.stringify(a)); $('inv').closest('.card').remove(); }; }
     bindNext(c);
     $('askl').onsubmit = e => { e.preventDefault(); const q = $('askl-q').value.trim(); if (q) show('ask', `../ask-ananda.html?q=${encodeURIComponent(q)}`); };
@@ -930,7 +951,7 @@
     $('done').onclick = async () => { const was = !!(prog()[cid] || {})[lid]; complete(!was);
       if (was || !nxt || pct(c) === 100) return openLesson(cid, lid);             // unmarked, or the course is finished: stay
       if (nxtOpen) return openLesson(cid, nxt.id);                                 // straight on to the next lesson
-      await openCourse(cid); unlockSheet(c, "You've finished the free lessons"); }; // the end of the free part: show the whole course
+      await openCourse(cid); unlockSheet(c, (c.invite || {}).h || "You've finished the free lessons"); }; // the end of the free part: show the whole course
     if ($('mid-in')) $('mid-in').onclick = () => unlockSheet(c, 'The whole course');
     if ($('mid-x')) $('mid-x').onclick = () => $('mid-x').closest('.midsell').remove();
     if ($('next')) $('next').onclick = () => openLesson(cid, nxt.id);
@@ -985,6 +1006,7 @@
   // ---------- buying a course (Stripe Checkout via our own small server functions) ----------
   async function buy(c, gift) {
     if (c.demo) return toast('This is an example class.');
+    step(c, 'pay');
     try {
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: c.id, gift: gift || undefined, ref: store.get('app-ref-from') || undefined }) });
       const j = await r.json().catch(() => ({}));

@@ -78,6 +78,8 @@ def lessons():
     for c in built + [x for x in kv('catalog')['courses'] if x['id'] not in {y['id'] for y in built}]:
         for l in (l for s in c.get('stages') or [] for l in s['lessons']):
             jobs.append((c, l, c in built and bool(l.get('text') or l.get('audio'))))
+    plan = json.loads((ROOT / 'functions/_lib/free_plan.json').read_text())      # lessons added there; a borrowed one keeps its own recording
+    jobs += [({'id': cid, 'amount': 1}, dict(l, id=lid, free=True), False) for cid, p in plan.items() if isinstance(p, dict) for lid, l in p.get('add', {}).items() if not l.get('from')]
     with ThreadPoolExecutor(8) as p: bodies = list(p.map(lambda j: None if j[2] else kv(f"{j[0]['id']}/{j[1]['id']}"), jobs))
     for (c, l, bi), body in zip(jobs, bodies):
         parts = built_in_parts(l) if bi else [x['html'] for x in (body or {}).get('blocks') or [] if x.get('t') == 'html' and x.get('html')]

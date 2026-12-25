@@ -104,7 +104,7 @@
         : '<p>Ayurveda looks at two things. <b>Prakruti</b> is the nature you were born with, and it does not change. <b>Vikruti</b> is how your doshas sit today, shaped by season, food, sleep and stress. This check-in reads your vikruti, because that is what you can change, and what makes you feel well or unwell now.</p>';
       const dualNote = !dual ? '' : top === 'v' ? `<p class="dq-note">${NAME[sec]} is raised almost as much. Start with Vata: in Ayurveda Vata leads the other two, and when it settles they usually follow. The course shows how to keep ${NAME[sec]} in check along the way.</p>`
         : `<p class="dq-note">${NAME[sec]} is raised almost as much. Start with ${N}, the stronger of the two. The course shows how to keep ${NAME[sec]} in check along the way, and you can retake the check-in after seven days.</p>`;
-      const free = top === 'b' ? 'six' : 'five';
+      const free = 'five';
       const view = $('[data-view=result]');
       const offer = top === 'b' ? '' : `<form class="dq-offer" novalidate><div class="dq-offer-pic"><img src="${API}/api/menus?img=${C.recipeImg}" alt="${esc(C.recipes[0])}" loading="lazy"></div><div>
           <p class="dq-k">Free from Karen and Dmitry</p><h3>Your 7-day ${N} reset, and a taste of Karen's kitchen</h3>

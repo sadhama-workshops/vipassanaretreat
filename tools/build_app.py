@@ -30,17 +30,17 @@ V, A, VT, R = 'Video', 'Audio', 'Video and reading', 'Reading'
 GUIDE_LESSONS = [
     ('Start here · free', [
         ('cg01', 'Introduction to the Practice of Insight Meditation', VT),
-        ('cg02', 'Karma of Prosperity and Loving-Kindness Meditation', VT),
-        ('cg03', 'Loving-Kindness (Mettā) Guided Meditation 1', A),
-        ('cg04', 'Yoga Strategy: the Method of the Six Priorities', VT)]),
+        ('cg07', 'Practice Instructions', VT),
+        ('cg08', 'Guided Meditation 1', V),
+        ('cg03', 'Loving-Kindness (Mettā) Guided Meditation 1', A)]),
     ('Foundations', [
         ('cg05', 'Insight Vipassana Day 1: Dhamma Talk 1', A),
         ('cg06', 'Setting Up the Workflow', VT),
-        ('cg07', 'Practice Instructions', VT),
-        ('cg08', 'Guided Meditation 1', V),
+        ('cg04', 'Yoga Strategy: the Method of the Six Priorities', VT),
         ('cg09', 'Yoga Practice Guidelines, Health Contraindications and Restrictions', R),
         ('cg10', 'Yoga for Meditation: 1st Practice', V),
         ('cg11', 'Insight Vipassana Day 2: Evening Q&A', A),
+        ('cg02', 'Karma of Prosperity and Loving-Kindness Meditation', VT),
         ('cg12', 'Embracing Loving-Kindness: Mettā Meditation 2', A)]),
     ('Going deeper', [
         ('cg13', 'Obstacles of Meditation are Hindrances of Life', VT),
@@ -94,6 +94,8 @@ def courses(COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO):
              'desc': 'Everything Dmitry teaches on a 7-day retreat, to practise at home: daily instructions recorded straight after his own 21-day intensive, the full retreat audio library, guided mettā and yoga sets for pain-free sitting.',
              'pitch': 'One payment, lifetime access, on every device. The first four lessons are free.',
              'stages': stages}
+    plan = json.loads((ROOT / 'functions/_lib/free_plan.json').read_text())[gid]      # the invitation after the free lessons
+    guide.update(practice=plan['practice'], invite=plan['invite'], letters=bool(plan.get('letters')))
     return [lk, guide]
 
 def verses(lib):
@@ -269,7 +271,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     # Meta asks every app for a privacy page, also one that only we use
     (A / 'publisher-privacy.html').write_text((ROOT / 'src/app/publisher-privacy.html').read_text())
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
-    sw = '''const C='sadhama-v45',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/dana.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/assets/buddha-eyes.svg','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
+    sw = '''const C='sadhama-v46',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/dana.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/assets/buddha-eyes.svg','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(refreshOffline))});
 async function refreshOffline(){try{const c=await caches.open('sadhama-offline');for(const r of await c.keys()){if(new URL(r.url).pathname.startsWith('/library/')){const res=await fetch(r.url,{cache:'no-cache'});if(res.ok)await c.put(r,res)}}}catch(e){}}

@@ -2,9 +2,10 @@
 //   {ev: 'start' | 'finish' | 'email' | 'course', …}   counts a step of the funnel (KV "stats/dosha/<day>", one counter per step)
 //   {email, vikruti, level, scores, nature}            "Send me my plan": keeps the lead (KV "lead/dosha/<email>"), adds the contact
 //                                                      to Brevo (list DOSHA_LIST_ID when set) and emails the five tips for their result.
+//   {email, source: 'free', course}   the same at the end of a paid course's free lessons: starts three letters about practising with them
 //   {email, source: 'salute'}   "Send me the plan" on the last page of Salute the Day: starts the five letters (_lib/follow.js)
 import { json, shopCors, shopPreflight } from '../_lib/util.js';
-import { begin } from '../_lib/follow.js';
+import { begin, canWrite } from '../_lib/follow.js';
 import DOSHA from '../_lib/dosha.json';
 const NAME = { v: 'Vata', p: 'Pitta', k: 'Kapha', b: 'balanced' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -25,10 +26,17 @@ async function lead({ request, env }) {
     await count(d.ev, top); return json({ ok: true });
   }
   const email = String(d.email || '').trim().toLowerCase().slice(0, 120);
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'bad email' }, 400);
+  if (!/^[^@\s|]+@[^@\s|]+\.[^@\s|]+$/.test(email)) return json({ error: 'bad email' }, 400);
   const ip = request.headers.get('CF-Connecting-IP') || 'x', rl = `rl/lead/${ip}`;
   const n = +(await env.COURSE_CONTENT.get(rl)) || 0; if (n >= 10) return json({ error: 'too many' }, 429);
   await env.COURSE_CONTENT.put(rl, String(n + 1), { expirationTtl: 3600 });
+  if (d.source === 'free') {
+    const cid = String(d.course || '').slice(0, 60);
+    if (!env.ACCESS_SECRET) return json({ error: 'not configured' }, 503);
+    if (!(await canWrite(env, cid))) return json({ error: 'unknown course' }, 404);
+    await env.COURSE_CONTENT.put(`lead/free/${email}`, JSON.stringify({ at: Date.now(), email, source: 'free', course: cid }));
+    return json(await begin(env, new URL(request.url).origin, email, Date.now(), cid));
+  }
   if (d.source === 'salute') {
     if (!env.ACCESS_SECRET) return json({ error: 'not configured' }, 503);
     await env.COURSE_CONTENT.put(`lead/salute/${email}`, JSON.stringify({ at: Date.now(), email, source: 'salute' }));
@@ -62,7 +70,7 @@ async function lead({ request, env }) {
       + `<div style="background:#fdf6ef;border:2px solid #f7631f;border-radius:14px;padding:22px 24px;margin:34px 0">`
       + `<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 10px">The rest is waiting in the course</h1><p>Tips and one recipe calm things for a few days. To settle ${N} for good, your body needs a rhythm it can remember. ${C && C.course ? `<b>${esc(C.course)}</b>` : 'Our course'} gives you seven days of yoga and breath for your state, food and herbs, and a simple daily routine, with Dmitry and Karen, in the Sadhama app.</p>`
       + (total ? `<p>Inside, the rest of Karen's ${N} menu is waiting for you, including ${more.map(esc).join(more.length > 2 ? ', ' : ' and ')}${total > more.length ? `, and ${total - more.length} more` : ''}.</p>` : '')
-      + `<p><b>£88</b>, yours for life, with a 14-day refund if you've watched no more than a quarter. The first ${vik === 'b' ? 'six' : 'five'} lessons are free, so you can start today and see how it feels.</p>${btn('Start the free lessons', `${origin}/app/?c=${cid}#courses`)}</div>`
+      + `<p><b>£88</b>, yours for life, with a 14-day refund if you've watched no more than a quarter. The first five lessons are free, so you can start today and see how it feels.</p>${btn('Start the free lessons', `${origin}/app/?c=${cid}#courses`)}</div>`
       + `<p>Your full result is here any time: <a href="https://sadhama.com/dosha/">sadhama.com/dosha</a></p><p>With warmth,<br>Dmitry and Karen, Sadhama</p></div>`;
     const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: h, body: JSON.stringify({ sender: { name: 'Sadhama', email: env.SENDER_EMAIL || 'info@sadhama.com' }, to: [{ email }],
       subject: vik && vik !== 'b' ? `Your 7-day ${N} reset, and one of Karen's recipes` : 'Your Ayurveda check-in', htmlContent: html, tags: ['dosha-plan'] }) }).catch(() => null);

@@ -1,4 +1,4 @@
-// The letters after Salute the Day (functions/_lib/follow.js).
+// The letters after Salute the Day, and after the free lessons of a paid course (functions/_lib/follow.js).
 // GET  ?stop=<signed link>   a small page with one button (mail scanners open links, so opening it alone changes nothing)
 // POST ?stop=<signed link>   stops the letters (that button, or the mail app's own "Unsubscribe")
 // POST                       from .github/workflows/bells.yml: sends the letters that are due
@@ -10,7 +10,7 @@ const H1 = t => `<h1 style="font:600 30px/1.2 Georgia,serif;color:#6b1f24;margin
 const who = async (env, request) => { const k = await verify(env, new URL(request.url).searchParams.get('stop') || ''); return k && k.kind === 'follow' ? k.e : ''; };
 export async function onRequestGet({ request, env }) {
   if (!(await who(env, request))) return page(H1('This link is not complete') + '<p>Please write to <a href="mailto:info@sadhama.com">info@sadhama.com</a> and we will stop the letters for you.</p>', 404);
-  return page(H1('Stop the letters?') + '<p>We will send no more letters from the Salute the Day series. The free course stays open to you.</p><form method="post"><button style="background:#f15a29;color:#fff;border:0;border-radius:34px;padding:13px 26px;font:600 17px Helvetica,Arial,sans-serif;cursor:pointer">Stop the letters</button></form>');
+  return page(H1('Stop the letters?') + '<p>We will send no more letters from this series. Your free lessons stay open to you.</p><form method="post"><button style="background:#f15a29;color:#fff;border:0;border-radius:34px;padding:13px 26px;font:600 17px Helvetica,Arial,sans-serif;cursor:pointer">Stop the letters</button></form>');
 }
 export async function onRequestPost({ request, env }) {
   if (new URL(request.url).searchParams.has('stop')) {

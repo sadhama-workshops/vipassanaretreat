@@ -8,7 +8,7 @@ assert.equal(plan(r, at(9, 30)).wait, 21 * 60 + 30); assert.equal(plan({ reminde
 assert.equal(lastKind(r, at(7, 2)), 'reminder'); assert.equal(lastKind(r, at(8, 2)), 'bell');
 assert.equal(localNow('Asia/Kolkata', Date.UTC(2027, 0, 1, 1, 30)).m, 420); assert.equal(localNow('Nowhere/X', Date.UTC(2027, 6, 1, 6, 0)).m, 420);
 // the whole thing, with a pretend store and pretend notification services
-for (const n of ['util.js', 'courses.json', 'gh.js', 'push.js', 'bells.js']) writeFileSync(join(d, n), readFileSync('functions/_lib/' + n, 'utf8').replace("from './courses.json'", "from './courses.json' with { type: 'json' }"));
+for (const n of ['util.js', 'courses.json', 'free_plan.json', 'gh.js', 'push.js', 'bells.js']) writeFileSync(join(d, n), readFileSync('functions/_lib/' + n, 'utf8').replace(/(from '\.\/(?:courses|free_plan)\.json')/g, "$1 with { type: 'json' }"));
 writeFileSync(join(d, 'gh.js'), "export const fromOurWorkflow = async r => r.headers.get('Authorization') === 'Bearer good';"); writeFileSync(join(d, 'package.json'), '{"type":"module"}');
 const load = async n => { const o = join(d, n + '-api.js'); writeFileSync(o, readFileSync(`functions/api/push/${n}.js`, 'utf8').replaceAll('../../_lib/', './')); return import(o); };
 const [T, Sb, La, Ke] = [await load('tick'), await load('subscribe'), await load('last'), await load('key')], m = new Map(); let writes = 0;

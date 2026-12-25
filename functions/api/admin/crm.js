@@ -2,6 +2,7 @@
 //   GET  ?students            everyone, from the KV list's metadata (fast: no per-person reads)
 //   GET  ?student=<id>         one person's full record
 //   GET  ?courses              every course and class with live/draft, price and lesson counts
+//   GET  ?steps               from the free lessons to buying: how many people reached each step of each paid course
 //   GET  ?health               what is set up in Cloudflare, and whether Stripe answers (live or test key); no charge is made
 //   GET  ?sales                the latest 100 paid Stripe checkouts
 //   POST {draft: {id: bool}}   publish or hide courses (kept in KV "settings".draft)
@@ -9,7 +10,7 @@
 //   POST {note: {id, text, name, tags}}   your private notes on a student
 //   POST {preview: true}       unlock keys for every course and class, valid 30 days, so you can check paid lessons on this device
 //   POST {importSales: true}   put the latest 100 Stripe purchases into the student list
-import { json, isAdmin, getCourses, draftMap, isDraft, getClasses, sign, stripe, crmUpdate, grantCourse, PASS, COURSES, DRAFT_DEFAULT } from '../../_lib/util.js';
+import { json, isAdmin, getCourses, draftMap, isDraft, shopClasses, sign, stripe, crmUpdate, grantCourse, PASS, STEPS, COURSES, DRAFT_DEFAULT } from '../../_lib/util.js';
 const K = env => env.COURSE_CONTENT;
 async function listAll(env, prefix, max = 5000) {
   const out = []; let cursor;
@@ -45,12 +46,17 @@ export async function onRequestGet({ request, env }) {
     return json(r || { error: 'not found' }, r ? 200 : 404);
   }
   if (q.has('courses')) {
-    const cat = (await K(env).get('catalog', 'json')) || { courses: [] }, dr = await draftMap(env), cls = await getClasses(env), out = [];
+    const cat = (await K(env).get('catalog', 'json')) || { courses: [] }, dr = await draftMap(env), cls = await shopClasses(env), out = [];
     for (const [id, c] of Object.entries(COURSES)) out.push({ id, title: c.title, kind: 'built-in', draft: false, amount: c.amount || 0, lessons: (c.lessons || []).length + (c.free || []).length, fixed: true });
     for (const c of cat.courses) out.push({ id: c.id, title: c.title, kind: 'course', draft: isDraft(c, dr), amount: c.amount || 0, price: c.price, lessons: (c.stages || []).reduce((n, s) => n + s.lessons.length, 0), cover: c.coverFile || '' });
     for (const c of cls.classes) out.push({ id: c.id, title: c.title, kind: 'class', draft: !!c.draft, amount: c.amount || 0, lessons: 1, fixed: true });
     if (cls.pass && cls.pass.amount) out.push({ id: PASS, title: cls.pass.title || 'All yoga classes', kind: 'pass', draft: !!cls.pass.off, amount: cls.pass.amount, lessons: 0, fixed: true });
     return json(out);
+  }
+  if (q.has('steps')) {      // how many people reached each step, course by course
+    const all = await getCourses(env), n = {};
+    for (const k of await listAll(env, 'step/', 50000)) { const [, c, s] = k.name.split('/'); (n[c] = n[c] || {})[s] = (n[c][s] || 0) + 1; }
+    return json({ steps: STEPS, courses: Object.entries(all).filter(([, c]) => c.amount && !c.kind && !c.draft).map(([id, c]) => ({ id, title: c.title, free: (c.free || []).length, n: n[id] || {} })) });
   }
   if (q.has('sales')) {
     if (!env.STRIPE_SECRET_KEY) return json({ error: 'STRIPE_SECRET_KEY is not set for this site (Production or Preview)' }, 503);

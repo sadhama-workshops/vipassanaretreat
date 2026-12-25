@@ -1,0 +1,132 @@
+{
+ "_about": "Which lessons are free in each paid course, in what order, and the invitation at the end of them. free = lesson ids, moved to the front in this order; practice = the lesson with the first full practice; rest 'next' = the other lessons of the first stage open the second one; hide = lessons taken out; add = new lessons (text in KV '<course>/<id>') or lessons borrowed from another course (from); stages = new stage titles by position; sub, descHtml = texts used instead of the imported ones; invite = {h, p} at the end of the free lessons. freeClasses = single classes given freely, because the same practice is free inside a course. complete-guide: its lesson order lives in tools/build_app.py and courses.json; tools/tests/free.test.mjs checks they agree.",
+ "complete-guide": {
+  "free": [
+   "cg01",
+   "cg07",
+   "cg08",
+   "cg03"
+  ],
+  "practice": "cg08",
+  "letters": "guide",
+  "invite": {
+   "h": "You sat. What did you notice?",
+   "p": "Perhaps the mind ran off. Perhaps the knees complained. Everyone who sits meets this, and the full course is made for it: what to do with a wandering or a sleepy mind, yoga that prepares the body to sit, and the talks from a 7-day retreat to keep you company."
+  }
+ },
+ "primal-vitality-vata": {
+  "free": [
+   "l02",
+   "l01",
+   "l10",
+   "l11",
+   "l04"
+  ],
+  "rest": "next",
+  "practice": "l11",
+  "letters": "v",
+  "invite": {
+   "h": "One practice done. Now give it a rhythm",
+   "p": "The wind settles when it has something steady to lean on. Day Two brings the daily rhythm for Vata. Day Three brings the breath practice, and then come food, water and herbs, one day at a time."
+  }
+ },
+ "vital-radiance-pitta": {
+  "free": [
+   "l01",
+   "l02",
+   "l06",
+   "l07",
+   "l04"
+  ],
+  "rest": "next",
+  "practice": "l07",
+  "letters": "p",
+  "stages": [
+   "Day One: Your Element and Your First Practice",
+   "Day Two: Your Nature and Daily Rhythms"
+  ],
+  "invite": {
+   "h": "One practice done. Now cool the fire",
+   "p": "The aim is not to put your fire out. It is to bring it back to the hearth. Day Two brings the daily rhythm for Pitta. Day Three brings Shitali, the cooling breath, and Day Six is about working with anger."
+  }
+ },
+ "vital-endurance-kapha": {
+  "free": [
+   "l13",
+   "l14",
+   "l05",
+   "l06",
+   "l16"
+  ],
+  "rest": "next",
+  "practice": "l06",
+  "letters": "k",
+  "invite": {
+   "h": "You began. That is the hardest part",
+   "p": "Earth and water like to stay where they are. Once they move, they are strong. Day Two brings the daily rhythm for Kapha. Day Three brings the breath practice, and then come food, water and herbs, one day at a time."
+  }
+ },
+ "ayurveda-for-wellbeing": {
+  "free": [
+   "l01",
+   "l02",
+   "l05",
+   "w1",
+   "l04"
+  ],
+  "practice": "w1",
+  "letters": "all",
+  "add": {
+   "w1": {
+    "title": "Joints Warm-up and Activating Breath",
+    "kind": "Video and reading",
+    "from": {
+     "course": "retreat-which-brings-relief",
+     "lesson": "l05"
+    }
+   }
+  },
+  "pitch": "Learn all three doshas. Vata, Pitta and Kapha are all here, in one course. ",
+    "sub": "Learn all three doshas in one course: Vata, Pitta and Kapha. Yoga, breath and food to balance each of them.",
+  "descHtml": "<p><strong>Learn all three doshas. It is all here, in one course.</strong></p><p>We each carry Vata, Pitta and Kapha, and at different times a different one runs too high. Here you learn to know all three, and what to do for each: a yoga practice, a breath practice and a way of eating. You can use it for yourself through the changing seasons of life, and for the people you care for.</p><p>Module One: Ayurveda, Yoga for Your Nature<br>The foundation: what the three doshas are, and why one practice does not suit everyone.</p><p>Module Two: Vata, the Element of Air<br>How air affects the body and mind, and how to balance it with asana, pranayama and elemental eating.</p><p>Module Three: Pitta, the Element of Fire<br>How fire affects the body and mind, and how to balance it with asana, pranayama and elemental eating.</p><p>Module Four: Kapha, the Element of Earth and Water<br>How earth and water affect the body and mind, and how to balance them with asana, pranayama and elemental eating.</p><p>Bonus Module: Water as Medicine, Elemental Drinking<br>What, when and how to drink for each dosha.</p><p>Extra Module: Pitta and Vata Together<br>For mixed types: how the two work on each other, with a yoga and pranayama practice for both.</p><p>End of Module Quizzes: Reflection and Action<br>A multiple choice quiz closes each of the four modules, to help the learning settle.</p>",
+  "invite": {
+   "h": "Now learn all three doshas",
+   "p": "You have the foundation. The full course takes you through Vata, Pitta and Kapha, one module each: how to recognise it, the yoga that balances it, the breath and the food. It is all here, so you will know what to do whichever one is running high, in you or in someone you love."
+  }
+ },
+ "ayurveda-for-yoga-teachers": {
+  "free": [
+   "t1",
+   "l17",
+   "l20",
+   "l07"
+  ],
+  "hide": [
+   "l16"
+  ],
+  "practice": "l07",
+  "letters": "teach",
+  "add": {
+   "t1": {
+    "title": "Three Doshas, One Class",
+    "kind": "Reading"
+   }
+  },
+  "pitch": "Learn all three doshas. Vata, Pitta and Kapha are all here, in one course for teachers. ",
+    "sub": "Learn all three doshas in one course, and shape your yoga classes for Vata, Pitta and Kapha students.",
+  "descHtml": "<p><strong>Learn all three doshas. It is all here, in one course for yoga teachers.</strong></p><p>In every class there is someone who cannot keep still, someone who pushes too hard and someone who would rather lie down. This course shows you how to recognise Vata, Pitta and Kapha in your students, and how to adapt asana, breath and advice on food for each of them. It begins with your own practice, because that is what you teach from.</p><p>Module One: Ayurveda, Yoga for Your Nature<br>The foundation: what the three doshas are, and why one practice does not suit everyone.</p><p>Module Two: Vata, the Element of Air<br>How air affects the body and mind, and how to balance it with asana, pranayama and elemental eating.</p><p>Module Three: Pitta, the Element of Fire<br>How fire affects the body and mind, and how to balance it with asana, pranayama and elemental eating.</p><p>Module Four: Kapha, the Element of Earth and Water<br>How earth and water affect the body and mind, and how to balance them with asana, pranayama and elemental eating.</p><p>Bonus Module: Water as Medicine, Elemental Drinking<br>What, when and how to drink for each dosha.</p><p>Bonus Practice: Activating Breath Cocktail and Sun Salutation<br>A session recorded live at a Sadhama retreat, to practise yourself or to open a class with.</p><p>End of Module Quizzes: Reflection and Action<br>A multiple choice quiz closes each of the four modules, to help the learning settle.</p>",
+  "invite": {
+   "h": "You can now shape a class for Vata",
+   "p": "Next come the other two: the Pitta student who pushes too hard, and the Kapha student who needs waking up. The full course gives you all three doshas, with the yoga, the breath and the food for each."
+  }
+ },
+ "freeClasses": [
+  "yc-joints-warm-up-and-activating-breath",
+  "yc-full-yoga-set-for-a-serene-mind",
+  "yc-less-talk-more-rock-yoga-set",
+  "yc-sun-salutation-full-surya-namaskar-flow",
+  "yc-asana-practice-for-vata",
+  "yc-asana-practice-for-pitta",
+  "yc-asana-practice-for-kapha"
+ ]
+}

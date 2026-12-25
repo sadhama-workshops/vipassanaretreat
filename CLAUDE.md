@@ -24,6 +24,7 @@ The same map is kept in Claude's shared account memory as `/areas/sadhama-assets
 | Online courses | Our own shop: the Sadhama app with Stripe (`functions/api/catalog.js`, `checkout.js`); shop on sadhama.com/online-courses. Gurucan is no longer used: link to `https://vipassanaretreat.com/app/?c=<course-id>#courses` | |
 | Bookings | WeTravel (embed uid 202227; trip uuids in `tools/build_site.py` WT) | |
 | Free course to paid course | Last page of Salute the Day (`nextStep` in `src/app/app.js`) → dosha check-in, free lessons, five letters (`functions/_lib/follow.js`, sent by `bells.yml` through `/api/follow`); one £10 class as a gift with a course (`functions/api/gift-class.js`); tests `node tools/tests/follow.test.mjs` | Same push |
+| Which course lessons are free, and in what order | `functions/_lib/free_plan.json` (free lessons, the practice lesson, invitation after them, course wording, classes that are free in the shop); applied by `planCourse()` in `functions/_lib/util.js` over the KV catalogue. Three optional letters per course: `FREE_LETTERS` in `functions/_lib/follow.js`. Steps from first lesson to buying are counted under `/app/admin.html`; tests `node tools/tests/free.test.mjs` | Same push |
 | Newsletter | Brevo (connector) | |
 
 ## Working from any chat
