@@ -8,6 +8,7 @@ from pathlib import Path
 COURSE = 'foundation-for-growth'
 PAGE = 'back-to-ease.html'
 PRICE, N, FREE = 38, 11, 2
+V = 2   # picture version: Cloudflare keeps pictures for 30 days, so change this when a picture changes
 APP = f'https://vipassanaretreat.com/app/?c={COURSE}#courses'
 CLIP = f'/api/media?course={COURSE}&lesson=l04&file=l04-psoas-turn-first-side.mp4'
 YT = 'fDkU21npsCw'
@@ -91,7 +92,7 @@ CSS = '''<style>
 
 
 def pic(name, alt, sizes='(max-width:820px) 100vw, 60vw', eager=False):
-    return (f'<img src="img/back/{name}.webp" srcset="img/back/{name}-sm.webp 700w, img/back/{name}.webp 1344w" sizes="{sizes}" '
+    return (f'<img src="img/back/{name}.webp?v={V}" srcset="img/back/{name}-sm.webp?v={V} 700w, img/back/{name}.webp?v={V} 1344w" sizes="{sizes}" '
             f'alt="{html.escape(alt)}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async">')
 
 
@@ -125,7 +126,7 @@ def build(page, img, guide_head, org, author, domain):
 <section class="band" id="try"><div class="wrap bk-68"><div><p class="bk-k">Try it now, one minute</p><h2>Where is the pain? In the back. So where do we stretch? In the front.</h2>
 <p>The psoas is a deep muscle. It begins at your lower vertebrae and ends at the top of the thigh bone. When you sit, it stays shortened, hour after hour. Then you stand up, and it pulls on your lower back.</p>
 <p>Knee down on something soft. Let the hips move forward and down, then turn a little. Stay at half of what you could do. A sharp pain means stop.</p></div>
-<div><video controls playsinline preload="none" poster="img/back/clip.webp" src="{CLIP}" aria-label="A one-minute low lunge with a turn, first side, with Dmitry"></video>
+<div><video controls playsinline preload="none" poster="img/back/clip.webp?v={V}" src="{CLIP}" aria-label="A one-minute low lunge with a turn, first side, with Dmitry"></video>
 <p class="small muted" style="margin:10px 0 0">From the free lesson Quick Relief. The second side is waiting for you there.</p></div></div></section>
 
 <section class="band mist bk-story"><div class="wrap bk-68 flip"><div><p class="bk-k">Why I made this course</p><h2>I fell in the Siberian snow</h2>
@@ -194,8 +195,8 @@ const s=document.getElementById('cg-sticky'),h=document.querySelector('.bk-hero'
 new IntersectionObserver(e=>{hv=e[0].isIntersecting;up()}).observe(h);new IntersectionObserver(e=>{jv=e[0].isIntersecting;up()}).observe(j)}})();</script>'''.replace('COURSE', COURSE)
     desc = f'An online course for lower back pain: short yoga stretches, a daily breath practice and hot oil at home, with Dmitry Glazkov. {N} lessons, £{PRICE}. The first two are free.'
     ld = [{"@context": "https://schema.org", "@type": "Course", "name": "Back to Ease: Yoga and Ayurveda for Lower Back Pain", "description": desc, "provider": org, "instructor": author, "inLanguage": "en",
-           "url": f"{domain}/{PAGE}", "image": f"{domain}/img/back-to-ease.jpg",
+           "url": f"{domain}/{PAGE}", "image": f"{domain}/img/back-to-ease-cover.jpg",
            "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "GBP", "category": "Paid", "url": f"{domain}/{PAGE}", "availability": "https://schema.org/InStock"},
            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "P40D"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in FAQ]}]
-    page(PAGE, 'Yoga for Lower Back Pain: Online Course | Back to Ease', desc, body, PAGE, 'back-to-ease', ld, scripts=js, extra_head=guide_head + CSS)
+    page(PAGE, 'Yoga for Lower Back Pain: Online Course | Back to Ease', desc, body, PAGE, 'back-to-ease-cover', ld, scripts=js, extra_head=guide_head + CSS)
