@@ -23,9 +23,9 @@ ARTICLE = ('tongue-scraping', 'New article', 'Tongue scraping and the Ayurvedic 
 ONLINE = [
  ('vitality', 'Personal Vitality', '5 lessons free, then £88', 'Seven days of yoga, food and breath for your dosha', S+'personalvitality/', ''),
  ('guide', 'Complete Guide to Vipassana', '4 lessons free, then £88', 'Our silent retreat teaching, step by step at home', S+'vipassana-course/', ''),
- ('back', 'Back to Ease', '2 lessons free, then £38', 'Yoga and Ayurveda for lower back pain', V+'back-to-ease', ''),
- ('wellbeing', 'Ayurveda for Your Wellbeing', '5 lessons free, then £88', 'Learn all three doshas, for you and your home', V+'app/?c=ayurveda-for-wellbeing#courses', ''),
- ('teachers', 'Ayurveda for Teachers', '4 lessons free, then £99', 'Learn all three doshas, for the students in your class', V+'app/?c=ayurveda-for-yoga-teachers#courses', ''),
+ ('back', 'Back to Ease', '2 lessons free, then £38', 'Yoga and Ayurveda for lower back pain', S+'back-to-ease/', ''),
+ ('wellbeing', 'Ayurveda for Your Wellbeing', '5 lessons free, then £88', 'Learn all three doshas, for you and your home', S+'online-courses/#course=ayurveda-for-wellbeing', ''),
+ ('teachers', 'Ayurveda for Teachers', '4 lessons free, then £99', 'Learn all three doshas, for the students in your class', S+'ayurvedaforyogateachers/', ''),
  ('classes', 'Yoga classes & all courses', 'Single classes too', 'Everything we teach online, in one place', S+'online-programmes-2/', ''),
 ]
 MORE = [
