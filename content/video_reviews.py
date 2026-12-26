@@ -30,5 +30,5 @@ VIDEO_REVIEWS = [
  dict(k='hearing', name='A guest', about='sharing circle · September 2026', yt='', live='', cat='vipassana', quote='…oh my goodness, I never knew hearing could be so good.', label='a guest’s story about hearing', alt='A guest speaking in the sharing circle at Hardwick Estate', inner=True),
  dict(k='cement', name='A guest', about='second retreat here · May 2026', yt='', live='', cat='vipassana', quote='I’d just put this heavy bag of stories and attachments down.', label='a guest’s story about the bag of cement', alt='A guest speaking in the sharing circle at Hardwick Estate', inner=True),
  # Sarah is on YouTube too, public from the live day.
- dict(k='sarah', name='Sarah', about='Practice of Peace · August 2026', yt='brJv8kKtfBg', live='2027-01-31', cat='peace', quote='My belly is happy and my heart is full.', alt='Sarah, filmed at home after the retreat'),
+ dict(k='sarah', name='Sarah', about='Practice of Peace · August 2026', yt='brJv8kKtfBg', live='2027-02-01', cat='peace', quote='My belly is happy and my heart is full.', alt='Sarah, filmed at home after the retreat'),
 ]
