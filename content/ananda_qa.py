@@ -407,6 +407,13 @@ dict(id='course-beginner', q='Is the course suitable for complete beginners?', k
 a='''Yes. It starts from the very beginning, one step at a time, and no belief is needed. Experienced meditators use it too, to refresh the method and go deeper.''',
 refs=[['Start the free lessons','https://vipassanaretreat.com/app/?c=complete-guide#courses']]),
 
+# ---- Online course: Back to Ease (facts from /back-to-ease, Dec 2026) ----
+dict(id='back-course', q='Do you have a course for lower back pain?', k='back pain lower back sore stiff tired ache lumbar spine sciatica disc bulging slipped psoas sitting chair course yoga oil ease',
+a='''Yes. It is called Back to Ease: yoga and Ayurveda for lower back pain. Eleven lessons: short stretches for the front of the hip and the side of the back, a daily breath practice that builds the support around the spine, and hot oil at home. Use only half of the capacity you have today, and go steadily.
+
+The first two lessons are free, and the full course is £38, one payment, yours for life. It is self-care and does not replace a doctor. If the pain is severe, came after an accident, or runs down the leg, see a doctor first.''',
+refs=[['See Back to Ease','/back-to-ease.html'],['Start the free lessons','https://vipassanaretreat.com/app/?c=foundation-for-growth#courses']]),
+
 dict(id='why-seven-days', q='Why is the retreat seven days?', k='seven days 7 day retreat length why short long continuity satipatthana countdown',
 a='''In the Satipaṭṭhāna Sutta the Buddha counts down: "Anyone who develops these four kinds of mindfulness meditation in this way for seven years can expect one of two results: enlightenment in this very life, or if there's residue left behind, non-return." Then: let alone seven years. Six years, five, one year. Seven months, one month, a fortnight. And finally: "anyone who develops these four kinds of mindfulness meditation in this way for seven days can expect one of two results." (MN 10) Seven days is enough to really taste concentration and the Dhamma.
 
