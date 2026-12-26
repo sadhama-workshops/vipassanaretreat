@@ -1,4 +1,8 @@
-"""Landing page of the course Back to Ease (yoga and Ayurveda for lower back pain): /back-to-ease.html
+"""Landing page of the course Back to Ease (yoga and Ayurveda for lower back pain): https://sadhama.com/back-to-ease/
+Dima, 26th December 2026: the page lives on sadhama.com. vipassanaretreat.com/back-to-ease redirects there (public/_redirects).
+This file writes three things:
+  content/sadhama/back-to-ease.html   the words: ONE Custom HTML block of the sadhama.com page. After a change, paste it there (WordPress connector)
+  public/assets/back-course.css, .js  look and buttons, loaded by that page: they change with a normal push (bump A)
 The course itself lives in Cloudflare KV under the id foundation-for-growth. The lesson texts are paid and never go in this repo:
 this page only describes them. The sample clip and the lunge pictures come from lesson l04, which is free.
 Dima's story: his own words from the February 2026 interview and his Russian bio, lightly tidied."""
@@ -6,11 +10,13 @@ import html, json, re
 from pathlib import Path
 
 COURSE = 'foundation-for-growth'
-PAGE = 'back-to-ease.html'
+PAGE = 'https://sadhama.com/back-to-ease/'
+SITE = 'https://vipassanaretreat.com'
 PRICE, N, FREE = 38, 11, 2
+A = 1   # version of back-course.css and .js
 V = 2   # picture version: Cloudflare keeps pictures for 30 days, so change this when a picture changes
 APP = f'https://vipassanaretreat.com/app/?c={COURSE}#courses'
-CLIP = f'/api/media?course={COURSE}&lesson=l04&file=l04-psoas-turn-first-side.mp4'
+CLIP = f'{SITE}/api/media?course={COURSE}&lesson=l04&file=l04-psoas-turn-first-side.mp4'
 YT = 'fDkU21npsCw'
 
 QUOTES = [('Karen S.', 'Practice of Peace retreat', 'I learnt so much in a simple, practical and humourous way.'),
@@ -49,8 +55,46 @@ FAQ = [
  ('How long do I have access?', 'For life, with one payment. You watch it in the Sadhama app on your phone, tablet or computer, and you can download lessons and use them offline.'),
  ('What if it isn\'t for me?', 'Write to <a href="mailto:info@sadhama.com">info@sadhama.com</a> within 14 days of buying and we will refund you in full, as long as you have opened no more than a quarter of the paid lessons (2 of the 9).')]
 
-CSS = '''<style>
-.bk{--g:clamp(26px,5vw,55px)}
+CSS = '''/* the landing page of Back to Ease on sadhama.com; written by tools/back_page.py. Everything is scoped to .bk */
+body:has(.bk) .entry-header,body:has(.bk) .page-header{display:none}
+body:has(.bk){overflow-x:clip}
+.entry-content>.bk,.bk{--g:clamp(26px,5vw,55px);--ink:#231f20;--soft:#5f5652;--line:#f0dcc6;--paper:#fff;--mist:#fdf6ef;--sun:#f15a29;--sun-deep:#b8380a;--btn:linear-gradient(90deg,#d4500c,#c92a0c);
+ --sans:Roboto,-apple-system,"Segoe UI",sans-serif;--serif:"Roboto Condensed",Roboto,"Segoe UI",sans-serif;
+ width:100vw;max-width:100vw!important;margin:0 calc(50% - 50vw)!important;color:var(--ink);font:400 18px/1.618 var(--sans)}
+.bk *{box-sizing:border-box;min-width:0}
+.entry-content .bk p,.entry-content .bk li{line-height:1.618}.entry-content .bk p{margin:0 0 1em}
+.bk p,.bk li{font-size:inherit}
+.bk h1,.bk h2,.bk h3,.entry-content .bk h2,.entry-content .bk h3{font-family:var(--serif);font-weight:700;color:var(--ink);line-height:1.13;text-wrap:balance;margin:0 0 .5em;letter-spacing:0}
+.entry-content .bk h2,.bk h2{font-size:clamp(28px,3.6vw,42px)}.entry-content .bk h3,.bk h3{font-size:24px}
+.bk a{color:var(--sun-deep);text-underline-offset:3px}
+.bk .wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+.bk .band{padding:clamp(42px,6vw,89px) 0}.bk .mist{background:var(--mist)}
+.bk .oak{background:var(--btn);color:#fff}.bk .oak a:not(.btn){color:#fff}
+.bk .band h2::after{content:"";display:block;width:144px;aspect-ratio:12.9;margin-top:.32em;background:linear-gradient(90deg,#f79610,#f7310f);-webkit-mask:url(https://vipassanaretreat.com/assets/orn/brush-line.png) no-repeat left/100% 100%;mask:url(https://vipassanaretreat.com/assets/orn/brush-line.png) no-repeat left/100% 100%}
+.entry-content .bk .lede{font-size:clamp(19px,1.9vw,22px);line-height:1.5;color:var(--soft);max-width:44em}
+.bk .muted{color:var(--soft)}.entry-content .bk .small{font-size:15px}
+.bk .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font:600 17px var(--sans);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.bk .btn.book{background:var(--btn);color:#fff}.bk .btn.book:hover{filter:brightness(1.08)}
+.bk .btn.ghost{background:#fff;color:var(--sun-deep);border:1.5px solid currentColor}
+.bk .oak .btn.book{background:#fff;color:var(--sun-deep)}
+.bk :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.bk .ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}.bk .ticks li{padding-left:28px;position:relative}
+.bk .ticks li::before{content:"";position:absolute;left:4px;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--sun)}.bk .cg-not li::before{background:#d8c3ad}
+.bk .faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.bk .faq summary{cursor:pointer;font:600 18px/1.4 var(--sans);padding:12px 32px 12px 0;list-style:none;position:relative;min-height:44px}
+.bk .faq summary::-webkit-details-marker{display:none}.bk .faq summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:24px;color:var(--sun-deep)}.bk .faq [open] summary::after{content:"\\2013"}
+.bk .faq p{color:var(--soft)}
+.bk .cg-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:26px}
+.bk .cg-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(21px,3vw,34px)}
+.bk .cg-price{max-width:560px;margin:0 auto;background:#fff;border:2px solid var(--sun);border-radius:21px;padding:clamp(26px,4vw,42px)}
+.entry-content .bk .amt{font:700 55px/1.1 var(--serif);margin:0}.bk .cg-price .ticks{margin:26px 0}.entry-content .bk .cg-guar{font-size:15px;margin-top:21px}
+.bk .cg-video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
+.bk .cg-video img,.bk .cg-video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.bk .cg-video button{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;cursor:pointer;display:grid;place-items:center;color:#fff}
+.bk .cg-video span{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--sun);font-size:30px;padding-left:6px}
+.bk .cg-sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:16px;align-items:center;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.bk .cg-sticky.on{transform:none;visibility:visible}.entry-content .bk .cg-sticky p{margin:0;font-size:16px}
+@media(max-width:600px){.bk .cg-sticky p{display:none}.bk .cg-sticky .btn{width:100%}}
 .bk h2{max-width:22ch}.bk .mid h2,.bk .mid .lede{margin-inline:auto;text-align:center}
 .bk-hero{padding:clamp(26px,5vw,68px) 0 clamp(34px,6vw,68px)}
 .bk-hero .wrap,.bk-68{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:var(--g);align-items:center}
@@ -86,27 +130,26 @@ CSS = '''<style>
 .bk .cg-sticky p{white-space:nowrap}
 @media(max-width:820px){.bk-hero .wrap,.bk-68,.bk-68.flip,.bk-stage,.bk-row{grid-template-columns:minmax(0,1fr)}.bk-hero figure{order:-1}
 .bk-three{grid-template-columns:minmax(0,1fr)}.bk-quotes{grid-template-columns:minmax(0,1fr)}.bk-stage{gap:21px;padding:34px 0}.bk-cta .btn{width:100%}}
-.nl-pop{display:none!important}
-.bk .cg-video{width:100%}.bk .band.oak a.btn.book{color:#fff}
-</style>'''
+.bk .cg-video{width:100%}.entry-content .bk .oak p{margin-inline:auto;text-align:center;max-width:44em}
+.entry-content .bk figure+h3,.entry-content .bk img+h3{margin-top:21px}
+'''
 
 
-def pic(name, alt, sizes='(max-width:820px) 100vw, 60vw', eager=False):
-    return (f'<img src="img/back/{name}.webp?v={V}" srcset="img/back/{name}-sm.webp?v={V} 700w, img/back/{name}.webp?v={V} 1344w" sizes="{sizes}" '
-            f'alt="{html.escape(alt)}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async">')
+def pic(name, alt, small=False, eager=False):
+    return f'<img src="{SITE}/img/back/{name}{"-sm" if small else ""}.webp?v={V}" alt="{html.escape(alt)}"{"" if eager else " loading=lazy"}>'
 
 
-def build(page, img, guide_head, org, author, domain):
+def build(org, author):
     said = ' '.join(r['text'] for r in json.loads((Path(__file__).parent.parent / 'content/reviews.json').read_text()))
     for n, _, q in QUOTES:
         assert q in said, f'review line of {n} is not word for word'
     assert sum(len(s[4]) for s in STAGES) == N
-    third = '(max-width:820px) 100vw, 33vw'
+    third = True
     free = '<a class="btn book" href="%s">Start the 2 free lessons</a>' % APP
     buy = lambda cls='btn ghost', label=f'Get the full course · £{PRICE}': f'<button type="button" class="{cls}" data-buy>{label}</button>'
     fig3 = lambda items: '<div class="bk-three">' + ''.join(f'<figure>{pic(n, a, third)}<figcaption><b>{b}</b>{t}</figcaption></figure>' for n, a, b, t in items) + '</div>'
     moments = ''.join(f'<div class="bk-row"><h3>{a}</h3><div><p>{b}</p><p>{c}</p></div></div>' for a, b, c in MOMENTS)
-    stages = ''.join(f'<div class="bk-stage">{pic(im, alt, "(max-width:820px) 100vw, 38vw")}<div><h3>{t}{"<span class=bk-tag>Free</span>" if fr else ""}</h3><ol>'
+    stages = ''.join(f'<div class="bk-stage">{pic(im, alt, True)}<div><h3>{t}{"<span class=bk-tag>Free</span>" if fr else ""}</h3><ol>'
                      + ''.join(f'<li><b>{html.escape(a)}</b><span>{b}</span></li>' for a, b in ls) + '</ol></div></div>' for t, im, alt, fr, ls in STAGES)
     quotes = ''.join(f'<blockquote><p>“{html.escape(q)}”</p><cite>{n} · {r}</cite></blockquote>' for n, r, q in QUOTES)
     faq = ''.join(f'<details class="faq-item"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
@@ -126,7 +169,7 @@ def build(page, img, guide_head, org, author, domain):
 <section class="band" id="try"><div class="wrap bk-68"><div><p class="bk-k">Try it now, one minute</p><h2>Where is the pain? In the back. So where do we stretch? In the front.</h2>
 <p>The psoas is a deep muscle. It begins at your lower vertebrae and ends at the top of the thigh bone. When you sit, it stays shortened, hour after hour. Then you stand up, and it pulls on your lower back.</p>
 <p>Knee down on something soft. Let the hips move forward and down, then turn a little. Stay at half of what you could do. A sharp pain means stop.</p></div>
-<div><video controls playsinline preload="none" poster="img/back/clip.webp?v={V}" src="{CLIP}" aria-label="A one-minute low lunge with a turn, first side, with Dmitry"></video>
+<div><video controls playsinline preload="none" poster="{SITE}/img/back/clip.webp?v={V}" src="{CLIP}" aria-label="A one-minute low lunge with a turn, first side, with Dmitry"></video>
 <p class="small muted" style="margin:10px 0 0">From the free lesson Quick Relief. The second side is waiting for you there.</p></div></div></section>
 
 <section class="band mist bk-story"><div class="wrap bk-68 flip"><div><p class="bk-k">Why I made this course</p><h2>I fell in the Siberian snow</h2>
@@ -135,7 +178,7 @@ def build(page, img, guide_head, org, author, domain):
 <p>That was the moment I thought: I need to start doing something for my body. So I came to yoga, to protect my back and my spine. Later came Ayurveda, with its oil and its warmth.</p>
 <p>I have kept my lower back healthy with these principles and this method. They are what I share with you in this course.</p>
 <p class="small muted" style="font:14px/1.5 var(--sans)">This is my own experience. Your back is yours, so go at its pace.</p></div>
-<figure>{img("dmitry-portrait", "Dmitry Glazkov smiling at Hardwick House", sizes="(max-width:820px) 100vw, 38vw")}<figcaption><b>Dmitry Glazkov</b>Yoga, Ayurveda and meditation teacher, co-founder of Sadhama</figcaption></figure></div></section>
+<figure><img src="{SITE}/img/dmitry-portrait-sm.jpg" alt="Dmitry Glazkov smiling at Hardwick House" loading=lazy><figcaption><b>Dmitry Glazkov</b>Yoga, Ayurveda and meditation teacher, co-founder of Sadhama</figcaption></figure></div></section>
 
 <section class="band"><div class="wrap"><h2>Stretch. Strengthen. Warm.</h2><p class="lede">Three simple things, and each one helps the others.</p>
 <div class="bk-three">
@@ -172,7 +215,7 @@ def build(page, img, guide_head, org, author, domain):
 <p class="small muted" style="margin:16px 0 0">New numbness between the legs, weakness in both legs, or new trouble with the bladder or bowel: go to A&amp;E. <a href="https://www.nhs.uk/conditions/back-pain/" target="_blank" rel="noopener">NHS advice on back pain</a>. This course is self-care and does not replace a doctor.</p></div></div></div></section>
 
 <section class="band"><div class="wrap"><h2>What our guests say</h2><p class="lede">This course is new, so nobody has reviewed it yet. These lines are from people who have practised with us on retreat.</p>
-<div class="bk-quotes">{quotes}</div><p style="margin-top:22px">★ 4.9 from over 250 guest reviews on Google, BookRetreats and WeTravel. <a href="testimonials.html">Read more reviews</a></p></div></section>
+<div class="bk-quotes">{quotes}</div><p style="margin-top:22px">★ 4.9 from over 250 guest reviews on Google, BookRetreats and WeTravel. <a href="{SITE}/testimonials">Read more reviews</a></p></div></section>
 
 <section class="band mist" id="join"><div class="wrap"><div class="cg-price"><p class="bk-k">Back to Ease</p><p class="amt">£{PRICE}</p><p class="small muted" style="margin:0">One payment · no subscription · yours for life</p>
 <ul class="ticks"><li>Four short stretches for the day, one clip for each side</li><li>Two guided practices, 22 and 13 minutes, with talks</li><li>Hot oil at home: with a helper, or by yourself</li><li>The Shakti mat, and a lesson about bulging discs</li><li>A stretch before you get up, and a plan for 40 days</li></ul>
@@ -184,19 +227,24 @@ def build(page, img, guide_head, org, author, domain):
 
 <section class="band oak bk-half"><div class="wrap"><p class="big">Little and often. The back likes little and often.</p><p>Put one hand on your lower back. Take three slow breaths and feel the hand move. You have begun.</p><p style="margin-top:26px">{free}</p></div></section>
 <div class="cg-sticky" id="cg-sticky" aria-hidden="true"><p><b>Back to Ease</b> · £{PRICE}, 2 lessons free</p>{free}</div></div>'''
-    js = '''<script>(()=>{const v=document.querySelector('.cg-video');v.querySelector('button').addEventListener('click',()=>{v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0" title="A guest of our Kerala retreat" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'});
+    js = '''(()=>{const v=document.querySelector('.bk .cg-video');v.querySelector('button').addEventListener('click',()=>{v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0" title="A guest of our Kerala retreat" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'});
 // buying opens Stripe straight from this page; "Back" on Stripe returns here
 document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',async()=>{const was=b.textContent;b.disabled=true;b.textContent='Opening secure checkout…';
 let msg='Checkout could not open. Please check your connection and try again.';
-try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({course:'COURSE',back:location.href})}),j=await r.json().catch(()=>({}));if(j.url){location.href=j.url;return}msg='Checkout could not open. Please try again, or write to info@sadhama.com.'}catch(e){}
+try{const r=await fetch('SITE/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({course:'COURSE',back:location.href})}),j=await r.json().catch(()=>({}));if(j.url){location.href=j.url;return}msg='Checkout could not open. Please try again, or write to info@sadhama.com.'}catch(e){}
 b.disabled=false;b.textContent=was;let p=b.parentNode.querySelector('.bk-err');if(!p){p=document.createElement('p');p.className='bk-err';p.setAttribute('role','alert');b.after(p)}p.textContent=msg}));
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 const s=document.getElementById('cg-sticky'),h=document.querySelector('.bk-hero'),j=document.getElementById('join');if('IntersectionObserver' in window){let hv=true,jv=false;const up=()=>{const on=!hv&&!jv;s.classList.toggle('on',on);s.setAttribute('aria-hidden',!on);s.inert=!on};s.inert=true;
-new IntersectionObserver(e=>{hv=e[0].isIntersecting;up()}).observe(h);new IntersectionObserver(e=>{jv=e[0].isIntersecting;up()}).observe(j)}})();</script>'''.replace('COURSE', COURSE)
+new IntersectionObserver(e=>{hv=e[0].isIntersecting;up()}).observe(h);new IntersectionObserver(e=>{jv=e[0].isIntersecting;up()}).observe(j)}
+const l=document.createElement('script');l.type='application/ld+json';l.textContent=JSON.stringify(LD);document.head.append(l)})();'''.replace('COURSE', COURSE).replace('SITE', SITE)
     desc = f'An online course for lower back pain: short yoga stretches, a daily breath practice and hot oil at home, with Dmitry Glazkov. {N} lessons, £{PRICE}. The first two are free.'
     ld = [{"@context": "https://schema.org", "@type": "Course", "name": "Back to Ease: Yoga and Ayurveda for Lower Back Pain", "description": desc, "provider": org, "instructor": author, "inLanguage": "en",
-           "url": f"{domain}/{PAGE}", "image": f"{domain}/img/back-to-ease-cover.jpg",
-           "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "GBP", "category": "Paid", "url": f"{domain}/{PAGE}", "availability": "https://schema.org/InStock"},
+           "url": PAGE, "image": f"{SITE}/img/back-to-ease-cover.jpg",
+           "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "GBP", "category": "Paid", "url": PAGE, "availability": "https://schema.org/InStock"},
            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "P40D"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in FAQ]}]
-    page(PAGE, 'Yoga for Lower Back Pain: Online Course | Back to Ease', desc, body, PAGE, 'back-to-ease-cover', ld, scripts=js, extra_head=guide_head + CSS)
+    root = Path(__file__).parent.parent
+    (root / 'public/assets/back-course.css').write_text(CSS)
+    (root / 'public/assets/back-course.js').write_text(js.replace('LD)', json.dumps(ld, ensure_ascii=True) + ')'))
+    out = root / 'content/sadhama/back-to-ease.html'; out.parent.mkdir(exist_ok=True)
+    out.write_text('<!-- wp:html -->\n' + f'<link rel="stylesheet" href="{SITE}/assets/back-course.css?v={A}">\n' + re.sub(r'\n{2,}', '\n', body) + f'\n<script defer src="{SITE}/assets/back-course.js?v={A}"></script>\n<!-- /wp:html -->\n')
