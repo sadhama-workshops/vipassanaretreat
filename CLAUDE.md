@@ -25,6 +25,7 @@ The same map is kept in Claude's shared account memory as `/areas/sadhama-assets
 | Bookings | WeTravel (embed uid 202227; trip uuids in `tools/build_site.py` WT) | |
 | Free course to paid course | Last page of Salute the Day (`nextStep` in `src/app/app.js`) → dosha check-in, free lessons, five letters (`functions/_lib/follow.js`, sent by `bells.yml` through `/api/follow`); one £10 class as a gift with a course (`functions/api/gift-class.js`); tests `node tools/tests/follow.test.mjs` | Same push |
 | Which course lessons are free, and in what order | `functions/_lib/free_plan.json` (free lessons, the practice lesson, invitation after them, course wording, classes that are free in the shop); applied by `planCourse()` in `functions/_lib/util.js` over the KV catalogue. Three optional letters per course: `FREE_LETTERS` in `functions/_lib/follow.js`. Steps from first lesson to buying are counted under `/app/admin.html`; tests `node tools/tests/free.test.mjs` | Same push |
+| Back to Ease (lower back course, id `foundation-for-growth`) | Landing page /back-to-ease built by `tools/back_page.py`; pictures `public/img/back/`. The lessons are in KV only; their source texts are in the project files (`back-course/lessons.py`, `publish.py`) | Landing page: same push. Lessons: `publish.py --live`, then record the audio again |
 | Newsletter | Brevo (connector) | |
 
 ## Working from any chat

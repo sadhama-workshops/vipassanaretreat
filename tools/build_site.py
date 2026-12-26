@@ -5,6 +5,7 @@ import datetime
 import json, re, html, sys, shutil, os
 from pathlib import Path
 import markdown
+import back_page   # landing page of the course Back to Ease
 
 ROOT = Path(__file__).parent.parent; OUT = ROOT / (sys.argv[1] if len(sys.argv) > 1 else 'out'); SRC = ROOT / 'src'; CONTENT = ROOT / 'content'
 DOMAIN = 'https://vipassanaretreat.com'
@@ -88,7 +89,7 @@ def page(path, title, desc, body, active='', image='oak-marquee-dawn', jsonld=No
 {fbx}{KB_FOOT}<footer><div class="wrap"><div class="cols">
 <div><img src="{up}assets/sadhama-logo-colour-lg.png" width="160" height="99" alt="Sadhama" style="margin-bottom:14px"><p>Silent Insight Vipassana retreats in nature, on the River Thames at Hardwick Estate, Oxfordshire. Run by <a href="https://sadhama.com" rel="noopener">Sadhama</a>.</p></div>
 <div><h4>Retreats</h4><ul><li><a href="{up}retreats.html">2027 dates &amp; booking</a></li><li><a href="{up}articles/what-is-a-vipassana-retreat.html">What is a vipassana retreat?</a></li><li><a href="{up}articles/silent-retreat-near-london.html">Silent retreat near London</a></li><li><a href="https://sadhama.com" rel="noopener">Yoga, sweat lodge &amp; other retreats ↗</a></li><li><a href="https://sadhama.com/online-programmes-2/" rel="noopener">Sadhama online courses ↗</a></li></ul></div>
-<div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}courses.html">Online courses &amp; yoga classes</a></li><li><a href="{up}complete-guide.html">Complete Guide to Vipassana (online course)</a></li><li><a href="{up}articles.html">All articles</a></li><li><a href="/app/">The Sadhama app</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="{up}ask-ananda.html">Ask Ananda</a></li><li><a href="{up}library.html">Dhamma library</a></li><li><a href="{up}timer.html">Meditation timer</a></li><li><a href="{up}loving-kindness.html">Loving-kindness course</a></li><li><a href="{up}courses.html">Online courses &amp; yoga classes</a></li><li><a href="{up}complete-guide.html">Complete Guide to Vipassana (online course)</a></li><li><a href="{up}back-to-ease.html">Back to Ease (online course for the lower back)</a></li><li><a href="{up}articles.html">All articles</a></li><li><a href="/app/">The Sadhama app</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:info@sadhama.com">info@sadhama.com</a></li><li>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA</li><li><a href="mailto:info@sadhama.com">Write to us</a></li></ul>{social_html('social foot-social')}</div>
 </div><p class="small" style="margin-top:28px;opacity:.75">Sutta translations by Bhikkhu Sujato, SuttaCentral, dedicated to the public domain (CC0). Photographs © Sadhama.</p></div></footer>
 {book_btn('Book a retreat', 'btn book float-book')}
@@ -1218,7 +1219,7 @@ def build_dosha():
     return v
 
 def build_seo(arts):
-    urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html', 'complete-guide.html', 'courses.html'] + [f'articles/{a["slug"]}.html' for a in arts]
+    urls = ['', 'retreats.html', 'testimonials.html', 'gallery.html', 'articles.html', 'ask-ananda.html', 'library.html', 'teacher.html', 'read.html', 'timer.html', 'loving-kindness.html', 'complete-guide.html', 'back-to-ease.html', 'courses.html'] + [f'articles/{a["slug"]}.html' for a in arts]
     # lastmod changes only when a page's visible text changes (tools/lastmod.json keeps a fingerprint per page),
     # so Google can trust it instead of seeing every page "updated" on every build
     lmf = ROOT / 'tools' / 'lastmod.json'; lm = json.loads(lmf.read_text()) if lmf.exists() else {}
@@ -1250,7 +1251,7 @@ if __name__ == '__main__':
     for f in ('reader.js', 'timer.js', 'ananda.js'):
         q = OUT / 'assets' / f; q.write_text(q.read_text().replace('__TTSV__', ttsv))
     arts = load_articles()
-    build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_guide(); build_shop(); build_dosha(); build_seo(arts)
+    build_home(arts); build_retreats(); build_testimonials(); build_gallery(); build_teacher(); build_articles(arts); build_ananda(); build_library(); build_timer(); build_course(); build_guide(); back_page.build(page, img, GUIDE_HEAD, ORG, AUTHOR, DOMAIN); build_shop(); build_dosha(); build_seo(arts)
     import build_links; build_links.build(OUT)
     import build_app; build_app.build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN)
     # Cloudflare Pages serves /page for /page.html (308): use the clean form in absolute URLs (canonical, og, JSON-LD, sitemap)
