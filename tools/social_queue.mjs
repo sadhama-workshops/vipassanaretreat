@@ -7,7 +7,7 @@ for (const f of readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
   if (!['approved', 'posting'].includes(c.status) || !(c.date >= from)) continue;
   if (String(c.ask || '').trim()) { left.push(`${c.id} "${c.title}": a change request is still open`); continue; }
   if (!(c.files || []).length) { left.push(`${c.id} "${c.title}": no picture or video yet`); continue; }
-  const o = {}; for (const k of ['id', 'title', 'date', 'time', 'format', 'pillar', 'campaign', 'ig', 'fb', 'yt', 'ytd', 'files', 'alt', 'collab', 'trial', 'thumb', 'noYt']) if (c[k] != null && c[k] !== '') o[k] = c[k];
+  const o = {}; for (const k of ['id', 'title', 'date', 'time', 'format', 'pillar', 'campaign', 'ig', 'fb', 'yt', 'ytd', 'files', 'alt', 'collab', 'trial', 'thumb', 'noYt', 'schedule', 'cover']) if (c[k] != null && c[k] !== '') o[k] = c[k];
   const n = info[c.files[0].split('/').pop()]; if (n && n.secs) o.secs = n.secs; const fb = (c.collab || []).map(u => (info.pages || {})[u]).filter(Boolean); if (fb.length) o.fbCollab = fb; posts.push(o);
 }
 posts.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)); if (left.length) console.error(left.join('\n'));

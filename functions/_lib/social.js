@@ -5,6 +5,7 @@
 //   social/learn       what works, recalculated from the results         social/base       older Instagram posts, as a starting point
 // Each channel moves through small steps, and every step is saved first, so a crash never posts twice: before trying again
 // after an unclear answer, the publisher looks on the channel for a post with the same words.
+// A card with schedule: true and only a YouTube title (yt) is sent to YouTube at once, private; YouTube makes it public at the card's date and time.
 const G = 'https://graph.facebook.com/v25.0/', RUP = 'https://rupload.facebook.com/';
 export const PAGE = '112454707744337';
 const HOUR = 36e5, DAY = 24 * HOUR, LATE = 3 * HOUR, TRIES = 4;
@@ -112,12 +113,15 @@ const YT = {
     const t = await (await F('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: String(new URLSearchParams({ client_id: y.id, client_secret: y.secret, refresh_token: y.refresh, grant_type: 'refresh_token' })) })).json(); count.n++;
     if (!t.access_token) { const e = new Error('YouTube needs connecting again'); e.auth = true; throw e; } const H = { Authorization: 'Bearer ' + t.access_token };
     if (s.step === 'new') { s.step = 'send'; return true; }
-    { const ch = await (await F('https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true', { headers: H })).json(), pl = ch.items && ch.items[0] && ch.items[0].contentDetails.relatedPlaylists.uploads; const l = pl ? await (await F('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=8&playlistId=' + pl, { headers: H })).json() : {}; count.n += 2; const f = (l.items || []).find(x => same(x.snippet.title, p.yt)); if (f) { s.media = f.snippet.resourceId.videoId; s.url = 'https://youtube.com/shorts/' + s.media; s.step = 'done'; return true; } }
+    { const ch = await (await F('https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true', { headers: H })).json(), pl = ch.items && ch.items[0] && ch.items[0].contentDetails.relatedPlaylists.uploads; const l = pl ? await (await F('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=8&playlistId=' + pl, { headers: H })).json() : {}; count.n += 2; const f = (l.items || []).find(x => same(x.snippet.title, p.yt)); if (f) { s.media = f.snippet.resourceId.videoId; s.url = 'https://youtube.com/shorts/' + s.media; s.step = 'done'; if (p.schedule) s.until = ukTime(p.date, p.time); return true; } }
     if (s.sent && Date.now() - s.sent < 3e5) return false; s.sent = Date.now(); await save(); const v = await F(p.files[0]); if (!v.ok) throw new Error('The video file could not be fetched'); const body = await v.arrayBuffer();
-    const i = await F('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(body.byteLength) }, body: JSON.stringify({ snippet: { title: p.yt.slice(0, 100), description: p.ytd || '', categoryId: '22', defaultLanguage: 'en-GB' }, status: { privacyStatus: 'public', selfDeclaredMadeForKids: false } }) }); count.n += 3;
+    const when = p.schedule ? ukTime(p.date, p.time) : 0, status = when > Date.now() ? { privacyStatus: 'private', publishAt: new Date(when).toISOString() } : { privacyStatus: 'public' };
+    const i = await F('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(body.byteLength) }, body: JSON.stringify({ snippet: { title: p.yt.slice(0, 100), description: p.ytd || '', categoryId: '22', defaultLanguage: 'en-GB' }, status: { ...status, selfDeclaredMadeForKids: false } }) }); count.n += 3;
     const loc = i.headers.get('Location'); if (!loc) throw new Error('YouTube did not accept the video: HTTP ' + i.status);
     const r = await (await F(loc, { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body })).json(); if (!r.id) { const e = new Error('YouTube upload: ' + clip((r.error || {}).message)); e.unclear = true; throw e; }
-    s.media = r.id; s.url = 'https://youtube.com/shorts/' + r.id; s.step = 'done'; return true;
+    s.media = r.id; s.url = 'https://youtube.com/shorts/' + r.id; s.step = 'done'; if (status.publishAt) s.until = when;
+    if (p.cover) try { const c = await F(p.cover); if (!c.ok) throw new Error('the picture could not be fetched'); const a = await F('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?uploadType=media&videoId=' + r.id, { method: 'POST', headers: { ...H, 'Content-Type': 'image/jpeg' }, body: await c.arrayBuffer() }); if (!a.ok) throw new Error(((await a.json().catch(() => ({}))).error || {}).message || 'HTTP ' + a.status); } catch (e) { s.warn = 'YouTube cover picture: ' + clip(e.message, 160); }
+    return true;
   }
 };
 
@@ -125,16 +129,16 @@ const YT = {
 export function checkCard(p) {
   const w = []; if (!/^\d{4}-\d\d-\d\d$/.test(p.date || '') || !/^\d\d:\d\d$/.test(p.time || '')) w.push('no date or time'); if (!(p.files || []).length || !p.files.every(f => /^https:\/\//.test(f))) w.push('the picture or video is missing');
   if (!['reel', 'carousel', 'photo'].includes(p.format)) w.push('unknown format'); if (p.format === 'carousel' && (p.files || []).length > 10) w.push('more than 10 pictures'); if (p.format === 'carousel' && (p.files || []).length < 2) w.push('a carousel needs two pictures');
-  if (!p.ig && !p.fb) w.push('no caption'); if ((p.ig || '').length > 2200) w.push('the Instagram caption is too long'); if (((p.ig || '').match(/#[^\s#]+/g) || []).length > 5) w.push('more than 5 hashtags'); return w;
+  if (!p.ig && !p.fb && !(p.schedule && p.yt)) w.push('no caption'); if (p.schedule && (!p.yt || p.ig || p.fb || p.format !== 'reel')) w.push('only a YouTube film can be scheduled ahead'); if ((p.ig || '').length > 2200) w.push('the Instagram caption is too long'); if (((p.ig || '').match(/#[^\s#]+/g) || []).length > 5) w.push('more than 5 hashtags'); return w;
 }
 const channels = (p, conn) => [p.ig && conn.meta && 'ig', p.fb && conn.meta && 'fb', p.format === 'reel' && p.yt && conn.yt && conn.yt.refresh && !p.noYt && 'yt'].filter(Boolean);
 export async function tick(env, queue, { F = fetch, now = () => Date.now(), budget = 44, gap = 1100 } = {}) {
   const K = env.COURSE_CONTENT, conn = await getConn(env), count = { n: 0 }; if (!conn.meta) return { ready: false };
-  const g = client(conn.meta.token, F, count), out = { ready: true, next: null, pending: 0, problems: [], posted: [] }, posts = (queue && queue.posts) || [];
+  const g = client(conn.meta.token, F, count), out = { ready: true, next: null, pending: 0, problems: [], posted: [] }, posts = (queue && queue.posts) || []; let films = 0;
   if (queue && queue.paused) return { ...out, paused: true };
   for (const p of posts.slice().sort((a, c) => (a.date + a.time).localeCompare(c.date + c.time))) {
     const bad = checkCard(p); const at = bad.includes('no date or time') ? 0 : ukTime(p.date, p.time), key = 'social/post/' + p.id, t = now();
-    if (at && at > t) { if (bad.length && at - t < DAY) out.problems.push({ id: p.id, title: p.title, what: bad.join(', ') }); if (!bad.length) out.next = out.next == null ? at : Math.min(out.next, at); continue; }
+    if (at && at > t && !(p.schedule && !bad.length)) { if (bad.length && at - t < DAY) out.problems.push({ id: p.id, title: p.title, what: bad.join(', ') }); if (!bad.length) out.next = out.next == null ? at : Math.min(out.next, at); continue; }
     const st = (await K.get(key, 'json')) || { id: p.id, title: p.title, format: p.format, pillar: p.pillar, campaign: p.campaign, date: p.date, time: p.time, at, hook: hookOf(p.ig), len: lenOf(p.ig), ch: {} };
     let wrote = 0; const save = async () => { for (let i = 0; ; i++) { const w = wrote + gap - Date.now(); if (w > 0) await new Promise(z => setTimeout(z, w)); wrote = Date.now(); try { return await K.put(key, JSON.stringify(st)); } catch (e) { if (i > 2) throw e; } } };   // KV takes one write a second per key
     const todo = channels(p, conn); const open = todo.filter(c => !st.ch[c] || !['done', 'failed'].includes(st.ch[c].step)); if (!open.length) continue;
@@ -142,6 +146,7 @@ export async function tick(env, queue, { F = fetch, now = () => Date.now(), budg
     if (!Object.keys(st.ch).length && t - at > LATE) { if (t - at < 2 * DAY) out.problems.push({ id: p.id, title: p.title, what: 'missed its time by more than 3 hours, so it was not posted' }); continue; }
     for (const c of open) {
       const s = st.ch[c] = st.ch[c] || { step: 'new', tries: 0 }; if (s.retry && s.retry > t) { out.pending++; continue; }
+      if (c === 'yt' && films++) { out.pending++; continue; }   // one film per round: they are held in memory while they travel
       try {
         while (!['done', 'failed'].includes(s.step) && count.n < budget) {
           const moved = c === 'ig' ? await IG.step(g, conn.meta, p, s, save) : c === 'fb' ? await FB.step(g, conn.meta, p, s, save, conn.meta.token, F) : await YT.step(conn.yt, p, s, save, F, count);
@@ -195,6 +200,6 @@ export { hookOf, lenOf, slotOf };
 // what Claude and the planner may see without a password: links that are public anyway, plain problems, and relative scores (1 = usual)
 export async function publicStatus(env) {
   const K = env.COURSE_CONTENT, conn = await getConn(env), last = (await K.get('social/last', 'json')) || {}, l = await K.list({ prefix: 'social/post/' }), posts = [];
-  for (const k of l.keys.slice(-40)) { const s = await K.get(k.name, 'json'); if (s) posts.push({ id: s.id, at: s.at, channels: Object.fromEntries(Object.entries(s.ch).map(([c, x]) => [c, { state: x.step === 'done' ? 'posted' : x.step === 'failed' ? 'failed' : 'working', url: x.url, problem: x.step === 'failed' ? x.err : undefined, note: x.warn }])) }); }
+  for (const k of l.keys.slice(-40)) { const s = await K.get(k.name, 'json'); if (s) posts.push({ id: s.id, at: s.at, channels: Object.fromEntries(Object.entries(s.ch).map(([c, x]) => [c, { state: x.step === 'done' ? (x.until > Date.now() ? 'scheduled' : 'posted') : x.step === 'failed' ? 'failed' : 'working', url: x.url, problem: x.step === 'failed' ? x.err : undefined, note: x.warn }])) }); }
   const learnt = (await K.get('social/learn', 'json')) || {}; return { ready: !!conn.meta, youtube: !!(conn.yt && conn.yt.refresh), lastRun: last.at || null, reconnect: last.auth || null, queued: last.queued || 0, next: last.next || null, problems: last.problems || [], posts, working: learnt };
 }

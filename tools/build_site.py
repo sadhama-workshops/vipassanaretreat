@@ -248,14 +248,14 @@ from video_reviews import VIDEO_REVIEWS   # guests on film, see content/video_re
 def video_reviews_html(items=None, heading='Guests on film', lede='', n=None, cls='band'):
     """Row of portrait films with our own stills (img/films). The player loads only when someone presses play.
     Before a film is public on YouTube its short captioned clip (films/<k>.mp4) plays from our own site; a film with
-    neither stays hidden until its day. The section shows as soon as one film can be played."""
-    vs = [v for v in (items or VIDEO_REVIEWS) if v['yt']][:n]
+    neither stays hidden until its day. A film with no YouTube id yet plays its clip. The section shows as soon as one film can be played."""
+    vs = [v for v in (items or VIDEO_REVIEWS) if v['yt'] or (OUT / 'films' / f'{v["k"]}.mp4').exists()][:n]
     if not vs: return ''
     def card(v):
         clip = f' data-clip="/films/{v["k"]}.mp4"' if (OUT / 'films' / f'{v["k"]}.mp4').exists() else ''
         nm = html.escape(v['name'])
-        return (f'<li class="vr"{"" if clip else " hidden"} data-from="{v["live"]}T17:30:00Z"><button type="button" class="vr-p" data-yt="{v["yt"]}"{clip} aria-label="Play {nm}’s story">'
-            f'<img src="/img/films/{v["k"]}.jpg" width="540" height="960" loading="lazy" decoding="async" alt="{nm} at Hardwick Estate"><span class="vr-c"><span class="vr-q">“{html.escape(v["quote"])}”</span><span class="vr-n"><b>{nm}</b>{html.escape(v["about"])}</span></span><span class="vr-i" aria-hidden="true"></span></button></li>')
+        return (f'<li class="vr"{"" if clip else " hidden"} data-from="{(v["live"] + "T17:30:00Z") if v["yt"] else ""}"><button type="button" class="vr-p" data-yt="{v["yt"]}"{clip} aria-label="Play {html.escape(v.get('label') or v['name'] + '’s story')}">'
+            f'<img src="/img/films/{v["k"]}.jpg" width="540" height="960" loading="lazy" decoding="async" alt="{html.escape(v.get("alt") or v["name"] + " at Hardwick Estate")}"><span class="vr-c"><span class="vr-q">“{html.escape(v["quote"])}”</span><span class="vr-n"><b>{nm}</b>{html.escape(v["about"])}</span></span><span class="vr-i" aria-hidden="true"></span></button></li>')
     vs.sort(key=lambda v: not (OUT / 'films' / f'{v["k"]}.mp4').exists())
     hide = '' if any((OUT / 'films' / f'{v["k"]}.mp4').exists() for v in vs) else ' hidden'
     return (f'<section class="{cls} vrs" id="films"{hide}><div class="wrap"><div class="vr-h"><div><h2>{heading}</h2>' + (f'<p class="lede">{lede}</p>' if lede else '')
@@ -336,7 +336,7 @@ def build_home(arts):
 <section class="band oak"><div class="wrap"><h2>From people who have sat with us</h2>
 <div class="stats" style="margin-bottom:28px"><div><b>4.9</b><span>average from 250+ guest reviews</span></div><div><b>35+</b><span>retreats run by Sadhama</span></div><div><b>1,700+</b><span>participants</span></div></div>
 {quotes_html()}<h3 class="mt">What guests mention most</h3>{themes_html(4)}<p style="margin-top:34px"><a class="btn light" href="/testimonials/">Read their stories</a></p></div></section>
-{video_reviews_html(items=[v for v in VIDEO_REVIEWS if v["cat"]=="vipassana"], heading="Hear it from them", lede="Seven days of silence by the Thames, in their own words.")}{(SRC / 'knotband.html').read_text()}
+{video_reviews_html(items=[v for v in VIDEO_REVIEWS if v["cat"]=="vipassana" and not v.get("inner")], heading="Hear it from them", lede="Seven days of silence by the Thames, in their own words.")}{(SRC / 'knotband.html').read_text()}
 
 <section class="band"><div class="wrap split">{img("fb-teacher-smile", ALT["fb-teacher-smile"], sizes="(max-width:820px) 100vw, 600px")}<div>
 <h2>Ask Ananda, your Dhamma assistant</h2>
