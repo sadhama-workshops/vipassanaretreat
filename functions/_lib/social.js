@@ -66,16 +66,27 @@ export async function testMeta(env, d, F = fetch) {
 
 // ---------- the channels ----------
 const same = (a, c) => { const n = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 90); return n(a) && n(a) === n(c); };
+// Instagram refuses the whole post when one invited name is wrong, private or closed to invitations
+const people = e => !e.auth && !e.wait && /collab|invit|username|user ?id|user.*(not|cannot)/i.test(e.message);
 const IG = {
+  // prepares the post with its invitations (three at most); if a name is refused, each is tried alone and only the good ones stay
+  async box(g, m, p, s, params) {
+    const make = async names => (await g(m.ig + '/media', { ...params, collaborators: names.length ? names : null }, 'POST')).id, names = s.noCollab ? [] : (s.cols || p.collab || []).slice(0, 3);
+    try { return await make(names); } catch (e) {
+      if (names.length < 2 || !people(e)) throw e; const good = [];
+      for (const n of names) try { await make([n]); good.push(n); } catch (x) { if (!people(x)) throw x; }
+      if (!good.length || good.length === names.length) throw e;
+      s.cols = good; s.warn = 'Not invited: ' + names.filter(n => !good.includes(n)).join(', ') + ' (' + clip(e.message, 160) + ')'; return make(good);
+    }
+  },
   async find(g, m, p) { const l = (await g(m.ig + '/media', { fields: 'id,caption,permalink,timestamp', limit: 8 })).data || []; return l.find(x => same(x.caption, p.ig) && Date.now() - Date.parse(x.timestamp) < 2 * DAY); },
   async step(g, m, p, s, save) {
-    const col = s.noCollab ? null : (p.collab || []).slice(0, 3); const cols = col && col.length ? col : null;
     if (s.step === 'new') {
       if (p.format === 'carousel') { s.kids = s.kids || []; while (s.kids.length < p.files.length) { const i = s.kids.length, f = p.files[i]; s.kids.push((await g(m.ig + '/media', /\.mp4$/i.test(f) ? { media_type: 'VIDEO', video_url: f, is_carousel_item: true } : { image_url: f, is_carousel_item: true, alt_text: (p.alt || [])[i] || p.title }, 'POST')).id); } s.step = 'join'; }
-      else s.box = (await g(m.ig + '/media', p.format === 'reel' ? { media_type: 'REELS', video_url: p.files[0], caption: p.ig, share_to_feed: true, thumb_offset: p.thumb || 1200, collaborators: cols, trial_params: p.trial ? { graduation_strategy: 'MANUAL' } : null } : { image_url: p.files[0], caption: p.ig, alt_text: (p.alt || [])[0] || p.title, collaborators: cols }, 'POST')).id, s.step = 'wait';
+      else s.box = await this.box(g, m, p, s, p.format === 'reel' ? { media_type: 'REELS', video_url: p.files[0], caption: p.ig, share_to_feed: true, thumb_offset: p.thumb || 1200, trial_params: p.trial ? { graduation_strategy: 'MANUAL' } : null } : { image_url: p.files[0], caption: p.ig, alt_text: (p.alt || [])[0] || p.title }), s.step = 'wait';
       return true;
     }
-    if (s.step === 'join') { for (const k of s.kids) { const c = (await g(k, { fields: 'status_code' })).status_code; if (c === 'ERROR' || c === 'EXPIRED') { s.kids = null; s.step = 'new'; throw new Error('Instagram could not read one of the pictures'); } if (c === 'IN_PROGRESS') return false; } s.box = (await g(m.ig + '/media', { media_type: 'CAROUSEL', children: s.kids, caption: p.ig, collaborators: cols }, 'POST')).id; s.step = 'wait'; return true; }
+    if (s.step === 'join') { for (const k of s.kids) { const c = (await g(k, { fields: 'status_code' })).status_code; if (c === 'ERROR' || c === 'EXPIRED') { s.kids = null; s.step = 'new'; throw new Error('Instagram could not read one of the pictures'); } if (c === 'IN_PROGRESS') return false; } s.box = await this.box(g, m, p, s, { media_type: 'CAROUSEL', children: s.kids, caption: p.ig }); s.step = 'wait'; return true; }
     if (s.step === 'wait') { const c = (await g(s.box, { fields: 'status_code,status' })); if (c.status_code === 'FINISHED') { s.step = 'send'; return true; } if (c.status_code === 'PUBLISHED') { s.sent = s.sent || Date.now(); s.step = 'send'; return true; } if (c.status_code === 'ERROR' || c.status_code === 'EXPIRED') { s.step = 'new'; s.kids = s.box = null; throw new Error('Instagram could not prepare it: ' + clip(c.status, 160)); } return false; }
     if (s.step === 'send') {
       const f = await this.find(g, m, p); if (f) { s.media = f.id; s.url = f.permalink; s.step = 'done'; return true; }
@@ -155,7 +166,9 @@ export async function tick(env, queue, { F = fetch, now = () => Date.now(), budg
         if (s.step === 'done') { s.doneAt = now(); delete s.err; delete s.kids; }
       } catch (e) {
         s.err = clip(e.message); if (s.sent && e.http && !e.unclear) s.sent = 0;   // a clear "no" means nothing was posted; anything else is checked on the channel first
-        if (c === 'ig' && !s.noCollab && (p.collab || []).length && /collab|user.*(not|cannot)|username/i.test(e.message)) { s.noCollab = true; s.warn = 'Posted without the collaborator: ' + s.err; s.step = 'new'; s.kids = s.box = null; }
+        // an invitation must never cost the post: without it when the names are refused, and, whatever the reason, before giving up
+        const last = (s.tries || 0) >= TRIES - 2 && !e.auth && !e.wait && (!e.unclear || ['new', 'join'].includes(s.step));
+        if (c === 'ig' && !s.noCollab && (p.collab || []).length && (people(e) || last)) { s.noCollab = true; s.warn = 'Posted without the collaborator: ' + s.err; s.step = 'new'; s.kids = s.box = null; }
         else { s.tries = (s.tries || 0) + 1; if (e.auth) { out.auth = c; s.retry = now() + 15 * 6e4; s.tries = Math.min(s.tries, TRIES - 1); if (now() - at > LATE) s.step = 'failed'; } else if (s.tries >= TRIES) s.step = 'failed'; else s.retry = now() + (e.wait ? 15 : 2 ** s.tries) * 6e4; }
       }
       await save();
