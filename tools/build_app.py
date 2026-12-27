@@ -215,8 +215,8 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
                'background_color': '#efe7d6', 'theme_color': '#efe7d6', 'orientation': 'portrait',
                'description': 'Meditation timer with a Burmese gong, guided loving-kindness, courses, the Buddha\'s words read aloud, and Ask Ananda. From Sadhama, Hardwick.',
                'categories': ['health', 'lifestyle', 'education'],
-               'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
-                         {'src': 'maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
+               'icons': [{'src': 'icon-192.png?v=2', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png?v=2', 'sizes': '512x512', 'type': 'image/png'},
+                         {'src': 'maskable-512.png?v=2', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
                'shortcuts': [{'name': 'Sit now', 'url': '/app/#meditate'}, {'name': 'Library', 'url': '/app/#library'}, {'name': 'Ask Ananda', 'url': '/app/#ask'}]},
               open(A / 'manifest.webmanifest', 'w'), ensure_ascii=False, indent=1)
     I = icons()
@@ -225,7 +225,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sadhama · Vipassana & Dhamma</title><meta name="description" content="The Sadhama app: meditation timer, loving-kindness, courses, the Dhamma library read aloud and Ask Ananda.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#efe7d6"><script>try{{var t=localStorage.getItem('app-theme');if(t==='auto'||t==='dark')document.documentElement.classList.add('th-'+t)}}catch(e){{}}</script>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="icon" href="icon-192.png?v=2">
 <link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Sadhama">
 <link rel="canonical" href="{DOMAIN}/app/"><link rel="stylesheet" href="app.css?v={v}"><style>/* critical layout, kept inline so a stale stylesheet can never break it */.kb{{display:flex;align-items:center;justify-content:center;gap:13px;margin:0 auto;padding:21px 0}}.kb .k{{width:26px;height:26px;flex:none}}.kb .c{{width:42px;height:42px}}.kb i{{flex:1;height:2px}}.kb b{{width:8px;height:8px;flex:none;border-radius:50%}}nav.tabs{{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}}nav.tabs button{{min-width:0;overflow:hidden}}nav.tabs button span:last-child{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}</style></head><body>
@@ -271,7 +271,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     # Meta asks every app for a privacy page, also one that only we use
     (A / 'publisher-privacy.html').write_text((ROOT / 'src/app/publisher-privacy.html').read_text())
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
-    sw = '''const C='sadhama-v48',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/dana.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/assets/buddha-eyes.svg','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
+    sw = '''const C='sadhama-v49',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/dana.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/assets/buddha-eyes.svg','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(refreshOffline))});
 async function refreshOffline(){try{const c=await caches.open('sadhama-offline');for(const r of await c.keys()){if(new URL(r.url).pathname.startsWith('/library/')){const res=await fetch(r.url,{cache:'no-cache'});if(res.ok)await c.put(r,res)}}}catch(e){}}
