@@ -654,8 +654,13 @@ def build_library():
         toc = json.loads((OUT / 'library' / c['slug'] / 'index.json').read_text())['toc']
         return bool(toc) and all(t['id'] in recm.get(c['slug'], {}) for t in toc)
     (OUT / 'library' / 'catalog.json').write_text(json.dumps(cat, ensure_ascii=False, indent=1))
+    def sizes(c):   # what saving the book offline takes: its text, and George's recordings where there are any
+        t = sum(f.stat().st_size for f in (OUT / 'library' / c['slug']).glob('*.json'))
+        a = sum((OUT / 'audio' / 'library' / c['slug'] / f"{k}-{v['h']}.mp3").stat().st_size for k, v in recm.get(c['slug'], {}).items() if (OUT / 'audio' / 'library' / c['slug'] / f"{k}-{v['h']}.mp3").exists())
+        return max(1, round(t / 1e6)), round(a / 1e6)
     def card(c): return f'''<article class="card book"><div class="body"><span class="muted small">{c["en"]} · {c["suttas"]} {"chapters" if c.get("basket") == "mahayana" else "texts"}</span><h3>{c["title"]}</h3><p>{html.escape(c["blurb"])}</p>
-<div class="book-actions"><a class="btn ghost" href="read.html#{c["slug"]}">Read online</a><a class="btn ghost" href="read.html#{c["slug"]}" data-listen="1">▶ Listen</a></div>
+<div class="book-actions"><a class="btn ghost" href="read.html#{c["slug"]}">Read online</a><a class="btn ghost" href="read.html#{c["slug"]}" data-listen="1">▶ Listen</a><button type="button" class="btn ghost" data-off="{c["slug"]}" data-tmb="{sizes(c)[0]}" data-amb="{sizes(c)[1]}" hidden>⤓ Save offline</button></div>
+<div class="small off-note" data-offn="{c["slug"]}" hidden></div>
 <p class="small rec-note" data-book="{c["slug"]}" data-ch="{c["chapters"]}"{"" if recorded(c) else " hidden"}>Listen: recorded in George's natural British voice, or choose another voice</p>
 <p class="small" style="margin-top:6px">Download: {(chr(60)+'a href="downloads/'+c["slug"]+'.epub" download>EPUB</a> · ') if c.get("epub") else ""}<a href="downloads/{c["slug"]}.txt" download>Text</a> · <span class="muted">tr. {html.escape(c.get("tr", "Bhikkhu Sujato"))}</span></p></div></article>'''
     KN = {'khuddakapatha', 'dhammapada', 'udana', 'itivuttaka', 'sutta-nipata', 'theragatha', 'therigatha', 'jataka', 'cariyapitaka', 'milindapanha'}
@@ -673,9 +678,23 @@ def build_library():
 {shelves}
 <script>fetch('assets/library-audio.json',{{cache:'no-cache'}}).then(function(r){{return r.json()}}).then(function(m){{document.querySelectorAll('.rec-note[hidden]').forEach(function(e){{if(Object.keys(m[e.dataset.book]||{{}}).length>=+e.dataset.ch)e.hidden=false}})}}).catch(function(){{}})</script>
 <p class="muted small" style="margin-top:24px">Pāḷi Canon translations by Bhikkhu Sujato and John Kelly (Milindapañha), from <a href="https://suttacentral.net" rel="noopener">SuttaCentral</a>, CC0 public domain. Lotus Sutra translated by H. Kern (1884), public domain. "Listen" plays George's recording where a book has been recorded (it starts at once and jumps to any paragraph), or reads aloud in natural voices that run in your browser; both keep going with your phone locked. Your place is remembered. Want to sit, not read? Try the <a href="timer.html">meditation timer</a>.</p></div></section>'''
-    head = '<style>.rec-note{margin:8px 0 0;color:var(--soft)}.book-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.book-actions .btn{min-height:44px;padding:0 16px;font-size:15px}.carry{margin:0 0 34px}.carry-k{display:block;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}.carry-go{display:flex;align-items:center;gap:16px;padding:16px 21px;border-radius:16px;background:var(--paper);border:1.5px solid var(--oak);text-decoration:none;color:var(--ink)}.carry-go:hover{box-shadow:0 4px 18px rgba(0,0,0,.08)}.carry-play{flex:none;width:52px;height:52px;border-radius:50%;background:var(--oak);color:light-dark(#fff,#0e1714);display:grid;place-items:center;font-size:20px;padding-left:3px}.carry-go b{display:block;font:600 21px/1.25 var(--serif)}.carry-go span span{display:block;font:14px var(--sans);color:var(--soft);margin-top:3px}html.in-app .carry{margin-top:-8px}.lib-band{position:relative;overflow:hidden}.lib-band>.wrap{position:relative;z-index:1}.eyes-wm{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(1180px,96vw);aspect-ratio:3800/1880;background:url(assets/buddha-eyes.svg) center top/contain no-repeat;opacity:.12;pointer-events:none;z-index:0}.eyes-hero{position:absolute;z-index:1;left:50%;bottom:12px;transform:translateX(-50%);width:min(1100px,92vw);aspect-ratio:3800/1880;background:url(assets/buddha-eyes-white.svg) center bottom/contain no-repeat;opacity:.3;pointer-events:none}html:not(.in-app) .lib-band .eyes-wm{display:none}html.in-app .eyes-hero{display:none}html.in-app .lib-band{overflow:visible}html.in-app .page-hero{z-index:1}html.in-app .eyes-wm{top:-168px;width:100vw}</style>'
+    head = '<style>.rec-note{margin:8px 0 0;color:var(--soft)}.book-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.book-actions .btn{min-height:44px;padding:0 16px;font-size:15px}.off-note p{margin:8px 0 0}.off-note .btn{min-height:40px;padding:0 14px;font-size:14px;margin:4px 4px 0 0}.carry{margin:0 0 34px}.carry-k{display:block;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}.carry-go{display:flex;align-items:center;gap:16px;padding:16px 21px;border-radius:16px;background:var(--paper);border:1.5px solid var(--oak);text-decoration:none;color:var(--ink)}.carry-go:hover{box-shadow:0 4px 18px rgba(0,0,0,.08)}.carry-play{flex:none;width:52px;height:52px;border-radius:50%;background:var(--oak);color:light-dark(#fff,#0e1714);display:grid;place-items:center;font-size:20px;padding-left:3px}.carry-go b{display:block;font:600 21px/1.25 var(--serif)}.carry-go span span{display:block;font:14px var(--sans);color:var(--soft);margin-top:3px}html.in-app .carry{margin-top:-8px}.lib-band{position:relative;overflow:hidden}.lib-band>.wrap{position:relative;z-index:1}.eyes-wm{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(1180px,96vw);aspect-ratio:3800/1880;background:url(assets/buddha-eyes.svg) center top/contain no-repeat;opacity:.12;pointer-events:none;z-index:0}.eyes-hero{position:absolute;z-index:1;left:50%;bottom:12px;transform:translateX(-50%);width:min(1100px,92vw);aspect-ratio:3800/1880;background:url(assets/buddha-eyes-white.svg) center bottom/contain no-repeat;opacity:.3;pointer-events:none}html:not(.in-app) .lib-band .eyes-wm{display:none}html.in-app .eyes-hero{display:none}html.in-app .lib-band{overflow:visible}html.in-app .page-hero{z-index:1}html.in-app .eyes-wm{top:-168px;width:100vw}</style>'
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Dhamma library", "hasPart": [{"@type": "Book", "name": f"{c['title']} ({c['en']})", "translator": {"@type": "Person", "name": c.get("tr", "Bhikkhu Sujato")}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "url": f"{DOMAIN}/read.html#{c['slug']}"} for c in cat]}]
     body += '<section class="band"><div class="wrap" style="max-width:820px">' + feedback_html('Dhamma library', ['How are you using the library (reading, listening, downloading)?', 'What would make it better, or which voice did you like best?']) + '</div></section>' + dana_html()
+    # save a book on this device: the text, and George's recordings if wanted (assets/offline.js; the app's Downloads shares the same list)
+    body += """<script src="assets/offline.js?v=1"></script><script>(function(){var O=window.SadOffline;if(!O||!O.ok)return;
+var aud=function(){try{return JSON.parse(localStorage.getItem('app-books-audio')||'[]')}catch(e){return[]}},setAud=function(s,on){var a=aud().filter(function(x){return x!==s});if(on)a.push(s);localStorage.setItem('app-books-audio',JSON.stringify(a))};
+document.querySelectorAll('[data-off]').forEach(function(b){var s=b.dataset.off,n=document.querySelector('[data-offn="'+s+'"]'),t=+b.dataset.tmb,a=+b.dataset.amb,busy=false;
+ function draw(open){var saved=O.books().indexOf(s)>=0,wa=aud().indexOf(s)>=0;b.hidden=false;b.textContent=saved?'✓ Saved offline':'⤓ Save offline';n.hidden=!open;if(!open)return;
+  n.innerHTML=saved?'<p>Saved on this device'+(wa?', with the recordings':'')+'. It opens with no connection.</p><p>'+(a&&!wa?'<button type="button" class="btn ghost" data-a="audio">Add the recordings ('+a+' MB)</button> ':'')+'<button type="button" class="btn ghost" data-a="del">Remove</button></p>'
+  :'<p>Keep this book on your device to read'+(a?' and listen':'')+' with no connection.</p><p><button type="button" class="btn ghost" data-a="text">Text only ('+t+' MB)</button> '+(a?'<button type="button" class="btn" data-a="audio">Text and recordings ('+(t+a)+' MB)</button>':'')+'</p>';}
+ async function go(withAudio){busy=true;n.innerHTML='<p>Saving… <span data-p>0%</span></p>';try{var fs=await O.bookFiles(s,withAudio);await O.save(fs,function(i,k){var p=n.querySelector('[data-p]');if(p)p.textContent=Math.round(i*100/k)+'%'});O.setBook(s,true);if(withAudio)setAud(s,true);busy=false;draw(true)}
+  catch(e){busy=false;n.innerHTML='<p>The download stopped: please check your connection and try again. What was saved stays on this device.</p>'}}
+ b.onclick=function(){if(busy)return;draw(n.hidden)};
+ n.addEventListener('click',async function(e){var x=e.target.closest('[data-a]');if(!x||busy)return;var k=x.dataset.a;
+  if(k==='del'){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Tap again to remove';return}await O.remove(await O.bookFiles(s,true));O.setBook(s,false);setAud(s,false);draw(true);return}
+  go(k==='audio')});
+ draw(false)});})();</script>"""
     page('library.html', 'Free Dhamma Library: Read & Listen to the Suttas | Vipassana Retreat UK', 'Read, download or listen to the Pāḷi Canon free: Dīgha, Majjhima, Saṁyutta and Aṅguttara Nikāya, the Dhammapada and Khuddaka Nikāya, plus the Lotus Sutra.', body, 'library.html', 'lily-pond-mist', ld, extra_head=head)
     reader_head = '''<style>.reader{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
 .toc{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -1058,6 +1077,7 @@ GUIDED = [
      "intro": {"file": "assets/guided/metta-3-talk.mp3", "dur": 511.56, "title": "the four divine abidings, and the sutta of the Spear"}},
 ]
 TIMER_HEAD = '''<style>
+.mt-off{margin:10px 0 0}.mt-linkbtn{background:none;border:0;padding:0;color:var(--oak);text-decoration:underline;font:inherit;cursor:pointer}
 .mt{max-width:760px;margin:0 auto}.mt-card{scroll-margin-top:90px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 10px 30px rgba(20,40,30,.06)}
 .mt-row{margin:0 0 22px}.mt-row>label,.mt-row>.mt-lbl{display:block;font:600 14px var(--sans);letter-spacing:.02em;margin:0 0 10px;color:var(--soft)}
 .mt-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -1076,9 +1096,11 @@ TIMER_HEAD = '''<style>
 @media(max-width:560px){.mt-stats{grid-template-columns:repeat(2,1fr)}}</style>'''
 
 def build_timer():
+    files = {f for g in GUIDED for f in (g['file'], (g.get('intro') or {}).get('file')) if f}
+    guided_mb = round(sum((OUT / f).stat().st_size for f in files if (OUT / f).exists()) / 1e6)
     def chips(attr, vals, fmt):
         return ''.join(f'<button type="button" class="mt-chip" data-{attr}="{v}" aria-pressed="false">{fmt(v)}</button>' for v in vals)
-    guided_pick = ('<label for="mt-guided">Recording</label><select id="mt-guided"></select>' if GUIDED
+    guided_pick = ('<label for="mt-guided">Recording</label><select id="mt-guided"></select><p class="small mt-off" id="mt-off" hidden></p>' if GUIDED
                    else '<p class="small muted" style="margin:0">Dmitry’s recording is being added. Choose silent sitting for now.</p>')
     body = (
 '<section class="band" style="padding-top:clamp(28px,4vw,48px)"><div class="wrap mt">'
@@ -1126,7 +1148,7 @@ f'<div class="mt-row"><span class="mt-lbl">Settle in first</span><div class="mt-
            "description": "Free online meditation timer with a deep Burmese gong, interval gongs, silent or guided loving-kindness sessions. Works with the screen off.", "publisher": ORG}]
     page('timer.html', 'Free Meditation Timer with Burmese Gong | Vipassana Retreat UK',
          'A free online meditation timer with a deep Burmese gong: choose your time, add interval gongs or a guided loving-kindness sit. Works with your phone locked.',
-         body, 'timer.html', 'fb-golden-sunrise', ld, scripts=f'<script>window.MT_GUIDED={json.dumps(GUIDED)};</script><script src="assets/timer.js?v=2"></script>', extra_head=TIMER_HEAD)
+         body, 'timer.html', 'fb-golden-sunrise', ld, scripts=f'<script>window.MT_GUIDED={json.dumps(GUIDED)};window.MT_GUIDED_MB={guided_mb};</script><script src="assets/offline.js?v=1"></script><script src="assets/timer.js?v=3"></script>', extra_head=TIMER_HEAD)
 
 # ---------- loving-kindness course ----------
 # The Benefits of Love (Iti 22), Bhikkhu Sujato's translation, with "monks" for "mendicants" as everywhere on our sites
@@ -1242,7 +1264,7 @@ if __name__ == '__main__':
     (OUT / 'assets').mkdir(parents=True, exist_ok=True)
     os.makedirs(os.path.join(OUT, 'brand'), exist_ok=True)
     for f in os.listdir(os.path.join(SRC, 'brand')): shutil.copy(os.path.join(SRC, 'brand', f), os.path.join(OUT, 'brand', f))
-    for f in ('buddha-eyes.svg', 'buddha-eyes-white.svg', 'site.css', 'site.js', 'notes.js', 'tips.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js', 'article-audio.js', 'hls.light.min.js', 'shop.js', 'shop.css', 'dosha.js', 'dosha.css'):
+    for f in ('buddha-eyes.svg', 'buddha-eyes-white.svg', 'site.css', 'site.js', 'notes.js', 'tips.js', 'spiral-mask.svg', 'ananda.js', 'reader.js', 'tts-worker.js', 'kokoro-worker.js', 'timer.js', 'article-audio.js', 'hls.light.min.js', 'shop.js', 'shop.css', 'dosha.js', 'dosha.css', 'offline.js'):
         shutil.copy(SRC / f, OUT / 'assets' / f)
     # the shop also runs on sadhama.com, where a page may not say its script is UTF-8: keep shop.js plain ASCII (£, ā… as \\u escapes)
     q = OUT / 'assets' / 'shop.js'; q.write_text(''.join(ch if ord(ch) < 128 else '\\u%04x' % ord(ch) for ch in q.read_text(encoding='utf-8')), encoding='ascii')

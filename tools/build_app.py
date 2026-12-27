@@ -194,6 +194,38 @@ $('fload').onclick=async()=>{const r=await fetch('/api/admin/feedback?kind='+$('
  if(j.kind==='preorder'){const m={};it.forEach(x=>{const k=(x.design||'?')+' · '+(x.size||'?');m[k]=(m[k]||0)+(+x.qty||1)});top='<p><b>Totals:</b> '+Object.entries(m).map(([k,v])=>esc(k)+': '+v).join(' · ')+'</p>'}
  $('fout').innerHTML=`<p class="small">${j.total} in all</p>`+top+it.map(x=>`<div class="cls"><div><b>${when(x.at)}</b> ${esc(x.course||x.design||'')}${x.stars?' · '+'★'.repeat(x.stars):''}${x.size?' · '+esc(x.size)+' × '+(x.qty||1):''}<br>${esc([x.reasons&&x.reasons.join(', '),x.met,x.text,x.better,x.note].filter(Boolean).join(' · '))}<br><span class="small">${esc([x.name,x.email,x.quote?'may quote':'',x.video].filter(Boolean).join(' · '))}${x.diag?'<br>'+esc(x.diag):''}</span></div></div>`).join('')};</script></body></html>"""
 
+def offline_shell(OUT):
+    """The files the app needs to open cold with no connection: its own page, the timer, library, reader and Ask Ananda pages
+    (under their clean addresses), every script, style, font, picture and sound those pages use, and the small data files."""
+    import posixpath
+    pages = {'/app/': 'app/index.html', '/timer': 'timer.html', '/library': 'library.html', '/read': 'read.html', '/ask-ananda': 'ask-ananda.html'}
+    out, seen = list(pages), set(pages)
+    def add(u):
+        u = u.split('?')[0].split('#')[0]; f = OUT / u.lstrip('/')
+        if u in seen or not f.is_file() or f.suffix in ('.html', '.epub', '.txt') or f.stat().st_size > 700_000: return False
+        seen.add(u); out.append(u); return True
+    def refs(text, base):
+        for m in re.finditer(r"""(?:src|href)=["']([^"'#]+)["']|url\(\s*["']?([^"')]+)["']?\s*\)""", text):
+            v = (m.group(1) or m.group(2) or '').strip()
+            if not v or re.match(r'^(https?:|data:|mailto:|tel:|//|\$|\{|blob:)', v): continue
+            yield posixpath.normpath(posixpath.join(base, v)) if not v.startswith('/') else v
+    for u, f in pages.items():
+        for r in refs((OUT / f).read_text(errors='ignore'), u if u.endswith('/') else '/'): add(r)
+    for u in list(out):                     # styles bring their fonts and ornaments
+        if u.endswith('.css'):
+            for r in refs((OUT / u.lstrip('/')).read_text(errors='ignore'), posixpath.dirname(u) + '/'): add(r)
+    js = ''.join((OUT / u.lstrip('/')).read_text(errors='ignore') for u in out if u.endswith('.js'))
+    for m in re.finditer(r"""(?:\.\./|/)?((?:img|assets|app|library)/[A-Za-z0-9_./-]+\.(?:jpe?g|png|webp|svg|json|mp3|woff2))""", js):
+        add('/' + m.group(1))
+    for name in set(re.findall(r"'([a-z0-9-]{4,})'", (OUT / 'app' / 'app.js').read_text())):   # the photos the app picks by name (course covers)
+        add(f'/img/{name}-sm.jpg')
+    for f in sorted((OUT / 'app').iterdir()):
+        if f.suffix in ('.json', '.svg', '.png', '.webp', '.css', '.js'): add('/app/' + f.name)
+    for d in ('assets/gong', 'assets/fonts', 'assets/orn', 'app/fonts'):
+        for f in sorted((OUT / d).glob('*')): add('/' + d + '/' + f.name)
+    for u in ('/library/catalog.json', '/assets/library-audio.json', '/assets/ananda-data.json', '/assets/offline.js'): add(u)
+    return out
+
 def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     A = OUT / 'app'; A.mkdir(exist_ok=True)
     for f in SRC.iterdir():
@@ -235,6 +267,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 
 <main id="v-today" class="view"><div class="pad">
 <div class="hello"><span class="emblem logo">{I['logo']}</span><h1 id="hello-t">Welcome</h1><p id="hello-d"></p></div>{I['kb']}<div data-tip="welcome"></div>
+<div class="card install" id="offhint" hidden><span>{I['stupa']}</span><div style="flex:1"><b style="font:600 16px var(--sans)">Take Sadhama with you</b><div class="small">Save courses, guided meditations and books to use on retreat, on a plane or with no signal.</div></div><button class="chip main" id="offhint-go" style="padding:8px 16px">Choose</button><button class="tbtn" id="offhint-x" aria-label="Not now" style="border:0;background:none;color:var(--soft)">×</button></div>
 <div class="card install" id="install" hidden><span>{I['sun']}</span><div style="flex:1"><b style="font:600 16px var(--sans)">Keep Sadhama on your home screen</b><div class="small">Opens like an app, works offline, no app store needed.</div></div><button class="chip main" id="install-btn" style="padding:8px 16px">Install</button><button class="tbtn" id="install-x" aria-label="Not now" style="border:0;background:none;color:var(--soft)">×</button></div>
 <section class="card"><button class="fav" id="verse-fav" aria-pressed="false" aria-label="Keep this thought in favourites">♡</button><h2>A thought for today</h2><p class="verse" id="verse">…</p><p class="verse-why" id="verse-why" hidden></p><p class="verse-src" id="verse-src"><span></span><a href="#" id="verse-read" data-go="library" data-src="../read.html#dhammapada-all">Read or listen →</a></p><span class="orn" title="Thunder wheel: protection, the power of the Thunderer">{I['b_thunder']}</span></section>
 <section class="card"><h2>Sit now</h2><p>A Burmese gong to begin and end. Choose your time.</p><div class="sitrow"><button class="chip" data-sit="10">10 min</button><button class="chip main" data-sit="20">20 min</button><button class="chip" data-sit="30">30 min</button></div>
@@ -261,7 +294,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
 <button data-tab="notes"><span class="tico"><b class="ncount" id="notes-count" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10l4 4V20.5H5z"/><path d="M15 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h7M8.5 8.5h3"/></svg></span><span>Notes</span></button>
 <button data-tab="ask">{I['b_knot_right_tab']}<span>Ask</span></button></nav>
 <div class="toast" id="toast" hidden role="status"></div>
-<script>window.APP_ICONS={json.dumps({k: I[k] for k in ('lotus', 'stupa', 'leaf', 'kolovrat', 'sun', 'wheel', 'solar', 'knot', 'emblem', 'b_thunder')})};</script><script src="../assets/notes.js?v={v}"></script><script src="../assets/tips.js?v={v}"></script><script src="app.js?v={v}"></script></body></html>'''
+<script>window.APP_ICONS={json.dumps({k: I[k] for k in ('lotus', 'stupa', 'leaf', 'kolovrat', 'sun', 'wheel', 'solar', 'knot', 'emblem', 'b_thunder')})};</script><script src="../assets/offline.js?v=1"></script><script src="../assets/notes.js?v={v}"></script><script src="../assets/tips.js?v={v}"></script><script src="app.js?v={v}"></script></body></html>'''
     (A / 'index.html').write_text(page)
     # admin only: check and apply a course import staged from the Gurucan admin (see functions/api/admin/)
     (A / 'course-import.html').write_text(IMPORT_PAGE)
@@ -271,21 +304,34 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     # Meta asks every app for a privacy page, also one that only we use
     (A / 'publisher-privacy.html').write_text((ROOT / 'src/app/publisher-privacy.html').read_text())
     # service worker: network first for pages (always fresh), cache first for fonts, icons and the library text; offline fallback
-    sw = '''const C='sadhama-v48',OFF='sadhama-offline';const SHELL=['/app/','/app/app.css','/app/app.js','/app/verses.json','/app/quotes.json','/app/dana.json','/app/courses.json','/app/articles.json','/app/icon-192.png','/app/plait.svg','/app/unity-main.svg','/app/fonts/cormorant-garamond-latin-600-normal.woff2','/app/fonts/source-sans-3-latin-400-normal.woff2','/timer.html','/library.html','/assets/buddha-eyes.svg','/ask-ananda.html','/read.html','/assets/site.css','/assets/site.js','/assets/timer.js','/assets/reader.js','/assets/ananda.js','/assets/ananda-data.json','/library/catalog.json','/assets/gong/gong-soft.mp3'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
+    # everything the app and its tabs (timer, library, reader, Ask Ananda) need to open with no connection, read from the built pages
+    shell = offline_shell(OUT)
+    print(f'app offline shell: {len(shell)} files, {sum((OUT / u.lstrip("/")).stat().st_size for u in shell if (OUT / u.lstrip("/")).is_file()) / 1e6:.1f} MB')
+    sw = ("const C='sadhama-v50',OFF='sadhama-offline';const SHELL=" + json.dumps(shell, separators=(',', ':')) + ";\n" + r"""const KEEP=/\.(woff2|mp3)$/;
+// fonts and sounds already on the phone are carried over to the new version instead of being downloaded again
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(async u=>{try{if(KEEP.test(u)){const old=await caches.match(u);if(old&&!old.redirected){await c.put(u,old);return}}await c.add(u)}catch(x){}}))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(refreshOffline))});
-async function refreshOffline(){try{const c=await caches.open('sadhama-offline');for(const r of await c.keys()){if(new URL(r.url).pathname.startsWith('/library/')){const res=await fetch(r.url,{cache:'no-cache'});if(res.ok)await c.put(r,res)}}}catch(e){}}
-// audio from the cache must answer "Range" requests with 206, or iPhones will not play it offline
+async function refreshOffline(){try{const c=await caches.open('sadhama-offline');for(const r of await c.keys()){if(new URL(r.url).pathname.startsWith('/library/')&&!/\.mp3$/.test(r.url)){const res=await fetch(r.url,{cache:'no-cache'});if(res.ok)await c.put(r,res)}}}catch(e){}}
+// pages are kept under their clean address (/timer, not /timer.html: Cloudflare redirects one to the other, and a redirect cannot be replayed offline)
+const page=u=>u.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'');
+const plain=res=>res&&res.redirected?res.blob().then(b=>new Response(b,{status:200,headers:res.headers})):res;
+const OFFPAGE='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline</title><body style="font:18px/1.5 system-ui,sans-serif;background:#f6efe4;color:#3a2a22;padding:34px;max-width:560px;margin:auto"><h1 style="font-weight:600">You are offline</h1><p>This page is not saved on this device. In the <a href="/app/" style="color:#c8460c">Sadhama app</a>, the meditation timer, the courses, meditations and books you have saved work with no connection.</p>';
+""")
+    sw += r'''// audio from the cache must answer "Range" requests with 206, or iPhones will not play it offline
 async function ranged(r,res){const range=r.headers.get('range');if(!range||!res)return res;const blob=await res.blob(),n=blob.size;
- const m=/bytes=(\\d*)-(\\d*)/.exec(range);let a,b;if(m&&!m[1]&&m[2]){a=Math.max(0,n-+m[2]);b=n-1}else{a=m&&m[1]?+m[1]:0;b=m&&m[2]?+m[2]:n-1}if(b>=n)b=n-1;
+ const m=/bytes=(\d*)-(\d*)/.exec(range);let a,b;if(m&&!m[1]&&m[2]){a=Math.max(0,n-+m[2]);b=n-1}else{a=m&&m[1]?+m[1]:0;b=m&&m[2]?+m[2]:n-1}if(b>=n)b=n-1;
  return new Response(blob.slice(a,b+1),{status:206,headers:{'Content-Type':res.headers.get('Content-Type')||'audio/mpeg','Content-Range':`bytes ${a}-${b}/${n}`,'Content-Length':String(b-a+1),'Accept-Ranges':'bytes'}})}
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
  // course media saved for offline (Downloads): kept without the unlock key; anything not saved goes to the network as before
  if(r.method==='GET'&&u.origin===location.origin&&u.pathname==='/api/media'){const k=new URL(u);k.searchParams.delete('key');e.respondWith(caches.open(OFF).then(c=>c.match(k.pathname+k.search)).then(hit=>hit?ranged(r,hit):fetch(r)).catch(()=>fetch(r)));return}
  if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/'))return;
- const isStatic=/\\/(assets\\/(fonts|gong|guided)|library|app\\/fonts)\\/|\\.(png|jpe?g|webp|svg|woff2|mp3)$/.test(u.pathname);
- if(isStatic){e.respondWith(caches.match(u.pathname.endsWith('.mp3')?u.href.split('#')[0]:r,{ignoreSearch:true}).then(hit=>hit?ranged(r,hit):fetch(r).then(res=>{if(res.ok&&res.status===200&&!r.headers.has('range')){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})));return}
- e.respondWith(fetch(r,/\\.(css|js)$/.test(u.pathname)?{cache:'no-cache'}:{}).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(hit=>hit||caches.match('/app/'))));});
+ if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{if(res.ok&&res.type==='basic'){const cp=res.clone();caches.open(C).then(c=>c.put(page(new URL(res.url||r.url)),cp))}return res}).catch(async()=>{const hit=await caches.match(page(u),{ignoreSearch:true});if(hit)return plain(hit);
+  if(u.pathname.startsWith('/app'))return plain(await caches.match('/app/'));return new Response(OFFPAGE,{headers:{'Content-Type':'text/html; charset=utf-8'}})}));return}
+ const isStatic=/\/(assets\/(fonts|gong|guided|orn)|library|audio|app\/fonts)\/|\.(png|jpe?g|webp|svg|woff2|mp3)$/.test(u.pathname);
+ // a book's chapters, once read, stay on the phone (in the offline cache, which updates keep)
+ const keepTo=/^\/library\/[^/]+\/[^/]+\.json$/.test(u.pathname)?OFF:C;
+ if(isStatic){e.respondWith(caches.match(u.pathname.endsWith('.mp3')?u.href.split('#')[0]:r,{ignoreSearch:true}).then(hit=>hit?ranged(r,hit):fetch(r).then(res=>{if(res.ok&&res.status===200&&!r.headers.has('range')&&!/\.mp3$/.test(u.pathname)){const cp=res.clone();caches.open(keepTo).then(c=>c.put(u.pathname.startsWith('/library/')?u.pathname:r,cp))}return res})));return}
+ e.respondWith(fetch(r,/\.(css|js)$/.test(u.pathname)?{cache:'no-cache'}:{}).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(hit=>hit||Response.error())));});
 // opt-in reminders and bells (switched on by the person in the app)
 const MSG={bell:{title:'Bell of mindfulness',body:'Stop for a moment. Three mindful breaths.',url:'/app/#bell',tag:'bell'},
  reminder:{title:'Time to sit',body:'Your daily sit is waiting. Even ten minutes is good.',url:'/app/#meditate',tag:'reminder'}};

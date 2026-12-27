@@ -104,9 +104,19 @@
     $('continue').innerHTML = items.length ? items.map((x, i) => `<button class="cont" data-ci="${i}"><span class="ic">${x.icon}</span><span><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span></button>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:13px 0">')
       : `<p class="small" style="margin:0">Your place in the library and in courses will appear here.</p>`;
     $('continue').querySelectorAll('[data-ci]').forEach(b => b.onclick = () => { const x = items[+b.dataset.ci]; if (x.course) openLesson(x.course, x.lesson); else show(x.go, x.src); });
+    // until something is saved for offline, a gentle pointer to Downloads (once dismissed, it stays away)
+    const oh = $('offhint'); if (oh) oh.hidden = store.get('app-offhint') === 'x' || Object.keys(jget('app-offline', {})).length > 0 || jget('app-books', []).length > 0;
     const w = weekMinutes();
     $('week').innerHTML = w.min ? `<b>${w.min} min</b>sat on ${w.days} day${w.days === 1 ? '' : 's'} this week. Lovely.` : '<b>A quiet start</b>Your sits with the timer will gather here, gently, on this device only.';
   }
+  const toDownloads = () => { show('me'); setTimeout(() => { const d = $('dls'); if (d) d.closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250); };
+  if ($('offhint')) { $('offhint-go').onclick = toDownloads; $('offhint-x').onclick = () => { store.set('app-offhint', 'x'); $('offhint').hidden = true; }; }
+  // with no connection, say so, and what still works
+  const netBar = () => { let b = $('net-bar'); if (navigator.onLine) { if (b) b.remove(); return; } if (b) return;
+    b = document.createElement('div'); b.id = 'net-bar'; b.className = 'netbar'; b.setAttribute('role', 'status');
+    b.innerHTML = '<span>You are offline. The timer, your notes and everything you have saved still work.</span><button class="linkbtn" id="net-what">What is saved?</button><button class="linkbtn" id="net-x" aria-label="Hide">×</button>';
+    document.body.appendChild(b); $('net-what').onclick = toDownloads; $('net-x').onclick = () => b.remove(); };
+  addEventListener('online', netBar); addEventListener('offline', netBar); netBar();
   document.querySelectorAll('[data-sit]').forEach(b => b.onclick = () => show('meditate', `../timer.html?min=${b.dataset.sit}`));
   $('askform').onsubmit = e => { e.preventDefault(); const q = $('askq').value.trim(); if (!q) return; show('ask', `../ask-ananda.html?q=${encodeURIComponent(q)}`); $('askq').value = ''; };
 
@@ -1114,7 +1124,7 @@
       <label class="sw" style="margin-top:8px"><span>between</span><input type="time" id="bell-from" value="${p.bell.from}"><span>and</span><input type="time" id="bell-to" value="${p.bell.to}"></label>
       <p style="margin-top:13px"><button class="chip" id="bell-try" style="padding:8px 16px">Hear the bell</button></p>
       <p class="small" id="push-note" style="margin-top:13px">${ios && !standalone2 ? 'On iPhone, notifications work once Sadhama is on your home screen (Share → Add to Home Screen).' : 'With the app open, you hear the gong. When it is closed, the bell arrives as a quiet notification.'}</p></section>
-    <section class="card"><h2>Downloads for offline</h2><p class="small" style="margin-bottom:8px">Keep your courses' talks, readings and pictures, and books from the library, on this phone for retreats, travel or no signal.</p><div id="dls">…</div></section>
+    <section class="card"><h2>Downloads for offline</h2><p class="small" style="margin-bottom:8px">Keep your courses' talks, readings and pictures, and books from the library, on this phone for retreats, travel or no signal. The meditation timer with its gongs, Ask Ananda and your notes always work offline. The guided meditations come with the loving-kindness course, or save them in Meditate. To keep a book's recordings too, tap ⤓ Save offline on the book in the Library.</p><div id="dls">…</div></section>
     <section class="card" id="app-fb"><h2>Help shape the app</h2><p class="small">What do you love, what is missing, any ideas or mistakes? Dmitry reads every message.</p>
       <div class="fb-stars" role="radiogroup" aria-label="Your rating">${[1,2,3,4,5].map(n => `<button type="button" data-v="${n}" aria-label="${n} out of 5">★</button>`).join('')}</div>
       <label class="fb-q"><span>Your feedback or idea</span><textarea rows="3" id="afb-t"></textarea></label>
@@ -1191,7 +1201,8 @@
     for (const c of mine) { const o = off[c.id], job = OFFJOBS[c.id], n = allLessons(c).length;
       items.push({ c, have: !!(o && o.lessons.length), sub: job ? `Saving… ${job.done} of ${job.total}${job.bytes ? ' · ' + fmtMB(job.bytes) : ''}` : o && o.lessons.length ? `${o.lessons.length < n ? o.lessons.length + ' of ' : ''}${n} lesson${n === 1 ? '' : 's'} saved${o.bytes ? ' · ' + fmtMB(o.bytes) : ''}` : `${n} lesson${n === 1 ? '' : 's'}`, busy: !!job }); }
     for (const [cid, o] of Object.entries(off)) if (!mine.some(c => c.id === cid)) items.push({ gone: cid, title: o.title || cid, have: true, sub: `${o.lessons.length} free lessons saved${o.bytes ? ' · ' + fmtMB(o.bytes) : ''}` });
-    for (const b of cat) items.push({ book: b.slug, title: b.title, sub: b.en, have: keys.has(`/library/${b.slug}/index.json`) && jget('app-books', []).includes(b.slug) });
+    const withRec = jget('app-books-audio', []);
+    for (const b of cat) items.push({ book: b.slug, title: b.title, sub: b.en + (withRec.includes(b.slug) ? ' · with recordings' : ''), have: keys.has(`/library/${b.slug}/index.json`) && jget('app-books', []).includes(b.slug) });
     let used = ''; try { const e = navigator.storage && await navigator.storage.estimate(); if (e && e.usage > 2e6) used = `Sadhama uses ${fmtMB(e.usage)} on this phone.`; } catch (e) {}
     el.innerHTML = (items.some(it => it.c || it.gone) ? '<p class="small" style="margin:0 0 5px"><b>Your courses and classes</b></p>' : '')
       + items.map((it, i) => `${it.book && (i === 0 || !items[i - 1].book) ? '<p class="small" style="margin:13px 0 5px"><b>Books from the library</b></p>' : ''}<div class="dl"><span><b>${esc(it.c ? it.c.title : it.title)}</b><span>${esc(it.sub || '')}</span></span><button class="chip ${it.have || it.busy ? '' : 'main'}" data-dl="${i}" ${it.busy ? 'disabled' : ''}>${it.busy ? '…' : it.have ? 'Remove' : 'Save'}</button></div>`).join('')
@@ -1201,7 +1212,7 @@
       if (it.c || it.gone) { const cid = it.c ? it.c.id : it.gone;
         if (it.have) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again'; return; } await removeOffline(cid); return renderDownloads(); }
         return saveOffline(it.c, it.c.kind === 'class'); }
-      if (it.have) { const fs = await bookFiles(it.book); await Promise.all(fs.map(f => cache.delete(f))); store.set('app-books', JSON.stringify(jget('app-books', []).filter(x => x !== it.book))); toast('Removed from this phone'); return renderDownloads(); }
+      if (it.have) { const fs = window.SadOffline ? await SadOffline.bookFiles(it.book, true) : await bookFiles(it.book); store.set('app-books-audio', JSON.stringify(withRec.filter(x => x !== it.book))); await Promise.all(fs.map(f => cache.delete(f))); store.set('app-books', JSON.stringify(jget('app-books', []).filter(x => x !== it.book))); toast('Removed from this phone'); return renderDownloads(); }
       b.disabled = true; const fs = await bookFiles(it.book); let n = 0;
       for (const f of fs) { try { const r = await fetch(f); if (r.ok) await cache.put(f, r); } catch (e) {} b.textContent = `${Math.round(++n * 100 / fs.length)}%`; }
       store.set('app-books', JSON.stringify([...new Set([...jget('app-books', []), it.book])]));

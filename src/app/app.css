@@ -407,3 +407,6 @@ details.stg summary::-webkit-details-marker{display:none}details.stg summary .st
 .nplan form{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}.nplan form[hidden]{display:none}.nplan input{flex:1 1 210px;min-width:0;font:inherit;padding:10px 13px;border:1px solid var(--line);border-radius:34px;background:var(--bg);color:inherit}.nplan .small{margin:0}.nplan .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ntaste .small{margin:0 0 13px}.ntr{display:flex;flex-wrap:wrap;gap:8px;margin:0}.ntr .chip{padding:8px 16px}
 .card .gline,.sbox .gline,.gline{margin:21px 0 0!important;padding:8px 13px;border-left:3px solid var(--saffron)}div.gwait{margin:0 0 21px;padding:13px;border-left:3px solid var(--saffron)}div.gwait p{margin:0 0 8px}
+/* the offline notice, just above the tab bar */
+.netbar{position:fixed;left:8px;right:8px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:14px;background:#3a2a22;color:#fff;font:14px/1.4 var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.netbar span{flex:1;min-width:180px}.netbar .linkbtn{color:#ffd9b8;background:none;border:0;font:600 14px var(--sans);cursor:pointer;padding:4px}

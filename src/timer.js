@@ -29,6 +29,20 @@
   const gsel = $('mt-guided');
   if (gsel) { gsel.innerHTML = GUIDED.map(g => `<option value="${g.id}">${g.title} · ${Math.round(g.dur / 60)} min</option>`).join(''); if (cfg.guided) gsel.value = cfg.guided;
     gsel.onchange = () => { cfg.guided = gsel.value; save(); refresh(); }; }
+  // keep the guided meditations on this device, so they play with no connection (the gongs for silent sitting are always kept)
+  const off = $('mt-off'), O = window.SadOffline;
+  if (off && O && O.ok && GUIDED.length) {
+    const files = [...new Set(GUIDED.flatMap(g => [g.file, g.intro && g.intro.file]).filter(Boolean))];
+    let busy = false;
+    const draw = async () => { off.hidden = false; off.innerHTML = await O.has(files)
+      ? '✓ Saved on this device: the guided meditations play with no connection. <button type="button" class="mt-linkbtn" data-o="del">Remove</button>'
+      : `<button type="button" class="mt-chip" data-o="save">⤓ Save for offline${window.MT_GUIDED_MB ? ' (' + window.MT_GUIDED_MB + ' MB)' : ''}</button>`; };
+    off.onclick = async e => { const b = e.target.closest('[data-o]'); if (!b || busy) return;
+      if (b.dataset.o === 'del') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to remove'; return; } await O.remove(files); return draw(); }
+      busy = true; try { await O.save(files, (i, n) => { b.textContent = `Saving… ${Math.round(i * 100 / n)}%`; }); } catch (x) { off.textContent = 'The download stopped. Please check your connection and try again.'; busy = false; return; }
+      busy = false; draw(); };
+    draw();
+  }
 
   function refresh() {
     pick('min', cfg.min); pick('interval', cfg.interval); pick('start', cfg.start); pick('prep', cfg.prep); pick('mode', cfg.mode); pick('after', cfg.after); pick('intro', cfg.intro);
