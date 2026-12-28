@@ -2,6 +2,28 @@
 
 Weekly notes from the site-care run: positions, what changed, what is planned. Newest first.
 
+## Monday 28th December 2026
+
+**Measured:** Live Google UK desktop results (OpenSEO, 28th December, top 50) and Search Console (28th November to 25th December):
+
+| Query | 28th December | 21st December | First |
+|---|---|---|---|
+| vipassana retreat uk | 10th (/retreats), 31st (homepage) | 17th | uk.dhamma.org |
+| vipassana uk | 14th (/retreats), 27th (homepage) | not in top 50 (desktop) | uk.dhamma.org |
+| vipassana retreat | 12th (/retreats), 39th (what-is article) | 18th | uk.dhamma.org |
+| silent meditation retreat near london | 16th (London article) | 20th | Sharpham Trust |
+| silent retreat uk | 30th (/retreats) | 42nd | Gaia House |
+| meditation retreat uk | not in top 50 (sadhama.com 47th) | not in top 50 | Sharpham Trust |
+
+Search Console: homepage 814 impressions, 18 clicks, average 14.5; /retreats 741 impressions, 9 clicks, 24.3. Striking distance: "vipassana uk" 10.6 (116 impressions), "vipassana retreat uk" 12.5, "vipassana meditation uk" 12.0, "vipassana london" 11.0, "vipassana uk price" 10.7, "vipassana meditation retreat what to expect" 9.2 (split between the what-is and first-retreat articles). "silent retreat" 170 impressions at 39.4.
+
+**Changed (on-page):**
+- First-retreat article (target for "vipassana meditation retreat what to expect") now links to the what-is article, so the two support each other instead of competing.
+- Reviews page meta description cut to 157 characters.
+- Health check: no console errors, broken images, 404s or overflow at 390 px and 1280 px; all titles within 60 characters (except /dosha, which points to sadhama.com).
+
+**Planned:** still waiting for Dmitry: Q&A boxes on articles and link requests to UK round-ups. Watch "vipassana retreat uk" (top 10 for the first time).
+
 ## Monday 21st December 2026
 
 **Measured:** Live Google UK desktop results (OpenSEO, 21st December, top 50) and Search Console:

@@ -9,7 +9,7 @@ date: 2026-11-27
 
 If you have booked your first silent retreat and aren't quite sure what you've signed up for, this is for you. It isn't a holiday. But it is a holiday from wanting things.
 
-Here is how a seven-day silent retreat usually unfolds, from someone who has sat many of them and now guides them.
+Here is how a seven-day silent retreat usually unfolds, from someone who has sat many of them and now guides them. (If you are still deciding whether to go, start with [what a vipassana retreat is](/articles/what-is-a-vipassana-retreat).)
 
 ## Day 1: Arriving
 
