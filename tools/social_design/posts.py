@@ -50,7 +50,7 @@ post('c02',cover(ph(f('moon-river'),'50% 60%'),'A New Year wish you can give to 
  page(ph(f('interview'),'50% 22%'),'Someone who helped you','A teacher, a grandparent. Picture them smiling.','<p><b>May you be happy.<br>May you be peaceful.</b></p>',num=2),
  page(ph(f('meal-friends'),'50% 20%'),'A friend, then a stranger','Someone you love easily. Then the person at the shop, whose name you don’t know.','<b>The same wish, for both.</b>',num=3),
  page(ph(f('river-twilight'),'50% 48%'),'Someone difficult','Start with someone mildly difficult, not your greatest enemy.','Holding resentment is holding a hot coal. This is putting it down.',num=4),
- page(ph(f('evening-sky'),'50% 40%'),'Everyone','This town, this country, the whole world. Animals, birds, insects.','<b>May all beings be happy.</b>',num=5),
+ page(ph(f('evening-sky'),'50% 40%'),'Everyone','This town, this country, the whole world. Animals, insects, all that are seen and unseen, all living beings in all the worlds.','<b>May all beings be happy.</b>',num=5),
  close(ph(f('river-sunset'),'50% 40%'),'Practise it with Dmitry, free','Six short sessions recorded live on retreat, in the Sadhama app.','vipassanaretreat.com/loving-kindness'))
 ART='vipassanaretreat.com/articles'
 post('c03',cover(ph(f('river-dawn'),'50% 60%'),'Overthinking? It’s only ever one of these 6 thoughts','A map from our silent retreats'),
