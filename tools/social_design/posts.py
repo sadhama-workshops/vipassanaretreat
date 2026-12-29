@@ -135,22 +135,17 @@ R=[(1,'The best hotel in the world. And no peanut butter'),(2,'“To start a new
 who={2:'Kristina, retreat guest'}
 for i,t in R: S.append(dict(cover(ph(P%f'r{i}','50% 0%' if i in(1,5,7,8,9,10) else '50% 60%',**({'filter':'brightness(1.22) saturate(.9)'} if i in (4,9,11) else {})),t,who.get(i,'With Dmitry'),'',size=80,nokn=True),id=f'r{i}-cover',reel=True))
 # the merch border on every picture; the painted tigers only with the sweat lodge, the Unity Wheel only on teachings with open sky or water
-SIGN={'c10-1':{'tigers':1},'c10-7':{'tigers':1},'c03-1':{'wheel':1},'c12-1':{'wheel':1},'c02-7':{'wheel':1}}
-# which border each post wears, chosen for its feeling (Dmitry, 29th December 2026). The turning key-knot is a rare guest: only p02, m9 and c12.
+SIGN={'c10-1':{'tigers':1},'c10-7':{'tigers':1}}
+# which border each post wears, chosen for its feeling (Dmitry, 29th December 2026). Not worn now, but still in the tool: knot, stupa, wave, sown, sayagata, chain, knotkey, key.
 WEAR={
- 'unity':'pin2 c13 m7 m13 c06',         # Unity Wheel, people holding hands as the dharma wheel: togetherness, guests, songs round the fire
- 'knot':'c03 c11 m6 r5',            # website knot line: a mind that untangles, quiet nights
- 'lotus':'c02 p03 m16 m20 r4 r2 r7',      # peace, loving-kindness, letting go
- 'stupa':'c09 p01',                 # silence and retreat
- 'conch':'m3 m12 m1',                  # sound: gong and flute
- 'thunder':'c10 m5 m11 m17',        # thunder wheel: protection, fire and sweat lodge
- 'vase':'c05 r3 r6 r9 tongue1',             # treasure vase: health, food, Ayurveda
- 'wave':'c08 m8 m10 m14 m15 r10',   # by the water
- 'plait':'b1 c04 m2 m4 m19 r11 m18',    # breath and body, two musicians, daily habit
- 'sown':'c07 r1 r8',                # sown field: step by step, what you sow
- 'sayagata':'c12','chain':'m9','key':'p02'}
+ 'unity':'pin2 c02 c03 c04 c07 c08 c09 c11 c12 c13 p01 p02 p03 r1 r2 r4 r5 r7 r10',   # Unity Wheel, people holding hands as the dharma wheel: dhamma, silent retreats, meditation
+ 'flow':'c06 m1 m2 m4 m6 m8 m10 m12 m14 m15 m16 m18 m19',   # Natural Flow: the Flower of Life between two flowing strokes from the logo
+ 'thunder':'c10 m5 m7 m11 m9 m13 m17',   # thunder wheel: fire and sweat lodge, at Sweat and Serenity and Natural Flow
+ 'conch':'m3','lotus':'m20',             # sound (the gong) and letting go
+ 'vase':'c05 tongue1 r3 r6 r8 r9 r11',   # treasure vase: health, food, Ayurveda
+ 'plait':'b1'}                           # breath and body
 BORDER={i:b for b,l in WEAR.items() for i in l.split()}
 for s in S:
-    b='' if s['id']=='b1-7' else BORDER[s['id'].split('-')[0]]
+    b='vase' if s['id']=='b1-7' else BORDER[s['id'].split('-')[0]]
     s['trim']=dict(SIGN.get(s['id'],{}),**({'key':1} if b=='key' else {'band':b} if b else {'plain':1}),**({'corners':False} if s['id'][0]=='r' else {}))   # no corner knots beside a close-up face
 json.dump(S,open('tools/social_design/posts.json','w'),ensure_ascii=False,indent=0); print(len(S))

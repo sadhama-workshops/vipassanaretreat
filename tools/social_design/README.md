@@ -33,7 +33,7 @@ Video covers go in the card's `igcover` field (the publisher sends it as the Ree
 Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim rule).
 
 - `border.json`: the slim rule above every title. Endless knots at both ends mean interdependence. The centre is an endless knot, or with `trim.key` the right-turning key-knot, exactly as on the merch.
-- Endless knots in the top corners and the hem's square keys in the bottom corners. `corners: False` leaves them out beside a close-up face.
+- Endless knots in the top corners and the logo's spiral in the bottom corners. `corners: False` leaves them out beside a close-up face.
 - `trim.tigers`: the guardian pair from the sauna (harmony and protection), for Sweat and Serenity only.
 - `trim.wheel`: the Unity Wheel (people holding hands as the dharma wheel), one colour, turning right, only on an empty landscape.
 - `SIGN` at the end of `posts.py` says which picture carries which sign.
@@ -41,22 +41,20 @@ Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim
 ### Mixed, see-through borders (Dmitry, 29th December 2026)
 
 - Every border is drawn at `FAINT` (0.38) strength, the band above the title a little stronger.
-- `WEAR` in `posts.py` says which border each post wears, chosen for the feeling of the post. One border per carousel. The turning key-knot (and the borders built from it: `key`, `knotkey`, `chain`, `sayagata`) is a rare guest, about one post in ten (Dmitry, later on 29th December).
+- `WEAR` in `posts.py` says which border each post wears. One border per carousel, by kind of post (Dmitry, 29th December 2026):
 
-| Border | From | Feeling |
+| Kind of post | Border | Meaning |
 | --- | --- | --- |
-| `unity` line, the Unity Wheel | app | people holding hands as the dharma wheel: togetherness, guests, songs round the fire (Dmitry's choice instead of the endless knots, 29th December) |
-| `knot` line | websites | a mind that untangles, quiet nights |
-| `lotus` line | app | peace, loving-kindness, letting go |
-| `stupa` line | app | silence and retreat |
-| `conch` line | app | sound: gong, flute and handpan |
-| `thunder` line | websites and app | protection: fire and sweat lodge |
-| `vase` line | app | treasure vase: health, food, Ayurveda |
-| `wave` | app | by the water |
-| `plait` | app | breath and body, two musicians, daily habit |
-| `sown` | app | step by step, what you sow |
+| Dhamma, silent retreats, meditation, guests | `unity`: the Unity Wheel on a line | people holding hands as the dharma wheel |
+| Natural Flow | `flow`: the Flower of Life between two flowing strokes from the Natural Flow logo (`merch/flow.py` draws it) | all life connected, movement |
+| Fire and sweat lodge, at Sweat and Serenity or Natural Flow | `thunder`: thunder wheel | protection, fire |
+| Ayurveda, food, health | `vase`: treasure vase | health |
+| Back to Ease | `plait` | breath and body |
+| Gong; letting go | `conch`; `lotus` | sound; peace |
 
-The turning sun (`sun`) was taken out by Dmitry on 29th December: don't use it.
+- Still in the tool but not worn now: `knot`, `stupa`, `wave`, `sown`, `chain`, `knotkey`, `sayagata`, `key`. The turning key-knot only from time to time. Never the turning sun (`sun`) or the endless-knot rule.
+- The bottom corners of the large border carry the logo's four-armed spiral, turning right (approved by Dmitry "everywhere", 29th December). The square spiral is no longer used.
+- The Unity Wheel is on the line, so it is not also drawn large on the photo.
 
 - No blurred bands. The photo is sharp to its own last row, then fades into the post's deep colour. Only calm water and grass (`MIR`) carry on as a reflection. Never reflect people or tents.
 

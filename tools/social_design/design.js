@@ -90,7 +90,7 @@ const RET = {
 // borders and signs from the approved merch: the sauna border (endless-knot ends, double rule, corner keys), the painted tigers, the Unity Wheel
 const MB = JSON.parse(fs.readFileSync(__dirname + '/merch/border.json'));
 // the corner sign: key = the hem's square spiral; flip = its mirror image; sun = the four-armed spiral of the logo
-const CORNER = process.env.CORNER || 'key', SPI = fs.readFileSync(__dirname + '/../../src/spiral-mask.svg', 'utf8').replace(/<\?xml.*?\?>/, '');
+const CORNER = process.env.CORNER || 'sun', SPI = fs.readFileSync(__dirname + '/../../src/spiral-mask.svg', 'utf8').replace(/<\?xml.*?\?>/, '');
 const sq = (x, y, w, col) => { const u = w / 7;
   if (CORNER === 'sun') return SPI.replace('<svg', `<svg x="${x - 6}" y="${y - 10}" width="${w * 1.45}" height="${w * 1.45}" style="color:${col}"`).replace(/fill="#?\w+"/g, `fill="${col}"`);
   return `<path transform="translate(${x} ${y}) scale(${u})${CORNER === 'flip' ? ' translate(7.6 0) scale(-1 1)' : ''}" d="M7.6,6.5H.5V.5H6.5V4.5H3.2V3" fill="none" stroke="${col}" stroke-width="1"/>`; };
@@ -103,6 +103,8 @@ const strip = (n, c, o) => { const b = BAND[n], m = `url(data:image/svg+xml;base
 // the websites' and app's own border: a line that fades at the ends, brush dots, and one symbol in the middle, chosen for the feeling of the post
 const SYM = JSON.parse(fs.readFileSync(__dirname + '/merch/symbols.json'));
 const line = (n, c, o) => `<div class="rule ln${n === 'unity' ? ' uw' : ''}" style="opacity:${o};color:${c}"><i></i><b></b><s>${SYM[n]}</s><b></b><i></i></div>`;
+// Natural Flow's own border: the Flower of Life with two flowing brush strokes, taken from the strokes of its logo (made by merch/flow.py)
+const FLOW = fs.readFileSync(__dirname + '/merch/flow.svg', 'utf8'), flowing = (c, o) => `<div class="rule" style="opacity:${o};color:${c};width:700px;height:110px">${FLOW}</div>`;
 const FAINT = .38;   // every border is see-through (Dmitry, 29th December 2026): 1/φ² of full strength
 function full(s, h) {
   const tr = s.trim, fo = tr ? tr.o || FAINT : .94;
@@ -117,7 +119,7 @@ function full(s, h) {
   const i2 = IN + 13, fr = `<svg class="fr" viewBox="0 0 ${W} ${H}"><path d="${arch(IN, R)}" fill="none" stroke="${rt ? col : '#fffaf0'}" stroke-width="6"/><path d="${arch(i2, R - 13)}" fill="none" stroke="#fffaf0" stroke-width="2.6"/>${tr ? (tr.corners === false ? '' : endK(163, 163, .74, rt ? col : '#fffaf0') + endK(W - 163, 163, .74, rt ? col : '#fffaf0')) + sq(IN + 26, H - IN - 26 - 34, 34, rt ? col : '#fffaf0') + sq(W - IN - 26 - 37, H - IN - 26 - 34, 34, rt ? col : '#fffaf0') : ''}</svg>`;
   const tig = tr && tr.tigers ? [0, 1].map(k => `<img src="${uri(__dirname + '/merch/tiger.svg')}" style="position:absolute;top:${tr.ty || 236}px;height:${tr.th || 430}px;${k ? 'right' : 'left'}:${IN + 14}px;${k ? 'transform:scaleX(-1);' : ''}filter:drop-shadow(0 4px 21px rgba(0,0,0,.45))">`).join('') : '';
   const whl = tr && tr.wheel ? `<div style="position:absolute;left:50%;top:${tr.wy || 233}px;width:${tr.ww || 412}px;transform:translateX(-50%);opacity:.92;filter:drop-shadow(0 2px 18px rgba(0,0,0,.35))">${fs.readFileSync(PUB + 'app/unity-main.svg', 'utf8').replace(/<rect[^>]*\/>/, '').replace(/<title>.*?<\/title>/, '').replace(/width="600" height="600"/, 'width="100%"').replace(/#fbf8f2/g, '#WHL').replace(/#f15a29/g, 'rgba(30,18,8,.55)').replace(/#WHL/g, tr.wc || '#fbf8f2')}</div>` : '';
-  const kn = tr ? (SYM[tr.band] ? line(tr.band, rt ? col : '#ffc36a', fo + (tr.band === 'unity' ? .27 : .17)) : BAND[tr.band] ? strip(tr.band, rt ? col : '#ffc36a', fo + (tr.band === 'wave' ? .24 : .08)) : rule(rt ? col : '#ffc36a', tr.key, fo + .08)) : `<div class="kn"><s>${K.left}</s><s class="c">${K.mid}</s><s>${K.right}</s></div>`;
+  const kn = tr ? (tr.band === 'flow' ? flowing(rt ? col : '#ffc36a', fo + .24) : SYM[tr.band] ? line(tr.band, rt ? col : '#ffc36a', fo + (tr.band === 'unity' ? .27 : .17)) : BAND[tr.band] ? strip(tr.band, rt ? col : '#ffc36a', fo + (tr.band === 'wave' ? .24 : .08)) : rule(rt ? col : '#ffc36a', tr.key, fo + .08)) : `<div class="kn"><s>${K.left}</s><s class="c">${K.mid}</s><s>${K.right}</s></div>`;
   const title = `<h1 data-s="${Math.round((s.size || (page ? 76 : close ? 84 : tr && (s.reel || s.title.length > 40) ? 82 : 96)) * (FONT === 'flyer' ? .8 : 1))}">${esc(s.title)}</h1>`, sub = s.sub ? `<div class="sub" style="margin-top:17px">${esc(s.sub).replace(/\*(.+?)\*/, '<b>$1</b>')}</div>` : '', kick = s.kick ? `<div class="k" style="margin-bottom:13px">${esc(s.kick)}</div>` : '';
   const mark = rt && rt.logo ? (() => { const b = fs.readFileSync(__dirname + '/logos/' + rt.logo), a = b.readUInt32BE(16) + '/' + b.readUInt32BE(20), m = `url(data:image/png;base64,${b.toString('base64')}) center/100% 100% no-repeat`; return `<div class="rl"><i style="display:block;width:${rt.w}px;aspect-ratio:${a};background:linear-gradient(90deg,${col} ${rt.cut}%,#fffaf0 ${rt.cut}%);-webkit-mask:${m}"></i></div>`; })() : rt ? `<div class="k" style="margin-bottom:13px">${rt.name}</div>` : '';
   const max = page ? (s.th || 640) : close ? 700 : tr ? 610 : 500, foot = page ? `<div class="foot"><span>@sadhamayoga</span><span>${s.n} / ${s.of}</span></div>` : '';
