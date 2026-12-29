@@ -1,0 +1,94 @@
+// Sadhama social post design: one template family for every feed picture and Reel cover.
+// Look: the Sadhama sauna post frame (arch, double rule), the website's knot border and brush stroke, Newsreader headlines,
+// Instrument Sans text, the brand gradient, and golden-ratio placement. Read README.md before changing a number.
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '../..'), PUB = ROOT + '/public/', uri = f => 'file://' + (f.startsWith('/') ? f : path.resolve(ROOT, f));
+const K = JSON.parse(fs.readFileSync(__dirname + '/knots.json'));
+const PHI = 1.618, W = 1080, H = 1350;
+// Fibonacci steps: 5 8 13 21 34 55 89 144. Frame 60 px in, so that Instagram's 3:4 grid crop (34 px off each side) never touches it.
+const IN = 60, THICK = 9.7, THIN = 6, GAP = 9.7, INNER = IN + THICK / 2 + GAP + THIN, PH = 92, R = 157.6;
+const data = f => 'data:image/png;base64,' + fs.readFileSync(PUB + f).toString('base64');   // masks must be inline: a browser refuses file:// masks
+const T = {
+  linen: { bg: '#fffcf7', ink: '#2a2420', soft: '#5f544b', rule: 'url(#g)', thin: 'url(#g)', knot: '#ef6b1a', kick: '#a9541e', logo: 'colour', stroke: 'linear-gradient(100deg,#f79610,#f7310f)', num: '#f15a29' },
+  night: { bg: '#231f20', ink: '#fffcf7', soft: '#e6dccd', rule: '#fbf8f2', thin: '#fbf8f2', knot: '#f7a21b', kick: '#f7a21b', logo: 'white', stroke: 'linear-gradient(100deg,#f79610,#f7310f)', num: '#f7a21b' },
+  sun: { bg: '#f15a29', ink: '#ffffff', soft: '#ffffff', rule: '#fbf8f2', thin: '#fbf8f2', knot: '#fbf8f2', kick: '#ffffff', logo: 'white', stroke: '#fbf8f2', num: '#fff' },
+};
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
+const arch = (i, r, b) => `M${i},${H - i} V${i + r} A${r},${r} 0 0 1 ${i + r},${i} H${W - i - r} A${r},${r} 0 0 1 ${W - i},${i + r} V${H - i} Z`;
+const lattice = (x, y, c, col) => { let d = ''; for (let i = 0; i < 4; i++) d += `M${x - 1.5 * c + i * c},${y - 1.5 * c}v${3 * c}M${x - 1.5 * c},${y - 1.5 * c + i * c}h${3 * c}`; for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) d += `M${x + a * 1.5 * c},${y + b * 1.5 * c}h${a * c}v${b * c}h${-a * c}z`; return `<path d="${d}" fill="none" stroke="${col}" stroke-width="4.4"/>`; };
+function frame(t, o = {}) {
+  const i2 = IN + THICK / 2 + GAP + THIN / 2, s = 13, key = (x, y) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="none" stroke="${t.thin}" stroke-width="4"/>`;
+  return `<svg class="fr" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="${H}"><stop offset="0" stop-color="#f79610"/><stop offset="1" stop-color="#f7310f"/></linearGradient></defs>
+  <path d="${arch(IN, R)}" fill="none" stroke="${t.rule}" stroke-width="${THICK}"/><path d="${arch(i2, R - (i2 - IN))}" fill="none" stroke="${t.thin}" stroke-width="${THIN}"/>
+  ${o.keys === false ? '' : key(i2 + 12, H - i2 - 12 - s) + key(W - i2 - 12 - s, H - i2 - 12 - s)}${o.corners ? lattice(178, 178, 17, t.knot) + lattice(W - 178, 178, 17, t.knot) : ''}</svg>`;
+}
+const band = (t, y, bg) => `<div class="kb" style="top:${y}px;color:${t.knot};--lb:${bg || t.bg}"><i></i><s>${K.left}</s><b></b><s class="c">${K.mid}</s><b></b><s>${K.right}</s><i></i></div>`;
+const logo = (t, w) => `<img class="logo" style="width:${w}px" src="${uri(PUB + (t.logo === 'white' ? 'assets/sadhama-logo-white-lg.png' : 'assets/sadhama-logo-colour-lg.png'))}">`;
+// the logo hangs from the top of the arch, where the sauna painting carries its amulet
+const pendant = t => `<div class="pend" style="background:${t.bg}">${logo(t, 157)}</div>`;
+const photo = (s, y, h, r) => { const p = typeof s.photo === 'string' ? { src: s.photo } : s.photo; const z = p.zoom || 1, [x0, y0] = (p.pos || '50% 50%').split(' ');
+  return `<div class="ph" style="top:${y}px;height:${h}px;border-radius:${r}px ${r}px 0 0"><img src="${uri(p.src)}" style="object-position:${x0} ${y0};transform:scale(${z});transform-origin:${p.origin || p.pos || '50% 50%'};${p.filter ? 'filter:' + p.filter : ''}"></div>`; };
+const stroke = c => `<u class="${c || ''}"></u>`;
+const css = (t, h) => `@font-face{font-family:N;font-weight:200 800;src:url(${uri(PUB + 'assets/fonts/newsreader-latin-opsz-normal.woff2')})}@font-face{font-family:N;font-weight:200 800;src:url(${uri(PUB + 'assets/fonts/newsreader-latin-ext-opsz-normal.woff2')});unicode-range:U+0100-02BA,U+1E00-1EFF}@font-face{font-family:N;font-style:italic;font-weight:200 800;src:url(${uri(PUB + 'assets/fonts/newsreader-latin-opsz-italic.woff2')})}
+@font-face{font-family:I;font-weight:400;src:url(${uri(PUB + 'assets/fonts/instrument-sans-latin-400-normal.woff2')})}@font-face{font-family:I;font-weight:600;src:url(${uri(PUB + 'assets/fonts/instrument-sans-latin-600-normal.woff2')})}@font-face{font-family:I;font-weight:400;src:url(${uri(PUB + 'assets/fonts/instrument-sans-latin-ext-400-normal.woff2')});unicode-range:U+0100-02BA,U+1E00-1EFF}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:${W}px;height:${h}px;overflow:hidden;background:${t.bg}}
+.card{position:absolute;left:0;top:${(h - H) / 2}px;width:${W}px;height:${H}px;font-family:I,sans-serif;color:${t.soft}}
+.fr{position:absolute;inset:0;width:100%;height:100%}
+.ph{position:absolute;left:${PH}px;right:${PH}px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.full{position:absolute;left:0;top:0;width:${W}px;height:${h}px;overflow:hidden}.full img{width:100%;height:100%;object-fit:cover;display:block}
+.logo{display:block}.pend{position:absolute;top:${INNER}px;left:50%;transform:translateX(-50%);padding:21px 27px 17px;border-radius:0 0 55px 55px}
+.txt{position:absolute;left:${IN + 74}px;right:${IN + 74}px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.txt.l{align-items:flex-start;text-align:left;justify-content:flex-start}
+.k{font:600 27px/1.3 I;letter-spacing:.11em;text-transform:uppercase;color:${t.kick}}
+h1{font-family:N;font-weight:520;font-optical-sizing:auto;color:${t.ink};letter-spacing:-.012em;line-height:1.08;text-wrap:balance;width:fit-content;max-width:100%}
+q{quotes:none}
+u{display:block;height:auto;aspect-ratio:12.9/1;background:${t.stroke};-webkit-mask:url(${data('assets/orn/brush-line.png')}) center/100% 100% no-repeat;text-decoration:none}
+.sub{font:400 34px/1.4 I;color:${t.soft};text-wrap:balance}.sub b{font-weight:600;color:${t.ink}}.body{font:400 41px/1.45 I;color:${t.soft};text-wrap:pretty}.body b{font-weight:600;color:${t.ink}}
+.body p+p,.body p+ul,.body ul+p,.body ol+p{margin-top:21px}.body ul,.body ol{list-style:none}.body li{padding-left:44px;position:relative;margin-bottom:13px}.body li:before{content:"";position:absolute;left:3px;top:.47em;width:19px;height:18px;background:${t.stroke};-webkit-mask:url(${data('assets/orn/brush-dot.png')}) center/contain no-repeat}
+.body ol{counter-reset:n}.body ol li{counter-increment:n;padding-left:55px}.body ol li:before{content:counter(n);background:none;-webkit-mask:none;font:520 44px/1 N;color:${t.num};top:.1em;left:3px}
+.two{display:flex;gap:34px;margin-top:27px;align-items:center;max-width:100%}.side{width:262px;height:424px;object-fit:cover;border-radius:131px 131px 0 0;outline:4px solid ${t.num};outline-offset:9px;margin:13px;flex:none}
+.bar{margin:21px 0 8px}.bar span{display:block;font-weight:600;color:${t.ink};margin-bottom:8px}.bar div{display:flex;align-items:center;gap:21px;font:520 68px/1 N;color:${t.num}}.bar i{display:block;height:68px;border-radius:8px;background:linear-gradient(100deg,#f79610,#f7310f)}.bar.b i{background:#d9c9b6}.bar.b div{color:#7a6a5c}.note{font-size:28px}
+.sun .body ul{display:inline-block;text-align:left}
+.num{font:520 144px/.8 N;color:${t.num};letter-spacing:-.03em}
+.foot{position:absolute;left:${IN + 74}px;right:${IN + 74}px;bottom:${IN + 47}px;display:flex;justify-content:space-between;align-items:center;font:600 26px/1 I;color:${t.kick}}
+.pill{display:inline-block;background:linear-gradient(100deg,#f79610,#ef5a12 55%,#e3340e);color:#fff;font:600 36px/1 I;padding:27px 47px;border-radius:99px;white-space:nowrap}
+.sun .pill{background:#fffcf7;color:#b4380a}
+.kb{position:absolute;left:${PH}px;right:${PH}px;height:0;display:flex;align-items:center;gap:17px}.kb i{flex:1;height:4px;background:linear-gradient(90deg,#f79610,#f7310f)}.kb i:last-child{background:linear-gradient(270deg,#f79610,#f7310f)}.night .kb i,.sun .kb i{background:#fbf8f2;opacity:.9}
+.kb s{width:42px;height:42px;text-decoration:none;flex:none}.kb s.c{width:68px;height:68px}.kb svg{width:100%;height:100%;display:block}.kb b{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.kbg{position:absolute;left:50%;transform:translateX(-50%);width:322px;background:${t.bg};border-radius:144px 144px 0 0;height:55px}
+.on h1,.on .sub{color:#fff;text-shadow:0 2px 26px rgba(30,15,0,.5)}.on .k{color:#ffc46b;text-shadow:0 1px 13px rgba(30,15,0,.6)}
+.shade{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(35,24,16,0),rgba(35,24,16,.62) 50%,rgba(35,24,16,.9))}.shade2{position:absolute;left:0;right:0;top:0;height:380px;background:linear-gradient(0deg,rgba(35,24,16,0),rgba(35,24,16,.5))}`;
+const fit = `<script>document.fonts.ready.then(async()=>{await Promise.all([...document.images].map(i=>i.decode().catch(()=>{document.title='BROKEN '+i.src})));
+for(const x of document.querySelectorAll('.txt')){const h=x.querySelector('h1'),b=x.querySelector('.body');let s=+(h?h.dataset.s:0),q=41;const over=()=>{let t=0;for(const c of x.children)t+=c.offsetHeight+parseFloat(getComputedStyle(c).marginTop)+parseFloat(getComputedStyle(c).marginBottom);return t>x.clientHeight||[...x.children].some(c=>c.scrollWidth>x.clientWidth+1)};
+if(h)h.style.fontSize=s+'px';while(over()&&(s>50||q>31)){if(b&&q>34)b.style.fontSize=--q+'px';else if(h&&s>50)h.style.fontSize=(s-=2)+'px';else if(b)b.style.fontSize=--q+'px';else break}
+if(over())document.title='OVERFLOW';const u=x.querySelector('u');if(u&&h){const r=document.createRange();r.selectNodeContents(h);const w=Math.max(...[...r.getClientRects()].map(c=>c.width));u.style.width=Math.max(144,w/1.618)+'px'}x.dataset.t=s+'/'+q}
+document.body.dataset.ok=1})</script>`;
+// a slide is { look: cover | page | photo | quote | close, theme, photo, kick, title, sub, body, num, cta, n, of }
+function html(s) {
+  const h = s.reel ? 1920 : H, name = s.theme || (s.look === 'close' ? 'sun' : 'linen'), t = T[name], g = (H - 2 * PH) / PHI;   // photo : text = φ : 1 inside the frame
+  const head = (size, o = {}) => `${s.kick ? `<div class="k" style="margin-bottom:${o.kg || 13}px">${esc(s.kick)}</div>` : ''}<h1 data-s="${s.size || size}">${esc(s.title)}</h1>`;
+  const foot = s.n ? `<div class="foot"><span>@sadhamayoga</span><span>${s.n} / ${s.of}</span></div>` : '';
+  let b = '';
+  if (s.look === 'cover') { const pg = s.ph || g, y = PH + pg; b = photo(s, PH, pg, R - (PH - IN)) + `<div class="kbg" style="top:${y - 55 + 1}px"></div>` + band(t, y) + frame(t) + (s.pend === false ? '' : pendant(t)) +
+    `<div class="txt" style="top:${y + 57}px;height:${H - IN - 64 - y - 57}px">${head(96)}${stroke()}${s.sub ? `<div class="sub" style="margin-top:17px">${esc(s.sub).replace(/\*(.+?)\*/, '<b>$1</b>')}</div>` : ''}</div>`; }
+  if (s.look === 'page') { const g2 = s.photo ? (s.tall ? g : (H - 2 * PH) / PHI / PHI + 34) : 0, y = PH + g2; b = (s.photo ? photo(s, PH, g2, R - (PH - IN)) + `<div class="kbg" style="top:${y - 54}px"></div>` + band(t, y) : '') + frame(t, { corners: !s.photo }) + (s.photo ? '' : pendant(t)) +
+    `<div class="txt l" style="top:${s.photo ? y + 55 : 268}px;height:${H - IN - 107 - (s.photo ? y + 55 : 268)}px">${s.kick ? `<div class="k" style="margin-bottom:13px">${esc(s.kick)}</div>` : ''}<div style="display:flex;align-items:center;gap:34px;max-width:100%">${s.num ? `<div class="num">${s.num}</div>` : ''}<h1 data-s="${s.size || 72}">${esc(s.title)}</h1></div>${stroke('l')}${s.side ? `<div class="two"><div class="body">${s.body || ''}</div><img class="side" src="${uri(s.side)}"></div>` : `<div class="body" style="margin-top:27px">${s.body || ''}</div>`}</div>` + foot; }
+  if (s.look === 'photo' || s.look === 'quote') { const p = typeof s.photo === 'string' ? { src: s.photo } : s.photo, tt = T.night; const q = s.look === 'quote';
+    b = `<div class="full" style="top:${-(h - H) / 2}px"><img src="${uri(p.src)}" style="object-position:${p.pos || '50% 50%'};transform:scale(${p.zoom || 1});transform-origin:${p.origin || p.pos || '50% 50%'}"><div class="shade2"></div><div class="shade" style="height:${h * .62}px"></div></div>` + frame(tt) + `<div style="position:absolute;top:${INNER + 21}px;left:50%;transform:translateX(-50%)">${logo(tt, 157)}</div>` +
+    `<div class="txt on" style="bottom:${IN + (s.n ? 89 : 55)}px;height:${g * .72}px;justify-content:flex-end">${head(q ? 92 : 89)}${stroke()}${s.sub ? `<div class="sub" style="margin-top:17px">${esc(s.sub).replace(/\*(.+?)\*/, '<b>$1</b>')}</div>` : ''}</div>` + foot.replace('class="foot"', 'class="foot" style="color:#fff"'); }
+  if (s.look === 'close') { const wh = fs.readFileSync(PUB + 'app/unity-main.svg', 'utf8').replace(/<rect[^>]*\/>/, '').replace(/<title>.*?<\/title>/, '').replace(/width="600" height="600"/, 'width="' + (s.wheel || 373) + '" height="' + (s.wheel || 373) + '"'); const wz = s.wheel || 373;
+    b = frame(t, { corners: true }) + `<div style="position:absolute;top:${PH + 34}px;left:0;right:0;text-align:center" class="wheel">${wh}</div>` +
+    `<div class="txt" style="top:${PH + 34 + wz + 13}px;height:${H - IN - 34 - 144 - (PH + 34 + wz + 13)}px">${head(80)}${stroke()}<div class="body" style="margin-top:21px;color:#fff">${s.body || ''}</div><div style="margin-top:34px"><span class="pill">${esc(s.cta)}</span></div></div><div style="position:absolute;bottom:${IN + 47}px;left:50%;transform:translateX(-50%)">${logo(t, 157)}</div>`; }
+  return `<!doctype html><meta charset="utf-8"><style>${css(t, h)}h1+u{margin-top:13px}</style><body class="${name}"><div class="card">${b}</div>${fit}`;
+}
+async function render(list, out, scale = 1) {
+  const { chromium } = require('playwright'), br = await chromium.launch(), bad = [];
+  fs.mkdirSync(out, { recursive: true });
+  const todo = [...list];
+  await Promise.all([0, 1, 2, 3].map(async k => { const pg = await br.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: scale }), f = `${out}/.t${k}.html`;
+    for (let s; (s = todo.shift());) { await pg.setViewportSize({ width: W, height: s.reel ? 1920 : H }); fs.writeFileSync(f, html(s)); await pg.goto('file://' + path.resolve(f)); await pg.waitForSelector('body[data-ok]'); const t = await pg.title(); if (t) bad.push(s.id + ': ' + t); await pg.screenshot({ path: `${out}/${s.id}.jpg`, type: 'jpeg', quality: 92 }); }
+    fs.rmSync(f, { force: true }); }));
+  await br.close(); return bad;
+}
+module.exports = { html, render, T, PHI };
+if (require.main === module) { const [spec, out, only] = process.argv.slice(2); const l = JSON.parse(fs.readFileSync(spec)).filter(s => !only || only.split(',').some(o => s.id.startsWith(o))); render(l, out).then(b => { console.log(l.length + ' pictures', b.length ? 'CHECK: ' + b.join(' | ') : 'all fit'); }); }

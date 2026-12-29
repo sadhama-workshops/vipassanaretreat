@@ -1,0 +1,1621 @@
+[
+{
+"look": "cover",
+"photo": {
+"src": "public/img/dmitry-in-tree.jpg",
+"pos": "50% 100%",
+"zoom": 1.5,
+"origin": "50% 78%"
+},
+"title": "“This is the real deal.”",
+"sub": "*Bob S.*",
+"kick": "",
+"theme": "linen",
+"id": "pin2-1"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-river-twilight.jpg",
+"pos": "50% 45%"
+},
+"title": "“Didn’t miss my phone one bit.”",
+"sub": "*Simon T.*\nInsight Vipassana",
+"kick": "",
+"theme": "linen",
+"id": "pin2-2"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/pin2-3.jpg",
+"pos": "50% 34%"
+},
+"title": "“I feel like I’ve found myself again.”",
+"sub": "*Eleanor H.*\nPractice of Peace",
+"kick": "",
+"theme": "linen",
+"id": "pin2-3"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/karen-chef.jpg",
+"pos": "50% 0%"
+},
+"title": "“The food was another level!”",
+"sub": "*Rachel B.*\nInsight Vipassana",
+"kick": "",
+"theme": "linen",
+"id": "pin2-4"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/teaching.jpg",
+"pos": "40% 30%"
+},
+"title": "“The authenticity is obvious.”",
+"sub": "*John M.*\nInsight Vipassana",
+"kick": "",
+"theme": "linen",
+"id": "pin2-5"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/tongue-1.jpg",
+"pos": "50% 10%"
+},
+"title": "What matters more than brushing your teeth in the morning?",
+"sub": "The Ayurvedic and yogic answer. Full article inside",
+"kick": "",
+"theme": "linen",
+"id": "tongue1-1"
+},
+{
+"look": "page",
+"title": "Your toothbrush isn’t made for your tongue",
+"body": "<p>Morning breath comes from gases made by bacteria on the tongue. How much did each one clear?</p><div class=\"bar\"><span>Tongue scraper</span><div><i style=\"width:560px\"></i>75%</div></div><div class=\"bar b\"><span>Toothbrush on the tongue</span><div><i style=\"width:336px\"></i>45%</div></div><p class=\"note\">Clinical trial, Journal of Periodontology, 2004</p><p><b>Brush your teeth, then scrape. Do both.</b></p>",
+"size": 68,
+"id": "tongue1-2",
+"n": 2,
+"of": 6
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/tongue-3.jpg",
+"pos": "50% 12%"
+},
+"title": "Yoga knew it first",
+"sub": "Hatha yoga’s cleansing, dhauti, begins with the mouth: the roots of the teeth and the root of the tongue, every morning.",
+"kick": "",
+"theme": "linen",
+"size": 80,
+"pend": false,
+"id": "tongue1-3"
+},
+{
+"look": "page",
+"title": "How to scrape your tongue",
+"body": "<ol><li>Brush your teeth first.</li><li>Hold the scraper by both ends; place the curve as far back as is comfortable.</li><li>Draw it gently to the tip. Rinse.</li><li>Repeat a few times, then rinse your mouth.</li></ol><p>Copper is the traditional choice. Light pressure: it should never hurt.</p>",
+"side": "tools/social_design/photos/tongue-4.jpg",
+"size": 68,
+"id": "tongue1-4",
+"n": 4,
+"of": 6
+},
+{
+"look": "page",
+"title": "Step one: a simple morning",
+"body": "<ul><li>Wake at the same time</li><li>Empty the bowels, without rushing</li><li>Brush, then scrape your tongue</li><li>A glass of warm water</li><li>Gentle yoga and breath</li><li>Warm bath, cool water on the head</li><li>Breakfast, sitting down</li></ul><p><b>One habit at a time.</b></p>",
+"side": "tools/social_design/photos/tongue-5.jpg",
+"size": 68,
+"id": "tongue1-5",
+"n": 5,
+"of": 6
+},
+{
+"look": "close",
+"title": "Go deeper",
+"body": "<p>The full article has steps two and three: oil pulling and warm oil self-massage.</p><p>To learn the morning step by step, take the free 3-minute check-in at <b style=\"color:#fff\">sadhama.com/dosha</b></p>",
+"cta": "sadhama.com/tongue-scraping",
+"wheel": 300,
+"id": "tongue1-6"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/back/by-the-river.webp",
+"pos": "52% 45%",
+"zoom": 1.5,
+"origin": "56% 42%"
+},
+"title": "Sore lower back? Stretch the front",
+"sub": "One stretch in 3 steps, and 2 free lessons",
+"kick": "Back to Ease",
+"theme": "linen",
+"id": "b1-1"
+},
+{
+"look": "page",
+"title": "Why the front?",
+"body": "<p>The psoas joins your lower back to the top of your thigh bone. When you sit, it stays short. Then you stand up, and it pulls on your lower back.</p>",
+"photo": {
+"src": "tools/social_design/photos/b1-2b.jpg",
+"pos": "50% 30%"
+},
+"id": "b1-2",
+"n": 2,
+"of": 7
+},
+{
+"look": "page",
+"title": "Reach",
+"body": "<p>One knee down on something soft. The arm goes up and away, and the whole side of the body grows long.</p>",
+"tall": 1,
+"photo": {
+"src": "public/img/back/arm-1-reach.webp",
+"pos": "50% 12%"
+},
+"num": "1",
+"id": "b1-3",
+"n": 3,
+"of": 7
+},
+{
+"look": "page",
+"title": "Lift the chest",
+"body": "<p>Look up, if your neck likes it. Stay at half of what you could do today. A sharp pain means stop.</p>",
+"tall": 1,
+"photo": {
+"src": "public/img/back/arm-2-lift-the-chest.webp",
+"pos": "50% 12%"
+},
+"num": "2",
+"id": "b1-4",
+"n": 4,
+"of": 7
+},
+{
+"look": "page",
+"title": "Look back",
+"body": "<p>Can you see the heel of your back leg? Relax the hips down. Then change sides.</p>",
+"tall": 1,
+"photo": {
+"src": "public/img/back/arm-3-turn.webp",
+"pos": "50% 40%"
+},
+"num": "3",
+"id": "b1-5",
+"n": 5,
+"of": 7
+},
+{
+"look": "page",
+"title": "I fell in the Siberian snow",
+"body": "<p>I was snowboarding, and I fell on my tailbone. The pain brought me to yoga, and later to Ayurveda. What keeps my lower back healthy is now a course for you.</p>",
+"photo": {
+"src": "public/img/back/by-the-river.webp",
+"pos": "50% 45%"
+},
+"id": "b1-6",
+"n": 6,
+"of": 7
+},
+{
+"look": "close",
+"title": "Back to Ease",
+"body": "<p>Yoga and Ayurveda for lower back pain</p><ul><li>4 short stretches for the day</li><li>A 22-minute breath practice</li><li>Hot oil at home, step by step</li><li>A 40-day plan</li></ul><p><b style=\"color:#fff\">Start with 2 free lessons</b></p>",
+"cta": "sadhama.com/back-to-ease",
+"wheel": 230,
+"id": "b1-7"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-moon-river.jpg",
+"pos": "50% 60%"
+},
+"title": "A New Year wish you can give to anyone",
+"sub": "A 5-minute practice",
+"kick": "Loving-kindness",
+"theme": "night",
+"id": "c02-1"
+},
+{
+"look": "page",
+"title": "Yourself",
+"body": "<p>You can’t give what you don’t have. Silently repeat:</p><p><b>May I be happy.<br>May I be peaceful.<br>May I be free from suffering.</b></p>",
+"photo": {
+"src": "public/img/fb-shawl-meditator.jpg",
+"pos": "50% 12%"
+},
+"num": "1",
+"id": "c02-2",
+"n": 2,
+"of": 7
+},
+{
+"look": "page",
+"title": "Someone who helped you",
+"body": "<p>A teacher, a grandparent. Picture them smiling.</p><p><b>May you be happy.<br>May you be peaceful.</b></p>",
+"photo": {
+"src": "public/img/fb-interview.jpg",
+"pos": "50% 22%"
+},
+"num": "2",
+"id": "c02-3",
+"n": 3,
+"of": 7
+},
+{
+"look": "page",
+"title": "A friend, then a stranger",
+"body": "<p>Someone you love easily. Then the person at the shop, whose name you don’t know.</p><p><b>The same wish, for both.</b></p>",
+"photo": {
+"src": "public/img/fb-meal-friends.jpg",
+"pos": "50% 20%"
+},
+"num": "3",
+"id": "c02-4",
+"n": 4,
+"of": 7
+},
+{
+"look": "page",
+"title": "Someone difficult",
+"body": "<p>Start with someone mildly difficult, not your greatest enemy.</p><p>Holding resentment is holding a hot coal. This is putting it down.</p>",
+"photo": {
+"src": "public/img/fb-river-twilight.jpg",
+"pos": "50% 48%"
+},
+"num": "4",
+"id": "c02-5",
+"n": 5,
+"of": 7
+},
+{
+"look": "page",
+"title": "Everyone",
+"body": "<p>This town, this country, the whole world. Animals, birds, insects.</p><p><b>May all beings be happy.</b></p>",
+"photo": {
+"src": "public/img/fb-evening-sky.jpg",
+"pos": "50% 40%"
+},
+"num": "5",
+"id": "c02-6",
+"n": 6,
+"of": 7
+},
+{
+"look": "close",
+"title": "Practise it with Dmitry, free",
+"body": "Six short sessions recorded live on retreat, in the Sadhama app.",
+"cta": "vipassanaretreat.com/loving-kindness",
+"id": "c02-7"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-river-dawn.jpg",
+"pos": "50% 60%"
+},
+"title": "Overthinking? It’s only ever one of these 6 thoughts",
+"sub": "A map from our silent retreats",
+"kick": "",
+"theme": "linen",
+"id": "c03-1"
+},
+{
+"look": "page",
+"title": "1. Planning\n2. Remembering",
+"body": "<p>What’s next, what if.</p><p>The same conversation replayed, almost word for word. A hundred times.</p>",
+"photo": {
+"src": "public/img/fb-autumn-path.jpg",
+"pos": "50% 60%"
+},
+"id": "c03-2",
+"n": 2,
+"of": 7
+},
+{
+"look": "page",
+"title": "3. Reflecting\n4. Commenting",
+"body": "<p>Going over ideas and views.</p><p>The inner chitter-chatter about everything you do.</p>",
+"photo": {
+"src": "public/img/fb-swallows-river.jpg",
+"pos": "50% 75%"
+},
+"id": "c03-3",
+"n": 3,
+"of": 7
+},
+{
+"look": "page",
+"title": "5. Imagining\n6. Judging",
+"body": "<p>Fantasies and daydreams.</p><p>Am I better, worse or the same as them?</p>",
+"photo": {
+"src": "public/img/fb-meadow-dusk.jpg",
+"pos": "50% 55%"
+},
+"id": "c03-4",
+"n": 4,
+"of": 7
+},
+{
+"look": "page",
+"title": "What to do when you catch one",
+"body": "<p>Name it softly: <b>planning, planning</b>.</p><p>Don’t finish the thought. Come back to your breath, a sound, or your feet on the floor.</p>",
+"photo": {
+"src": "public/img/lily-pond-mist.jpg",
+"pos": "60% 50%"
+},
+"id": "c03-5",
+"n": 5,
+"of": 7
+},
+{
+"look": "page",
+"title": "You’ll drift a thousand times",
+"body": "<p>It’s like finding a pebble in your shoe.</p><p>You’re not upset you found it. You take it out and keep walking.</p>",
+"photo": {
+"src": "public/img/fb-meditator-red.jpg",
+"pos": "60% 10%"
+},
+"id": "c03-6",
+"n": 6,
+"of": 7
+},
+{
+"look": "close",
+"title": "How to stop overthinking",
+"body": "The full guide, with the step-by-step practice.",
+"cta": "vipassanaretreat.com/articles",
+"id": "c03-7"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-meditator-red.jpg",
+"pos": "45% 10%"
+},
+"title": "You don’t brush your teeth for 7 days, then stop for a month",
+"sub": "How to keep meditating in 2027",
+"kick": "",
+"theme": "linen",
+"id": "c04-1"
+},
+{
+"look": "page",
+"title": "Start smaller than you want to",
+"body": "<p>Beginners: 15 to 20 minutes, once a day.</p><p>Two and a half hours every morning lasts about two weeks.</p>",
+"photo": {
+"src": "public/img/fb-shawl-meditator.jpg",
+"pos": "50% 12%"
+},
+"id": "c04-2",
+"n": 2,
+"of": 6
+},
+{
+"look": "page",
+"title": "Don’t decide every day",
+"body": "<p>Early morning, before the phone asks for you. Or just before sleep.</p><p>Make it non-negotiable, like the teeth.</p>",
+"photo": {
+"src": "public/img/fb-golden-sunrise.jpg",
+"pos": "50% 55%"
+},
+"id": "c04-3",
+"n": 3,
+"of": 6
+},
+{
+"look": "page",
+"title": "Three minutes every hour",
+"body": "<p>Link it to something you already do: before your cup of tea, after lunch, in the car before driving.</p>",
+"photo": {
+"src": "public/img/fb-hanging-chair.jpg",
+"pos": "40% 35%"
+},
+"id": "c04-4",
+"n": 4,
+"of": 6
+},
+{
+"look": "page",
+"title": "Waiting time is free practice",
+"body": "<p>In a queue: <b>rising, falling</b>.</p><p>On the platform: <b>lifting, placing</b>, very slowly.</p>",
+"photo": {
+"src": "public/img/fb-sunset-walk.jpg",
+"pos": "50% 60%"
+},
+"id": "c04-5",
+"n": 5,
+"of": 6
+},
+{
+"look": "close",
+"title": "Free meditation timer and bells",
+"body": "No account needed. Works on any phone.",
+"cta": "vipassanaretreat.com/app",
+"id": "c04-6"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/c05-1b.jpg",
+"pos": "30% 30%"
+},
+"title": "Why your friend’s healthy routine doesn’t work for you",
+"sub": "Find your type in 4 slides",
+"kick": "Ayurveda",
+"theme": "linen",
+"id": "c05-1"
+},
+{
+"look": "page",
+"title": "Mind races, light sleep, energy in bursts?",
+"body": "<p><b>That’s Vata: air.</b></p><p>You need warmth, rhythm and grounding.</p>",
+"photo": {
+"src": "public/img/fb-oak-sunburst.jpg",
+"pos": "50% 50%"
+},
+"id": "c05-2",
+"n": 2,
+"of": 6
+},
+{
+"look": "page",
+"title": "Drive hard, run hot, can’t switch off?",
+"body": "<p><b>That’s Pitta: fire.</b></p><p>You need cooling, patience and softness.</p>",
+"photo": {
+"src": "public/img/fb-river-dip.jpg",
+"pos": "50% 40%"
+},
+"id": "c05-3",
+"n": 3,
+"of": 6
+},
+{
+"look": "page",
+"title": "Heavy, slow to start, stuck in habits?",
+"body": "<p><b>That’s Kapha: earth and water.</b></p><p>You need lightness, warmth and movement.</p>",
+"photo": {
+"src": "public/img/fb-hardwick-meadow.jpg",
+"pos": "50% 40%"
+},
+"id": "c05-4",
+"n": 4,
+"of": 6
+},
+{
+"look": "page",
+"title": "Same advice, different body",
+"body": "<p>Your neighbour relaxes easily but struggles to get going. You have energy but can’t calm down.</p><p><b>The same routine can’t balance you both.</b></p>",
+"photo": {
+"src": "public/img/meadow-salute.jpg",
+"pos": "50% 25%"
+},
+"id": "c05-5",
+"n": 5,
+"of": 6
+},
+{
+"look": "close",
+"title": "Which one is out of balance in you?",
+"body": "Take the free 3-minute Ayurveda check-in.",
+"cta": "sadhama.com/dosha",
+"id": "c05-6"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/c06-1.jpg",
+"pos": "40% 0%"
+},
+"title": "Come alone. Leave with a field full of friends",
+"sub": "23rd–25th July 2027",
+"kick": "Natural Flow",
+"theme": "linen",
+"id": "c06-1"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/c06-2.jpg",
+"pos": "50% 10%"
+},
+"title": "Yoga to live drums and birdsong",
+"sub": "",
+"kick": "",
+"theme": "linen",
+"size": 80,
+"id": "c06-2"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/c06-3.jpg",
+"pos": "50% 100%"
+},
+"title": "Cold river, hot sauna",
+"sub": "",
+"kick": "",
+"theme": "linen",
+"size": 80,
+"id": "c06-3"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/c06-4.jpg",
+"pos": "50% 0%"
+},
+"title": "Karen’s food, grown on the estate",
+"sub": "",
+"kick": "",
+"theme": "linen",
+"pend": false,
+"size": 80,
+"id": "c06-4"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/c06-5.jpg",
+"pos": "50% 100%"
+},
+"title": "A fire walk under the stars",
+"sub": "",
+"kick": "",
+"theme": "linen",
+"pend": false,
+"ph": 830,
+"size": 68,
+"id": "c06-5"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/c06-6.jpg",
+"pos": "50% 10%"
+},
+"title": "Songs around the campfire",
+"sub": "",
+"kick": "",
+"theme": "linen",
+"size": 80,
+"id": "c06-6"
+},
+{
+"look": "close",
+"title": "Three days by the Thames, midsummer",
+"body": "£270 with all meals, workshops and a riverside pitch. A £75 deposit holds your place.",
+"cta": "sadhama.com/naturalflow",
+"id": "c06-7"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-sunset-walk.jpg",
+"pos": "60% 60%"
+},
+"title": "Can’t sit still? Meditate with your feet",
+"sub": "In 4 steps",
+"kick": "Walking meditation",
+"theme": "linen",
+"id": "c07-1"
+},
+{
+"look": "page",
+"title": "Find a path",
+"body": "<p>10 to 20 steps, straight. Indoors or outside.</p><p>Hands together, eyes open, looking at the ground a couple of metres ahead.</p>",
+"photo": {
+"src": "public/img/fb-hardwick-meadow.jpg",
+"pos": "50% 40%"
+},
+"num": "1",
+"id": "c07-2",
+"n": 2,
+"of": 7
+},
+{
+"look": "page",
+"title": "Left… right…",
+"body": "<p>Walk a little slower than normal and note each step.</p><p>Feel the foot as it moves, not the idea of the foot.</p>",
+"photo": {
+"src": "public/img/fb-autumn-path.jpg",
+"pos": "50% 60%"
+},
+"num": "2",
+"id": "c07-3",
+"n": 3,
+"of": 7
+},
+{
+"look": "page",
+"title": "Lifting, moving, placing",
+"body": "<p>Slow down more. Three parts to each step.</p><p>Note each one exactly as it happens. Not before, not after.</p>",
+"photo": {
+"src": "public/img/fb-buttercup-oak.jpg",
+"pos": "50% 45%"
+},
+"num": "3",
+"id": "c07-4",
+"n": 4,
+"of": 7
+},
+{
+"look": "page",
+"title": "Stop. Turn. Begin again",
+"body": "<p>At the end, stand and note: <b>hearing, hearing</b>.</p><p>Turn slowly, and walk back.</p>",
+"photo": {
+"src": "public/img/fb-oak-meadow.jpg",
+"pos": "50% 45%"
+},
+"num": "4",
+"id": "c07-5",
+"n": 5,
+"of": 7
+},
+{
+"look": "page",
+"title": "Mind wandered?",
+"body": "<p>Stop walking. Note: <b>thinking, thinking</b>. Then carry on.</p><p>10 to 15 minutes before you sit makes your sitting much better.</p>",
+"photo": {
+"src": "public/img/fb-mist-valley.jpg",
+"pos": "50% 50%"
+},
+"id": "c07-6",
+"n": 6,
+"of": 7
+},
+{
+"look": "close",
+"title": "Walking meditation, step by step",
+"body": "The full guide, and our silent retreats by the Thames.",
+"cta": "vipassanaretreat.com/articles",
+"id": "c07-7"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-mist-valley.jpg",
+"pos": "30% 50%"
+},
+"title": "Why your mind won’t settle: 5 reasons, one bowl of water",
+"sub": "A teaching from the Buddha",
+"kick": "",
+"theme": "night",
+"id": "c08-1"
+},
+{
+"look": "page",
+"title": "The bowl",
+"body": "<p>You want to see your face in a bowl of water. You can’t, if the water is…</p>",
+"photo": {
+"src": "public/img/fb-river-twilight.jpg",
+"pos": "50% 50%"
+},
+"id": "c08-2",
+"n": 2,
+"of": 8
+},
+{
+"look": "page",
+"title": "Dyed: wanting",
+"body": "<p>Food, comfort, a person, a plan.</p><p>Note: <b>wanting, wanting</b>.</p>",
+"photo": {
+"src": "public/img/fb-river-sunset.jpg",
+"pos": "50% 40%"
+},
+"num": "1",
+"id": "c08-3",
+"n": 3,
+"of": 8
+},
+{
+"look": "page",
+"title": "Boiling: irritation",
+"body": "<p>A hot coal you hold to throw at someone. It burns you first.</p><p>Note: <b>disliking, disliking</b>. Then loving-kindness.</p>",
+"photo": {
+"src": "public/img/fb-river-firecircle.jpg",
+"pos": "50% 25%"
+},
+"num": "2",
+"id": "c08-4",
+"n": 4,
+"of": 8
+},
+{
+"look": "page",
+"title": "Full of moss: sleepiness",
+"body": "<p>Heavy, dull, nodding off.</p><p>Stand up. Walk briskly. Open your eyes.</p>",
+"photo": {
+"src": "public/img/fb-autumn-reflections.jpg",
+"pos": "50% 45%"
+},
+"num": "3",
+"id": "c08-5",
+"n": 5,
+"of": 8
+},
+{
+"look": "page",
+"title": "Stirred by wind: restlessness",
+"body": "<p>Planning, replaying, regretting.</p><p>Come back to the body, again and again.</p>",
+"photo": {
+"src": "public/img/fb-river-dip.jpg",
+"pos": "50% 40%"
+},
+"num": "4",
+"id": "c08-6",
+"n": 6,
+"of": 8
+},
+{
+"look": "page",
+"title": "Muddy and dark: doubt",
+"body": "<p>“Am I doing it right?”</p><p>Note: <b>doubting, doubting</b>. Doubt is answered by experience, not by thinking.</p>",
+"photo": {
+"src": "public/img/fb-moon-river.jpg",
+"pos": "50% 45%"
+},
+"num": "5",
+"id": "c08-7",
+"n": 7,
+"of": 8
+},
+{
+"look": "close",
+"title": "They aren’t the enemy",
+"body": "You can meditate on the restless mind, too. Read the full article.",
+"cta": "vipassanaretreat.com/articles",
+"id": "c08-8"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/marquee-dawn.jpg",
+"pos": "70% 60%"
+},
+"title": "A real silent retreat, 40 minutes from London",
+"sub": "Three dates in 2027",
+"kick": "Insight Vipassana",
+"theme": "linen",
+"id": "c09-1"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-sitting-marquee.jpg",
+"pos": "30% 40%"
+},
+"title": "Sitting and walking meditation, taught step by step",
+"sub": "",
+"kick": "",
+"theme": "linen",
+"size": 72,
+"id": "c09-2"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-yoga-misty.jpg",
+"pos": "50% 40%"
+},
+"title": "Yoga every day, to look after the body",
+"sub": "",
+"kick": "",
+"theme": "linen",
+"size": 80,
+"id": "c09-3"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-interview.jpg",
+"pos": "50% 10%"
+},
+"title": "A teacher you can talk to, not a recording",
+"sub": "",
+"kick": "",
+"theme": "linen",
+"size": 80,
+"id": "c09-4"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-meal-friends.jpg",
+"pos": "50% 20%"
+},
+"title": "Simple, good food, and an evening sauna by the river",
+"sub": "",
+"kick": "",
+"theme": "linen",
+"size": 72,
+"id": "c09-5"
+},
+{
+"look": "page",
+"title": "2027 dates",
+"body": "<p><b>31st May to 6th June<br>26th July to 1st August<br>30th August to 5th September</b></p><p>Hardwick Estate, Oxfordshire</p>",
+"photo": {
+"src": "public/img/fb-belltents-valley.jpg",
+"pos": "50% 55%"
+},
+"id": "c09-6",
+"n": 6,
+"of": 7
+},
+{
+"look": "close",
+"title": "£149, and the teaching is offered for dāna",
+"body": "You give what you can at the end. Beginners welcome. £75 deposit.",
+"cta": "vipassanaretreat.com/retreats",
+"id": "c09-7"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/c10-1.jpg",
+"pos": "50% 30%"
+},
+"title": "What actually happens in a sweat lodge?",
+"sub": "A calm guide to a hot ceremony",
+"kick": "Sweat and Serenity",
+"theme": "night",
+"id": "c10-1"
+},
+{
+"look": "page",
+"title": "The dome",
+"body": "<p>A low dome of bent hazel poles, covered with blankets. A sacred fire outside, where the stones are heated.</p>",
+"photo": {
+"src": "tools/social_design/photos/c10-2.jpg",
+"pos": "50% 50%"
+},
+"id": "c10-2",
+"n": 2,
+"of": 7
+},
+{
+"look": "page",
+"title": "The heat",
+"body": "<p>The stones are carried in and water is poured over them. It’s dark, it’s hot, there’s steam, drumming and song.</p>",
+"photo": {
+"src": "tools/social_design/photos/c10-3.jpg",
+"pos": "50% 50%"
+},
+"id": "c10-3",
+"n": 3,
+"of": 7
+},
+{
+"look": "page",
+"title": "The rounds",
+"body": "<p>Several rounds, with rest and cooling between. Everything is explained before we begin, and you can leave between rounds if you need to.</p>",
+"photo": {
+"src": "tools/social_design/photos/c10-4.jpg",
+"pos": "50% 50%"
+},
+"id": "c10-4",
+"n": 4,
+"of": 7
+},
+{
+"look": "page",
+"title": "Why people come",
+"body": "<p>To let go of something. To mark a change. To pray for someone they love.</p>",
+"photo": {
+"src": "tools/social_design/photos/c10-5b.jpg",
+"pos": "50% 50%"
+},
+"id": "c10-5",
+"n": 5,
+"of": 7
+},
+{
+"look": "page",
+"title": "And afterwards, the calm",
+"body": "<p>River, sauna, gentle yoga, Karen’s food, and stories by the fire wrapped in blankets.</p>",
+"photo": {
+"src": "tools/social_design/photos/c10-6.jpg",
+"pos": "50% 50%"
+},
+"id": "c10-6",
+"n": 6,
+"of": 7
+},
+{
+"look": "close",
+"title": "Sweat and Serenity, 28th–31st May 2027",
+"body": "£325 with all meals. £75 deposit. Please read the health notes before you book.",
+"cta": "sadhama.com/sweatandserenity",
+"id": "c10-7"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-oak-meadow.jpg",
+"pos": "50% 40%"
+},
+"title": "Next time you’re angry, freeze like a tree",
+"sub": "5 steps that take 30 seconds",
+"kick": "",
+"theme": "linen",
+"id": "c11-1"
+},
+{
+"look": "page",
+"title": "Freeze like a tree",
+"body": "<p>A Tibetan saying. Don’t speak. Don’t send the message.</p><p><b>Just pause.</b></p>",
+"photo": {
+"src": "public/img/fb-buttercup-oak.jpg",
+"pos": "50% 45%"
+},
+"num": "1",
+"id": "c11-2",
+"n": 2,
+"of": 7
+},
+{
+"look": "page",
+"title": "Name it",
+"body": "<p>Softly, in the mind: <b>angry, angry</b>. Annoyed. Irritated.</p><p>Keep the tone kind, not “caught you again”.</p>",
+"photo": {
+"src": "public/img/fb-swallows-river.jpg",
+"pos": "50% 75%"
+},
+"num": "2",
+"id": "c11-3",
+"n": 3,
+"of": 7
+},
+{
+"look": "page",
+"title": "Go to the body",
+"body": "<p>Heat. Tightness. Pressure.</p><p>That’s the raw data. What they did is the story.</p>",
+"photo": {
+"src": "public/img/fb-meditator-red.jpg",
+"pos": "60% 10%"
+},
+"num": "3",
+"id": "c11-4",
+"n": 4,
+"of": 7
+},
+{
+"look": "page",
+"title": "Come back to the senses",
+"body": "<p><b>Hearing, hearing. Seeing, seeing.</b></p><p>Here, now.</p>",
+"photo": {
+"src": "public/img/fb-hardwick-meadow.jpg",
+"pos": "50% 40%"
+},
+"num": "4",
+"id": "c11-5",
+"n": 5,
+"of": 7
+},
+{
+"look": "page",
+"title": "Let it pass",
+"body": "<p>It’s a cloud, not the sky.</p><p>It arises, stays a while, and goes.</p>",
+"photo": {
+"src": "public/img/fb-evening-sky.jpg",
+"pos": "50% 40%"
+},
+"num": "5",
+"id": "c11-6",
+"n": 6,
+"of": 7
+},
+{
+"look": "close",
+"title": "Meditation for anger",
+"body": "The full article, with the loving-kindness antidote.",
+"cta": "vipassanaretreat.com/articles",
+"id": "c11-7"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/lily-pond-mist.jpg",
+"pos": "60% 50%"
+},
+"title": "Equanimity doesn’t mean you don’t care",
+"sub": "What a balanced mind really is",
+"kick": "",
+"theme": "linen",
+"id": "c12-1"
+},
+{
+"look": "page",
+"title": "The lake",
+"body": "<p>Drop in a pebble: a ripple. Drop in a big stone: a wave.</p><p>The ripple is our reaction. <b>I want more. Take it away.</b></p>",
+"photo": {
+"src": "public/img/fb-river-dawn.jpg",
+"pos": "50% 60%"
+},
+"id": "c12-2",
+"n": 2,
+"of": 6
+},
+{
+"look": "page",
+"title": "It isn’t coldness",
+"body": "<p>If someone falls and breaks a leg, you don’t say “I’m equanimous”.</p><p>You help. There’s care, and there’s room.</p>",
+"photo": {
+"src": "public/img/fb-interview.jpg",
+"pos": "50% 22%"
+},
+"id": "c12-3",
+"n": 3,
+"of": 6
+},
+{
+"look": "page",
+"title": "Eight winds blow on everyone",
+"body": "<p>Gain and loss. Fame and disgrace. Praise and blame. Pleasure and pain.</p><p>If you buy the coin, you get both sides.</p>",
+"photo": {
+"src": "public/img/fb-oak-sunburst.jpg",
+"pos": "50% 50%"
+},
+"id": "c12-4",
+"n": 4,
+"of": 6
+},
+{
+"look": "page",
+"title": "Meditate like the earth",
+"body": "<p>The Buddha’s advice to his son.</p><p>People throw clean things and dirty things on the earth. It just stays the earth.</p>",
+"photo": {
+"src": "public/img/fb-buttercup-oak.jpg",
+"pos": "50% 60%"
+},
+"id": "c12-5",
+"n": 5,
+"of": 6
+},
+{
+"look": "close",
+"title": "What is equanimity?",
+"body": "Read the full article, and listen to the original teachings, free.",
+"cta": "vipassanaretreat.com/articles",
+"id": "c12-6"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-group-smiling.jpg",
+"pos": "50% 60%",
+"zoom": 1.15,
+"origin": "50% 70%"
+},
+"title": "What people say after a retreat with us",
+"sub": "Five guests, in their own words",
+"kick": "",
+"theme": "linen",
+"id": "c13-1"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-river-dawn.jpg",
+"pos": "50% 60%"
+},
+"title": "“This is the real deal.”",
+"sub": "*Bob S.*",
+"kick": "",
+"theme": "linen",
+"id": "c13-2"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-oak-sunburst.jpg",
+"pos": "50% 50%"
+},
+"title": "“Didn’t miss my phone one bit.”",
+"sub": "*Simon T.*\nInsight Vipassana",
+"kick": "",
+"theme": "linen",
+"id": "c13-3"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-riverbank-rest.jpg",
+"pos": "50% 40%"
+},
+"title": "“I feel like I’ve found myself again.”",
+"sub": "*Eleanor H.*\nPractice of Peace",
+"kick": "",
+"theme": "linen",
+"id": "c13-4"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/c13-5b.jpg",
+"pos": "50% 60%"
+},
+"title": "“The food was another level!”",
+"sub": "*Rachel B.*\nInsight Vipassana",
+"kick": "",
+"theme": "linen",
+"id": "c13-5"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-hall-circle.jpg",
+"pos": "60% 60%"
+},
+"title": "“The authenticity is obvious.”",
+"sub": "*John M.*\nInsight Vipassana",
+"kick": "",
+"theme": "linen",
+"id": "c13-6"
+},
+{
+"look": "close",
+"title": "Come and see for yourself",
+"body": "4.9 out of 5, from over 250 guest reviews.",
+"cta": "vipassanaretreat.com/retreats",
+"id": "c13-7"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/p01-1.jpg",
+"pos": "50% 0%"
+},
+"title": "Seven days of silence on Koh Phangan",
+"sub": "25th–31st January 2027. Beginners welcome",
+"kick": "Insight Vipassana",
+"theme": "linen",
+"id": "p01-1"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/dmitry-in-tree.jpg",
+"pos": "50% 100%",
+"zoom": 1.5,
+"origin": "50% 78%"
+},
+"title": "Tomorrow, the phones go off for 7 days",
+"sub": "What would you miss first?",
+"kick": "",
+"theme": "linen",
+"id": "p02-1"
+},
+{
+"look": "cover",
+"photo": {
+"src": "public/img/fb-shawl-meditator.jpg",
+"pos": "50% 5%"
+},
+"title": "May I be happy. May I be peaceful.",
+"sub": "The first person on the list is you",
+"kick": "Loving-kindness",
+"theme": "linen",
+"id": "p03-1"
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m1.jpg",
+"pos": "55% 60%",
+"zoom": 1.3,
+"origin": "60% 60%"
+},
+"title": "When did you last lie down and just listen?",
+"sub": "Handpan: Joe Jordan",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m1-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m2.jpg",
+"pos": "50% 80%"
+},
+"title": "Flute and violin, in no hurry at all",
+"sub": "James Turner, flute, and Zack, violin",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m2-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m3.jpg",
+"pos": "50% 30%"
+},
+"title": "Lie down. Close your eyes. Let the gong do the rest",
+"sub": "Gong: Brian Queen",
+"kick": "Sweat and Serenity",
+"theme": "night",
+"id": "m3-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m4.jpg",
+"pos": "50% 40%"
+},
+"title": "Moving slowly to live flute",
+"sub": "James Turner and Rose Music. Workshop: Kary Stewart",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m4-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m5.jpg",
+"pos": "50% 10%",
+"zoom": 1.17,
+"origin": "100% 0%"
+},
+"title": "A fire, a river and a few good songs",
+"sub": "Cheetah Ram",
+"kick": "Sweat and Serenity",
+"theme": "night",
+"id": "m5-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m6.jpg",
+"pos": "50% 75%"
+},
+"title": "Stay up a little later. The music is worth it",
+"sub": "Magic Tree Collective",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m6-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m7.jpg",
+"pos": "50% 0%"
+},
+"title": "No stage. Just a fire and a song",
+"sub": "Cheetah Ram",
+"kick": "Sweat and Serenity",
+"theme": "night",
+"id": "m7-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m8.jpg",
+"pos": "50% 0%"
+},
+"title": "A harp by the river. That’s the whole plan",
+"sub": "India Blue",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m8-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m9.jpg",
+"pos": "50% 20%"
+},
+"title": "Homam: an offering to the fire",
+"sub": "Antarma",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m9-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m10.jpg",
+"pos": "50% 0%"
+},
+"title": "One voice, one guitar, one riverbank",
+"sub": "Lana Jagger",
+"kick": "Natural Flow",
+"theme": "night",
+"pend": false,
+"id": "m10-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m11.jpg",
+"pos": "50% 85%"
+},
+"title": "When did you last sit round a fire?",
+"sub": "Cheetah Ram",
+"kick": "Sweat and Serenity",
+"theme": "night",
+"id": "m11-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m12.jpg",
+"pos": "50% 25%"
+},
+"title": "A flute, a cello and a few candles",
+"sub": "Magic Tree Collective",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m12-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m13.jpg",
+"pos": "50% 0%"
+},
+"title": "Come and sit by the fire",
+"sub": "River Roots",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m13-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m14.jpg",
+"pos": "50% 65%"
+},
+"title": "Singing by the water as the light goes",
+"sub": "Api Ascaso",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m14-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m15.jpg",
+"pos": "50% 70%"
+},
+"title": "Sit by the river. Let someone sing to you",
+"sub": "Lana Jagger",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m15-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m16.jpg",
+"pos": "50% 60%"
+},
+"title": "You are already home",
+"sub": "Chantelle Blackwood",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m16-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m17.jpg",
+"pos": "50% 50%"
+},
+"title": "What would you leave in the fire?",
+"sub": "Chanting: Antarma",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m17-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m18.jpg",
+"pos": "50% 30%"
+},
+"title": "Hatha Yoga with Dmitry, to live handpan music",
+"sub": "Handpan: Somesh",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m18-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m19.jpg",
+"pos": "50% 60%"
+},
+"title": "Yoga under the trees, to live flute and gong",
+"sub": "Flute: Tree",
+"kick": "Natural Flow",
+"theme": "night",
+"id": "m19-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/m20.jpg",
+"pos": "50% 10%"
+},
+"title": "No more holding on",
+"sub": "Kitty Stewart",
+"kick": "Sweat and Serenity",
+"theme": "night",
+"id": "m20-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/r1.jpg",
+"pos": "50% 0%"
+},
+"title": "The best hotel in the world. And no peanut butter",
+"sub": "With Dmitry",
+"kick": "",
+"theme": "linen",
+"id": "r1-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/r2.jpg",
+"pos": "50% 60%"
+},
+"title": "“To start a new year with a fresh mind”",
+"sub": "Kristina, retreat guest",
+"kick": "",
+"theme": "linen",
+"id": "r2-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/r3.jpg",
+"pos": "50% 60%"
+},
+"title": "The food reflection Karen banned from our retreat",
+"sub": "With Dmitry",
+"kick": "",
+"theme": "linen",
+"id": "r3-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/r4.jpg",
+"pos": "50% 60%",
+"filter": "brightness(1.22) saturate(.9)"
+},
+"title": "How perfectionism made me tense and critical",
+"sub": "With Dmitry",
+"kick": "",
+"theme": "linen",
+"id": "r4-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/r5.jpg",
+"pos": "50% 0%"
+},
+"title": "A development code for your mind",
+"sub": "With Dmitry",
+"kick": "",
+"theme": "linen",
+"id": "r5-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/r6.jpg",
+"pos": "50% 60%"
+},
+"title": "Ayurveda isn’t a list of forbidden foods",
+"sub": "With Dmitry",
+"kick": "",
+"theme": "linen",
+"id": "r6-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/r7.jpg",
+"pos": "50% 0%"
+},
+"title": "Why meditating “now and then” never catches fire",
+"sub": "With Dmitry",
+"kick": "",
+"theme": "linen",
+"id": "r7-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/r8.jpg",
+"pos": "50% 0%"
+},
+"title": "You brush your teeth. What about your tongue?",
+"sub": "With Dmitry",
+"kick": "",
+"theme": "linen",
+"id": "r8-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/r9.jpg",
+"pos": "50% 0%",
+"filter": "brightness(1.22) saturate(.9)"
+},
+"title": "Which oil suits your body?",
+"sub": "With Dmitry",
+"kick": "",
+"theme": "linen",
+"id": "r9-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/r10.jpg",
+"pos": "50% 0%"
+},
+"title": "It isn’t a climb. It’s a slide",
+"sub": "With Dmitry",
+"kick": "",
+"theme": "linen",
+"id": "r10-cover",
+"reel": true
+},
+{
+"look": "cover",
+"photo": {
+"src": "tools/social_design/photos/r11.jpg",
+"pos": "50% 60%",
+"filter": "brightness(1.22) saturate(.9)"
+},
+"title": "It works for your friend. Why not for you?",
+"sub": "With Dmitry",
+"kick": "",
+"theme": "linen",
+"id": "r11-cover",
+"reel": true
+}
+]
