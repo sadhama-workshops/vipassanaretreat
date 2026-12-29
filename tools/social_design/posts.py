@@ -148,4 +148,9 @@ BORDER={i:b for b,l in WEAR.items() for i in l.split()}
 for s in S:
     b='vase' if s['id']=='b1-7' else BORDER[s['id'].split('-')[0]]
     s['trim']=dict(SIGN.get(s['id'],{}),**({'key':1} if b=='key' else {'band':b} if b else {'plain':1}),**({'corners':False} if s['id'][0]=='r' else {}))   # no corner knots beside a close-up face
+# the large border (arch, corner knots, corner spirals) only on the first and last slide of a post (Dmitry, 29th December 2026)
+last={}
+for s in S: last[s['id'].split('-')[0]]=s['id']
+for s in S:
+    if not s.get('reel') and s['id']!=last[s['id'].split('-')[0]] and not s['id'].endswith('-1'): s['trim']['frame']=False
 json.dump(S,open('tools/social_design/posts.json','w'),ensure_ascii=False,indent=0); print(len(S))

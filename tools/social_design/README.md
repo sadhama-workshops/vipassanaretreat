@@ -53,6 +53,7 @@ Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim
 | Gong; letting go | `conch`; `lotus` | sound; peace |
 
 - Still in the tool but not worn now: `knot`, `stupa`, `wave`, `sown`, `chain`, `knotkey`, `sayagata`, `key`. The turning key-knot only from time to time. Never the turning sun (`sun`) or the endless-knot rule.
+- The large border (arch, corner knots, corner spirals) only on the first and last slide of each post (Dmitry, 29th December). `posts.py` sets `trim.frame: False` on the middle slides. Single pictures and video covers keep it. The middle slides' live files end in `-open.jpg`.
 - The bottom corners of the large border carry the logo's four-armed spiral, turning right (approved by Dmitry "everywhere", 29th December). The square spiral is no longer used.
 - The Unity Wheel is on the line, so it is not also drawn large on the photo.
 
