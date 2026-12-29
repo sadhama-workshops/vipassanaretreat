@@ -37,3 +37,9 @@ Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim
 - `trim.tigers`: the guardian pair from the sauna (harmony and protection), for Sweat and Serenity only.
 - `trim.wheel`: the Unity Wheel (people holding hands as the dharma wheel), one colour, turning right, only on an empty landscape.
 - `SIGN` at the end of `posts.py` says which picture carries which sign.
+
+### Mixed, see-through borders (Dmitry, 29th December 2026)
+
+- Every border is drawn at `FAINT` (0.38) strength, the band above the title a little stronger.
+- `BORDER` in `posts.py` says which border each post wears. Most have the merch rule with the key-knot, some the endless knot. Now and then: `chain` and `knotkey` (merch), `plait`, `wave`, `sown` (app), `sayagata` (art folder). One border per carousel.
+- No blurred bands. The photo is sharp to its own last row, then fades into the post's deep colour. Only calm water and grass (`MIR`) carry on as a reflection. Never reflect people or tents.

@@ -3,12 +3,15 @@ import json
 from PIL import Image
 S=[]
 P='tools/social_design/photos/%s.jpg'; I='public/img/%s.jpg'; B='public/img/back/%s.webp'
+MIR='river-dawn autumn-path swallows meadow-dusk lily-pond golden-sunrise oak-sunburst hardwick-meadow mist-valley river-sunset moon-river'.split()   # calm water and grass: these may carry on as a reflection
 def ph(src,pos='50% 50%',zoom=None,**k):
     d={'src':src,'pos':pos}
     if zoom: d['zoom']=zoom
     d.update(k)
     if 'fh' not in d:   # wide photos keep their sides and fade under the words; tall ones fill the picture
         w,h=Image.open(src).size; a=w/h
+        if a<.95: d['h']=round(1080/a)
+        if any(n in src for n in MIR): d['mir']=1
         if a>=.9: d['fh']=round(max(min(1080/a,1000),880 if a>1.4 else 0))
     return d
 def post(id,*sl,ret=None):
@@ -133,5 +136,9 @@ who={2:'Kristina, retreat guest'}
 for i,t in R: S.append(dict(cover(ph(P%f'r{i}','50% 0%' if i in(1,5,7,8,9,10) else '50% 60%',**({'filter':'brightness(1.22) saturate(.9)'} if i in (4,9,11) else {})),t,who.get(i,'With Dmitry'),'',size=80,nokn=True),id=f'r{i}-cover',reel=True))
 # the merch border on every picture; the painted tigers only with the sweat lodge, the Unity Wheel only on teachings with open sky or water
 SIGN={'c10-1':{'tigers':1},'c10-7':{'tigers':1},'c03-1':{'wheel':1},'c12-1':{'wheel':1},'c02-7':{'wheel':1}}
-for s in S: s['trim']=SIGN.get(s['id'],{'corners':False} if s['id'][0]=='r' else {'plain':1})   # no corner knots beside a close-up face
+# which border each post wears: mostly the merch border with the key-knot, sometimes the endless knot, now and then another from the merch, the app or the art folder
+BORDER={'c04':'','c13':'','m7':'','m13':'','m18':'', 'b1':'chain','c11':'chain','m9':'chain', 'c02':'knotkey','p01':'knotkey','m11':'knotkey', 'tongue1':'plait','p03':'plait','m2':'plait', 'c08':'wave','m8':'wave','m14':'wave', 'c05':'sown','m16':'sown', 'c12':'sayagata'}
+for s in S:
+    b='' if s['id']=='b1-7' else BORDER.get(s['id'].split('-')[0],'key')
+    s['trim']=dict(SIGN.get(s['id'],{}),**({'key':1} if b=='key' else {'band':b} if b else {'plain':1}),**({'corners':False} if s['id'][0]=='r' else {}))   # no corner knots beside a close-up face
 json.dump(S,open('tools/social_design/posts.json','w'),ensure_ascii=False,indent=0); print(len(S))
