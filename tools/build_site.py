@@ -222,7 +222,7 @@ def build_articles(arts):
 FAQ = [
  ('What is a vipassana retreat?', 'A residential silent meditation retreat where you train in insight meditation, vipassana, based on the Buddha\'s four foundations of mindfulness. Our retreats follow the Mahasi Sayadaw noting tradition: sitting and walking meditation, Dhamma talks and teacher interviews, in noble silence.'),
  ('Can beginners attend?', 'Yes. Every group includes first-timers. The technique is taught step by step from the first evening, sittings are 45 minutes, alternating with walking meditation, and there is gentle yoga each morning.'),
- ('How much does it cost?', 'The organisational fee is £149 (deposit £75), covering plant-based meals and camping. The teaching is offered for dāna: you give what you feel moved to give at the end. A few reduced-cost seva places are available on application.'),
+ ('How much does a silent retreat cost in the UK?', 'Prices vary widely: wellness retreats usually cost several hundred pounds or more, while traditional retreats offer the teaching for donation. Ours: the organisational fee is £149 (deposit £75), covering plant-based meals and camping. The teaching is offered for dāna: you give what you feel moved to give at the end. A few reduced-cost seva places are available on application.'),
  ('Where are the retreats held?', 'At Hardwick Estate, Whitchurch-on-Thames, South Oxfordshire (RG8 7RA), on the River Thames in the Chilterns. About 40 minutes by train from London Paddington, or 20 minutes from Junction 12 of the M4.'),
  ('Where do I sleep?', 'You camp in the riverside campsite: bring your own tent, campervan or caravan, or rent a pre-erected tent or a bell tent with a framed bed when you book. Tents are single occupancy. There are hot showers and a riverside sauna.'),
  ('Do I need to be Buddhist?', 'No. Vipassana is a universal method of observing your own experience. It needs no belief system, and people of any religion or none practise it.'),
@@ -372,7 +372,7 @@ def build_home(arts):
 <section class="band"><div class="wrap cta-box" style="margin:0 auto;max-width:1100px"><p>Come carrying the noise of life. Leave a little quieter, with a practice to take home.</p>{book_btn()}</div></section>'''
     ld = [FAQ_LD, {"@context": "https://schema.org", "@type": "WebSite", "name": "Vipassana Retreat UK", "url": DOMAIN + "/"},
           ORG | {"@context": "https://schema.org", "sameAs": ["https://sadhama.com", "https://www.instagram.com/sadhamayoga/", PROFILE]}] + [event_ld(*d) for d in DATES]
-    page('index.html', 'Vipassana Retreat UK: Silent Meditation Retreats near London', 'Silent 7-day vipassana meditation retreats on the River Thames in Oxfordshire, 40 minutes from London. 2027 dates, teaching for donation. Beginners welcome.', body, '', 'oak-marquee-dawn', ld)
+    page('index.html', 'Silent Meditation Retreat UK: Vipassana near London', 'Silent 7-day vipassana meditation retreats on the River Thames in Oxfordshire, 40 minutes from London. 2027 dates, teaching for donation. Beginners welcome.', body, '', 'oak-marquee-dawn', ld)
 
 # ---------- retreats ----------
 def stars(n):
@@ -433,7 +433,7 @@ RATINGS = '<div class="ratings"><span><b>★ 5.0</b> Google</span><span><b>★ 4
 def build_retreats():
     top = [r for r in REVIEWS if r['cat'] == 'vipassana' and len(r['text']) > 160][:6]
     radio = ''.join(f'<label class="pick"><input type="radio" name="d" {"checked" if i == 0 else ""}><span><b>{lbl}</b> 2027</span></label>' for i, (s, e, lbl) in enumerate(DATES))
-    body = f'''<section class="page-hero">{img("marquee-dawn", ALT["marquee-dawn"], eager=True)}<div class="wrap"><h1>7-Day Insight Vipassana Silent Retreat in Nature, UK</h1>
+    body = f'''<section class="page-hero">{img("marquee-dawn", ALT["marquee-dawn"], eager=True)}<div class="wrap"><p class="kicker" style="text-shadow:0 1px 14px rgba(30,15,0,.6)">Insight Vipassana</p><h1>7-Day Silent Meditation Retreat in Nature, UK</h1>
 <p>Hardwick Estate on the River Thames, Oxfordshire · 40 minutes from London · Five full days of noble silence · Teaching offered for dāna</p>{RATINGS}</div></section>
 <nav class="secnav scroll" aria-label="On this page"><div class="wrap"><a href="#overview">Overview</a><a href="#included">What's included</a><a href="#program">Program</a><a href="#tradition">Tradition</a><a href="#food">Food</a><a href="#care">Sauna & therapies</a><a href="#stay">Accommodation</a><a href="#teachers">Teachers</a><a href="#reviews">Reviews</a><a href="#location">Location</a><a href="#faq">FAQ</a></div></nav>
 <div class="wrap listing"><div class="main">
@@ -485,7 +485,7 @@ def build_retreats():
 <section id="location" class="sec"><h2>Location and travel</h2><p>Hardwick Estate, Whitchurch-on-Thames, RG8 7RA: a community-run rural estate in the Chilterns, with ancient oaks, wildflower meadows and a clean stretch of the upper Thames. Easy to reach, yet deeply held in wild nature.</p>
 <ul class="ticks"><li><b>Train:</b> about 40 minutes from London Paddington to Reading or Pangbourne, then a short taxi</li><li><b>Car:</b> 20 minutes from Junction 12 of the M4, parking on site</li><li><b>Air:</b> London Heathrow is about an hour by car</li></ul></section>
 
-<section id="faq" class="sec"><h2>FAQ</h2>{faq_html(FAQ + RETREAT_FAQ)}</section>
+<section id="faq" class="sec"><h2>FAQ</h2>{faq_html(FAQ + RETREAT_FAQ)}<p class="small muted" style="margin-top:14px">Still comparing? Read our teacher's guide to <a href="articles/silent-retreat-uk-guide">silent retreats in the UK</a>.</p></section>
 </div>
 
 <aside class="bookbox" aria-label="Book this retreat"><div class="bb-in"><span class="muted small">7 days / 6 nights</span><div class="price">£149 <small>+ dāna</small></div><span class="small muted">Organisational fee · deposit £75</span>
@@ -506,9 +506,11 @@ def build_retreats():
     peace['offers'] = {"@type": "Offer", "price": "325", "priceCurrency": "GBP", "url": "https://www.wetravel.com/trips/practice-of-peace-gentle-silence-creative-rest-2027-sadhama-rewild-retreats-6139477701", "availability": "https://schema.org/InStock", "validFrom": "2026-11-27"}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ + RETREAT_FAQ]}
     ld = [faq_ld] + [event_ld(*d) for d in DATES] + [thai, peace]
-    page('retreats.html', '7-Day Silent Vipassana Retreat UK 2027: Dates & Booking', '7-day silent vipassana retreats at Hardwick Estate, Oxfordshire: 31st May, 26th July, 30th August 2027. £149 fee, teaching for dāna. 250+ reviews averaging 4.9.', body, 'retreats.html', 'marquee-dawn', ld)
+    page('retreats.html', '7-Day Silent Retreat UK 2027: Vipassana Meditation Dates', '7-day silent vipassana retreats at Hardwick Estate, Oxfordshire: 31st May, 26th July, 30th August 2027. £149 fee, teaching for dāna. 250+ reviews averaging 4.9.', body, 'retreats.html', 'marquee-dawn', ld)
 
 RETREAT_FAQ = [
+ ('Is this a silent retreat or a meditation retreat?', 'Both. It is a silent meditation retreat in the Insight Vipassana tradition: seven days of sitting and walking meditation in noble silence, with Dhamma talks, teacher interviews and gentle morning yoga. If you are searching for a silent retreat in the UK that teaches you a real method, rather than simply being quiet, this is it.'),
+ ('Do I need to have meditated before?', 'No. Many guests come to their first silent retreat with no experience at all. The noting technique is taught step by step from the first evening, and you can ask the teacher anything in your interviews.'),
  ('Can I use my phone?', 'Phones are switched off and put away for the whole retreat. Give your family the retreat contact details for emergencies. Most people find this the greatest gift of the week.'),
  ('Can I share a tent with my partner or a friend?', 'No. On this retreat tents are single occupancy, so each person has their own space for silence and practice.'),
  ('What if I arrive late or need to leave early?', 'Please plan to stay for the whole retreat: the technique is taught step by step and the schedule is designed for continuity. If something unavoidable comes up, tell us before you book.'),

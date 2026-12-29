@@ -1,6 +1,7 @@
 ---
 title: Silent Retreats in the UK: A Teacher's Guide for 2027
 description: How to choose a silent meditation retreat in the UK: Goenka courses, monastery, insight and wellness retreats compared by length, method and cost.
+seo_title: Silent Retreat UK 2027: A Teacher's Guide to Choosing One
 keyword: silent retreat uk
 image: fb-dawn-sit
 date: 2026-12-06

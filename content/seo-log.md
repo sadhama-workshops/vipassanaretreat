@@ -24,6 +24,8 @@ Search Console: homepage 814 impressions, 18 clicks, average 14.5; /retreats 741
 
 **Planned:** still waiting for Dmitry: Q&A boxes on articles and link requests to UK round-ups. Watch "vipassana retreat uk" (top 10 for the first time).
 
+**Tuesday 29th December (approved by Dmitry):** UK monthly searches (OpenSEO): silent retreat 1,300, silent retreat uk 1,000, silent meditation retreat uk 1,000, meditation retreat uk 880, meditation retreat near me 2,400, vipassana uk 1,000, vipassana retreat 390, vipassana retreat uk 170. Site now leads with "silent" and "meditation retreat" and keeps "vipassana" in every title: homepage title "Silent Meditation Retreat UK: Vipassana near London"; retreats title "7-Day Silent Retreat UK 2027: Vipassana Meditation Dates", heading "7-Day Silent Meditation Retreat in Nature, UK" under an "Insight Vipassana" kicker; retreats FAQ gains "Is this a silent retreat or a meditation retreat?" and "Do I need to have meditated before?", and the cost question becomes "How much does a silent retreat cost in the UK?"; retreats FAQ links to the UK guide; UK guide title "Silent Retreat UK 2027: A Teacher's Guide to Choosing One". Watch for a wobble on "vipassana retreat uk" for one or two weeks.
+
 ## Monday 21st December 2026
 
 **Measured:** Live Google UK desktop results (OpenSEO, 21st December, top 50) and Search Console:
