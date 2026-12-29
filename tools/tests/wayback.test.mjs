@@ -27,7 +27,7 @@ await Promise.all([['iPhone', { ...devices['iPhone 13'], defaultBrowserType: und
   await A.locator('#q').fill('How do I deal with pain?'); await A.locator('#ask button').click(); await p.waitForTimeout(900);
   ok(`${dev}: can ask again`, await A.locator('.msg.me').count() === 2);
   await A.locator('#chips .chip', { hasText: 'note, know, let go' }).click(); await p.waitForTimeout(900);
-  await article(); await p.click('[data-tab=ask]'); await A.locator('#q').waitFor();
+  await article(); await p.click('[data-tab=ask]'); await A.locator('.msg.me').nth(2).waitFor({ timeout: 8000 }).catch(() => {});   // the answers load over the network
   ok(`${dev}: tapping Ask again also leads back`, !await back.isVisible() && await A.locator('.msg.me').count() === 3);
   // the same question from Today, twice, with an article opened in between
   for (const n of [4, 5]) { await p.click('[data-tab=today]'); await p.fill('#askq', 'What is noting?'); await p.click('#askform button'); await p.waitForTimeout(1800);
