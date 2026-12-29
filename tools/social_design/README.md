@@ -62,4 +62,4 @@ Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim
 
 Titles in Asul, like the capitals of the retreat logos; small text in Montserrat, like the Canva flyers. Both are in `fonts/` with their open licences. This is the default (`FONT=logo`). The other three looks he saw are kept: `FONT=web` (website fonts), `FONT=flyer` (Montserrat throughout), `FONT=mix` (Newsreader and Montserrat).
 
-Live pictures are named `<post>-<n>-logo.jpg` and `<post>-cover-logo.jpg`, or `-feel.jpg` where the border was changed afterwards, on the `social-media` branch. Change the planner card first, then `queue.json`. The queue leaves out the Facebook text on purpose while Facebook goes through Windsor.ai: never add it back when rebuilding.
+Live pictures are named `<post>-<n>-spiral.jpg` and `<post>-cover-spiral.jpg` on the `social-media` branch. A changed picture gets a new name once a card or the queue uses it. Change the planner card first, then `queue.json`. The queue leaves out the Facebook text on purpose while Facebook goes through Windsor.ai: never add it back when rebuilding.
