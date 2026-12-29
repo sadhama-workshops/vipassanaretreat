@@ -311,7 +311,7 @@ Also: Insight Vipassana in Thailand, 25–31 January 2027, and Practice of Peace
 refs=[['See dates and book','/retreats/']]),
 
 dict(id='where', q='Where are the retreats and how do I get there?', k='location venue where hardwick oxfordshire travel train london directions',
-a='''Hardwick Estate, near Whitchurch-on-Thames in South Oxfordshire (RG8 7RA). On the River Thames in the Chilterns.
+a='''Hardwick Estate, near Whitchurch-on-Thames in South Oxfordshire (RG8 7RD). On the River Thames in the Chilterns.
 
 About 40 minutes by train from London Paddington, then a short taxi. By car, about 20 minutes from Junction 12 of the M4. Heathrow is about an hour away.''',
 refs=[['A silent retreat near London','/articles/silent-retreat-near-london.html'],['Retreat details','/retreats/']]),
