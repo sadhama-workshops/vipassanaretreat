@@ -43,3 +43,9 @@ Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim
 - Every border is drawn at `FAINT` (0.38) strength, the band above the title a little stronger.
 - `BORDER` in `posts.py` says which border each post wears. Most have the merch rule with the key-knot, some the endless knot. Now and then: `chain` and `knotkey` (merch), `plait`, `wave`, `sown` (app), `sayagata` (art folder). One border per carousel.
 - No blurred bands. The photo is sharp to its own last row, then fades into the post's deep colour. Only calm water and grass (`MIR`) carry on as a reflection. Never reflect people or tents.
+
+## Lettering (Dmitry's choice, 29th December 2026)
+
+Titles in Asul, like the capitals of the retreat logos; small text in Montserrat, like the Canva flyers. Both are in `fonts/` with their open licences. This is the default (`FONT=logo`). The other three looks he saw are kept: `FONT=web` (website fonts), `FONT=flyer` (Montserrat throughout), `FONT=mix` (Newsreader and Montserrat).
+
+Live pictures are named `<post>-<n>-logo.jpg` and `<post>-cover-logo.jpg` on the `social-media` branch. Change the planner card first, then `queue.json`. The queue leaves out the Facebook text on purpose while Facebook goes through Windsor.ai: never add it back when rebuilding.
