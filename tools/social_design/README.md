@@ -7,7 +7,7 @@ node tools/social_design/design.js tools/social_design/posts.json OUT [ids]   # 
 
 Feed pictures are 1080 x 1350. Video covers (`reel: true`) are 1080 x 1920 with the same design in the middle, so they look right in the profile grid.
 
-The photo fills the whole picture. No white or linen panels: Dmitry found them artificial (29th December). The words, frame and logo sit straight on the photo, over a soft dark shade that starts 170 px above the words.
+The photo fills the whole picture. No white or linen panels: Dmitry found them artificial (29th December). The words, frame and logo sit straight on the photo, over a light shade that starts 170 px above the words. `shade()` measures each photo behind the words and uses only as much shade as white text needs (0.21 to 0.8), so the bottom never looks dense (Dmitry, 29th December).
 
 | Part | Value |
 | --- | --- |
@@ -22,7 +22,7 @@ Retreat colours, from Dmitry's Canva schedule: Natural Flow #a9cc76, Insight Vip
 
 The Natural Flow, Insight Vipassana and Sweat and Serenity logos are the originals from Drive. Practice of Peace is the original symbol with the name set in Cormorant Garamond, and Thailand Vipassana is the name only, until the original files turn up.
 
-Looks: `cover` (also quotes), `page` (numbered or plain, `side` for a small arched picture, `blur` for long lists), `close` (photo, words and one web address). Photo settings: `pos`, `zoom`, `fh` (height of the sharp photo; a blurred copy carries on below), `dy` (moves the photo down so a head clears the logo). `framed: true` gives the older panel layout.
+Looks: `cover` (also quotes), `page` (numbered or plain, `side` for a small arched picture, `blur` for long lists), `close` (photo, words and one web address). Photo settings: `pos`, `zoom`, `fh` (height of the sharp photo), `dy` (moves the photo down so a head clears the logo, or up with a minus so faces clear the words). `framed: true` gives the older panel layout.
 
 Rules: no face or head under the logo or words; real photos only, never one with old words on it; the same words as the approved card; new file names, never over an older picture.
 `photos/` holds pictures cut clean for these posts. The rest come from `public/img/`.
@@ -53,14 +53,15 @@ Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim
 | Gong; letting go | `conch`; `lotus` | sound; peace |
 
 - Still in the tool but not worn now: `knot`, `stupa`, `wave`, `sown`, `chain`, `knotkey`, `sayagata`, `key`. The turning key-knot only from time to time. Never the turning sun (`sun`) or the endless-knot rule.
-- The large border (arch, corner knots, corner spirals) only on the first and last slide of each post (Dmitry, 29th December). `posts.py` sets `trim.frame: False` on the middle slides. Single pictures and video covers keep it. The middle slides' live files end in `-open.jpg`.
+- The large border (arch, corner knots, corner spirals) only on the first and last slide of each post (Dmitry, 29th December). `posts.py` sets `trim.frame: False` on the middle slides. Single pictures and video covers keep it.
 - The bottom corners of the large border carry the logo's four-armed spiral, turning right (approved by Dmitry "everywhere", 29th December). The square spiral is no longer used.
 - The Unity Wheel is on the line, so it is not also drawn large on the photo.
 
-- No blurred bands. The photo is sharp to its own last row, then fades into the post's deep colour. Only calm water and grass (`MIR`) carry on as a reflection. Never reflect people or tents.
+- The photo is sharp to its own last row. Below that its last rows run on as soft colour (`run()`), never as a flat dark block. Only calm water and grass (`MIR`) carry on as a reflection. Never reflect people or tents.
+- `photos/*-tall.jpg` are taller cuts of the same pictures, so more of the real photo shows.
 
 ## Lettering (Dmitry's choice, 29th December 2026)
 
 Titles in Asul, like the capitals of the retreat logos; small text in Montserrat, like the Canva flyers. Both are in `fonts/` with their open licences. This is the default (`FONT=logo`). The other three looks he saw are kept: `FONT=web` (website fonts), `FONT=flyer` (Montserrat throughout), `FONT=mix` (Newsreader and Montserrat).
 
-Live pictures are named `<post>-<n>-spiral.jpg` and `<post>-cover-spiral.jpg` (Natural Flow with the thunder flower: `-thunder.jpg`) on the `social-media` branch. A changed picture gets a new name once a card or the queue uses it. Change the planner card first, then `queue.json`. The queue leaves out the Facebook text on purpose while Facebook goes through Windsor.ai: never add it back when rebuilding.
+Live pictures are named `<post>-<n>-clear.jpg` and `<post>-cover-clear.jpg` on the `social-media` branch. A changed picture gets a new name once a card or the queue uses it. Change the planner card first, then `queue.json`. The queue leaves out the Facebook text on purpose while Facebook goes through Windsor.ai: never add it back when rebuilding.

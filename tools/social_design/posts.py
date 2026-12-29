@@ -12,7 +12,7 @@ def ph(src,pos='50% 50%',zoom=None,**k):
         w,h=Image.open(src).size; a=w/h
         if a<.95: d['h']=round(1080/a)
         if any(n in src for n in MIR): d['mir']=1
-        if a>=.9: d['fh']=round(max(min(1080/a,1000),880 if a>1.4 else 0))
+        if a>=.9: d['fh']=round(max(min(1080/a,1000 if a<.95 else 1120),880 if a>1.4 else 0))
     return d
 def post(id,*sl,ret=None):
     for i,s in enumerate(sl,1):
@@ -46,9 +46,9 @@ post('b1',cover(ph(B%'by-the-river','52% 45%',1.4,origin='56% 42%',dy=80),'Sore 
  page(ph(B%'by-the-river','50% 45%'),'I fell in the Siberian snow','I was snowboarding, and I fell on my tailbone. The pain brought me to yoga, and later to Ayurveda. What keeps my lower back healthy is now a course for you.'),
  close(ph(B%'half-bridge','50% 80%',fh=580,dy=50),'Back to Ease','<p>Yoga and Ayurveda for lower back pain</p><ul><li>4 short stretches for the day</li><li>A 22-minute breath practice</li><li>Hot oil at home, step by step</li><li>A 40-day plan</li></ul><p><b style="color:#fff">Start with 2 free lessons</b></p>','sadhama.com/back-to-ease',wheel=230))
 post('c02',cover(ph(f('moon-river'),'50% 60%'),'A New Year wish you can give to anyone','A 5-minute practice','Loving-kindness','night'),
- page(ph(f('shawl-meditator'),'50% 12%'),'Yourself','You can’t give what you don’t have. Silently repeat:','<p><b>May I be happy.<br>May I be peaceful.<br>May I be free from suffering.</b></p>',num=1),
+ page(ph(f('shawl-meditator'),'50% 12%',fh=1350,dy=115),'Yourself','You can’t give what you don’t have. Silently repeat:','<p><b>May I be happy.<br>May I be peaceful.<br>May I be free from suffering.</b></p>',num=1),
  page(ph(f('interview'),'50% 22%'),'Someone who helped you','A teacher, a grandparent. Picture them smiling.','<p><b>May you be happy.<br>May you be peaceful.</b></p>',num=2),
- page(ph(f('meal-friends'),'50% 20%'),'A friend, then a stranger','Someone you love easily. Then the person at the shop, whose name you don’t know.','<b>The same wish, for both.</b>',num=3),
+ page(ph(f('meal-friends'),'50% 20%',dy=130),'A friend, then a stranger','Someone you love easily. Then the person at the shop, whose name you don’t know.','<b>The same wish, for both.</b>',num=3),
  page(ph(f('river-twilight'),'50% 48%'),'Someone difficult','Start with someone mildly difficult, not your greatest enemy.','Holding resentment is holding a hot coal. This is putting it down.',num=4),
  page(ph(f('evening-sky'),'50% 40%'),'Everyone','This town, this country, the whole world. Animals, insects, all that are seen and unseen, all living beings in all the worlds.','<b>May all beings be happy.</b>',num=5),
  close(ph(f('river-sunset'),'50% 40%'),'Practise it with Dmitry, free','Six short sessions recorded live on retreat, in the Sadhama app.','vipassanaretreat.com/loving-kindness'))
@@ -61,7 +61,7 @@ post('c03',cover(ph(f('river-dawn'),'50% 60%'),'Overthinking? It’s only ever o
  page(ph(f('meditator-red'),'60% 10%'),'You’ll drift a thousand times','It’s like finding a pebble in your shoe.','You’re not upset you found it. You take it out and keep walking.'),
  close(ph(f('riverbank-rest'),'40% 40%'),'How to stop overthinking','The full guide, with the step-by-step practice.',ART))
 post('c04',cover(ph(f('meditator-red'),'45% 10%'),'You don’t brush your teeth for 7 days, then stop for a month','How to keep meditating in 2027'),
- page(ph(f('shawl-meditator'),'50% 12%'),'Start smaller than you want to','Beginners: 15 to 20 minutes, once a day.','Two and a half hours every morning lasts about two weeks.'),
+ page(ph(f('shawl-meditator'),'50% 12%',fh=1350,dy=115),'Start smaller than you want to','Beginners: 15 to 20 minutes, once a day.','Two and a half hours every morning lasts about two weeks.'),
  page(ph(f('golden-sunrise'),'50% 55%'),'Don’t decide every day','Early morning, before the phone asks for you. Or just before sleep.','Make it non-negotiable, like the teeth.'),
  page(ph(f('hanging-chair'),'40% 35%'),'Three minutes every hour','Link it to something you already do: before your cup of tea, after lunch, in the car before driving.'),
  page(ph(f('sunset-walk'),'50% 60%'),'Waiting time is free practice','In a queue: <b>rising, falling</b>.','On the platform: <b>lifting, placing</b>, very slowly.'),
@@ -71,12 +71,12 @@ post('c05',cover(ph(P%'c05-1b','30% 30%'),'Why your friend’s healthy routine d
  page(ph(f('river-dip'),'50% 40%'),'Drive hard, run hot, can’t switch off?','<b>That’s Pitta: fire.</b>','You need cooling, patience and softness.'),
  page(ph(f('hardwick-meadow'),'50% 40%'),'Heavy, slow to start, stuck in habits?','<b>That’s Kapha: earth and water.</b>','You need lightness, warmth and movement.'),
  page(ph(I%'meadow-salute','50% 25%'),'Same advice, different body','Your neighbour relaxes easily but struggles to get going. You have energy but can’t calm down.','<b>The same routine can’t balance you both.</b>'),
- close(ph(P%'c13-5b','50% 60%'),'Which one is out of balance in you?','Take the free 3-minute Ayurveda check-in.','sadhama.com/dosha'))
+ close(ph(P%'c13-5b-tall','50% 60%'),'Which one is out of balance in you?','Take the free 3-minute Ayurveda check-in.','sadhama.com/dosha'))
 nf=dict(size=80)
 post('c06',cover(ph(P%'c06-1','40% 0%'),'Come alone. Leave with a field full of friends','23rd–25th July 2027','Natural Flow'),
- cover(ph(P%'c06-2','50% 10%'),'Yoga to live drums and birdsong',**nf),cover(ph(P%'c06-3','50% 100%'),'Cold river, hot sauna',**nf),
- cover(ph(P%'c06-4','50% 0%'),'Karen’s food, grown on the estate',**nf),cover(ph(P%'c06-5','50% 0%',dy=90),'A fire walk under the stars',size=80),
- cover(ph(P%'c06-6','50% 10%'),'Songs around the campfire',**nf),
+ cover(ph(P%'c06-2-tall','50% 10%'),'Yoga to live drums and birdsong',**nf),cover(ph(P%'c06-3-tall','50% 100%',dy=-250),'Cold river, hot sauna',**nf),
+ cover(ph(P%'c06-4-tall','50% 0%',dy=130),'Karen’s food, grown on the estate',**nf),cover(ph(P%'c06-5-tall','50% 0%',dy=135),'A fire walk under the stars',size=80),
+ cover(ph(P%'c06-6-tall','50% 10%',dy=110),'Songs around the campfire',**nf),
  close(ph(f('group-dip'),'60% 50%'),'Three days by the Thames, midsummer','£270 with all meals, workshops and a riverside pitch. A £75 deposit holds your place.','sadhama.com/naturalflow'),ret='flow')
 post('c07',cover(ph(f('sunset-walk'),'60% 60%'),'Can’t sit still? Meditate with your feet','In 4 steps','Walking meditation'),
  page(ph(f('hardwick-meadow'),'50% 40%'),'Find a path','10 to 20 steps, straight. Indoors or outside.','Hands together, eyes open, looking at the ground a couple of metres ahead.',num=1),
@@ -94,10 +94,10 @@ post('c08',cover(ph(f('mist-valley'),'30% 50%'),'Why your mind won’t settle: 5
  page(ph(f('moon-river'),'50% 45%'),'Muddy and dark: doubt','“Am I doing it right?”','Note: <b>doubting, doubting</b>. Doubt is answered by experience, not by thinking.',num=5),
  close(ph(I%'lily-pond-mist','70% 50%'),'They aren’t the enemy','You can meditate on the restless mind, too. Read the full article.',ART))
 post('c09',cover(ph(I%'marquee-dawn','70% 60%'),'A real silent retreat, 40 minutes from London','Three dates in 2027','Insight Vipassana'),
- cover(ph(f('sitting-marquee'),'30% 40%'),'Sitting and walking meditation, taught step by step',size=72),
+ cover(ph(f('sitting-marquee'),'30% 40%',dy=110),'Sitting and walking meditation, taught step by step',size=72),
  cover(ph(f('yoga-misty'),'50% 40%'),'Yoga every day, to look after the body',size=80),
  cover(ph(f('interview'),'50% 10%'),'A teacher you can talk to, not a recording',size=80),
- cover(ph(f('meal-friends'),'50% 20%'),'Simple, good food, and an evening sauna by the river',size=72),
+ cover(ph(f('meal-friends'),'50% 20%',dy=130),'Simple, good food, and an evening sauna by the river',size=72),
  page(ph(f('belltents-valley'),'50% 55%'),'2027 dates','<p><b>31st May to 6th June<br>26th July to 1st August<br>30th August to 5th September</b></p>','Hardwick Estate, Oxfordshire'),
  close(ph(f('marquee-oak')),'£149, and the teaching is offered for dāna','You give what you can at the end. Beginners welcome. £75 deposit.','vipassanaretreat.com/retreats'),ret='insight')
 post('c10',cover(ph(P%'c10-1','50% 30%'),'What actually happens in a sweat lodge?','A calm guide to a hot ceremony','Sweat and Serenity','night'),
@@ -121,11 +121,11 @@ post('c12',cover(ph(I%'lily-pond-mist','60% 50%'),'Equanimity doesn’t mean you
  page(ph(f('buttercup-oak'),'50% 60%'),'Meditate like the earth','The Buddha’s advice to his son.','People throw clean things and dirty things on the earth. It just stays the earth.'),
  close(ph(f('marquee-pink-sky'),'50% 60%'),'What is equanimity?','Read the full article, and listen to the original teachings, free.',ART))
 post('c13',cover(ph(f('group-smiling'),'50% 60%',1.15,origin='50% 70%'),'What people say after a retreat with us','Five guests, in their own words'),
- quote(ph(f('river-dawn'),'50% 60%'),*q5[0]),quote(ph(f('oak-sunburst'),'50% 50%'),*q5[1]),quote(ph(f('riverbank-rest'),'50% 40%'),*q5[2]),quote(ph(P%'c13-5b','50% 60%'),*q5[3]),quote(ph(f('hall-circle'),'60% 60%'),*q5[4]),
+ quote(ph(f('river-dawn'),'50% 60%'),*q5[0]),quote(ph(f('oak-sunburst'),'50% 50%'),*q5[1]),quote(ph(f('riverbank-rest'),'50% 40%'),*q5[2]),quote(ph(P%'c13-5b-tall','50% 60%'),*q5[3]),quote(ph(f('hall-circle'),'60% 60%'),*q5[4]),
  close(ph(f('belltents-valley'),'50% 50%'),'Come and see for yourself','4.9 out of 5, from over 250 guest reviews.','vipassanaretreat.com/retreats'))
 post('p01',cover(ph(P%'p01-1','50% 0%'),'Seven days of silence on Koh Phangan','25th–31st January 2027. Beginners welcome','Insight Vipassana'),ret='thailand')
 post('p02',cover(ph(I%'dmitry-in-tree','46% 100%',1.3,origin='44% 90%',fh=960),'Tomorrow, the phones go off for 7 days','What would you miss first?'),ret='thailand')
-post('p03',cover(ph(f('shawl-meditator'),'50% 5%'),'May I be happy. May I be peaceful.','The first person on the list is you','Loving-kindness'))
+post('p03',cover(ph(f('shawl-meditator'),'50% 5%',fh=1350,dy=115),'May I be happy. May I be peaceful.','The first person on the list is you','Loving-kindness'))
 N,W='Natural Flow','Sweat and Serenity'
 M=[(1,N,'When did you last lie down and just listen?','Handpan: Joe Jordan','60% 50%'),(2,N,'Flute and violin, in no hurry at all','James Turner, flute, and Zack, violin','50% 80%'),(3,W,'Lie down. Close your eyes. Let the gong do the rest','Gong: Brian Queen','50% 30%'),(4,N,'Moving slowly to live flute','James Turner and Rose Music. Workshop: Kary Stewart','50% 40%'),(5,W,'A fire, a river and a few good songs','Cheetah Ram','50% 10%',1.17,'100% 0%'),(6,N,'Stay up a little later. The music is worth it','Magic Tree Collective','50% 75%'),(7,W,'No stage. Just a fire and a song','Cheetah Ram','50% 0%'),(8,N,'A harp by the river. That’s the whole plan','India Blue','50% 0%'),(9,N,'Homam: an offering to the fire','Antarma','50% 20%'),(10,N,'One voice, one guitar, one riverbank','Lana Jagger','50% 0%'),(11,W,'When did you last sit round a fire?','Cheetah Ram','50% 85%'),(12,N,'A flute, a cello and a few candles','Magic Tree Collective','50% 25%'),(13,N,'Come and sit by the fire','River Roots','50% 0%'),(14,N,'Singing by the water as the light goes','Api Ascaso','50% 65%'),(15,N,'Sit by the river. Let someone sing to you','Lana Jagger','50% 70%'),(16,N,'You are already home','Chantelle Blackwood','50% 60%'),(17,N,'What would you leave in the fire?','Chanting: Antarma','50% 50%'),(18,N,'Hatha Yoga with Dmitry, to live handpan music','Handpan: Somesh','50% 30%'),(19,N,'Yoga under the trees, to live flute and gong','Flute: Tree','50% 60%'),(20,W,'No more holding on','Kitty Stewart','50% 10%',1.2,'100% 20%')]
 for i,k,t,s,pos,*z in M:

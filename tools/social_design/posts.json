@@ -356,7 +356,8 @@
 "photo": {
 "src": "public/img/fb-shawl-meditator.jpg",
 "pos": "50% 12%",
-"h": 1350
+"fh": 1350,
+"dy": 115
 },
 "num": "1",
 "id": "c02-2",
@@ -392,6 +393,7 @@
 "photo": {
 "src": "public/img/fb-meal-friends.jpg",
 "pos": "50% 20%",
+"dy": 130,
 "fh": 864
 },
 "num": "3",
@@ -599,7 +601,8 @@
 "photo": {
 "src": "public/img/fb-shawl-meditator.jpg",
 "pos": "50% 12%",
-"h": 1350
+"fh": 1350,
+"dy": 115
 },
 "id": "c04-2",
 "n": 2,
@@ -765,9 +768,9 @@
 {
 "look": "close",
 "photo": {
-"src": "tools/social_design/photos/c13-5b.jpg",
+"src": "tools/social_design/photos/c13-5b-tall.jpg",
 "pos": "50% 60%",
-"fh": 980
+"fh": 1040
 },
 "title": "Which one is out of balance in you?",
 "body": "Take the free 3-minute Ayurveda check-in.",
@@ -797,9 +800,9 @@
 {
 "look": "cover",
 "photo": {
-"src": "tools/social_design/photos/c06-2.jpg",
+"src": "tools/social_design/photos/c06-2-tall.jpg",
 "pos": "50% 10%",
-"fh": 900
+"fh": 1040
 },
 "title": "Yoga to live drums and birdsong",
 "sub": "",
@@ -816,9 +819,10 @@
 {
 "look": "cover",
 "photo": {
-"src": "tools/social_design/photos/c06-3.jpg",
+"src": "tools/social_design/photos/c06-3-tall.jpg",
 "pos": "50% 100%",
-"fh": 900
+"dy": -250,
+"fh": 1115
 },
 "title": "Cold river, hot sauna",
 "sub": "",
@@ -835,9 +839,10 @@
 {
 "look": "cover",
 "photo": {
-"src": "tools/social_design/photos/c06-4.jpg",
+"src": "tools/social_design/photos/c06-4-tall.jpg",
 "pos": "50% 0%",
-"fh": 980
+"dy": 130,
+"fh": 1040
 },
 "title": "Karen’s food, grown on the estate",
 "sub": "",
@@ -854,10 +859,10 @@
 {
 "look": "cover",
 "photo": {
-"src": "tools/social_design/photos/c06-5.jpg",
+"src": "tools/social_design/photos/c06-5-tall.jpg",
 "pos": "50% 0%",
-"dy": 90,
-"fh": 1000
+"dy": 135,
+"fh": 1120
 },
 "title": "A fire walk under the stars",
 "sub": "",
@@ -874,9 +879,10 @@
 {
 "look": "cover",
 "photo": {
-"src": "tools/social_design/photos/c06-6.jpg",
+"src": "tools/social_design/photos/c06-6-tall.jpg",
 "pos": "50% 10%",
-"fh": 980
+"dy": 110,
+"fh": 1120
 },
 "title": "Songs around the campfire",
 "sub": "",
@@ -1193,6 +1199,7 @@
 "photo": {
 "src": "public/img/fb-sitting-marquee.jpg",
 "pos": "30% 40%",
+"dy": 110,
 "fh": 880
 },
 "title": "Sitting and walking meditation, taught step by step",
@@ -1250,6 +1257,7 @@
 "photo": {
 "src": "public/img/fb-meal-friends.jpg",
 "pos": "50% 20%",
+"dy": 130,
 "fh": 864
 },
 "title": "Simple, good food, and an evening sauna by the river",
@@ -1729,9 +1737,9 @@
 {
 "look": "cover",
 "photo": {
-"src": "tools/social_design/photos/c13-5b.jpg",
+"src": "tools/social_design/photos/c13-5b-tall.jpg",
 "pos": "50% 60%",
-"fh": 980
+"fh": 1040
 },
 "title": "“The food was another level!”",
 "sub": "*Rachel B.*",
@@ -1818,7 +1826,8 @@
 "photo": {
 "src": "public/img/fb-shawl-meditator.jpg",
 "pos": "50% 5%",
-"h": 1350
+"fh": 1350,
+"dy": 115
 },
 "title": "May I be happy. May I be peaceful.",
 "sub": "The first person on the list is you",
