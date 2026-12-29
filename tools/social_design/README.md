@@ -46,7 +46,7 @@ Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim
 | Kind of post | Border | Meaning |
 | --- | --- | --- |
 | Dhamma, silent retreats, meditation, guests | `unity`: the Unity Wheel on a line | people holding hands as the dharma wheel |
-| Natural Flow | `flow`: the Flower of Life between two flowing strokes from the Natural Flow logo (`merch/flow.py` draws it) | all life connected, movement |
+| Natural Flow | `flow`: the thunder flower between two flowing strokes from the Natural Flow logo (`merch/flow.py` draws it) | protection (the flower), movement (the strokes). Not the Flower of Life: it was never in the approved designs (Dmitry, 29th December) |
 | Fire and sweat lodge, at Sweat and Serenity or Natural Flow | `thunder`: thunder wheel | protection, fire |
 | Ayurveda, food, health | `vase`: treasure vase | health |
 | Back to Ease | `plait` | breath and body |
@@ -62,4 +62,4 @@ Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim
 
 Titles in Asul, like the capitals of the retreat logos; small text in Montserrat, like the Canva flyers. Both are in `fonts/` with their open licences. This is the default (`FONT=logo`). The other three looks he saw are kept: `FONT=web` (website fonts), `FONT=flyer` (Montserrat throughout), `FONT=mix` (Newsreader and Montserrat).
 
-Live pictures are named `<post>-<n>-spiral.jpg` and `<post>-cover-spiral.jpg` on the `social-media` branch. A changed picture gets a new name once a card or the queue uses it. Change the planner card first, then `queue.json`. The queue leaves out the Facebook text on purpose while Facebook goes through Windsor.ai: never add it back when rebuilding.
+Live pictures are named `<post>-<n>-spiral.jpg` and `<post>-cover-spiral.jpg` (Natural Flow with the thunder flower: `-thunder.jpg`) on the `social-media` branch. A changed picture gets a new name once a card or the queue uses it. Change the planner card first, then `queue.json`. The queue leaves out the Facebook text on purpose while Facebook goes through Windsor.ai: never add it back when rebuilding.

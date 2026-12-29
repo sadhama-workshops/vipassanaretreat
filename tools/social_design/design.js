@@ -103,7 +103,7 @@ const strip = (n, c, o) => { const b = BAND[n], m = `url(data:image/svg+xml;base
 // the websites' and app's own border: a line that fades at the ends, brush dots, and one symbol in the middle, chosen for the feeling of the post
 const SYM = JSON.parse(fs.readFileSync(__dirname + '/merch/symbols.json'));
 const line = (n, c, o) => `<div class="rule ln${n === 'unity' ? ' uw' : ''}" style="opacity:${o};color:${c}"><i></i><b></b><s>${SYM[n]}</s><b></b><i></i></div>`;
-// Natural Flow's own border: the Flower of Life with two flowing brush strokes, taken from the strokes of its logo (made by merch/flow.py)
+// Natural Flow's own border: the thunder flower with two flowing brush strokes, taken from the strokes of its logo (made by merch/flow.py)
 const FLOW = fs.readFileSync(__dirname + '/merch/flow.svg', 'utf8'), flowing = (c, o) => `<div class="rule" style="opacity:${o};color:${c};width:700px;height:110px">${FLOW}</div>`;
 const FAINT = .38;   // every border is see-through (Dmitry, 29th December 2026): 1/φ² of full strength
 function full(s, h) {

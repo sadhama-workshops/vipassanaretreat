@@ -139,7 +139,7 @@ SIGN={'c10-1':{'tigers':1},'c10-7':{'tigers':1}}
 # which border each post wears, chosen for its feeling (Dmitry, 29th December 2026). Not worn now, but still in the tool: knot, stupa, wave, sown, sayagata, chain, knotkey, key.
 WEAR={
  'unity':'pin2 c02 c03 c04 c07 c08 c09 c11 c12 c13 p01 p02 p03 r1 r2 r4 r5 r7 r10',   # Unity Wheel, people holding hands as the dharma wheel: dhamma, silent retreats, meditation
- 'flow':'c06 m1 m2 m4 m6 m8 m10 m12 m14 m15 m16 m18 m19',   # Natural Flow: the Flower of Life between two flowing strokes from the logo
+ 'flow':'c06 m1 m2 m4 m6 m8 m10 m12 m14 m15 m16 m18 m19',   # Natural Flow: the thunder flower between two flowing strokes from the logo
  'thunder':'c10 m5 m7 m11 m9 m13 m17',   # thunder wheel: fire and sweat lodge, at Sweat and Serenity and Natural Flow
  'conch':'m3','lotus':'m20',             # sound (the gong) and letting go
  'vase':'c05 tongue1 r3 r6 r8 r9 r11',   # treasure vase: health, food, Ayurveda
