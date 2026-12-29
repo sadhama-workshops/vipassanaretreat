@@ -136,9 +136,22 @@ who={2:'Kristina, retreat guest'}
 for i,t in R: S.append(dict(cover(ph(P%f'r{i}','50% 0%' if i in(1,5,7,8,9,10) else '50% 60%',**({'filter':'brightness(1.22) saturate(.9)'} if i in (4,9,11) else {})),t,who.get(i,'With Dmitry'),'',size=80,nokn=True),id=f'r{i}-cover',reel=True))
 # the merch border on every picture; the painted tigers only with the sweat lodge, the Unity Wheel only on teachings with open sky or water
 SIGN={'c10-1':{'tigers':1},'c10-7':{'tigers':1},'c03-1':{'wheel':1},'c12-1':{'wheel':1},'c02-7':{'wheel':1}}
-# which border each post wears: mostly the merch border with the key-knot, sometimes the endless knot, now and then another from the merch, the app or the art folder
-BORDER={'c04':'','c13':'','m7':'','m13':'','m18':'', 'b1':'chain','c11':'chain','m9':'chain', 'c02':'knotkey','p01':'knotkey','m11':'knotkey', 'tongue1':'plait','p03':'plait','m2':'plait', 'c08':'wave','m8':'wave','m14':'wave', 'c05':'sown','m16':'sown', 'c12':'sayagata'}
+# which border each post wears, chosen for its feeling (Dmitry, 29th December 2026). The turning key-knot is a rare guest: only p02, m9 and c12.
+WEAR={
+ '':'pin2 c13 m7 m13',              # merch rule with the endless knot: togetherness, guests, songs round the fire
+ 'knot':'c03 c11 m6 r5',            # website knot line: a mind that untangles, quiet nights
+ 'lotus':'c02 p03 m16 m20 r4',      # peace, loving-kindness, letting go
+ 'stupa':'c09 p01',                 # silence and retreat
+ 'conch':'m3 m12',                  # sound: gong and flute
+ 'thunder':'c10 m5 m11 m17',        # thunder wheel: protection, fire and sweat lodge
+ 'sun':'c06 m1 m18 tongue1 r2 r7',  # midsummer, mornings, warmth
+ 'vase':'c05 r3 r6 r9',             # treasure vase: health, food, Ayurveda
+ 'wave':'c08 m8 m10 m14 m15 r10',   # by the water
+ 'plait':'b1 c04 m2 m4 m19 r11',    # breath and body, two musicians, daily habit
+ 'sown':'c07 r1 r8',                # sown field: step by step, what you sow
+ 'sayagata':'c12','chain':'m9','key':'p02'}
+BORDER={i:b for b,l in WEAR.items() for i in l.split()}
 for s in S:
-    b='' if s['id']=='b1-7' else BORDER.get(s['id'].split('-')[0],'key')
+    b='' if s['id']=='b1-7' else BORDER[s['id'].split('-')[0]]
     s['trim']=dict(SIGN.get(s['id'],{}),**({'key':1} if b=='key' else {'band':b} if b else {'plain':1}),**({'corners':False} if s['id'][0]=='r' else {}))   # no corner knots beside a close-up face
 json.dump(S,open('tools/social_design/posts.json','w'),ensure_ascii=False,indent=0); print(len(S))

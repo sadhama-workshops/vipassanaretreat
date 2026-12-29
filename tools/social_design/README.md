@@ -16,7 +16,7 @@ The photo fills the whole picture. No white or linen panels: Dmitry found them a
 | Logo | Main Sadhama logo in white, 157 px wide, at the top of the arch |
 | Retreat logo | Above the title on that retreat's covers and closing pages (`ret=` in `posts.py`, `RET` in `design.js`, files in `logos/`) |
 | Knots | Three small endless knots above the title when there is no retreat logo. Meaning: everything is connected |
-| Fonts | Newsreader 520 for titles (fits itself, 96 px down to 50), Instrument Sans for the rest |
+| Fonts | Asul for titles (fits itself, 96 px down to 50), Montserrat for the rest (see Lettering) |
 
 Retreat colours, from Dmitry's Canva schedule: Natural Flow #a9cc76, Insight Vipassana #72c2ae, Sweat and Serenity #f07f5d, Practice of Peace #b695c5, Thailand Vipassana #f28d4d. Also there: Reset and Restore #76b9d6, New Year Cleanse #ee8da1. The colour goes on the symbol, frame line, brush stroke and button. Everything else is Sadhama orange #f79610 to #f7310f.
 
@@ -41,11 +41,25 @@ Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim
 ### Mixed, see-through borders (Dmitry, 29th December 2026)
 
 - Every border is drawn at `FAINT` (0.38) strength, the band above the title a little stronger.
-- `BORDER` in `posts.py` says which border each post wears. Most have the merch rule with the key-knot, some the endless knot. Now and then: `chain` and `knotkey` (merch), `plait`, `wave`, `sown` (app), `sayagata` (art folder). One border per carousel.
+- `WEAR` in `posts.py` says which border each post wears, chosen for the feeling of the post. One border per carousel. The turning key-knot (and the borders built from it: `key`, `knotkey`, `chain`, `sayagata`) is a rare guest, about one post in ten (Dmitry, later on 29th December).
+
+| Border | From | Feeling |
+| --- | --- | --- |
+| `''` endless knots on the double rule | merch | togetherness, guests, songs round the fire |
+| `knot` line | websites | a mind that untangles, quiet nights |
+| `lotus` line | app | peace, loving-kindness, letting go |
+| `stupa` line | app | silence and retreat |
+| `conch` line | app | sound: gong and flute |
+| `thunder` line | websites and app | protection: fire and sweat lodge |
+| `sun` line | app | midsummer, mornings, warmth |
+| `vase` line | app | treasure vase: health, food, Ayurveda |
+| `wave` | app | by the water |
+| `plait` | app | breath and body, two musicians, daily habit |
+| `sown` | app | step by step, what you sow |
 - No blurred bands. The photo is sharp to its own last row, then fades into the post's deep colour. Only calm water and grass (`MIR`) carry on as a reflection. Never reflect people or tents.
 
 ## Lettering (Dmitry's choice, 29th December 2026)
 
 Titles in Asul, like the capitals of the retreat logos; small text in Montserrat, like the Canva flyers. Both are in `fonts/` with their open licences. This is the default (`FONT=logo`). The other three looks he saw are kept: `FONT=web` (website fonts), `FONT=flyer` (Montserrat throughout), `FONT=mix` (Newsreader and Montserrat).
 
-Live pictures are named `<post>-<n>-logo.jpg` and `<post>-cover-logo.jpg` on the `social-media` branch. Change the planner card first, then `queue.json`. The queue leaves out the Facebook text on purpose while Facebook goes through Windsor.ai: never add it back when rebuilding.
+Live pictures are named `<post>-<n>-logo.jpg` and `<post>-cover-logo.jpg`, or `-feel.jpg` where the border was changed afterwards, on the `social-media` branch. Change the planner card first, then `queue.json`. The queue leaves out the Facebook text on purpose while Facebook goes through Windsor.ai: never add it back when rebuilding.
