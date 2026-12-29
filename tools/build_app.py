@@ -307,7 +307,7 @@ def build(OUT, COURSE, GUIDE_STAGES, GUIDE_URL, GUIDE_VIDEO, arts, DOMAIN):
     # everything the app and its tabs (timer, library, reader, Ask Ananda) need to open with no connection, read from the built pages
     shell = offline_shell(OUT)
     print(f'app offline shell: {len(shell)} files, {sum((OUT / u.lstrip("/")).stat().st_size for u in shell if (OUT / u.lstrip("/")).is_file()) / 1e6:.1f} MB')
-    sw = ("const C='sadhama-v50',OFF='sadhama-offline';const SHELL=" + json.dumps(shell, separators=(',', ':')) + ";\n" + r"""const KEEP=/\.(woff2|mp3)$/;
+    sw = ("const C='sadhama-v51',OFF='sadhama-offline';const SHELL=" + json.dumps(shell, separators=(',', ':')) + ";\n" + r"""const KEEP=/\.(woff2|mp3)$/;
 // fonts and sounds already on the phone are carried over to the new version instead of being downloaded again
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(async u=>{try{if(KEEP.test(u)){const old=await caches.match(u);if(old&&!old.redirected){await c.put(u,old);return}}await c.add(u)}catch(x){}}))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sadhama-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(refreshOffline))});

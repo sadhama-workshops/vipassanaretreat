@@ -12,9 +12,28 @@
   function frame(name, src) {
     let f = document.querySelector(`#v-${name} iframe`);
     if (!f) { f = document.createElement('iframe'); f.title = name; f.allow = 'autoplay; fullscreen'; $(`v-${name}`).appendChild(f); f.src = src || FRAMES[name];
+      f.addEventListener('load', () => wayBack(name));
       f.addEventListener('load', () => { try { f.contentDocument.addEventListener('play', () => READ.yield(), true); } catch (e) {} }); }   // one voice at a time
-    else if (src && !f.src.endsWith(src.replace('../', ''))) f.src = src;
+    else if (src && (strayed(name) || !f.src.endsWith(src.replace('../', '')))) f.src = src;
     return f;
+  }
+  // A link inside a tab (an article from Ananda, a book in the library) opens in that same tab, and an installed app has no browser
+  // back button: so whenever a tab has moved away from its own first page, a bar above it leads back.
+  const HOME_NAME = { meditate: 'the timer', library: 'the Library', ask: 'Ask Ananda' };
+  const clean = p => p.replace(/\.html$/, '');
+  function strayed(name) {
+    const f = document.querySelector(`#v-${name} iframe`); if (!f) return false;
+    try { const l = f.contentWindow.location; return l.protocol !== 'about:' && clean(l.pathname) !== clean(new URL(FRAMES[name], location.href).pathname); }
+    catch (e) { return true; }   // a page from another website
+  }
+  function goHome(name) { const f = document.querySelector(`#v-${name} iframe`); if (!f) return; f.src = FRAMES[name]; const b = document.querySelector(`#v-${name} .wayback`); if (b) b.hidden = true; }
+  // pages say when they have opened (site.js), so the bar does not wait for slow pictures; the load event covers all other pages
+  addEventListener('message', e => { if (e.origin !== location.origin || !e.data || e.data.sadhama !== 'page') return;
+    Object.keys(FRAMES).forEach(n => { const f = document.querySelector(`#v-${n} iframe`); if (f && f.contentWindow === e.source) wayBack(n); }); });
+  function wayBack(name) {
+    const v = $(`v-${name}`); let b = v.querySelector('.wayback');
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'wayback'; b.textContent = `← Back to ${HOME_NAME[name]}`; b.onclick = () => goHome(name); v.prepend(b); }
+    b.hidden = !strayed(name);
   }
   function show(name, src) {
     if (!views.includes(name)) name = 'today';
@@ -29,7 +48,10 @@
     if (!['me', 'bell', 'notes'].includes(name)) { store.set('app-tab', name); store.set('app-prev-tab', name); }
     if (location.hash.slice(1).split('/')[0] !== name) history.replaceState(null, '', '#' + name);
   }
-  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => show(b.dataset.tab));
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+    const n = b.dataset.tab;
+    if (FRAMES[n] && !$(`v-${n}`).hidden && strayed(n)) goHome(n);   // tapping the tab you are on also leads back to its first page
+    show(n); });
   document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); show(a.dataset.go, a.dataset.src); });
 
   // ---------- Today ----------

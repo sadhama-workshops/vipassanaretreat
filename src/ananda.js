@@ -35,8 +35,15 @@
     return `<button type="button" class="fav-a" data-fav="${esc(d.id)}" aria-pressed="${on}" aria-label="Keep this answer in favourites">${on ? '♥ Saved' : '♡ Keep'}</button>` + paras + refs + also(more);
   };
   const also = list => list.length ? `<div class="also">Related: ${list.map(d => `<button type="button" class="chip" data-q="${esc(d.q)}">${esc(d.q)}</button>`).join('')}</div>` : '';
+  // the conversation is kept while the app or browser tab is open, so it is still here after reading an article
+  const KEEP = 'ananda-chat';
+  const kept = () => { try { return JSON.parse(sessionStorage.getItem(KEEP)) || []; } catch (e) { return []; } };
+  const restore = () => { let last;
+    kept().forEach(q => { last = addMsg('You', `<p>${esc(q)}</p>`, 'me'); addMsg('Ananda', answer(q), 'bot'); });
+    if (last) last.scrollIntoView({ block: 'start' }); };
   const ask = q => {
     q = q.trim(); if (!q) return;
+    try { sessionStorage.setItem(KEEP, JSON.stringify([...kept(), q].slice(-20))); } catch (e) {}
     addMsg('You', `<p>${esc(q)}</p>`, 'me');
     // kept for Karen and Dmitry (the course dashboard), so the teachings can answer what people really ask
     try { let d = localStorage.getItem('app-dev'); if (!d) { d = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem('app-dev', d); }
@@ -57,6 +64,8 @@
     DATA = d; DATA.forEach(x => x._f = fields(x));
     const df = {}; DATA.forEach(x => new Set([...x._f.q, ...x._f.k, ...x._f.a]).forEach(t => df[t] = (df[t] || 0) + 1));
     for (const t in df) IDF[t] = Math.log(1 + DATA.length / df[t]);
-    const p = new URLSearchParams(location.search).get('q'); if (p) ask(p);
+    const p = new URLSearchParams(location.search).get('q'), nav = performance.getEntriesByType('navigation')[0];
+    const returning = nav && nav.type !== 'navigate' && p && kept().includes(p.trim());   // came back or refreshed: already asked
+    restore(); if (p && !returning) ask(p);
   }).catch(() => {});
 }
