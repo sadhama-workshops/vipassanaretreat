@@ -12,7 +12,10 @@
 "sub": "*Bob S.*",
 "kick": "",
 "theme": "linen",
-"id": "pin2-1"
+"id": "pin2-1",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -25,7 +28,10 @@
 "kick": "",
 "theme": "linen",
 "ret": "insight",
-"id": "pin2-2"
+"id": "pin2-2",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -38,7 +44,10 @@
 "kick": "",
 "theme": "linen",
 "ret": "peace",
-"id": "pin2-3"
+"id": "pin2-3",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -53,7 +62,10 @@
 "kick": "",
 "theme": "linen",
 "ret": "insight",
-"id": "pin2-4"
+"id": "pin2-4",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -67,7 +79,10 @@
 "kick": "",
 "theme": "linen",
 "ret": "insight",
-"id": "pin2-5"
+"id": "pin2-5",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -80,7 +95,10 @@
 "sub": "The Ayurvedic and yogic answer. Full article inside",
 "kick": "",
 "theme": "linen",
-"id": "tongue1-1"
+"id": "tongue1-1",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -96,7 +114,10 @@
 },
 "id": "tongue1-2",
 "n": 2,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -111,7 +132,10 @@
 "kick": "",
 "theme": "linen",
 "size": 80,
-"id": "tongue1-3"
+"id": "tongue1-3",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -128,7 +152,10 @@
 },
 "id": "tongue1-4",
 "n": 4,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -145,7 +172,10 @@
 },
 "id": "tongue1-5",
 "n": 5,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -158,7 +188,10 @@
 "title": "Go deeper",
 "body": "<p>The full article has steps two and three: oil pulling and warm oil self-massage.</p><p>To learn the morning step by step, take the free 3-minute check-in at <b style=\"color:#fff\">sadhama.com/dosha</b></p>",
 "cta": "sadhama.com/tongue-scraping",
-"id": "tongue1-6"
+"id": "tongue1-6",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -174,7 +207,10 @@
 "sub": "One stretch in 3 steps, and 2 free lessons",
 "kick": "Back to Ease",
 "theme": "linen",
-"id": "b1-1"
+"id": "b1-1",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -188,7 +224,10 @@
 },
 "id": "b1-2",
 "n": 2,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -204,7 +243,10 @@
 "num": "1",
 "id": "b1-3",
 "n": 3,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -220,7 +262,10 @@
 "num": "2",
 "id": "b1-4",
 "n": 4,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -236,7 +281,10 @@
 "num": "3",
 "id": "b1-5",
 "n": 5,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -249,7 +297,10 @@
 },
 "id": "b1-6",
 "n": 6,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -262,7 +313,10 @@
 "title": "Back to Ease",
 "body": "<p>Yoga and Ayurveda for lower back pain</p><ul><li>4 short stretches for the day</li><li>A 22-minute breath practice</li><li>Hot oil at home, step by step</li><li>A 40-day plan</li></ul><p><b style=\"color:#fff\">Start with 2 free lessons</b></p>",
 "cta": "sadhama.com/back-to-ease",
-"id": "b1-7"
+"id": "b1-7",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -275,7 +329,10 @@
 "sub": "A 5-minute practice",
 "kick": "Loving-kindness",
 "theme": "night",
-"id": "c02-1"
+"id": "c02-1",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -288,7 +345,10 @@
 "num": "1",
 "id": "c02-2",
 "n": 2,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -302,7 +362,10 @@
 "num": "2",
 "id": "c02-3",
 "n": 3,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -316,7 +379,10 @@
 "num": "3",
 "id": "c02-4",
 "n": 4,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -329,7 +395,10 @@
 "num": "4",
 "id": "c02-5",
 "n": 5,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -342,7 +411,10 @@
 "num": "5",
 "id": "c02-6",
 "n": 6,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -354,7 +426,10 @@
 "title": "Practise it with Dmitry, free",
 "body": "Six short sessions recorded live on retreat, in the Sadhama app.",
 "cta": "vipassanaretreat.com/loving-kindness",
-"id": "c02-7"
+"id": "c02-7",
+"trim": {
+"wheel": 1
+}
 },
 {
 "look": "cover",
@@ -367,7 +442,10 @@
 "sub": "A map from our silent retreats",
 "kick": "",
 "theme": "linen",
-"id": "c03-1"
+"id": "c03-1",
+"trim": {
+"wheel": 1
+}
 },
 {
 "look": "page",
@@ -380,7 +458,10 @@
 },
 "id": "c03-2",
 "n": 2,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -393,7 +474,10 @@
 },
 "id": "c03-3",
 "n": 3,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -406,7 +490,10 @@
 },
 "id": "c03-4",
 "n": 4,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -419,7 +506,10 @@
 },
 "id": "c03-5",
 "n": 5,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -432,7 +522,10 @@
 },
 "id": "c03-6",
 "n": 6,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -444,7 +537,10 @@
 "title": "How to stop overthinking",
 "body": "The full guide, with the step-by-step practice.",
 "cta": "vipassanaretreat.com/articles",
-"id": "c03-7"
+"id": "c03-7",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -457,7 +553,10 @@
 "sub": "How to keep meditating in 2027",
 "kick": "",
 "theme": "linen",
-"id": "c04-1"
+"id": "c04-1",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -469,7 +568,10 @@
 },
 "id": "c04-2",
 "n": 2,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -482,7 +584,10 @@
 },
 "id": "c04-3",
 "n": 3,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -495,7 +600,10 @@
 },
 "id": "c04-4",
 "n": 4,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -508,7 +616,10 @@
 },
 "id": "c04-5",
 "n": 5,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -519,7 +630,10 @@
 "title": "Free meditation timer and bells",
 "body": "No account needed. Works on any phone.",
 "cta": "vipassanaretreat.com/app",
-"id": "c04-6"
+"id": "c04-6",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -532,7 +646,10 @@
 "sub": "Find your type in 4 slides",
 "kick": "Ayurveda",
 "theme": "linen",
-"id": "c05-1"
+"id": "c05-1",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -545,7 +662,10 @@
 },
 "id": "c05-2",
 "n": 2,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -558,7 +678,10 @@
 },
 "id": "c05-3",
 "n": 3,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -571,7 +694,10 @@
 },
 "id": "c05-4",
 "n": 4,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -584,7 +710,10 @@
 },
 "id": "c05-5",
 "n": 5,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -596,7 +725,10 @@
 "title": "Which one is out of balance in you?",
 "body": "Take the free 3-minute Ayurveda check-in.",
 "cta": "sadhama.com/dosha",
-"id": "c05-6"
+"id": "c05-6",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -610,7 +742,10 @@
 "kick": "Natural Flow",
 "theme": "linen",
 "id": "c06-1",
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -625,7 +760,10 @@
 "theme": "linen",
 "size": 80,
 "id": "c06-2",
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -640,7 +778,10 @@
 "theme": "linen",
 "size": 80,
 "id": "c06-3",
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -655,7 +796,10 @@
 "theme": "linen",
 "size": 80,
 "id": "c06-4",
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -671,7 +815,10 @@
 "theme": "linen",
 "size": 80,
 "id": "c06-5",
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -686,7 +833,10 @@
 "theme": "linen",
 "size": 80,
 "id": "c06-6",
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -699,7 +849,10 @@
 "body": "£270 with all meals, workshops and a riverside pitch. A £75 deposit holds your place.",
 "cta": "sadhama.com/naturalflow",
 "id": "c06-7",
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -712,7 +865,10 @@
 "sub": "In 4 steps",
 "kick": "Walking meditation",
 "theme": "linen",
-"id": "c07-1"
+"id": "c07-1",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -726,7 +882,10 @@
 "num": "1",
 "id": "c07-2",
 "n": 2,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -740,7 +899,10 @@
 "num": "2",
 "id": "c07-3",
 "n": 3,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -753,7 +915,10 @@
 "num": "3",
 "id": "c07-4",
 "n": 4,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -766,7 +931,10 @@
 "num": "4",
 "id": "c07-5",
 "n": 5,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -779,7 +947,10 @@
 },
 "id": "c07-6",
 "n": 6,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -791,7 +962,10 @@
 "title": "Walking meditation, step by step",
 "body": "The full guide, and our silent retreats by the Thames.",
 "cta": "vipassanaretreat.com/articles",
-"id": "c07-7"
+"id": "c07-7",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -804,7 +978,10 @@
 "sub": "A teaching from the Buddha",
 "kick": "",
 "theme": "night",
-"id": "c08-1"
+"id": "c08-1",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -816,7 +993,10 @@
 },
 "id": "c08-2",
 "n": 2,
-"of": 8
+"of": 8,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -830,7 +1010,10 @@
 "num": "1",
 "id": "c08-3",
 "n": 3,
-"of": 8
+"of": 8,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -843,7 +1026,10 @@
 "num": "2",
 "id": "c08-4",
 "n": 4,
-"of": 8
+"of": 8,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -856,7 +1042,10 @@
 "num": "3",
 "id": "c08-5",
 "n": 5,
-"of": 8
+"of": 8,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -870,7 +1059,10 @@
 "num": "4",
 "id": "c08-6",
 "n": 6,
-"of": 8
+"of": 8,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -884,7 +1076,10 @@
 "num": "5",
 "id": "c08-7",
 "n": 7,
-"of": 8
+"of": 8,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -896,7 +1091,10 @@
 "title": "They aren’t the enemy",
 "body": "You can meditate on the restless mind, too. Read the full article.",
 "cta": "vipassanaretreat.com/articles",
-"id": "c08-8"
+"id": "c08-8",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -910,7 +1108,10 @@
 "kick": "Insight Vipassana",
 "theme": "linen",
 "id": "c09-1",
-"ret": "insight"
+"ret": "insight",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -925,7 +1126,10 @@
 "theme": "linen",
 "size": 72,
 "id": "c09-2",
-"ret": "insight"
+"ret": "insight",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -940,7 +1144,10 @@
 "theme": "linen",
 "size": 80,
 "id": "c09-3",
-"ret": "insight"
+"ret": "insight",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -955,7 +1162,10 @@
 "theme": "linen",
 "size": 80,
 "id": "c09-4",
-"ret": "insight"
+"ret": "insight",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -970,7 +1180,10 @@
 "theme": "linen",
 "size": 72,
 "id": "c09-5",
-"ret": "insight"
+"ret": "insight",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -984,7 +1197,10 @@
 "id": "c09-6",
 "ret": "insight",
 "n": 6,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -997,7 +1213,10 @@
 "body": "You give what you can at the end. Beginners welcome. £75 deposit.",
 "cta": "vipassanaretreat.com/retreats",
 "id": "c09-7",
-"ret": "insight"
+"ret": "insight",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1011,7 +1230,10 @@
 "kick": "Sweat and Serenity",
 "theme": "night",
 "id": "c10-1",
-"ret": "sweat"
+"ret": "sweat",
+"trim": {
+"tigers": 1
+}
 },
 {
 "look": "page",
@@ -1025,7 +1247,10 @@
 "id": "c10-2",
 "ret": "sweat",
 "n": 2,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1039,7 +1264,10 @@
 "id": "c10-3",
 "ret": "sweat",
 "n": 3,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1053,7 +1281,10 @@
 "id": "c10-4",
 "ret": "sweat",
 "n": 4,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1067,7 +1298,10 @@
 "id": "c10-5",
 "ret": "sweat",
 "n": 5,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1081,7 +1315,10 @@
 "id": "c10-6",
 "ret": "sweat",
 "n": 6,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -1093,7 +1330,10 @@
 "body": "£325 with all meals. £75 deposit. Please read the health notes before you book.",
 "cta": "sadhama.com/sweatandserenity",
 "id": "c10-7",
-"ret": "sweat"
+"ret": "sweat",
+"trim": {
+"tigers": 1
+}
 },
 {
 "look": "cover",
@@ -1105,7 +1345,10 @@
 "sub": "5 steps that take 30 seconds",
 "kick": "",
 "theme": "linen",
-"id": "c11-1"
+"id": "c11-1",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1118,7 +1361,10 @@
 "num": "1",
 "id": "c11-2",
 "n": 2,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1132,7 +1378,10 @@
 "num": "2",
 "id": "c11-3",
 "n": 3,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1146,7 +1395,10 @@
 "num": "3",
 "id": "c11-4",
 "n": 4,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1160,7 +1412,10 @@
 "num": "4",
 "id": "c11-5",
 "n": 5,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1173,7 +1428,10 @@
 "num": "5",
 "id": "c11-6",
 "n": 6,
-"of": 7
+"of": 7,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -1185,7 +1443,10 @@
 "title": "Meditation for anger",
 "body": "The full article, with the loving-kindness antidote.",
 "cta": "vipassanaretreat.com/articles",
-"id": "c11-7"
+"id": "c11-7",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1198,7 +1459,10 @@
 "sub": "What a balanced mind really is",
 "kick": "",
 "theme": "linen",
-"id": "c12-1"
+"id": "c12-1",
+"trim": {
+"wheel": 1
+}
 },
 {
 "look": "page",
@@ -1211,7 +1475,10 @@
 },
 "id": "c12-2",
 "n": 2,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1224,7 +1491,10 @@
 },
 "id": "c12-3",
 "n": 3,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1237,7 +1507,10 @@
 },
 "id": "c12-4",
 "n": 4,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "page",
@@ -1249,7 +1522,10 @@
 },
 "id": "c12-5",
 "n": 5,
-"of": 6
+"of": 6,
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -1260,7 +1536,10 @@
 "title": "What is equanimity?",
 "body": "Read the full article, and listen to the original teachings, free.",
 "cta": "vipassanaretreat.com/articles",
-"id": "c12-6"
+"id": "c12-6",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1275,7 +1554,10 @@
 "sub": "Five guests, in their own words",
 "kick": "",
 "theme": "linen",
-"id": "c13-1"
+"id": "c13-1",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1288,7 +1570,10 @@
 "sub": "*Bob S.*",
 "kick": "",
 "theme": "linen",
-"id": "c13-2"
+"id": "c13-2",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1302,7 +1587,10 @@
 "kick": "",
 "theme": "linen",
 "ret": "insight",
-"id": "c13-3"
+"id": "c13-3",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1316,7 +1604,10 @@
 "kick": "",
 "theme": "linen",
 "ret": "peace",
-"id": "c13-4"
+"id": "c13-4",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1330,7 +1621,10 @@
 "kick": "",
 "theme": "linen",
 "ret": "insight",
-"id": "c13-5"
+"id": "c13-5",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1344,7 +1638,10 @@
 "kick": "",
 "theme": "linen",
 "ret": "insight",
-"id": "c13-6"
+"id": "c13-6",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "close",
@@ -1356,7 +1653,10 @@
 "title": "Come and see for yourself",
 "body": "4.9 out of 5, from over 250 guest reviews.",
 "cta": "vipassanaretreat.com/retreats",
-"id": "c13-7"
+"id": "c13-7",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1370,7 +1670,10 @@
 "kick": "Insight Vipassana",
 "theme": "linen",
 "id": "p01-1",
-"ret": "thailand"
+"ret": "thailand",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1386,7 +1689,10 @@
 "kick": "",
 "theme": "linen",
 "id": "p02-1",
-"ret": "thailand"
+"ret": "thailand",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1398,7 +1704,10 @@
 "sub": "The first person on the list is you",
 "kick": "Loving-kindness",
 "theme": "linen",
-"id": "p03-1"
+"id": "p03-1",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1414,7 +1723,10 @@
 "theme": "night",
 "id": "m1-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1430,7 +1742,10 @@
 "theme": "night",
 "id": "m2-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1446,7 +1761,10 @@
 "theme": "night",
 "id": "m3-cover",
 "reel": true,
-"ret": "sweat"
+"ret": "sweat",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1462,7 +1780,10 @@
 "theme": "night",
 "id": "m4-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1480,7 +1801,10 @@
 "theme": "night",
 "id": "m5-cover",
 "reel": true,
-"ret": "sweat"
+"ret": "sweat",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1496,7 +1820,10 @@
 "theme": "night",
 "id": "m6-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1512,7 +1839,10 @@
 "theme": "night",
 "id": "m7-cover",
 "reel": true,
-"ret": "sweat"
+"ret": "sweat",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1528,7 +1858,10 @@
 "theme": "night",
 "id": "m8-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1544,7 +1877,10 @@
 "theme": "night",
 "id": "m9-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1561,7 +1897,10 @@
 "pend": false,
 "id": "m10-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1577,7 +1916,10 @@
 "theme": "night",
 "id": "m11-cover",
 "reel": true,
-"ret": "sweat"
+"ret": "sweat",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1593,7 +1935,10 @@
 "theme": "night",
 "id": "m12-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1609,7 +1954,10 @@
 "theme": "night",
 "id": "m13-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1625,7 +1973,10 @@
 "theme": "night",
 "id": "m14-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1641,7 +1992,10 @@
 "theme": "night",
 "id": "m15-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1657,7 +2011,10 @@
 "theme": "night",
 "id": "m16-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1673,7 +2030,10 @@
 "theme": "night",
 "id": "m17-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1689,7 +2049,10 @@
 "theme": "night",
 "id": "m18-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1705,7 +2068,10 @@
 "theme": "night",
 "id": "m19-cover",
 "reel": true,
-"ret": "flow"
+"ret": "flow",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1723,7 +2089,10 @@
 "theme": "night",
 "id": "m20-cover",
 "reel": true,
-"ret": "sweat"
+"ret": "sweat",
+"trim": {
+"plain": 1
+}
 },
 {
 "look": "cover",
@@ -1739,7 +2108,10 @@
 "size": 80,
 "nokn": true,
 "id": "r1-cover",
-"reel": true
+"reel": true,
+"trim": {
+"corners": false
+}
 },
 {
 "look": "cover",
@@ -1755,7 +2127,10 @@
 "size": 80,
 "nokn": true,
 "id": "r2-cover",
-"reel": true
+"reel": true,
+"trim": {
+"corners": false
+}
 },
 {
 "look": "cover",
@@ -1771,7 +2146,10 @@
 "size": 80,
 "nokn": true,
 "id": "r3-cover",
-"reel": true
+"reel": true,
+"trim": {
+"corners": false
+}
 },
 {
 "look": "cover",
@@ -1788,7 +2166,10 @@
 "size": 80,
 "nokn": true,
 "id": "r4-cover",
-"reel": true
+"reel": true,
+"trim": {
+"corners": false
+}
 },
 {
 "look": "cover",
@@ -1804,7 +2185,10 @@
 "size": 80,
 "nokn": true,
 "id": "r5-cover",
-"reel": true
+"reel": true,
+"trim": {
+"corners": false
+}
 },
 {
 "look": "cover",
@@ -1820,7 +2204,10 @@
 "size": 80,
 "nokn": true,
 "id": "r6-cover",
-"reel": true
+"reel": true,
+"trim": {
+"corners": false
+}
 },
 {
 "look": "cover",
@@ -1836,7 +2223,10 @@
 "size": 80,
 "nokn": true,
 "id": "r7-cover",
-"reel": true
+"reel": true,
+"trim": {
+"corners": false
+}
 },
 {
 "look": "cover",
@@ -1852,7 +2242,10 @@
 "size": 80,
 "nokn": true,
 "id": "r8-cover",
-"reel": true
+"reel": true,
+"trim": {
+"corners": false
+}
 },
 {
 "look": "cover",
@@ -1869,7 +2262,10 @@
 "size": 80,
 "nokn": true,
 "id": "r9-cover",
-"reel": true
+"reel": true,
+"trim": {
+"corners": false
+}
 },
 {
 "look": "cover",
@@ -1885,7 +2281,10 @@
 "size": 80,
 "nokn": true,
 "id": "r10-cover",
-"reel": true
+"reel": true,
+"trim": {
+"corners": false
+}
 },
 {
 "look": "cover",
@@ -1902,6 +2301,9 @@
 "size": 80,
 "nokn": true,
 "id": "r11-cover",
-"reel": true
+"reel": true,
+"trim": {
+"corners": false
+}
 }
 ]

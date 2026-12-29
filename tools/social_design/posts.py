@@ -131,4 +131,7 @@ for i,k,t,s,pos,*z in M:
 R=[(1,'The best hotel in the world. And no peanut butter'),(2,'“To start a new year with a fresh mind”'),(3,'The food reflection Karen banned from our retreat'),(4,'How perfectionism made me tense and critical'),(5,'A development code for your mind'),(6,'Ayurveda isn’t a list of forbidden foods'),(7,'Why meditating “now and then” never catches fire'),(8,'You brush your teeth. What about your tongue?'),(9,'Which oil suits your body?'),(10,'It isn’t a climb. It’s a slide'),(11,'It works for your friend. Why not for you?')]
 who={2:'Kristina, retreat guest'}
 for i,t in R: S.append(dict(cover(ph(P%f'r{i}','50% 0%' if i in(1,5,7,8,9,10) else '50% 60%',**({'filter':'brightness(1.22) saturate(.9)'} if i in (4,9,11) else {})),t,who.get(i,'With Dmitry'),'',size=80,nokn=True),id=f'r{i}-cover',reel=True))
+# the merch border on every picture; the painted tigers only with the sweat lodge, the Unity Wheel only on teachings with open sky or water
+SIGN={'c10-1':{'tigers':1},'c10-7':{'tigers':1},'c03-1':{'wheel':1},'c12-1':{'wheel':1},'c02-7':{'wheel':1}}
+for s in S: s['trim']=SIGN.get(s['id'],{'corners':False} if s['id'][0]=='r' else {'plain':1})   # no corner knots beside a close-up face
 json.dump(S,open('tools/social_design/posts.json','w'),ensure_ascii=False,indent=0); print(len(S))

@@ -27,3 +27,13 @@ Looks: `cover` (also quotes), `page` (numbered or plain, `side` for a small arch
 Rules: no face or head under the logo or words; real photos only, never one with old words on it; the same words as the approved card; new file names, never over an older picture.
 `photos/` holds pictures cut clean for these posts. The rest come from `public/img/`.
 Video covers go in the card's `igcover` field (the publisher sends it as the Reel cover).
+
+## Borders and designs from the merch (`merch/`, option `trim`)
+
+Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim rule).
+
+- `border.json`: the slim rule above every title. Endless knots at both ends mean interdependence. The centre is an endless knot, or with `trim.key` the right-turning key-knot, exactly as on the merch.
+- Endless knots in the top corners and the hem's square keys in the bottom corners. `corners: False` leaves them out beside a close-up face.
+- `trim.tigers`: the guardian pair from the sauna (harmony and protection), for Sweat and Serenity only.
+- `trim.wheel`: the Unity Wheel (people holding hands as the dharma wheel), one colour, turning right, only on an empty landscape.
+- `SIGN` at the end of `posts.py` says which picture carries which sign.
