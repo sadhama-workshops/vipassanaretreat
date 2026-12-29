@@ -126,7 +126,7 @@ function full(s, h) {
 const FD = 'file://' + __dirname + '/fonts/', M = `@font-face{font-family:Mo;font-weight:100 900;src:url(${FD}montserrat-latin-wght-normal.woff2)}@font-face{font-family:Mo;font-weight:100 900;src:url(${FD}montserrat-latin-ext-wght-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1EFF}.card,.sub,.body,.k,.foot,.pill,.bar span{font-family:Mo,sans-serif!important}.sub{font-size:31px}.k{letter-spacing:.166em}.body{line-height:1.42}.foot{font-size:23px}`;
 const FONTS = { web: '', mix: M, flyer: M + `h1{font-family:Mo;font-weight:600;letter-spacing:-.015em;line-height:1.14}.num,.body ol li:before,.bar div{font-family:Mo;font-weight:600}`,
   logo: M + `@font-face{font-family:As;font-weight:400;src:url(${FD}asul-latin-400-normal.woff2)}@font-face{font-family:As;font-weight:700;src:url(${FD}asul-latin-700-normal.woff2)}h1,.num,.body ol li:before,.bar div{font-family:As,N;font-weight:400}h1{letter-spacing:.005em;line-height:1.08}` };
-const FONT = process.env.FONT || 'web';
+const FONT = process.env.FONT || 'logo';
 async function render(list, out, scale = 1) {
   const { chromium } = require('playwright'), br = await chromium.launch(), bad = [];
   fs.mkdirSync(out, { recursive: true });
