@@ -45,17 +45,19 @@ Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim
 
 | Border | From | Feeling |
 | --- | --- | --- |
-| `''` endless knots on the double rule | merch | togetherness, guests, songs round the fire |
+| `unity` line, the Unity Wheel | app | people holding hands as the dharma wheel: togetherness, guests, songs round the fire (Dmitry's choice instead of the endless knots, 29th December) |
 | `knot` line | websites | a mind that untangles, quiet nights |
 | `lotus` line | app | peace, loving-kindness, letting go |
 | `stupa` line | app | silence and retreat |
-| `conch` line | app | sound: gong and flute |
+| `conch` line | app | sound: gong, flute and handpan |
 | `thunder` line | websites and app | protection: fire and sweat lodge |
-| `sun` line | app | midsummer, mornings, warmth |
 | `vase` line | app | treasure vase: health, food, Ayurveda |
 | `wave` | app | by the water |
 | `plait` | app | breath and body, two musicians, daily habit |
 | `sown` | app | step by step, what you sow |
+
+The turning sun (`sun`) was taken out by Dmitry on 29th December: don't use it.
+
 - No blurred bands. The photo is sharp to its own last row, then fades into the post's deep colour. Only calm water and grass (`MIR`) carry on as a reflection. Never reflect people or tents.
 
 ## Lettering (Dmitry's choice, 29th December 2026)

@@ -14,7 +14,7 @@
 "theme": "linen",
 "id": "pin2-1",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -31,7 +31,7 @@
 "ret": "insight",
 "id": "pin2-2",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -48,7 +48,7 @@
 "ret": "peace",
 "id": "pin2-3",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -66,7 +66,7 @@
 "ret": "insight",
 "id": "pin2-4",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -83,7 +83,7 @@
 "ret": "insight",
 "id": "pin2-5",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -99,7 +99,7 @@
 "theme": "linen",
 "id": "tongue1-1",
 "trim": {
-"band": "sun"
+"band": "vase"
 }
 },
 {
@@ -118,7 +118,7 @@
 "n": 2,
 "of": 6,
 "trim": {
-"band": "sun"
+"band": "vase"
 }
 },
 {
@@ -136,7 +136,7 @@
 "size": 80,
 "id": "tongue1-3",
 "trim": {
-"band": "sun"
+"band": "vase"
 }
 },
 {
@@ -156,7 +156,7 @@
 "n": 4,
 "of": 6,
 "trim": {
-"band": "sun"
+"band": "vase"
 }
 },
 {
@@ -176,7 +176,7 @@
 "n": 5,
 "of": 6,
 "trim": {
-"band": "sun"
+"band": "vase"
 }
 },
 {
@@ -192,7 +192,7 @@
 "cta": "sadhama.com/tongue-scraping",
 "id": "tongue1-6",
 "trim": {
-"band": "sun"
+"band": "vase"
 }
 },
 {
@@ -763,7 +763,7 @@
 "id": "c06-1",
 "ret": "flow",
 "trim": {
-"band": "sun"
+"band": "unity"
 }
 },
 {
@@ -781,7 +781,7 @@
 "id": "c06-2",
 "ret": "flow",
 "trim": {
-"band": "sun"
+"band": "unity"
 }
 },
 {
@@ -799,7 +799,7 @@
 "id": "c06-3",
 "ret": "flow",
 "trim": {
-"band": "sun"
+"band": "unity"
 }
 },
 {
@@ -817,7 +817,7 @@
 "id": "c06-4",
 "ret": "flow",
 "trim": {
-"band": "sun"
+"band": "unity"
 }
 },
 {
@@ -836,7 +836,7 @@
 "id": "c06-5",
 "ret": "flow",
 "trim": {
-"band": "sun"
+"band": "unity"
 }
 },
 {
@@ -854,7 +854,7 @@
 "id": "c06-6",
 "ret": "flow",
 "trim": {
-"band": "sun"
+"band": "unity"
 }
 },
 {
@@ -870,7 +870,7 @@
 "id": "c06-7",
 "ret": "flow",
 "trim": {
-"band": "sun"
+"band": "unity"
 }
 },
 {
@@ -1606,7 +1606,7 @@
 "theme": "linen",
 "id": "c13-1",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -1623,7 +1623,7 @@
 "theme": "linen",
 "id": "c13-2",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -1641,7 +1641,7 @@
 "ret": "insight",
 "id": "c13-3",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -1658,7 +1658,7 @@
 "ret": "peace",
 "id": "c13-4",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -1675,7 +1675,7 @@
 "ret": "insight",
 "id": "c13-5",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -1692,7 +1692,7 @@
 "ret": "insight",
 "id": "c13-6",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -1707,7 +1707,7 @@
 "cta": "vipassanaretreat.com/retreats",
 "id": "c13-7",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -1779,7 +1779,7 @@
 "reel": true,
 "ret": "flow",
 "trim": {
-"band": "sun"
+"band": "conch"
 }
 },
 {
@@ -1901,7 +1901,7 @@
 "reel": true,
 "ret": "sweat",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -2022,7 +2022,7 @@
 "reel": true,
 "ret": "flow",
 "trim": {
-"plain": 1
+"band": "unity"
 }
 },
 {
@@ -2122,7 +2122,7 @@
 "reel": true,
 "ret": "flow",
 "trim": {
-"band": "sun"
+"band": "plait"
 }
 },
 {
@@ -2203,7 +2203,7 @@
 "id": "r2-cover",
 "reel": true,
 "trim": {
-"band": "sun",
+"band": "lotus",
 "corners": false
 }
 },
@@ -2304,7 +2304,7 @@
 "id": "r7-cover",
 "reel": true,
 "trim": {
-"band": "sun",
+"band": "lotus",
 "corners": false
 }
 },
