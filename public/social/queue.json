@@ -1,30 +1,6 @@
 {
  "posts": [
   {
-   "id": "pin2",
-   "title": "Five guests, in their own words",
-   "date": "2026-12-30",
-   "time": "08:00",
-   "format": "carousel",
-   "pillar": "Guests",
-   "campaign": "Insight Vipassana UK",
-   "ig": "Five guests, in their own words 🧡\n\nThank you to Bob, Simon, Eleanor, Rachel and John, and to everyone who has sat, walked and eaten with us.\n\nFor more first-hand stories, with the reviews in full: vipassanaretreat.com/testimonials (link in bio)\n\nIf you've been on retreat with us, what stayed with you?\n\n#vipassana #silentretreat #retreatuk #sadhama",
-   "files": [
-    "https://social-media.vipassanaretreat.pages.dev/social/2027/pin2-1-clear.jpg",
-    "https://social-media.vipassanaretreat.pages.dev/social/2027/pin2-2-clear.jpg",
-    "https://social-media.vipassanaretreat.pages.dev/social/2027/pin2-3-clear.jpg",
-    "https://social-media.vipassanaretreat.pages.dev/social/2027/pin2-4-clear.jpg",
-    "https://social-media.vipassanaretreat.pages.dev/social/2027/pin2-5-clear.jpg"
-   ],
-   "alt": [
-    "“This is the real deal.” Bob S. Dmitry meditating in the hollow of an old tree",
-    "“Didn’t miss my phone one bit.” Simon T., Insight Vipassana. The river at dusk",
-    "“I feel like I’ve found myself again.” Eleanor H., Practice of Peace. A woman meditating against a tree in the forest",
-    "“The food was another level!” Rachel B., Insight Vipassana. Karen serving a meal",
-    "“The authenticity is obvious.” John M., Insight Vipassana. Dmitry teaching in the marquee"
-   ]
-  },
-  {
    "id": "c02",
    "title": "A New Year wish in five steps",
    "date": "2026-12-31",
@@ -73,8 +49,8 @@
     "cheetahram.music"
    ],
    "thumb": 2500,
-   "secs": 48.3,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m5-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m5-cover-clear.jpg",
+   "secs": 48.3
   },
   {
    "id": "tongue1",
@@ -153,8 +129,8 @@
     "devina2david"
    ],
    "thumb": 2500,
-   "secs": 58,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m6-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m6-cover-clear.jpg",
+   "secs": 58
   },
   {
    "id": "m7",
@@ -177,8 +153,8 @@
     "cheetahram.music"
    ],
    "thumb": 2500,
-   "secs": 38,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m7-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m7-cover-clear.jpg",
+   "secs": 38
   },
   {
    "id": "m8",
@@ -201,8 +177,8 @@
     "manifaestations"
    ],
    "thumb": 2500,
-   "secs": 85.1,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m8-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m8-cover-clear.jpg",
+   "secs": 85.1
   },
   {
    "id": "m3",
@@ -222,8 +198,8 @@
     "Brian Queen playing a large gong under a canopy at dusk while guests lie wrapped in blankets"
    ],
    "thumb": 2500,
-   "secs": 58,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m3-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m3-cover-clear.jpg",
+   "secs": 58
   },
   {
    "id": "m9",
@@ -246,8 +222,8 @@
     "antarmamusic"
    ],
    "thumb": 2500,
-   "secs": 57,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m9-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m9-cover-clear.jpg",
+   "secs": 57
   },
   {
    "id": "m1",
@@ -270,8 +246,8 @@
     "onerhythm"
    ],
    "thumb": 2500,
-   "secs": 32,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m1-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m1-cover-clear.jpg",
+   "secs": 32
   },
   {
    "id": "m10",
@@ -294,8 +270,8 @@
     "lanajagger_"
    ],
    "thumb": 2500,
-   "secs": 86,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m10-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m10-cover-clear.jpg",
+   "secs": 86
   },
   {
    "id": "m11",
@@ -318,8 +294,8 @@
     "cheetahram.music"
    ],
    "thumb": 2500,
-   "secs": 60,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m11-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m11-cover-clear.jpg",
+   "secs": 60
   },
   {
    "id": "m12",
@@ -344,8 +320,8 @@
     "garwynlinnell"
    ],
    "thumb": 2500,
-   "secs": 40,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m12-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m12-cover-clear.jpg",
+   "secs": 40
   },
   {
    "id": "m13",
@@ -368,8 +344,8 @@
     "riverrootsband"
    ],
    "thumb": 2500,
-   "secs": 61,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m13-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m13-cover-clear.jpg",
+   "secs": 61
   },
   {
    "id": "m14",
@@ -393,8 +369,8 @@
     "api_terravibra"
    ],
    "thumb": 2500,
-   "secs": 58,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m14-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m14-cover-clear.jpg",
+   "secs": 58
   },
   {
    "id": "m15",
@@ -417,8 +393,8 @@
     "lanajagger_"
    ],
    "thumb": 2500,
-   "secs": 57.8,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m15-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m15-cover-clear.jpg",
+   "secs": 57.8
   },
   {
    "id": "m2",
@@ -438,8 +414,8 @@
     "James Turner playing the flute and Zack playing the violin, sitting together on a blanket outdoors"
    ],
    "thumb": 2500,
-   "secs": 60,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m2-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m2-cover-clear.jpg",
+   "secs": 60
   },
   {
    "id": "m16",
@@ -459,8 +435,8 @@
     "Two women singing on the grass by the River Thames at dusk at Natural Flow"
    ],
    "thumb": 2500,
-   "secs": 56,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m16-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m16-cover-clear.jpg",
+   "secs": 56
   },
   {
    "id": "m4",
@@ -484,8 +460,8 @@
     "kyogacollective"
    ],
    "thumb": 2500,
-   "secs": 47,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m4-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m4-cover-clear.jpg",
+   "secs": 47
   },
   {
    "id": "m17",
@@ -508,8 +484,8 @@
     "antarmamusic"
    ],
    "thumb": 2500,
-   "secs": 48.4,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m17-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m17-cover-clear.jpg",
+   "secs": 48.4
   },
   {
    "id": "m18",
@@ -530,8 +506,8 @@
    ],
    "collab": [],
    "thumb": 2500,
-   "secs": 56.4,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m18-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m18-cover-clear.jpg",
+   "secs": 56.4
   },
   {
    "id": "m19",
@@ -554,8 +530,8 @@
     "dimitree613"
    ],
    "thumb": 2500,
-   "secs": 53.4,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m19-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m19-cover-clear.jpg",
+   "secs": 53.4
   },
   {
    "id": "m20",
@@ -578,8 +554,8 @@
     "kitty.stewart.music"
    ],
    "thumb": 6500,
-   "secs": 67.1,
-   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m20-cover-clear.jpg"
+   "igcover": "https://social-media.vipassanaretreat.pages.dev/social/2027/m20-cover-clear.jpg",
+   "secs": 67.1
   }
  ]
 }
