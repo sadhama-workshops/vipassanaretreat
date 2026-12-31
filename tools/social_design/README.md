@@ -26,6 +26,8 @@ Looks: `cover` (also quotes), `page` (numbered or plain, `side` for a small arch
 
 Rules: no face or head under the logo or words; real photos only, never one with old words on it; the same words as the approved card; new file names, never over an older picture.
 `photos/` holds pictures cut clean for these posts. The rest come from `public/img/`.
+
+One photo, one slide (Dmitry, 31st December 2026: "Try not to repeat them too often"). Never the same photo twice in one post. Across posts, leave at least five weeks before a photo comes back, and avoid near-identical scenes in neighbouring posts. `posts.py` prints every photo that is used more than once; check those dates.
 Video covers go in the card's `igcover` field (the publisher sends it as the Reel cover).
 
 ## Borders and designs from the merch (`merch/`, option `trim`)
@@ -64,4 +66,4 @@ Taken from the approved bank, the Sadhama Design Brain (sauna borders v2, D slim
 
 Titles in Asul, like the capitals of the retreat logos; small text in Montserrat, like the Canva flyers. Both are in `fonts/` with their open licences. This is the default (`FONT=logo`). The other three looks he saw are kept: `FONT=web` (website fonts), `FONT=flyer` (Montserrat throughout), `FONT=mix` (Newsreader and Montserrat).
 
-Live pictures are named `<post>-<n>-clear.jpg` and `<post>-cover-clear.jpg` on the `social-media` branch. A changed picture gets a new name once a card or the queue uses it. Change the planner card first, then `queue.json`. The queue leaves out the Facebook text on purpose while Facebook goes through Windsor.ai: never add it back when rebuilding.
+Live pictures are named `<post>-<n>-clear.jpg` (slides with a changed photo: `-fresh.jpg`) and `<post>-cover-clear.jpg` on the `social-media` branch. A changed picture gets a new name once a card or the queue uses it. Change the planner card first, then `queue.json`. The queue leaves out the Facebook text on purpose while Facebook goes through Windsor.ai: never add it back when rebuilding.

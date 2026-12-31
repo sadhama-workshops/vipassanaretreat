@@ -113,9 +113,9 @@
 "blur": 1,
 "th": 900,
 "photo": {
-"src": "tools/social_design/photos/tongue-1.jpg",
-"pos": "50% 10%",
-"fh": 900
+"src": "tools/social_design/photos/heron-river.jpg",
+"pos": "42% 50%",
+"fh": 880
 },
 "id": "tongue1-2",
 "n": 2,
@@ -153,9 +153,9 @@
 "blur": 1,
 "th": 900,
 "photo": {
-"src": "public/img/meadow-salute.jpg",
-"pos": "50% 50%",
-"fh": 880
+"src": "public/img/fb-rainbow-dusk.jpg",
+"pos": "50% 60%",
+"h": 1440
 },
 "id": "tongue1-4",
 "n": 4,
@@ -189,10 +189,9 @@
 {
 "look": "close",
 "photo": {
-"src": "public/img/fb-morning-sit.jpg",
-"pos": "50% 50%",
-"dy": 150,
-"fh": 760
+"src": "public/img/therapy-head.jpg",
+"pos": "50% 40%",
+"fh": 880
 },
 "title": "Go deeper",
 "body": "<p>The full article has steps two and three: oil pulling and warm oil self-massage.</p><p>To learn the morning step by step, take the free 3-minute check-in at <b style=\"color:#fff\">sadhama.com/dosha</b></p>",
@@ -304,9 +303,10 @@
 "title": "I fell in the Siberian snow",
 "body": "<p>I was snowboarding, and I fell on my tailbone. The pain brought me to yoga, and later to Ayurveda. What keeps my lower back healthy is now a course for you.</p>",
 "photo": {
-"src": "public/img/back/by-the-river.webp",
-"pos": "50% 45%",
-"fh": 880
+"src": "public/img/dmitry-portrait-lamp.jpg",
+"pos": "60% 0%",
+"dy": 155,
+"fh": 864
 },
 "id": "b1-6",
 "n": 6,
@@ -460,10 +460,9 @@
 {
 "look": "cover",
 "photo": {
-"src": "public/img/fb-river-dawn.jpg",
-"pos": "50% 60%",
-"mir": 1,
-"fh": 864
+"src": "public/img/forest-meditator.jpg",
+"pos": "50% 50%",
+"h": 1620
 },
 "title": "Overthinking? It’s only ever one of these 6 thoughts",
 "sub": "A map from our silent retreats",
@@ -479,10 +478,10 @@
 "title": "1. Planning\n2. Remembering",
 "body": "<p>What’s next, what if.</p><p>The same conversation replayed, almost word for word. A hundred times.</p>",
 "photo": {
-"src": "public/img/fb-autumn-path.jpg",
-"pos": "50% 60%",
-"mir": 1,
-"fh": 880
+"src": "public/img/sauna-dmitry.jpg",
+"pos": "50% 0%",
+"dy": 110,
+"h": 1440
 },
 "id": "c03-2",
 "n": 2,
@@ -566,7 +565,7 @@
 {
 "look": "close",
 "photo": {
-"src": "public/img/fb-riverbank-rest.jpg",
+"src": "public/img/fb-instruction.jpg",
 "pos": "40% 40%",
 "fh": 880
 },
@@ -581,8 +580,8 @@
 {
 "look": "cover",
 "photo": {
-"src": "public/img/fb-meditator-red.jpg",
-"pos": "45% 10%",
+"src": "public/img/fb-sitting-blankets.jpg",
+"pos": "50% 20%",
 "fh": 864
 },
 "title": "You don’t brush your teeth for 7 days, then stop for a month",
@@ -599,10 +598,9 @@
 "title": "Start smaller than you want to",
 "body": "<p>Beginners: 15 to 20 minutes, once a day.</p><p>Two and a half hours every morning lasts about two weeks.</p>",
 "photo": {
-"src": "public/img/fb-shawl-meditator.jpg",
-"pos": "50% 12%",
-"fh": 1350,
-"dy": 115
+"src": "public/img/fb-misty-hall.jpg",
+"pos": "50% 50%",
+"fh": 880
 },
 "id": "c04-2",
 "n": 2,
@@ -617,9 +615,8 @@
 "title": "Don’t decide every day",
 "body": "<p>Early morning, before the phone asks for you. Or just before sleep.</p><p>Make it non-negotiable, like the teeth.</p>",
 "photo": {
-"src": "public/img/fb-golden-sunrise.jpg",
-"pos": "50% 55%",
-"mir": 1,
+"src": "public/img/oak-marquee-dawn.jpg",
+"pos": "50% 50%",
 "fh": 880
 },
 "id": "c04-3",
@@ -652,8 +649,8 @@
 "title": "Waiting time is free practice",
 "body": "<p>In a queue: <b>rising, falling</b>.</p><p>On the platform: <b>lifting, placing</b>, very slowly.</p>",
 "photo": {
-"src": "public/img/fb-sunset-walk.jpg",
-"pos": "50% 60%",
+"src": "public/img/fb-belltents.jpg",
+"pos": "50% 50%",
 "fh": 880
 },
 "id": "c04-5",
@@ -667,9 +664,9 @@
 {
 "look": "close",
 "photo": {
-"src": "public/img/fb-buttercup-oak.jpg",
-"pos": "50% 40%",
-"h": 1917
+"src": "public/img/fb-belltents-oak.jpg",
+"pos": "50% 50%",
+"fh": 880
 },
 "title": "Free meditation timer and bells",
 "body": "No account needed. Works on any phone.",
@@ -700,10 +697,9 @@
 "title": "Mind races, light sleep, energy in bursts?",
 "body": "<p><b>That’s Vata: air.</b></p><p>You need warmth, rhythm and grounding.</p>",
 "photo": {
-"src": "public/img/fb-oak-sunburst.jpg",
+"src": "public/img/fb-rainbow-meadow.jpg",
 "pos": "50% 50%",
-"mir": 1,
-"fh": 880
+"fh": 810
 },
 "id": "c05-2",
 "n": 2,
@@ -753,8 +749,8 @@
 "title": "Same advice, different body",
 "body": "<p>Your neighbour relaxes easily but struggles to get going. You have energy but can’t calm down.</p><p><b>The same routine can’t balance you both.</b></p>",
 "photo": {
-"src": "public/img/meadow-salute.jpg",
-"pos": "50% 25%",
+"src": "public/img/fb-yoga-marquee.jpg",
+"pos": "50% 50%",
 "fh": 880
 },
 "id": "c05-5",
@@ -800,9 +796,9 @@
 {
 "look": "cover",
 "photo": {
-"src": "tools/social_design/photos/c06-2-tall.jpg",
-"pos": "50% 10%",
-"fh": 1040
+"src": "public/img/stupa-pose.jpg",
+"pos": "50% 40%",
+"fh": 880
 },
 "title": "Yoga to live drums and birdsong",
 "sub": "",
@@ -933,9 +929,8 @@
 "title": "Find a path",
 "body": "<p>10 to 20 steps, straight. Indoors or outside.</p><p>Hands together, eyes open, looking at the ground a couple of metres ahead.</p>",
 "photo": {
-"src": "public/img/fb-hardwick-meadow.jpg",
-"pos": "50% 40%",
-"mir": 1,
+"src": "public/img/fb-hardwick-house.jpg",
+"pos": "50% 50%",
 "fh": 880
 },
 "num": "1",
@@ -971,9 +966,9 @@
 "title": "Lifting, moving, placing",
 "body": "<p>Slow down more. Three parts to each step.</p><p>Note each one exactly as it happens. Not before, not after.</p>",
 "photo": {
-"src": "public/img/fb-buttercup-oak.jpg",
-"pos": "50% 45%",
-"h": 1917
+"src": "public/img/fb-marquee-summer.jpg",
+"pos": "50% 50%",
+"fh": 810
 },
 "num": "3",
 "id": "c07-4",
@@ -1038,10 +1033,10 @@
 {
 "look": "cover",
 "photo": {
-"src": "public/img/fb-mist-valley.jpg",
-"pos": "30% 50%",
+"src": "public/img/fb-river-dawn.jpg",
+"pos": "50% 60%",
 "mir": 1,
-"fh": 880
+"fh": 864
 },
 "title": "Why your mind won’t settle: 5 reasons, one bowl of water",
 "sub": "A teaching from the Buddha",
@@ -1129,9 +1124,9 @@
 "title": "Stirred by wind: restlessness",
 "body": "<p>Planning, replaying, regretting.</p><p>Come back to the body, again and again.</p>",
 "photo": {
-"src": "public/img/fb-river-dip.jpg",
-"pos": "50% 40%",
-"fh": 864
+"src": "public/img/fb-after-sauna.jpg",
+"pos": "35% 50%",
+"fh": 880
 },
 "num": "4",
 "id": "c08-6",
@@ -1164,9 +1159,8 @@
 {
 "look": "close",
 "photo": {
-"src": "public/img/lily-pond-mist.jpg",
-"pos": "70% 50%",
-"mir": 1,
+"src": "public/img/fb-group-autumn.jpg",
+"pos": "50% 50%",
 "fh": 880
 },
 "title": "They aren’t the enemy",
@@ -1197,9 +1191,8 @@
 {
 "look": "cover",
 "photo": {
-"src": "public/img/fb-sitting-marquee.jpg",
-"pos": "30% 40%",
-"dy": 110,
+"src": "public/img/fb-teaching.jpg",
+"pos": "50% 50%",
 "fh": 880
 },
 "title": "Sitting and walking meditation, taught step by step",
@@ -1236,8 +1229,9 @@
 {
 "look": "cover",
 "photo": {
-"src": "public/img/fb-interview.jpg",
-"pos": "50% 10%",
+"src": "public/img/fb-peace-teaching.jpg",
+"pos": "50% 0%",
+"dy": 95,
 "fh": 864
 },
 "title": "A teacher you can talk to, not a recording",
@@ -1255,9 +1249,9 @@
 {
 "look": "cover",
 "photo": {
-"src": "public/img/fb-meal-friends.jpg",
-"pos": "50% 20%",
-"dy": 130,
+"src": "public/img/fb-meal-laughter.jpg",
+"pos": "40% 0%",
+"dy": 185,
 "fh": 864
 },
 "title": "Simple, good food, and an evening sauna by the river",
@@ -1386,10 +1380,9 @@
 "title": "Why people come",
 "body": "<p>To let go of something. To mark a change. To pray for someone they love.</p>",
 "photo": {
-"src": "tools/social_design/photos/s-silhouettes.jpg",
+"src": "public/img/group-hills.jpg",
 "pos": "50% 50%",
-"h": 1190,
-"fh": 1000
+"fh": 880
 },
 "id": "c10-5",
 "ret": "sweat",
@@ -1405,9 +1398,9 @@
 "title": "And afterwards, the calm",
 "body": "<p>River, sauna, gentle yoga, Karen’s food, and stories by the fire wrapped in blankets.</p>",
 "photo": {
-"src": "public/img/fb-group-dip.jpg",
-"pos": "60% 50%",
-"fh": 880
+"src": "public/img/fb-sauna-autumn.jpg",
+"pos": "50% 50%",
+"h": 1621
 },
 "id": "c10-6",
 "ret": "sweat",
@@ -1438,9 +1431,9 @@
 {
 "look": "cover",
 "photo": {
-"src": "public/img/fb-oak-meadow.jpg",
-"pos": "50% 40%",
-"h": 1350
+"src": "public/img/fb-buttercup-oak.jpg",
+"pos": "50% 45%",
+"h": 1917
 },
 "title": "Next time you’re angry, freeze like a tree",
 "sub": "5 steps that take 30 seconds",
@@ -1456,9 +1449,9 @@
 "title": "Freeze like a tree",
 "body": "<p>A Tibetan saying. Don’t speak. Don’t send the message.</p><p><b>Just pause.</b></p>",
 "photo": {
-"src": "public/img/fb-buttercup-oak.jpg",
-"pos": "50% 45%",
-"h": 1917
+"src": "public/img/hollow-oak-sit.jpg",
+"pos": "50% 50%",
+"fh": 880
 },
 "num": "1",
 "id": "c11-2",
@@ -1474,10 +1467,9 @@
 "title": "Name it",
 "body": "<p>Softly, in the mind: <b>angry, angry</b>. Annoyed. Irritated.</p><p>Keep the tone kind, not “caught you again”.</p>",
 "photo": {
-"src": "public/img/fb-swallows-river.jpg",
-"pos": "50% 75%",
-"mir": 1,
-"fh": 810
+"src": "public/img/fb-dawn-sit.jpg",
+"pos": "30% 30%",
+"fh": 864
 },
 "num": "2",
 "id": "c11-3",
@@ -1493,8 +1485,8 @@
 "title": "Go to the body",
 "body": "<p>Heat. Tightness. Pressure.</p><p>That’s the raw data. What they did is the story.</p>",
 "photo": {
-"src": "public/img/fb-meditator-red.jpg",
-"pos": "60% 10%",
+"src": "public/img/fb-wrapped-sit.jpg",
+"pos": "50% 20%",
 "fh": 864
 },
 "num": "3",
@@ -1511,10 +1503,9 @@
 "title": "Come back to the senses",
 "body": "<p><b>Hearing, hearing. Seeing, seeing.</b></p><p>Here, now.</p>",
 "photo": {
-"src": "public/img/fb-hardwick-meadow.jpg",
-"pos": "50% 40%",
-"mir": 1,
-"fh": 880
+"src": "public/img/fb-river-shawl.jpg",
+"pos": "85% 40%",
+"fh": 864
 },
 "num": "4",
 "id": "c11-5",
@@ -1546,10 +1537,9 @@
 {
 "look": "close",
 "photo": {
-"src": "public/img/fb-river-dawn.jpg",
-"pos": "60% 50%",
-"mir": 1,
-"fh": 864
+"src": "public/img/circle-dmitry.jpg",
+"pos": "50% 50%",
+"fh": 880
 },
 "title": "Meditation for anger",
 "body": "The full article, with the loving-kindness antidote.",
@@ -1581,10 +1571,10 @@
 "title": "The lake",
 "body": "<p>Drop in a pebble: a ripple. Drop in a big stone: a wave.</p><p>The ripple is our reaction. <b>I want more. Take it away.</b></p>",
 "photo": {
-"src": "public/img/fb-river-dawn.jpg",
-"pos": "50% 60%",
+"src": "public/img/fb-swallows-river.jpg",
+"pos": "50% 75%",
 "mir": 1,
-"fh": 864
+"fh": 810
 },
 "id": "c12-2",
 "n": 2,
@@ -1616,8 +1606,8 @@
 "title": "Eight winds blow on everyone",
 "body": "<p>Gain and loss. Fame and disgrace. Praise and blame. Pleasure and pain.</p><p>If you buy the coin, you get both sides.</p>",
 "photo": {
-"src": "public/img/fb-oak-sunburst.jpg",
-"pos": "50% 50%",
+"src": "public/img/fb-golden-sunrise.jpg",
+"pos": "50% 55%",
 "mir": 1,
 "fh": 880
 },
@@ -1634,9 +1624,9 @@
 "title": "Meditate like the earth",
 "body": "<p>The Buddha’s advice to his son.</p><p>People throw clean things and dirty things on the earth. It just stays the earth.</p>",
 "photo": {
-"src": "public/img/fb-buttercup-oak.jpg",
-"pos": "50% 60%",
-"h": 1917
+"src": "public/img/fb-riverbank-rest.jpg",
+"pos": "40% 40%",
+"fh": 880
 },
 "id": "c12-5",
 "n": 5,
@@ -1682,10 +1672,9 @@
 {
 "look": "cover",
 "photo": {
-"src": "public/img/fb-river-dawn.jpg",
-"pos": "50% 60%",
-"mir": 1,
-"fh": 864
+"src": "public/img/fb-talk-meadow.jpg",
+"pos": "50% 50%",
+"fh": 880
 },
 "title": "“This is the real deal.”",
 "sub": "*Bob S.*",
@@ -1719,9 +1708,9 @@
 {
 "look": "cover",
 "photo": {
-"src": "public/img/fb-riverbank-rest.jpg",
-"pos": "50% 40%",
-"fh": 880
+"src": "public/img/riverside-talk.jpg",
+"pos": "40% 40%",
+"fh": 864
 },
 "title": "“I feel like I’ve found myself again.”",
 "sub": "*Eleanor H.*",
@@ -1737,8 +1726,9 @@
 {
 "look": "cover",
 "photo": {
-"src": "tools/social_design/photos/c13-5b-tall.jpg",
-"pos": "50% 60%",
+"src": "tools/social_design/photos/c13-5-tall.jpg",
+"pos": "50% 50%",
+"dy": 110,
 "fh": 1040
 },
 "title": "“The food was another level!”",
@@ -1773,9 +1763,9 @@
 {
 "look": "close",
 "photo": {
-"src": "public/img/fb-belltents-valley.jpg",
-"pos": "50% 50%",
-"fh": 810
+"src": "public/img/fb-belltent-riverside.jpg",
+"pos": "70% 50%",
+"fh": 880
 },
 "title": "Come and see for yourself",
 "body": "4.9 out of 5, from over 250 guest reviews.",
@@ -1805,11 +1795,9 @@
 {
 "look": "cover",
 "photo": {
-"src": "public/img/dmitry-in-tree.jpg",
-"pos": "46% 100%",
-"zoom": 1.3,
-"origin": "44% 90%",
-"fh": 960
+"src": "public/img/dmitry-teaching.jpg",
+"pos": "20% 30%",
+"fh": 864
 },
 "title": "Tomorrow, the phones go off for 7 days",
 "sub": "What would you miss first?",

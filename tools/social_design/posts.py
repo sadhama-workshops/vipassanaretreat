@@ -134,6 +134,24 @@ for i,k,t,s,pos,*z in M:
 R=[(1,'The best hotel in the world. And no peanut butter'),(2,'“To start a new year with a fresh mind”'),(3,'The food reflection Karen banned from our retreat'),(4,'How perfectionism made me tense and critical'),(5,'A development code for your mind'),(6,'Ayurveda isn’t a list of forbidden foods'),(7,'Why meditating “now and then” never catches fire'),(8,'You brush your teeth. What about your tongue?'),(9,'Which oil suits your body?'),(10,'It isn’t a climb. It’s a slide'),(11,'It works for your friend. Why not for you?')]
 who={2:'Kristina, retreat guest'}
 for i,t in R: S.append(dict(cover(ph(P%f'r{i}','50% 0%' if i in(1,5,7,8,9,10) else '50% 60%',**({'filter':'brightness(1.22) saturate(.9)'} if i in (4,9,11) else {})),t,who.get(i,'With Dmitry'),'',size=80,nokn=True),id=f'r{i}-cover',reel=True))
+# One photo, one post (Dmitry, 31st December 2026: "Try not to repeat them too often"). These replace photos that were already used elsewhere.
+# Nearest repeat left: over five weeks. The check at the end prints any photo used twice.
+SWAP={
+ 'c03-1':ph(I%'forest-meditator'),'c03-2':ph(I%'sauna-dmitry','50% 0%',dy=110),'c03-7':ph(f('instruction'),'40% 40%'),
+ 'tongue1-2':ph(P%'heron-river','42% 50%'),'tongue1-4':ph(f('rainbow-dusk'),'50% 60%'),'tongue1-6':ph(I%'therapy-head','50% 40%'),
+ 'b1-6':ph(I%'dmitry-portrait-lamp','60% 0%',dy=155),
+ 'c04-1':ph(f('sitting-blankets'),'50% 20%'),'c04-2':ph(f('misty-hall')),'c04-3':ph(I%'oak-marquee-dawn'),'c04-5':ph(f('belltents')),'c04-6':ph(f('belltents-oak')),
+ 'c13-2':ph(f('talk-meadow')),'c13-4':ph(I%'riverside-talk','40% 40%'),'c13-5':ph(P%'c13-5-tall',dy=110),'c13-7':ph(f('belltent-riverside'),'70% 50%'),
+ 'c06-2':ph(I%'stupa-pose','50% 40%'),'p02-1':ph(I%'dmitry-teaching','20% 30%'),
+ 'c05-2':ph(f('rainbow-meadow')),'c05-5':ph(f('yoga-marquee')),
+ 'c09-2':ph(f('teaching')),'c09-4':ph(f('peace-teaching'),'50% 0%',dy=95),'c09-5':ph(f('meal-laughter'),'40% 0%',dy=185),
+ 'c07-2':ph(f('hardwick-house')),'c07-4':ph(f('marquee-summer')),
+ 'c11-1':ph(f('buttercup-oak'),'50% 45%'),'c11-2':ph(I%'hollow-oak-sit'),'c11-3':ph(f('dawn-sit'),'30% 30%'),'c11-4':ph(f('wrapped-sit'),'50% 20%'),'c11-5':ph(f('river-shawl'),'85% 40%'),'c11-7':ph(I%'circle-dmitry'),
+ 'c08-1':ph(f('river-dawn'),'50% 60%'),'c08-6':ph(f('after-sauna'),'35% 50%'),'c08-8':ph(f('group-autumn')),
+ 'c10-5':ph(I%'group-hills'),'c10-6':ph(f('sauna-autumn')),
+ 'c12-2':ph(f('swallows-river'),'50% 75%'),'c12-4':ph(f('golden-sunrise'),'50% 55%'),'c12-5':ph(f('riverbank-rest'),'40% 40%')}
+for s in S:
+    if s['id'] in SWAP: s['photo']=SWAP[s['id']]
 # the merch border on every picture; the painted tigers only with the sweat lodge, the Unity Wheel only on teachings with open sky or water
 SIGN={'c10-1':{'tigers':1},'c10-7':{'tigers':1}}
 # which border each post wears, chosen for its feeling (Dmitry, 29th December 2026). Not worn now, but still in the tool: knot, stupa, wave, sown, sayagata, chain, knotkey, key.
@@ -153,4 +171,8 @@ last={}
 for s in S: last[s['id'].split('-')[0]]=s['id']
 for s in S:
     if not s.get('reel') and s['id']!=last[s['id'].split('-')[0]] and not s['id'].endswith('-1'): s['trim']['frame']=False
+use={}
+for s in S: use.setdefault(s['photo']['src'],[]).append(s['id'])
+for k,v in use.items():
+    if len(v)>1: print('used twice:',k.split('/')[-1],v)
 json.dump(S,open('tools/social_design/posts.json','w'),ensure_ascii=False,indent=0); print(len(S))
