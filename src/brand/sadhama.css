@@ -45,3 +45,7 @@
 /* quotes: brand line on the left */
 .entry-content blockquote.wp-block-quote{border-left:3px solid #f7310f;padding-left:var(--s4)}
 .entry-content .wp-block-pullquote{padding:var(--s6) var(--s5)}
+
+/* form and comment buttons: brand gradient too, instead of the theme green (Dima, 29th December 2026) */
+.entry-content form button.pushbutton-wide,.entry-content form .wp-block-jetpack-button button,.comment-form input[type=submit],.comment-form button[type=submit],.search-form .search-submit{background:var(--brand)!important;color:#fff!important;border:0;border-radius:999px;min-height:47px;padding:0 var(--s5)}
+.entry-content form button.pushbutton-wide:hover,.comment-form input[type=submit]:hover,.comment-form button[type=submit]:hover,.search-form .search-submit:hover{filter:brightness(1.05)}

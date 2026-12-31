@@ -29,6 +29,8 @@ h1,h2,h3{font-family:var(--serif);letter-spacing:-.005em}
 .top .sp{flex:1}.top .tbtn{border:0;background:transparent;width:40px;height:40px;border-radius:50%;color:var(--maroon);cursor:pointer;display:grid;place-items:center;text-decoration:none}.top .tbtn svg{width:24px;height:24px}
 .view{position:fixed;inset:calc(55px + var(--safe-t) + 12px) 0 calc(var(--nav) + var(--safe-b)) 0;overflow:auto;-webkit-overflow-scrolling:touch}
 .view[hidden]{display:none}.view.frame{overflow:hidden}.view iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+.view.frame:not([hidden]){display:flex;flex-direction:column}.view.frame iframe{flex:1;min-height:0}
+.wayback{flex:none;min-height:44px;padding:0 21px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--sun);font:600 16px var(--sans);text-align:left;cursor:pointer}.wayback[hidden]{display:none}
 .pad{padding:21px 21px 34px;max-width:720px;margin:0 auto}
 nav.tabs{position:fixed;inset:auto 0 0;z-index:20;height:calc(var(--nav) + var(--safe-b));padding-bottom:var(--safe-b);display:grid;grid-template-columns:repeat(6,1fr);background:var(--panel);border-top:1px solid var(--line)}
 nav.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px var(--sans);color:var(--soft);cursor:pointer;letter-spacing:.02em}
